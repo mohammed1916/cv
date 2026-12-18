@@ -21,6 +21,11 @@
           "text": "The multiples of d up to n sum to d times m times (m+1) over two with m equal to n divided by d."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Sum Multiples because its statement uses math and enumeration.",
+      "subpatterns": []
     }
   ],
   "mastery": [

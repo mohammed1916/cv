@@ -16,6 +16,11 @@
       "name": "Prefix/suffix split",
       "text": "Best one-trade profit on the left plus on the right of each split point.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Best Time to Buy and Sell Stock III because its statement uses array and dp.",
+      "subpatterns": []
     }
   ],
   "mastery": [

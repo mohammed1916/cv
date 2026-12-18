@@ -11,6 +11,11 @@
       "name": "Scoped environment",
       "text": "Push a new variable scope for each let and discard it on return.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Parse Lisp Expression because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

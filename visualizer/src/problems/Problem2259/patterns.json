@@ -16,6 +16,11 @@
       "name": "Try each candidate",
       "text": "With small input, removing each occurrence and keeping the lexicographically largest equal-length string is also simple and safe.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Remove Digit From Number to Maximize Result because its statement uses greedy and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

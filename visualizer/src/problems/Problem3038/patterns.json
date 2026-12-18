@@ -16,6 +16,11 @@
       "name": "Odd leftover handling",
       "text": "Ignore a trailing single element since an operation needs two values.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Maximum Number of Operations With the Same Score I because its statement uses greedy and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

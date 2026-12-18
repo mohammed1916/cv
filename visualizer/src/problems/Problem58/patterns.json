@@ -21,6 +21,11 @@
           "text": "The count stops at the first space met after at least one letter."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Length of Last Word because its statement uses string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

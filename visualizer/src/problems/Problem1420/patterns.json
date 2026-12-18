@@ -4,7 +4,7 @@
   "patterns": [
     {
       "name": "Three-dimensional DP",
-      "text": "State: length, current max, comparisons made.",
+      "text": "State: length, current max, comparisons made. Typical for Build Array Where You Can Find The Maximum Exactly K Comparisons where the input involves array, greedy.",
       "subpatterns": [
         {
           "name": "Prefix over max",
@@ -14,7 +14,12 @@
     },
     {
       "name": "Prefix sums over max",
-      "text": "Speed transitions by summing over smaller maxima."
+      "text": "Speed transitions by summing over smaller maxima. Typical for Build Array Where You Can Find The Maximum Exactly K Comparisons where the input involves array, greedy."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Build Array Where You Can Find The Maximum Exactly K Comparisons because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

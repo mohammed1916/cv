@@ -11,6 +11,11 @@
       "name": "Min-heap regret",
       "text": "When negative, move the most negative seen element to the end.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Make the Prefix Sum Non-negative because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

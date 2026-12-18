@@ -21,6 +21,11 @@
           "text": "Advanced solutions split the board into independent runs of plus signs and combine them with Sprague-Grundy values."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Flip Game II because its statement uses gametheory and backtracking.",
+      "subpatterns": []
     }
   ],
   "mastery": [

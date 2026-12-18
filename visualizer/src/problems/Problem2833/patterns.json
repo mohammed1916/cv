@@ -16,6 +16,11 @@
       "name": "Greedy wildcard direction",
       "text": "All wildcards should follow the majority direction because splitting them can only reduce distance.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Furthest Point From Origin because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

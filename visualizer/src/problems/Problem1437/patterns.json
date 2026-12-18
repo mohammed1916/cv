@@ -9,6 +9,11 @@
     {
       "name": "Early fail",
       "text": "Return false at the first violation. No later position can repair a gap that is already too small."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Check If All 1's Are at Least Length K Places Away because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Merge spans",
       "text": "Wrap maximal runs of flagged characters with a single pair of bold tags so adjacent and overlapping matches merge.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Bold Words in String because its statement uses string and trie.",
+      "subpatterns": []
     }
   ],
   "mastery": [

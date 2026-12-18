@@ -16,6 +16,11 @@
       "name": "Counting with duplicates",
       "text": "Each index pair counts separately, so repeated values contribute once per occurrence.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find the Number of Good Pairs I because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

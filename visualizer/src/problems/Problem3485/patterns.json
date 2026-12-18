@@ -21,6 +21,11 @@
           "text": "After sorting, the best k-group prefix is the LCP of a window of k consecutive words, so removal only affects nearby windows."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Longest Common Prefix of K Strings After Removal because its statement uses string and trie.",
+      "subpatterns": []
     }
   ],
   "mastery": [

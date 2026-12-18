@@ -16,6 +16,11 @@
       "name": "Early exit",
       "text": "Any single mismatch proves the matrix differs, so the scan can stop immediately.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Matrix Similarity After Cyclic Shifts because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

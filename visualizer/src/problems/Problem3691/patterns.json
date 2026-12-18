@@ -15,12 +15,12 @@
     },
     {
       "name": "Best segments with heap",
-      "text": "A heap yields the best candidate segments.",
+      "text": "A heap yields the best candidate segments. Typical for Maximum Total Subarray Value II where the input involves array, heap (priority queue), greedy.",
       "subpatterns": []
     },
     {
       "name": "Kadane style",
-      "text": "Best segments ending at each index.",
+      "text": "Best segments ending at each index. Typical for Maximum Total Subarray Value II where the input involves array, heap (priority queue), greedy.",
       "subpatterns": []
     }
   ],

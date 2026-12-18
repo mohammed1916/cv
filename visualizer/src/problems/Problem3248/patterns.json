@@ -15,6 +15,11 @@
     {
       "name": "Index flattening",
       "text": "Convert the final row and column to a single cell index with row times n plus column."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Snake in Matrix because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

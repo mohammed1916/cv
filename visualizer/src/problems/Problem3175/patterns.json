@@ -21,6 +21,11 @@
           "text": "If k is at least the number of players, the answer is simply the strongest player's index."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find The First Player to win K Games in a Row because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

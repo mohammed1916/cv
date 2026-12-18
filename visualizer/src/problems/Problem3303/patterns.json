@@ -20,6 +20,11 @@
       "name": "Window acceptance test",
       "text": "A window is almost equal when the prefix match length plus the suffix match length covers at least the pattern length minus one.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Find the Occurrence of First Almost Equal Substring because its statement uses string and sliding window.",
+      "subpatterns": []
     }
   ],
   "mastery": [

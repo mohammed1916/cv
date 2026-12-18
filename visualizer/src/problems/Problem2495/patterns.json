@@ -9,6 +9,11 @@
     {
       "name": "Last even position",
       "text": "For each end, subarrays starting at or before the latest even are even-product."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Number of Subarrays Having Even Product because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

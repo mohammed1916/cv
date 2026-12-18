@@ -16,6 +16,11 @@
       "name": "Boundary validation",
       "text": "Treat string ends as safe neighbours so blocks touching either edge are still eligible.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Find Special Substring of Length K because its statement uses string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

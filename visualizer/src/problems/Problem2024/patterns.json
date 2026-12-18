@@ -4,7 +4,17 @@
   "patterns": [
     {
       "name": "Sliding window",
-      "text": "Window with at most k changes.",
+      "text": "Window with at most k changes. Typical for Maximize the Confusion of an Exam where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Maximize the Confusion of an Exam because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Maximize the Confusion of an Exam because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

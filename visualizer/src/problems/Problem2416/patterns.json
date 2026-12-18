@@ -16,6 +16,11 @@
       "name": "Prefix score sum",
       "text": "For each word walk its path again and add the counters of every node visited.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Sum of Prefix Scores of Strings because its statement uses string and trie.",
+      "subpatterns": []
     }
   ],
   "mastery": [

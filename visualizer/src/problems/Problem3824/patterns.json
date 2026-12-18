@@ -15,12 +15,12 @@
     },
     {
       "name": "Counting",
-      "text": "Count values after subtraction.",
+      "text": "Count values after subtraction. Typical for Minimum K to Reduce Array Within Limit where the input involves array, greedy.",
       "subpatterns": []
     },
     {
       "name": "Binary search on answer",
-      "text": "Search k over its range.",
+      "text": "Search k over its range. Typical for Minimum K to Reduce Array Within Limit where the input involves array, greedy.",
       "subpatterns": []
     }
   ],

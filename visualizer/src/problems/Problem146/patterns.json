@@ -25,6 +25,11 @@
           "text": "Removing any node is the same two pointer updates regardless of its position."
         }
       ]
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits LRU Cache because its statement uses hash table and linked list.",
+      "subpatterns": []
     }
   ],
   "mastery": [

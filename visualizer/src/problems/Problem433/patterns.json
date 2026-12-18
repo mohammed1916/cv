@@ -16,6 +16,11 @@
       "name": "Bank as visited filter",
       "text": "Only genes present in the bank are valid, and removing them once visited prevents loops while an unreachable target returns minus one.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Minimum Genetic Mutation because its statement uses bfs and graph.",
+      "subpatterns": []
     }
   ],
   "mastery": [

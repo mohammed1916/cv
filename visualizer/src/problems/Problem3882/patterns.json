@@ -15,12 +15,12 @@
     },
     {
       "name": "Grid moves",
-      "text": "Paths move right and down.",
+      "text": "Paths move right and down. Typical for Minimum XOR Path in a Grid where the input involves array, dynamic programming, bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Minimum",
-      "text": "Keep the least XOR at the end.",
+      "text": "Keep the least XOR at the end. Typical for Minimum XOR Path in a Grid where the input involves array, dynamic programming, bit manipulation.",
       "subpatterns": []
     }
   ],

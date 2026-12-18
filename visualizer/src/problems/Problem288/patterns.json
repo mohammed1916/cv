@@ -25,6 +25,11 @@
           "text": "Repeated copies of one word must not mark the key as shared."
         }
       ]
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Unique Word Abbreviation because its statement uses hash and design.",
+      "subpatterns": []
     }
   ],
   "mastery": [

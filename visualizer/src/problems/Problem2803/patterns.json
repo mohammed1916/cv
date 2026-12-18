@@ -16,6 +16,11 @@
       "name": "Base-case handling",
       "text": "Zero factorial is one, so the input zero must still yield a single value before the generator finishes.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Factorial Generator because its statement uses generator and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

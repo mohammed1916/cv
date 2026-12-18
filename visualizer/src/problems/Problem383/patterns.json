@@ -11,6 +11,11 @@
       "name": "Early exit",
       "text": "Stop as soon as a required letter runs out.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Ransom Note because its statement uses string and hash map.",
+      "subpatterns": []
     }
   ],
   "mastery": [

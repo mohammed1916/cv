@@ -16,6 +16,11 @@
           "text": "Test intersection points of square boundaries."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Time For K Virus Variants to Spread because its statement uses array and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

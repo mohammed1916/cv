@@ -25,6 +25,11 @@
           "text": "More values than slots in a range proves the repeated value is inside that range."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find the Duplicate Number because its statement uses array and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

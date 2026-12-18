@@ -21,6 +21,11 @@
           "text": "When a coordinate matches its start, test whether the other difference is a non-negative multiple of it."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Reaching Points because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

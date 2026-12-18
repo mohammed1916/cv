@@ -21,6 +21,11 @@
           "text": "Leave one slot unused so full means tail is just behind head."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Design Circular Queue because its statement uses array and linked list.",
+      "subpatterns": []
     }
   ],
   "mastery": [

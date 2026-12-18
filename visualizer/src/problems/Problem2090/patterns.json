@@ -4,11 +4,16 @@
   "patterns": [
     {
       "name": "Fixed sliding window",
-      "text": "Window of 2k+1 sums updated in O(1)."
+      "text": "Window of 2k+1 sums updated in O(1). Typical for K Radius Subarray Averages where the input involves this kind of input."
     },
     {
       "name": "Prefix sums",
-      "text": "Alternative constant time window sum."
+      "text": "Alternative constant time window sum. Typical for K Radius Subarray Averages where the input involves this kind of input."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits K Radius Subarray Averages because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

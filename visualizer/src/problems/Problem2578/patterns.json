@@ -11,6 +11,11 @@
       "name": "Alternate assignment",
       "text": "Dealing sorted digits alternately to two numbers keeps both short and small.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Split With Minimum Sum because its statement uses greedy and sorting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

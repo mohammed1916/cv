@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Prefix sums on rows, columns and diagonals",
-      "text": "Each line sum becomes O(1).",
+      "text": "Each line sum becomes O(1). Typical for Largest Magic Square where the input involves general.",
       "subpatterns": []
     },
     {
       "name": "Largest size first",
       "text": "Try sizes descending and stop at the first valid square.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Largest Magic Square because its statement uses general.",
       "subpatterns": []
     }
   ],

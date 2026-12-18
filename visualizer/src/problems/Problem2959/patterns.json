@@ -21,6 +21,11 @@
           "text": "Multiple roads between two branches collapse to the smallest weight before relaxation."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Number of Possible Sets of Closing Branches because its statement uses graph and shortest path.",
+      "subpatterns": []
     }
   ],
   "mastery": [

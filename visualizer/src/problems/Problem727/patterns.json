@@ -11,6 +11,11 @@
       "name": "DP on start index",
       "text": "Alternatively track, per pattern position, the latest start that matches so far.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Minimum Window Subsequence because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

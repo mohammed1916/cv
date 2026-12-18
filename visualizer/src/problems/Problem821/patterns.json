@@ -16,6 +16,11 @@
       "name": "Take minimum",
       "text": "Each index keeps the smaller of its two directional distances, which is the distance to its nearest target.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Shortest Distance to a Character because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

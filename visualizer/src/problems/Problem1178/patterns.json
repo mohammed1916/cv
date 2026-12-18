@@ -16,6 +16,11 @@
       "name": "Submask enumeration",
       "text": "For each puzzle, enumerate submasks that include the first letter and sum their counts.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Number of Valid Words for Each Puzzle because its statement uses string and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

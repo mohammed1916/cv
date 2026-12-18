@@ -16,6 +16,11 @@
           "text": "A queue-based traversal gives the same sum without recursion depth concerns."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Employee Importance because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

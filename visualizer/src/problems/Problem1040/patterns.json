@@ -11,6 +11,11 @@
       "name": "Min via window",
       "text": "Slide a window of length n to find most stones already inside, with a special case.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Moving Stones Until Consecutive II because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

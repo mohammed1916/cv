@@ -16,6 +16,11 @@
       "name": "Mark on enqueue",
       "text": "Mark cells visited when queued to avoid duplicates.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Shortest Path in Binary Matrix because its statement uses array and bfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

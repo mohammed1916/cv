@@ -21,6 +21,11 @@
           "text": "Save old values before overwriting so transitions use yesterday's states."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Best Time to Buy and Sell Stock with Cooldown because its statement uses dp and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

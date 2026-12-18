@@ -4,7 +4,17 @@
   "patterns": [
     {
       "name": "Presence bitmask",
-      "text": "Mark which arrays contain each value.",
+      "text": "Mark which arrays contain each value. Typical for Two Out of Three where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Two Out of Three because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Two Out of Three because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

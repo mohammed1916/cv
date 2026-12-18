@@ -20,7 +20,7 @@
     },
     {
       "name": "Date arithmetic",
-      "text": "Compare dates with a day count.",
+      "text": "Compare dates with a day count. Typical for Find Churn Risk Customers where the input involves database, aggregation, date.",
       "subpatterns": []
     }
   ],

@@ -20,7 +20,7 @@
     },
     {
       "name": "Feasibility check",
-      "text": "Compare the target with reachable counts.",
+      "text": "Compare the target with reachable counts. Typical for Minimum Operations to Equalize Binary String where the input involves breadth-first search, math.",
       "subpatterns": []
     }
   ],

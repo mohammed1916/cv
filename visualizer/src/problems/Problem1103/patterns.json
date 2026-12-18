@@ -11,6 +11,11 @@
       "name": "Arithmetic shortcut",
       "text": "Use triangular sums to jump over full rounds.",
       "subpatterns": []
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Distribute Candies to People because its statement uses bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

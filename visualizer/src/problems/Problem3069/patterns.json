@@ -15,6 +15,11 @@
     {
       "name": "Concatenating results",
       "text": "After processing, join the two arrays in order to produce the answer."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Distribute Elements Into Two Arrays I because its statement uses array and simulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -25,6 +25,11 @@
           "text": "Summing outer-minus-inner pairs from both ends gives the total distance without computing the median explicitly."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Best Meeting Point because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

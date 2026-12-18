@@ -15,12 +15,12 @@
     },
     {
       "name": "Window shrink",
-      "text": "Shrink when the limit is exceeded.",
+      "text": "Shrink when the limit is exceeded. Typical for Longest Subarray With at Most K Distinct Prime Factors where the input involves dynamic programming, array, math.",
       "subpatterns": []
     },
     {
       "name": "Maximum length",
-      "text": "Record the longest valid window.",
+      "text": "Record the longest valid window. Typical for Longest Subarray With at Most K Distinct Prime Factors where the input involves dynamic programming, array, math.",
       "subpatterns": []
     }
   ],

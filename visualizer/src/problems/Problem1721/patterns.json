@@ -5,6 +5,16 @@
     {
       "name": "Two pointers k apart",
       "text": "Find k-th from start and end in one pass."
+    },
+    {
+      "name": "Two pointers moving inward or in one direction",
+      "text": "Two pointers moving inward or in one direction is a reusable approach that fits Swapping Nodes in a Linked List because its statement uses linked list and two pointers.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Swapping Nodes in a Linked List because its statement uses linked list and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

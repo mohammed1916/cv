@@ -20,6 +20,11 @@
       "name": "Target lookup",
       "text": "After all elements, read the value at the target sum and return minus one if it is still unreachable.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Length of the Longest Subsequence That Sums to Target because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

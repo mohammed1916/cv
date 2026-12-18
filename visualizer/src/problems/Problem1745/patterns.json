@@ -4,17 +4,27 @@
   "patterns": [
     {
       "name": "Palindrome table",
-      "text": "isPal[i][j] precomputed."
+      "text": "isPal[i][j] precomputed. Typical for Palindrome Partitioning IV where the input involves dynamic programming, string."
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Palindrome Partitioning IV because its statement uses dynamic programming and string.",
+      "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Palindrome Partitioning IV because its statement uses dynamic programming and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using palindrome table; this is the baseline to beat."
+      "text": "Try each candidate directly without palindrome table; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply palindrome table",
-      "text": "isPal[i][j] precomputed."
+      "text": "isPal[i][j] precomputed. Typical for Palindrome Partitioning IV where the input involves dynamic programming, string."
     }
   ]
 }

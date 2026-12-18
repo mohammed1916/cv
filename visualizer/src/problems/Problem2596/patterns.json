@@ -11,6 +11,11 @@
       "name": "Move validation",
       "text": "Each consecutive pair must differ by a knight jump.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Check Knight Tour Configuration because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

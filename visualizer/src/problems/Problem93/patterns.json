@@ -16,6 +16,11 @@
       "name": "Prune by remaining length",
       "text": "If the leftover characters cannot fill the remaining parts with at most three digits each, stop early. This keeps the search small.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Restore IP Addresses because its statement uses string and backtracking.",
+      "subpatterns": []
     }
   ],
   "mastery": [

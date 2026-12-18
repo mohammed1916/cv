@@ -9,6 +9,11 @@
     {
       "name": "Pair counting",
       "text": "Within each mask group, every earlier word forms a pair with the current one."
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Count Pairs Of Similar Strings because its statement uses string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

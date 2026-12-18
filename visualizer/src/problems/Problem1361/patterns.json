@@ -9,6 +9,11 @@
     {
       "name": "Connectivity from root",
       "text": "Traverse from the root and confirm every node is reached once."
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Validate Binary Tree Nodes because its statement uses tree and depth-first search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

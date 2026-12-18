@@ -16,6 +16,11 @@
           "text": "When several values share the maximum count, keep the minimum span among them."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Degree of an Array because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

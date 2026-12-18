@@ -15,12 +15,12 @@
     },
     {
       "name": "Prefix difference",
-      "text": "Difference of distinct counts gives balance.",
+      "text": "Difference of distinct counts gives balance. Typical for Longest Balanced Subarray I where the input involves array, hash table, counting.",
       "subpatterns": []
     },
     {
       "name": "Counting",
-      "text": "Count balanced subarrays.",
+      "text": "Count balanced subarrays. Typical for Longest Balanced Subarray I where the input involves array, hash table, counting.",
       "subpatterns": []
     }
   ],

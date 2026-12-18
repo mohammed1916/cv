@@ -15,6 +15,11 @@
     {
       "name": "Fixed window sweep",
       "text": "Slide a window of size k, adding and removing values while rebalancing the halves."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Operations to Make Subarray Elements Equal because its statement uses array and sliding window.",
+      "subpatterns": []
     }
   ],
   "mastery": [

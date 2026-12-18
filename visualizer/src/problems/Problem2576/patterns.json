@@ -11,6 +11,11 @@
       "name": "Two pointers",
       "text": "A pointer on each half greedily matches as many pairs as possible.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Find the Maximum Number of Marked Indices because its statement uses greedy and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

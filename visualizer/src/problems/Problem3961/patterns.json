@@ -15,12 +15,12 @@
     },
     {
       "name": "Selection under limit",
-      "text": "Only a fixed number can be chosen.",
+      "text": "Only a fixed number can be chosen. Typical for Maximize Sum of Device Ratings where the input involves array, greedy.",
       "subpatterns": []
     },
     {
       "name": "Sum tracking",
-      "text": "Accumulate chosen ratings.",
+      "text": "Accumulate chosen ratings. Typical for Maximize Sum of Device Ratings where the input involves array, greedy.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply greedy maximisation of ratings",
       "text": "Maximum sum of device ratings is achieved by pairing or choosing greedily."
-    },
-    {
-      "name": "Refine with sort and pair",
-      "text": "Pair largest with smallest."
     }
   ]
 }

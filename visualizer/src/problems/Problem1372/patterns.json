@@ -9,6 +9,11 @@
     {
       "name": "Global maximum",
       "text": "Update a best value as each node is processed."
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Longest ZigZag Path in a Binary Tree because its statement uses dynamic programming and graph.",
+      "subpatterns": []
     }
   ],
   "mastery": [

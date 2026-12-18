@@ -20,6 +20,11 @@
           "text": "Recursion collects descendants naturally when depth is modest."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Kill Process because its statement uses tree and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

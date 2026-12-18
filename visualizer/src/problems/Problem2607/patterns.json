@@ -11,6 +11,11 @@
       "name": "Median per group",
       "text": "Each group is made equal to its median at minimal cost.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Make K-Subarray Sums Equal because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Lexicographic construction",
       "text": "Choose the smallest feasible next number at each step, which gives the lexicographically smallest order.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Concatenated Divisibility because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

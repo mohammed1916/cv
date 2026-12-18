@@ -25,6 +25,11 @@
           "text": "A current value below zero means it was over-decremented."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Apply Operations to Make All Array Elements Equal to Zero because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

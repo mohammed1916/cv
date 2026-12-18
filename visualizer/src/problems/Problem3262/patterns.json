@@ -15,6 +15,11 @@
     {
       "name": "Group and filter",
       "text": "Count overlapping pairs per employee and keep only employees with at least one."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find Overlapping Shifts because its statement uses database and self join.",
+      "subpatterns": []
     }
   ],
   "mastery": [

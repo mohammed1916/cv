@@ -20,6 +20,11 @@
       "name": "Modular reduction",
       "text": "Replacing each value by its remainder modulo k keeps exactly the information the validity condition needs.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find the Maximum Length of Valid Subsequence II because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

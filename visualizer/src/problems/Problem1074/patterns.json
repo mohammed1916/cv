@@ -16,6 +16,11 @@
       "name": "Prefix hash count",
       "text": "Count earlier prefixes equal to current minus target.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Number of Submatrices That Sum to Target because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

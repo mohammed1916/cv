@@ -20,6 +20,11 @@
       "name": "Prefix sum then minimum",
       "text": "Accumulating the difference array gives the cost for every target, and the minimum is the answer.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Array Changes to Make Differences Equal because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

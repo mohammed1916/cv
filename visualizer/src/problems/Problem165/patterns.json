@@ -25,6 +25,11 @@
           "text": "Build each part's value digit by digit until reaching a dot or the end of the string."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Compare Version Numbers because its statement uses string and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

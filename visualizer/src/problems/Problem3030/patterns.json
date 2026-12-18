@@ -21,6 +21,11 @@
           "text": "Cells in no valid region retain their own intensity."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find the Grid of Region Average because its statement uses array and matrix.",
+      "subpatterns": []
     }
   ],
   "mastery": [

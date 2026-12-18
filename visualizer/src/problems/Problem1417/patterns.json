@@ -9,6 +9,11 @@
     {
       "name": "Feasibility",
       "text": "Group sizes must differ by at most one."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Reformat The String because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

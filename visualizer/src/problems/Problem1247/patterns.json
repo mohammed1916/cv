@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Mismatch types",
-      "text": "Count positions of x-over-y and y-over-x.",
+      "text": "Count positions of x-over-y and y-over-x. Typical for Minimum Swaps to Make Strings Equal where the input involves this kind of input.",
       "subpatterns": []
     },
     {
       "name": "Pair resolution",
       "text": "Same-type pairs take one swap, a mixed leftover pair takes two; odd total is impossible.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Minimum Swaps to Make Strings Equal because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

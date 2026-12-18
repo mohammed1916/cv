@@ -20,6 +20,11 @@
       "name": "Modular accumulation",
       "text": "Counts grow exponentially, so every update is reduced modulo the prime to keep values bounded.",
       "subpatterns": []
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Sum of Good Subsequences because its statement uses dynamic programming and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

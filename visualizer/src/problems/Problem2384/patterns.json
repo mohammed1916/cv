@@ -15,6 +15,11 @@
           "text": "If only zero pairs remain for the outside, skip them so the number has no leading zeros."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Largest Palindromic Number because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

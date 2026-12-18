@@ -21,6 +21,11 @@
           "text": "After one division the value is prime, so a second operation can never help and failure is detected immediately."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Division Operations to Make Array Non Decreasing because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

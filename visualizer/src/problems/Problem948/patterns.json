@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Sort tokens",
-      "text": "Use cheapest to gain score.",
+      "text": "Use cheapest to gain score. Typical for Bag of Tokens where the input involves this kind of input.",
       "subpatterns": []
     },
     {
       "name": "Trade expensive",
-      "text": "Spend score on biggest token when stuck.",
+      "text": "Spend score on biggest token when stuck. Typical for Bag of Tokens where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Bag of Tokens because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using sort tokens; this is the baseline to beat."
+      "text": "Try each candidate directly without sort tokens; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply sort tokens",
-      "text": "Use cheapest to gain score."
+      "text": "Use cheapest to gain score. Typical for Bag of Tokens where the input involves this kind of input."
     }
   ]
 }

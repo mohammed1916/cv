@@ -15,6 +15,11 @@
     {
       "name": "Arg-max with tie rule",
       "text": "Choose the highest score, preferring the smaller index on ties."
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Node With Highest Edge Score because its statement uses bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -21,6 +21,11 @@
           "text": "A parent marker at the root is ignored because there is nothing to pop."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Simplify Path because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

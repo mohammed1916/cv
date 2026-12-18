@@ -16,6 +16,11 @@
       "name": "Maximum triple product",
       "text": "The answer for a node is the larger of the top three product and the largest value times the two most negative values, or 0 if negative, or 1 for subtrees under three nodes.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Find Number of Coins to Place in Tree Nodes because its statement uses tree and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -25,6 +25,11 @@
           "text": "Shift left two bits, add the new letter, and mask off bits older than ten letters."
         }
       ]
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Repeated DNA Sequences because its statement uses hash table and sliding window.",
+      "subpatterns": []
     }
   ],
   "mastery": [

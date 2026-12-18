@@ -20,6 +20,11 @@
       "name": "Handle components",
       "text": "The graph may be disconnected, so start a fresh colouring from every node still uncoloured.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Is Graph Bipartite? because its statement uses graph.",
+      "subpatterns": []
     }
   ],
   "mastery": [

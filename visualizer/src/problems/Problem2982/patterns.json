@@ -19,6 +19,11 @@
     {
       "name": "Run-length scan",
       "text": "Compress the string into maximal runs in one pass to obtain the lengths that feed the case analysis."
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Find Longest Special Substring That Occurs Thrice II because its statement uses string and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -25,6 +25,11 @@
           "text": "Compute the floor root carefully to avoid floating-point rounding errors."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Bulb Switcher because its statement uses math and brainteaser.",
+      "subpatterns": []
     }
   ],
   "mastery": [

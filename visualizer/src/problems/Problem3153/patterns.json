@@ -16,6 +16,11 @@
       "name": "Pair counting by complement",
       "text": "Counting agreeing pairs with c choose 2 and subtracting from the total avoids enumerating the quadratic number of pairs.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Sum of Digit Differences of All Pairs because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

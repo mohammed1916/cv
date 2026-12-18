@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Sort events by time",
-      "text": "Process friendships chronologically.",
+      "text": "Process friendships chronologically. Typical for The Earliest Moment When Everyone Become Friends where the input involves this kind of input.",
       "subpatterns": []
     },
     {
       "name": "Component counter",
       "text": "Decrement count on each successful union; stop at one.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits The Earliest Moment When Everyone Become Friends because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using sort events by time; this is the baseline to beat."
+      "text": "Try each candidate directly without sort events by time; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply sort events by time",
-      "text": "Process friendships chronologically."
+      "text": "Process friendships chronologically. Typical for The Earliest Moment When Everyone Become Friends where the input involves this kind of input."
     }
   ]
 }

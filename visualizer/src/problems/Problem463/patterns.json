@@ -16,6 +16,11 @@
           "text": "Skip neighbour checks that fall outside the grid."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Island Perimeter because its statement uses array and grid.",
+      "subpatterns": []
     }
   ],
   "mastery": [

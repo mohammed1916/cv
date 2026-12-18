@@ -9,6 +9,11 @@
     {
       "name": "Min and max balance",
       "text": "Balances change by one per step, so every value between the min and max with the right parity is reachable."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Check if There is a Path With Equal Number of 0's And 1's because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

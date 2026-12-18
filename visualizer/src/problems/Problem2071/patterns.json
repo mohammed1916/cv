@@ -15,6 +15,11 @@
           "text": "Keep tasks reachable with a pill in sorted order."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Maximum Number of Tasks You Can Assign because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

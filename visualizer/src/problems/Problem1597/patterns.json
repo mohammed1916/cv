@@ -20,6 +20,11 @@
       "name": "Recursive descent alternative",
       "text": "Parse expression, term and factor levels recursively so precedence is encoded by the call structure.",
       "subpatterns": []
+    },
+    {
+      "name": "Monotonic or plain stack for pending items",
+      "text": "Monotonic or plain stack for pending items is a reusable approach that fits Build Binary Expression Tree From Infix Expression because its statement uses stack and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

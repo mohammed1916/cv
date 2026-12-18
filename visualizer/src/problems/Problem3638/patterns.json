@@ -20,7 +20,7 @@
     },
     {
       "name": "Balance condition",
-      "text": "Each shipment must meet a balance rule.",
+      "text": "Each shipment must meet a balance rule. Typical for Maximum Balanced Shipments where the input involves greedy.",
       "subpatterns": []
     }
   ],

@@ -16,6 +16,11 @@
       "name": "Boundary limits",
       "text": "The top-left corner can only range over rows and columns that leave two more cells below and to the right, so small grids still have at least one placement.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximum Sum of an Hourglass because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

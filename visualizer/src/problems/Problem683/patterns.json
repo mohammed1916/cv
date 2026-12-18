@@ -25,6 +25,11 @@
           "text": "A valid window's answer is the later of its two endpoint days."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits K Empty Slots because its statement uses array and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

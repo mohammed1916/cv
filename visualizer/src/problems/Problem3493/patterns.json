@@ -21,6 +21,11 @@
           "text": "Path compression with union by rank keeps merges near constant time."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Properties Graph because its statement uses graph and union find.",
+      "subpatterns": []
     }
   ],
   "mastery": [

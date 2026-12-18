@@ -19,6 +19,11 @@
     {
       "name": "Average GPA filter",
       "text": "Compute each student's average GPA across all their courses with a HAVING clause and keep those at or above the threshold."
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Find Top Scoring Students II because its statement uses bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

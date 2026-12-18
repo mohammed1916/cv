@@ -11,6 +11,11 @@
       "name": "Parity of ones",
       "text": "The ones run immediately before the final 0 decides the last character's type.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits 1-bit and 2-bit Characters because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

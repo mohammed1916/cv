@@ -15,12 +15,12 @@
     },
     {
       "name": "Complement counting",
-      "text": "Subtract non-intersecting pairs.",
+      "text": "Subtract non-intersecting pairs. Typical for Number of Intersecting Interval Pairs II where the input involves array, math.",
       "subpatterns": []
     },
     {
       "name": "Combinations",
-      "text": "Use pair formulas.",
+      "text": "Use pair formulas. Typical for Number of Intersecting Interval Pairs II where the input involves array, math.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply intersecting interval pairs, larger input",
       "text": "The larger version uses the same sweep with a faster counting structure."
-    },
-    {
-      "name": "Refine with sorted endpoints",
-      "text": "Process events in order."
     }
   ]
 }

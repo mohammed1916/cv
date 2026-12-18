@@ -20,6 +20,11 @@
       "name": "End element uniqueness",
       "text": "For other sizes only the first and last elements can be in exactly one window, so check whether each appears elsewhere.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Find the Largest Almost Missing Integer because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

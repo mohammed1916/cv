@@ -9,6 +9,11 @@
     {
       "name": "Impossibility check",
       "text": "If any single digit exceeds k, no partition exists."
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Partition String Into Substrings With Values at Most K because its statement uses dynamic programming and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

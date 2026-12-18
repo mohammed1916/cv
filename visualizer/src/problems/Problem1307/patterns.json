@@ -9,7 +9,12 @@
     },
     {
       "name": "Leading zero pruning",
-      "text": "Letters starting multi-digit words cannot be zero.",
+      "text": "Letters starting multi-digit words cannot be zero. Typical for Verbal Arithmetic Puzzle where the input involves backtracking, constraint.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Verbal Arithmetic Puzzle because its statement uses backtracking and constraint.",
       "subpatterns": []
     }
   ],

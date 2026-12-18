@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "BFS distances",
-      "text": "Find hop counts from master.",
+      "text": "Find hop counts from master. Typical for The Time When the Network Becomes Idle where the input involves this kind of input.",
       "subpatterns": []
     },
     {
       "name": "Resend timing",
-      "text": "Compute last send time.",
+      "text": "Compute last send time. Typical for The Time When the Network Becomes Idle where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits The Time When the Network Becomes Idle because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using bfs distances; this is the baseline to beat."
+      "text": "Try each candidate directly without bfs distances; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply bfs distances",
-      "text": "Find hop counts from master."
+      "text": "Find hop counts from master. Typical for The Time When the Network Becomes Idle where the input involves this kind of input."
     }
   ]
 }

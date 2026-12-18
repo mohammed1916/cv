@@ -4,7 +4,7 @@
   "patterns": [
     {
       "name": "Generate from valid digits",
-      "text": "DFS only over digits that rotate.",
+      "text": "DFS only over digits that rotate. Typical for Confusing Number II where the input involves math, backtracking.",
       "subpatterns": [
         {
           "name": "Rotatable digit DFS",
@@ -15,6 +15,11 @@
     {
       "name": "Filter changed rotations",
       "text": "Count numbers whose rotation differs from itself and stay within the bound.",
+      "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Confusing Number II because its statement uses math and backtracking.",
       "subpatterns": []
     }
   ],

@@ -16,6 +16,11 @@
       "name": "Closer-to-opener lookup",
       "text": "A map from each closing symbol to its opener makes the match test a single comparison.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Valid Parentheses because its statement uses string and stack.",
+      "subpatterns": []
     }
   ],
   "mastery": [

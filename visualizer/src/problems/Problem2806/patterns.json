@@ -16,6 +16,11 @@
       "name": "Fixed-balance subtraction",
       "text": "Subtract the rounded purchase from the fixed starting balance of one hundred to get the result.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Account Balance After Rounded Purchase because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Edge handling with exact powers",
       "text": "When n is already all ones the mask equals n itself, which the bit-length formula handles naturally.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Smallest Number With All Set Bits because its statement uses math and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

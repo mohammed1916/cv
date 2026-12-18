@@ -16,6 +16,11 @@
       "name": "Build reversed",
       "text": "Append each result digit to a buffer and reverse it once at the end, avoiding costly insertions at the front.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Add Strings because its statement uses string and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,12 +15,12 @@
     },
     {
       "name": "Greedy sort",
-      "text": "Sort by the comparison key.",
+      "text": "Sort by the comparison key. Typical for Maximum Value of Concatenated Binary Segments where the input involves greedy, sorting, math.",
       "subpatterns": []
     },
     {
       "name": "Binary value",
-      "text": "Compute the value with powers of two.",
+      "text": "Compute the value with powers of two. Typical for Maximum Value of Concatenated Binary Segments where the input involves greedy, sorting, math.",
       "subpatterns": []
     }
   ],

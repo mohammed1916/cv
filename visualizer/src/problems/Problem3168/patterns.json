@@ -16,6 +16,11 @@
       "name": "Initial empty state",
       "text": "Start from zero occupants so the first exit cannot occur before an entry in a valid sequence.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Minimum Number of Chairs in a Waiting Room because its statement uses string and simulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

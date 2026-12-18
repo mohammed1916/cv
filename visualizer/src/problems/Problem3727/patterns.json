@@ -15,12 +15,12 @@
     },
     {
       "name": "Greedy placement",
-      "text": "Assign values to slots greedily.",
+      "text": "Assign values to slots greedily. Typical for Maximum Alternating Sum of Squares where the input involves array, greedy.",
       "subpatterns": []
     },
     {
       "name": "Sum",
-      "text": "Return the total score.",
+      "text": "Return the total score. Typical for Maximum Alternating Sum of Squares where the input involves array, greedy.",
       "subpatterns": []
     }
   ],

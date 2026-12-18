@@ -21,6 +21,11 @@
           "text": "Save the current window as the best answer before moving the left edge inward."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Minimum Window Substring because its statement uses string and sliding window.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,6 +15,11 @@
     {
       "name": "Parity toggle alternative",
       "text": "A set toggling membership forms a pair whenever a value is seen for the second time."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximum Number of Pairs in Array because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

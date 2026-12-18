@@ -15,12 +15,12 @@
     },
     {
       "name": "Aggregate per session",
-      "text": "Group events by session before testing.",
+      "text": "Group events by session before testing. Typical for Find Zombie Sessions where the input involves database.",
       "subpatterns": []
     },
     {
       "name": "Filter output",
-      "text": "Keep sessions meeting the gap rule.",
+      "text": "Keep sessions meeting the gap rule. Typical for Find Zombie Sessions where the input involves database.",
       "subpatterns": []
     }
   ],

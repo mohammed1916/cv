@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Recursive serialisation",
-      "text": "Serialise by type recursively.",
+      "text": "Serialise by type recursively. Typical for Convert Object to JSON String where the input involves javascript, recursion, string.",
       "subpatterns": []
     },
     {
       "name": "String escaping",
-      "text": "Quote strings correctly.",
+      "text": "Quote strings correctly. Typical for Convert Object to JSON String where the input involves javascript, recursion, string.",
+      "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Convert Object to JSON String because its statement uses javascript and recursion.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using recursive serialisation; this is the baseline to beat."
+      "text": "Try each candidate directly without recursive serialisation; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply recursive serialisation",
-      "text": "Serialise by type recursively."
+      "text": "Serialise by type recursively. Typical for Convert Object to JSON String where the input involves javascript, recursion, string."
     }
   ]
 }

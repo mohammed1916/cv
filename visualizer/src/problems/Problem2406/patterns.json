@@ -25,6 +25,11 @@
           "text": "Reuse the group whose end is earliest if it ends before the new start."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Divide Intervals Into Minimum Number of Groups because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

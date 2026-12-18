@@ -20,7 +20,7 @@
     },
     {
       "name": "Edge cases",
-      "text": "All zero arrays give no answer.",
+      "text": "All zero arrays give no answer. Typical for Longest Subsequence With Non-Zero Bitwise XOR where the input involves dynamic programming, math, bit manipulation.",
       "subpatterns": []
     }
   ],

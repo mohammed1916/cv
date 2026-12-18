@@ -20,7 +20,7 @@
     },
     {
       "name": "Breadth-first check",
-      "text": "Small cases can be checked by search.",
+      "text": "Small cases can be checked by search. Typical for Minimum Moves to Reach Target in Grid where the input involves math, breadth-first search, simulation.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply reverse search from the target",
       "text": "Moves double the larger coordinate, so working backwards from the target is simpler."
-    },
-    {
-      "name": "Refine with reverse step",
-      "text": "Undo the larger coordinate step."
     }
   ]
 }

@@ -11,6 +11,11 @@
       "name": "Dual in-order iterators",
       "text": "Walk one tree ascending and the other descending like two pointers.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Two Sum BSTs because its statement uses tree and binary search tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

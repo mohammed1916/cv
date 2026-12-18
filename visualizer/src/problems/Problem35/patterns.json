@@ -16,6 +16,11 @@
       "name": "Monotone predicate search",
       "text": "Any sorted question of the form first index where a condition holds can use the same halving loop, with the condition replacing the comparison.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Search Insert Position because its statement uses array and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

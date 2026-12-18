@@ -11,6 +11,11 @@
       "name": "Point set lookup",
       "text": "Store points in a set and check each reflected partner exists.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Line Reflection because its statement uses geometry and hash map.",
+      "subpatterns": []
     }
   ],
   "mastery": [

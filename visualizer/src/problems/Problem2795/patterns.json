@@ -16,6 +16,11 @@
       "name": "Completion counter",
       "text": "Resolve the outer promise once the count of settled functions reaches the total.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Parallel Execution of Promises for Individual Results Retrieval because its statement uses promise and concurrency.",
+      "subpatterns": []
     }
   ],
   "mastery": [

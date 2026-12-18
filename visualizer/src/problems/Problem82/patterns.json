@@ -16,6 +16,11 @@
       "name": "Detect a full run before relinking",
       "text": "Look ahead to see whether the current value repeats. If it does, skip the entire run; otherwise keep the node and advance.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Remove Duplicates from Sorted List II because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

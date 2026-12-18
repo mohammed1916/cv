@@ -16,6 +16,11 @@
       "name": "Run compression",
       "text": "Consecutive equal groups form runs, and the answer takes exactly one word from each run.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Longest Unequal Adjacent Groups Subsequence I because its statement uses greedy and subsequence.",
+      "subpatterns": []
     }
   ],
   "mastery": [

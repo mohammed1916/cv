@@ -16,6 +16,11 @@
       "name": "Edge cases of removal",
       "text": "Consider removing nothing as well, and treat an empty array as having score zero.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find the Maximum Factor Score of Array because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

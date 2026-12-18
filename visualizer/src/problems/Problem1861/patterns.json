@@ -16,6 +16,11 @@
       "name": "Matrix rotation",
       "text": "Rotate clockwise by mapping (i, j) to (j, m-1-i).",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Rotating the Box because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

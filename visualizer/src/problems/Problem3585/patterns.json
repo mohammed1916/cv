@@ -15,7 +15,7 @@
     },
     {
       "name": "Heap for path distances",
-      "text": "Shortest distances come from a heap-based search.",
+      "text": "Shortest distances come from a heap-based search. Typical for Find Weighted Median Node in Tree where the input involves graph, tree, heap.",
       "subpatterns": []
     },
     {

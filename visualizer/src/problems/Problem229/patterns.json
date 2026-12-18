@@ -21,6 +21,11 @@
           "text": "Ensure the two candidates are different values before reporting both."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Majority Element II because its statement uses array and counting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

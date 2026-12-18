@@ -25,6 +25,11 @@
           "text": "Pass the target length down so the recursion knows when it is on the outer layer."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Strobogrammatic Number II because its statement uses string and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

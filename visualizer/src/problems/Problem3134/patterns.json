@@ -25,6 +25,11 @@
           "text": "Each right index contributes right minus left plus one subarrays."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find the Median of the Uniqueness Array because its statement uses array and heap.",
+      "subpatterns": []
     }
   ],
   "mastery": [

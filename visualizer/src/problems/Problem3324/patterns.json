@@ -16,6 +16,11 @@
       "name": "Prefix reuse",
       "text": "Each new character starts from the already finished prefix, so the output length is the sum of letter positions.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Find the Sequence of Strings Appeared on the Screen because its statement uses string and simulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

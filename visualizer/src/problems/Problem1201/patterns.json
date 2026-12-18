@@ -16,6 +16,11 @@
       "name": "Inclusion-exclusion",
       "text": "Count multiples of a, b, c minus pairwise LCMs plus the triple LCM.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Ugly Number III because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

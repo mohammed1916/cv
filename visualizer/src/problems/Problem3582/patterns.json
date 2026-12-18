@@ -15,12 +15,12 @@
     },
     {
       "name": "Prefix character",
-      "text": "Add a fixed prefix after the transform.",
+      "text": "Add a fixed prefix after the transform. Typical for Generate Tag for Video Caption where the input involves string.",
       "subpatterns": []
     },
     {
       "name": "Length limit",
-      "text": "Truncate to the maximum length.",
+      "text": "Truncate to the maximum length. Typical for Generate Tag for Video Caption where the input involves string.",
       "subpatterns": []
     }
   ],

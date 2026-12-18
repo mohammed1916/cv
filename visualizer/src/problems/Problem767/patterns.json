@@ -16,6 +16,11 @@
           "text": "A max-heap that always places the two most frequent remaining letters also builds a valid string."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Reorganize String because its statement uses string and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

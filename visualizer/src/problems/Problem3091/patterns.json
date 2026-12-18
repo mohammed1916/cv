@@ -16,6 +16,11 @@
       "name": "Enumerate or balance",
       "text": "Try each v up to k, or pick v near the square root of k, and take the minimum total.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Apply Operations to Make Sum of Array Greater Than or Equal to k because its statement uses math and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

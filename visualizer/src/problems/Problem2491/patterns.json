@@ -9,6 +9,11 @@
     {
       "name": "Chemistry accumulation",
       "text": "Sum products of each pair, returning -1 on mismatch."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Divide Players Into Teams of Equal Skill because its statement uses array and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

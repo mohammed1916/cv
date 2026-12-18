@@ -11,6 +11,11 @@
       "name": "Distinct tracker",
       "text": "Count windows where the distinct count equals k.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find K-Length Substrings With No Repeated Characters because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

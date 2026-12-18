@@ -6,6 +6,16 @@
       "name": "Sort and interleave",
       "text": "Placing small and large values alternately avoids averages.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Array With Elements Not Equal to Average of Neighbors because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Array With Elements Not Equal to Average of Neighbors because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

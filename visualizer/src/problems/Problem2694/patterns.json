@@ -21,6 +21,11 @@
           "text": "Removal finds the stored callback reference rather than an index that may shift."
         }
       ]
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Event Emitter because its statement uses javascript and design.",
+      "subpatterns": []
     }
   ],
   "mastery": [

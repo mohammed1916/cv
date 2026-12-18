@@ -19,6 +19,11 @@
     {
       "name": "Tie-breaking rules",
       "text": "When counts tie, fall back to array length and then to the first array, applied in order."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Distribute Elements Into Two Arrays II because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

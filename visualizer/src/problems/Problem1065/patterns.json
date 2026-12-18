@@ -16,6 +16,11 @@
       "name": "Sorted pair output",
       "text": "Emitting starts ascending and ends ascending yields sorted pairs naturally.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Index Pairs of a String because its statement uses array and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

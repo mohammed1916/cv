@@ -6,6 +6,16 @@
       "name": "Pointer walking",
       "text": "Advance m nodes, then unlink the next n.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Delete N Nodes After M Nodes of a Linked List because its statement uses linked list.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Delete N Nodes After M Nodes of a Linked List because its statement uses linked list.",
+      "subpatterns": []
     }
   ],
   "mastery": [

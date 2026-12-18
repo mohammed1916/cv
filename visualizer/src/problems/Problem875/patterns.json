@@ -21,6 +21,11 @@
           "text": "Compute rounded-up division as pile plus speed minus one, divided by speed."
         }
       ]
+    },
+    {
+      "name": "Binary search on the answer or a sorted range",
+      "text": "Binary search on the answer or a sorted range is a reusable approach that fits Koko Eating Bananas because its statement uses binary search and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Mirror-pair DFS",
       "text": "Recurse on mirrored pairs (left.left with right.right, left.right with right.left), swapping their values when the depth is odd.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Reverse Odd Levels of Binary Tree because its statement uses graph and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -11,6 +11,11 @@
       "name": "Pruned recursion",
       "text": "Stop when the area is a single point or contains nothing.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Number of Ships in a Rectangle because its statement uses divide and conquer and interactive.",
+      "subpatterns": []
     }
   ],
   "mastery": [

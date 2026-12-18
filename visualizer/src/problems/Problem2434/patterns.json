@@ -20,6 +20,11 @@
       "name": "Draining the stack",
       "text": "After all input is consumed, pop everything left because no smaller future character can arrive.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Using a Robot to Print the Lexicographically Smallest String because its statement uses string and stack.",
+      "subpatterns": []
     }
   ],
   "mastery": [

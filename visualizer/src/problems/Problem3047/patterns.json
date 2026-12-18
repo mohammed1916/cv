@@ -16,6 +16,11 @@
       "name": "Non-overlap handling",
       "text": "Treat non-positive overlap as zero and return the squared maximum side.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find the Largest Area of Square Inside Two Rectangles because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

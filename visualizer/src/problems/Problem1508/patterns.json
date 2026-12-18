@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Brute subarray sums",
-      "text": "Generate and sort all sums.",
+      "text": "Generate and sort all sums. Typical for Range Sum of Sorted Subarray Sums where the input involves this kind of input.",
       "subpatterns": []
     },
     {
       "name": "Binary search with counting",
       "text": "Count sums at most x via two pointers.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Range Sum of Sorted Subarray Sums because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using brute subarray sums; this is the baseline to beat."
+      "text": "Try each candidate directly without brute subarray sums; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply brute subarray sums",
-      "text": "Generate and sort all sums."
+      "text": "Generate and sort all sums. Typical for Range Sum of Sorted Subarray Sums where the input involves this kind of input."
     }
   ]
 }

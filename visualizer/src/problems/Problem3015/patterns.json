@@ -16,6 +16,11 @@
       "name": "Distance histogram",
       "text": "Count ordered pairs into a result array indexed by distance.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Count the Number of Houses at a Certain Distance I because its statement uses math and graph.",
+      "subpatterns": []
     }
   ],
   "mastery": [

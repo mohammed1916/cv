@@ -21,6 +21,11 @@
           "text": "Divide the user's monthly total by the number of weeks in the month."
         }
       ]
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Find Bursty Behavior because its statement uses bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

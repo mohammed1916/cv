@@ -20,6 +20,11 @@
       "name": "Coin-outer loop order",
       "text": "Looping coins outside the amounts counts combinations rather than ordered sequences, since each coin set is built in a fixed coin order.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Coin Change 2 because its statement uses dp and coins.",
+      "subpatterns": []
     }
   ],
   "mastery": [

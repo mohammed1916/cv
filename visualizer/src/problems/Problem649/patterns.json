@@ -21,6 +21,11 @@
           "text": "Each senator bans the next opposing senator, which is optimal since they would act soonest."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Dota2 Senate because its statement uses string and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

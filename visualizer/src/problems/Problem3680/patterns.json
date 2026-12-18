@@ -15,12 +15,12 @@
     },
     {
       "name": "Constraint checks",
-      "text": "Each pairing must respect the schedule rules.",
+      "text": "Each pairing must respect the schedule rules. Typical for Generate Schedule where the input involves backtracking, graph.",
       "subpatterns": []
     },
     {
       "name": "Output format",
-      "text": "Return the matches in order.",
+      "text": "Return the matches in order. Typical for Generate Schedule where the input involves backtracking, graph.",
       "subpatterns": []
     }
   ],

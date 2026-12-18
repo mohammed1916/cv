@@ -16,6 +16,11 @@
       "name": "Direction toggle",
       "text": "Flip a flag each level and reverse or fill the level list from the other end.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Binary Tree Zigzag Level Order Traversal because its statement uses tree and bfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

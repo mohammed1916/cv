@@ -21,6 +21,11 @@
           "text": "Counting distinct values avoids duplicates pushing a valid salary out of the top three."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Department Top Three Salaries because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

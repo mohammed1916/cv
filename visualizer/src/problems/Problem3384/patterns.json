@@ -21,6 +21,11 @@
           "text": "Converting the minute and second text into a comparable value decides which half applies."
         }
       ]
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Team Dominance by Pass Success because its statement uses greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

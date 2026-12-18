@@ -11,6 +11,11 @@
       "name": "Complement counting",
       "text": "Swaps needed equal the zeros inside the window, so maximise ones inside.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Minimum Swaps to Group All 1's Together because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

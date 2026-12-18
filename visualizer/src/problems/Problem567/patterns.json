@@ -11,6 +11,11 @@
       "name": "Match counter",
       "text": "Track how many of the alphabet's letters currently have equal counts in the window and pattern, so a full match is detected in constant time.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Permutation in String because its statement uses string and sliding window.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -25,6 +25,11 @@
           "text": "Nearly sorted input becomes linear time because most nodes take the shortcut."
         }
       ]
+    },
+    {
+      "name": "Sort then scan for adjacent relations",
+      "text": "Sort then scan for adjacent relations is a reusable approach that fits Insertion Sort List because its statement uses linked list and sorting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

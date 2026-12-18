@@ -4,7 +4,7 @@
   "patterns": [
     {
       "name": "Memoized step count",
-      "text": "Cache the Collatz-style step counts for reuse.",
+      "text": "Cache the Collatz-style step counts for reuse. Typical for Sort Integers by The Power Value where the input involves math, bit manipulation.",
       "subpatterns": [
         {
           "name": "Shared step cache",
@@ -15,6 +15,11 @@
     {
       "name": "Key sort",
       "text": "Sort by power then value and take the k-th."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Sort Integers by The Power Value because its statement uses math and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

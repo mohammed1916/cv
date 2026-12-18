@@ -25,6 +25,11 @@
           "text": "With no values at all, the sentinels alone produce the full range from lower to upper."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Missing Ranges because its statement uses array and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

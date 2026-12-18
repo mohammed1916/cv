@@ -15,6 +15,11 @@
     {
       "name": "Modulo shortcut",
       "text": "Replace repeated subtraction with a remainder to skip many reverse steps."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Construct Target Array With Multiple Sums because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

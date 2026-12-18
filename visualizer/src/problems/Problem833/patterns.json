@@ -25,6 +25,11 @@
           "text": "Append pieces to a list and join at the end to avoid repeated string copies."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Find And Replace in String because its statement uses string and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

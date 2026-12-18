@@ -25,6 +25,11 @@
           "text": "A qualifying column contributes all of its black cells at once."
         }
       ]
+    },
+    {
+      "name": "Grid traversal with direction vectors",
+      "text": "Grid traversal with direction vectors is a reusable approach that fits Lonely Pixel II because its statement uses matrix and counting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -21,6 +21,11 @@
           "text": "Alphabetical order of the names resolves equal totals."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Pizza Toppings Cost Analysis because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

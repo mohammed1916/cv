@@ -20,6 +20,11 @@
       "name": "Count qualifying corners",
       "text": "Each bottom-right cell defines one anchored submatrix, counted when its balance is zero and it has an X.",
       "subpatterns": []
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Count Submatrices With Equal Frequency of X and Y because its statement uses bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

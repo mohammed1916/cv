@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Join through phone prefix",
-      "text": "Map callers to country by code.",
+      "text": "Map callers to country by code. Typical for Countries You Can Safely Invest In where the input involves database.",
       "subpatterns": []
     },
     {
       "name": "Compare group average",
-      "text": "Country average vs global average.",
+      "text": "Country average vs global average. Typical for Countries You Can Safely Invest In where the input involves database.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Countries You Can Safely Invest In because its statement uses database.",
       "subpatterns": []
     }
   ],

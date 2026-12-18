@@ -21,6 +21,11 @@
           "text": "A two-state dynamic program over even and odd flip counts gives the same result."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find the Maximum Sum of Node Values because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

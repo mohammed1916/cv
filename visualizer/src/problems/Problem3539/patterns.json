@@ -16,6 +16,11 @@
       "name": "Product accumulation",
       "text": "The product for each chosen sequence multiplies the corresponding values, so DP can carry weighted sums.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find Sum of Array Product of Magical Sequences because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

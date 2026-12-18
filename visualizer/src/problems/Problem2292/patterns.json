@@ -15,6 +15,11 @@
     {
       "name": "Consecutive-year self join",
       "text": "Join the qualifying set to itself on matching product and year plus one, then select distinct products."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Products With Three or More Orders in Two Consecutive Years because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

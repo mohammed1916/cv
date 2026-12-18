@@ -25,6 +25,11 @@
           "text": "The delay can also be computed from arrival-time gaps at the safehouse and its two neighbours without searching."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Escape the Spreading Fire because its statement uses array and breadth-first search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

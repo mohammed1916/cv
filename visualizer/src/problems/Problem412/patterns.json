@@ -16,6 +16,11 @@
       "name": "Simple iteration",
       "text": "Scan from one to n once and append either a label or the number as a string, producing output in order.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Fizz Buzz because its statement uses string and simulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

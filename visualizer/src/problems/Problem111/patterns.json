@@ -21,6 +21,11 @@
           "text": "When exactly one child exists, the depth must come from that child rather than from the absent side."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Minimum Depth of Binary Tree because its statement uses tree and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,12 +15,12 @@
     },
     {
       "name": "Greedy increases",
-      "text": "Raise the cheapest needed values.",
+      "text": "Raise the cheapest needed values. Typical for Minimum Increase to Maximize Special Indices where the input involves array, dynamic programming, greedy.",
       "subpatterns": []
     },
     {
       "name": "Total cost",
-      "text": "Sum the increases.",
+      "text": "Sum the increases. Typical for Minimum Increase to Maximize Special Indices where the input involves array, dynamic programming, greedy.",
       "subpatterns": []
     }
   ],

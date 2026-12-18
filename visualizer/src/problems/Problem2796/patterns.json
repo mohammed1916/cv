@@ -16,6 +16,11 @@
       "name": "Doubling construction",
       "text": "Build the result by repeatedly doubling a chunk, appending it when the count's binary bit is set.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Repeat String because its statement uses string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

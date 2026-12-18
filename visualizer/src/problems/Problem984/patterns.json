@@ -21,6 +21,11 @@
           "text": "Inspect the last two output characters to decide whether the preferred letter is allowed."
         }
       ]
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits String Without AAA or BBB because its statement uses greedy and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

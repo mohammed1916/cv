@@ -15,6 +15,11 @@
           "text": "Add the count seen so far for the current key before incrementing it."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Count Number of Bad Pairs because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

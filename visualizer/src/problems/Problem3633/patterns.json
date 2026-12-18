@@ -15,7 +15,7 @@
     },
     {
       "name": "Minimum over pairs",
-      "text": "Pick the combination with the earliest finish.",
+      "text": "Pick the combination with the earliest finish. Typical for Earliest Finish Time for Land and Water Rides I where the input involves array, greedy, enumeration.",
       "subpatterns": []
     },
     {

@@ -15,12 +15,12 @@
     },
     {
       "name": "Cost per edge",
-      "text": "Edges carry costs that compound.",
+      "text": "Edges carry costs that compound. Typical for Minimum Cost to Buy Apples II where the input involves graph, shortest path, heap.",
       "subpatterns": []
     },
     {
       "name": "Unreachable nodes",
-      "text": "Mark unreachable costs with a sentinel.",
+      "text": "Mark unreachable costs with a sentinel. Typical for Minimum Cost to Buy Apples II where the input involves graph, shortest path, heap.",
       "subpatterns": []
     }
   ],

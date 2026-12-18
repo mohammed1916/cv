@@ -15,12 +15,12 @@
     },
     {
       "name": "Recurrence",
-      "text": "Each position extends shorter strings.",
+      "text": "Each position extends shorter strings. Typical for Valid Binary Strings With Cost Limit where the input involves string.",
       "subpatterns": []
     },
     {
       "name": "Modular counting",
-      "text": "Results may need reduction.",
+      "text": "Results may need reduction. Typical for Valid Binary Strings With Cost Limit where the input involves string.",
       "subpatterns": []
     }
   ],

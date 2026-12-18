@@ -20,6 +20,11 @@
       "name": "Running suffix sum",
       "text": "Keep a running total of values already visited and write that total into each node as it is reached.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Convert BST to Greater Tree because its statement uses tree and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

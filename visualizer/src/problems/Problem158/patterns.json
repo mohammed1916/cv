@@ -25,6 +25,11 @@
           "text": "When the position reaches the valid count, call the source again and reset the position."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Read N Characters Given Read4 II - Call multiple times because its statement uses string and simulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

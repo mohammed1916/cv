@@ -15,6 +15,11 @@
     {
       "name": "Ceiling division of removed length",
       "text": "Each operation removes three elements, so the number of operations is the prefix length divided by three rounded up."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Number of Operations to Make Elements in Array Distinct because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

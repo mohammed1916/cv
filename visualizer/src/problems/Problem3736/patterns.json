@@ -15,12 +15,12 @@
     },
     {
       "name": "Sum of gaps",
-      "text": "Add up the differences.",
+      "text": "Add up the differences. Typical for Minimum Moves to Equal Array Elements III where the input involves array, greedy.",
       "subpatterns": []
     },
     {
       "name": "Single pass",
-      "text": "Find the maximum then sum.",
+      "text": "Find the maximum then sum. Typical for Minimum Moves to Equal Array Elements III where the input involves array, greedy.",
       "subpatterns": []
     }
   ],

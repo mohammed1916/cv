@@ -9,6 +9,11 @@
     {
       "name": "Tie break on area",
       "text": "When diagonals tie, keep the rectangle with the larger area during the same single scan."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximum Area of Longest Diagonal Rectangle because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

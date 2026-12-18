@@ -20,7 +20,7 @@
     },
     {
       "name": "Sum",
-      "text": "Return the alternating sum.",
+      "text": "Return the alternating sum. Typical for Maximize Alternating Sum Using Swaps where the input involves array, greedy.",
       "subpatterns": []
     }
   ],

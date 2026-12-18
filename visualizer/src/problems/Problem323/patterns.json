@@ -25,6 +25,11 @@
           "text": "Building neighbour lists first makes each traversal linear in its component size."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Number of Connected Components in an Undirected Graph because its statement uses union-find and graph.",
+      "subpatterns": []
     }
   ],
   "mastery": [

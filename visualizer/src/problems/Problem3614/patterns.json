@@ -20,7 +20,7 @@
     },
     {
       "name": "Character lookup",
-      "text": "Return the character at the index.",
+      "text": "Return the character at the index. Typical for Process String with Special Operations II where the input involves string.",
       "subpatterns": []
     }
   ],

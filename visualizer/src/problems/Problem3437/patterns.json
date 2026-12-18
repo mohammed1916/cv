@@ -15,6 +15,11 @@
     {
       "name": "Lexicographic generation",
       "text": "Trying candidates in increasing order yields the permutations already sorted."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Permutations III because its statement uses backtracking and permutation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

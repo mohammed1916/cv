@@ -9,6 +9,11 @@
     {
       "name": "Running capacity",
       "text": "Each bus takes min(capacity, waiting) and leaves the rest."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits The Number of Passengers in Each Bus II because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -20,6 +20,11 @@
       "name": "Fixed first cost",
       "text": "The first element is always included, so only the remaining starts within the distance window vary.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Divide an Array Into Subarrays With Minimum Cost II because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

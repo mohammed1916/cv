@@ -16,6 +16,11 @@
           "text": "Check that the length minus the last border is a proper divisor of the length."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Repeated Substring Pattern because its statement uses string and pattern.",
+      "subpatterns": []
     }
   ],
   "mastery": [

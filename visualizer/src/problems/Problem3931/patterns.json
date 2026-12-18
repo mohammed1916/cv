@@ -15,12 +15,12 @@
     },
     {
       "name": "Character to digit",
-      "text": "Convert characters to numbers before comparing.",
+      "text": "Convert characters to numbers before comparing. Typical for Check Adjacent Digit Differences where the input involves string, simulation.",
       "subpatterns": []
     },
     {
       "name": "Output per pair",
-      "text": "Report the result per adjacent pair.",
+      "text": "Report the result per adjacent pair. Typical for Check Adjacent Digit Differences where the input involves string, simulation.",
       "subpatterns": []
     }
   ],

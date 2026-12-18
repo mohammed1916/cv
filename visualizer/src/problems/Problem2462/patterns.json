@@ -15,6 +15,11 @@
     {
       "name": "Greedy choice",
       "text": "Each session hire the cheapest available, preferring the smaller index on ties."
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Total Cost to Hire K Workers because its statement uses bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

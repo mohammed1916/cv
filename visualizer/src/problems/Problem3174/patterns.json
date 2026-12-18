@@ -16,6 +16,11 @@
       "name": "Empty-stack guard",
       "text": "A digit with no preceding letter left should simply be skipped rather than causing an error.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Clear Digits because its statement uses string and stack.",
+      "subpatterns": []
     }
   ],
   "mastery": [

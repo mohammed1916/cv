@@ -21,6 +21,11 @@
           "text": "Drawing from zero to total minus one with a strictly-greater search keeps each interval exact."
         }
       ]
+    },
+    {
+      "name": "Binary search on the answer or a sorted range",
+      "text": "Binary search on the answer or a sorted range is a reusable approach that fits Random Pick With Weight because its statement uses binary search and prefix sum.",
+      "subpatterns": []
     }
   ],
   "mastery": [

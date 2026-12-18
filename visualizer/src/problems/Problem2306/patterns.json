@@ -19,6 +19,11 @@
     {
       "name": "Set operations for validity",
       "text": "A swap is invalid exactly when either new name already exists, which happens when a suffix is shared by both groups."
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Naming a Company because its statement uses greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

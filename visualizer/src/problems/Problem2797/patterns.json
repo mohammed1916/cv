@@ -16,6 +16,11 @@
       "name": "Leftover argument append",
       "text": "Arguments not consumed by placeholders are appended after the filled preset list.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Partial Function with Placeholders because its statement uses function and closure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

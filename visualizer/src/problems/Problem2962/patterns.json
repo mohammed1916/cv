@@ -21,6 +21,11 @@
           "text": "Alternatively store positions of the maximum and, for each right end, use the k-th last position to count starts."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Count Subarrays Where Max Element Appears at Least K Times because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

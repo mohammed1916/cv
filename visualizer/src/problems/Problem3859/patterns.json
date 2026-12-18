@@ -15,12 +15,12 @@
     },
     {
       "name": "Frequency map",
-      "text": "Track counts in the window.",
+      "text": "Track counts in the window. Typical for Count Subarrays With K Distinct Integers where the input involves array, hash table, sliding window.",
       "subpatterns": []
     },
     {
       "name": "Threshold m",
-      "text": "Count subarrays meeting the second condition.",
+      "text": "Count subarrays meeting the second condition. Typical for Count Subarrays With K Distinct Integers where the input involves array, hash table, sliding window.",
       "subpatterns": []
     }
   ],

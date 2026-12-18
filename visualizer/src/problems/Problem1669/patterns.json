@@ -5,6 +5,16 @@
     {
       "name": "Linked list splice",
       "text": "Find node before a and node after b, connect second list."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Merge In Between Linked Lists because its statement uses linked list.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Merge In Between Linked Lists because its statement uses linked list.",
+      "subpatterns": []
     }
   ],
   "mastery": [

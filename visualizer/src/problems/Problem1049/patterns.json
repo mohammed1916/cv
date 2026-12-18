@@ -9,13 +9,18 @@
     },
     {
       "name": "Subset sum DP",
-      "text": "Find the reachable sum closest to half.",
+      "text": "Find the reachable sum closest to half. Typical for Last Stone Weight II where the input involves this kind of input.",
       "subpatterns": [
         {
           "name": "Boolean subset table",
           "text": "Mark reachable sums up to half the total."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Last Stone Weight II because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

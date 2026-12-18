@@ -20,6 +20,11 @@
       "name": "Root comparison",
       "text": "Two words at the same position match if they are identical or share a union-find root, after first checking that sentence lengths agree.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Sentence Similarity II because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

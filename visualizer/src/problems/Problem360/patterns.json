@@ -11,6 +11,11 @@
       "name": "Directional fill",
       "text": "Fill output from the back when the parabola opens upward and from the front otherwise.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Sort Transformed Array because its statement uses algorithm.",
+      "subpatterns": []
     }
   ],
   "mastery": [

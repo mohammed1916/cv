@@ -16,6 +16,11 @@
       "name": "Unbounded reuse",
       "text": "Each number may be used any number of times, so ways at t sum ways at t minus each number.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Combination Sum IV because its statement uses dp and backtracking.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Repetition allowed",
       "text": "The same digit may be used twice, so duplicate maxima count.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Maximum Product of Two Digits because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

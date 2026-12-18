@@ -20,7 +20,7 @@
     },
     {
       "name": "Modular counts",
-      "text": "Reduce modulo the prime.",
+      "text": "Reduce modulo the prime. Typical for Direction Assignments with Exactly K Visible People where the input involves math, combinatorics, counting.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply direction assignments with exactly k visible people",
       "text": "Each person looks left or right, and visibility depends on the people taller in front, so binomial counts give the number of assignments."
-    },
-    {
-      "name": "Refine with visible count by combinations",
-      "text": "Choose positions among the others."
     }
   ]
 }

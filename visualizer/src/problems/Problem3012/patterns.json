@@ -16,6 +16,11 @@
       "name": "Counting ties",
       "text": "When the minimum repeats and nothing smaller can be created, pairs of minima cancel, giving half the count rounded up.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimize Length of Array Using Operations because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

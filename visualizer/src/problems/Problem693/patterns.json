@@ -11,6 +11,11 @@
       "name": "Power of two test",
       "text": "A value x is all ones when x & (x + 1) equals zero, which finishes the check in constant time.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Binary Number with Alternating Bits because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

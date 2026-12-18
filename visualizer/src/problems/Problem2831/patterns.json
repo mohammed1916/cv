@@ -16,6 +16,11 @@
       "name": "Sliding window on occurrences",
       "text": "Within one value's list, slide two pointers so the deletions needed stay at most k and record the widest kept count.",
       "subpatterns": []
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Find the Longest Equal Subarray because its statement uses dynamic programming and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

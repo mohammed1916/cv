@@ -15,7 +15,7 @@
     },
     {
       "name": "Dynamic programming over segments",
-      "text": "Track the number of segments used.",
+      "text": "Track the number of segments used. Typical for Maximize Cyclic Partition Score where the input involves dynamic programming, array.",
       "subpatterns": []
     },
     {

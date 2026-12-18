@@ -20,7 +20,7 @@
     },
     {
       "name": "Distance threshold",
-      "text": "Pairs within the threshold conflict.",
+      "text": "Pairs within the threshold conflict. Typical for Maximum Partition Factor where the input involves binary search, graph, bipartite graph.",
       "subpatterns": []
     }
   ],

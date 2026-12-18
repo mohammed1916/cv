@@ -16,6 +16,11 @@
           "text": "Split the blocks into the part before the cycle, whole cycles, and a leftover tail."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Count The Repetitions because its statement uses dp and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Counting array",
       "text": "A 26-slot count array is enough to gather frequencies before sorting.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Minimum Number of Pushes to Type Word II because its statement uses string and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

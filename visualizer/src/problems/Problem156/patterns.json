@@ -25,6 +25,11 @@
           "text": "Store the next left child and current right child before changing pointers."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Binary Tree Upside Down because its statement uses tree and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

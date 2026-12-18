@@ -20,6 +20,11 @@
       "name": "XOR flip",
       "text": "XOR the number with the mask so each significant bit is inverted while higher zero bits stay zero.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Number Complement because its statement uses bit.",
+      "subpatterns": []
     }
   ],
   "mastery": [

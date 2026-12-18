@@ -11,6 +11,16 @@
           "text": "Add ends."
         }
       ]
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Minimum Cost to Cut a Stick because its statement uses greedy.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Minimum Cost to Cut a Stick because its statement uses greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [
@@ -21,10 +31,6 @@
     {
       "name": "Apply interval dp",
       "text": "Cost of a segment = length + best split."
-    },
-    {
-      "name": "Refine with sort cuts",
-      "text": "Add ends."
     }
   ]
 }

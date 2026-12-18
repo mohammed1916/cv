@@ -15,12 +15,12 @@
     },
     {
       "name": "Single scan",
-      "text": "Check each index.",
+      "text": "Check each index. Typical for Find the Smallest Balanced Index where the input involves array, prefix sum, suffix product.",
       "subpatterns": []
     },
     {
       "name": "Smallest index",
-      "text": "Return the first balanced index.",
+      "text": "Return the first balanced index. Typical for Find the Smallest Balanced Index where the input involves array, prefix sum, suffix product.",
       "subpatterns": []
     }
   ],

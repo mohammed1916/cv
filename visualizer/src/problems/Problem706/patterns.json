@@ -11,6 +11,11 @@
       "name": "Update or insert",
       "text": "Scan the bucket for the key; overwrite if found, append otherwise.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Design HashMap because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

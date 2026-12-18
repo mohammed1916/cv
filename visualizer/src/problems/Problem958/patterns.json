@@ -11,6 +11,11 @@
       "name": "Index counting",
       "text": "Number nodes heap-style; complete iff max index equals node count.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Check Completeness of a Binary Tree because its statement uses graph and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

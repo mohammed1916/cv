@@ -5,6 +5,16 @@
     {
       "name": "First-occurrence map",
       "text": "Record the first index of each letter and check the gap when it appears again."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Check Distances Between Same Letters because its statement uses general.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Check Distances Between Same Letters because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -21,6 +21,11 @@
           "text": "Level sums can be large, so use 64-bit arithmetic when accumulating."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Find the Level of Tree with Minimum Sum because its statement uses tree and breadth-first search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

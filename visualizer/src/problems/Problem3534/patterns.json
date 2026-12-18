@@ -16,6 +16,11 @@
       "name": "Minimax path weight",
       "text": "The answer for a query is the largest adjacent gap on the best path, which binary lifting minimises over powers of two.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Path Existence Queries in a Graph II because its statement uses graph.",
+      "subpatterns": []
     }
   ],
   "mastery": [

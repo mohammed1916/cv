@@ -16,6 +16,11 @@
       "name": "Exchange argument",
       "text": "Swapping a long task from an early processor with a shorter one from a late processor can never lower the maximum finish time, which justifies the greedy order.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Minimum Processing Time because its statement uses greedy and sorting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -19,6 +19,11 @@
     {
       "name": "Bounding box per region",
       "text": "Each region's cost is the bounding box area of its ones, reusing the version I routine."
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Find the Minimum Area to Cover All Ones II because its statement uses greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

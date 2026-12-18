@@ -14,7 +14,12 @@
     },
     {
       "name": "Prefix restore",
-      "text": "A running sum yields final per-index totals.",
+      "text": "A running sum yields final per-index totals. Typical for Corporate Flight Bookings where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Corporate Flight Bookings because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

@@ -16,6 +16,11 @@
       "name": "Out-of-range queries",
       "text": "Return minus one for any query asking for more occurrences than the list contains.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find Occurrences of an Element in an Array because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

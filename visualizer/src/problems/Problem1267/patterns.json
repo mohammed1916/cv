@@ -11,6 +11,11 @@
       "name": "Second pass check",
       "text": "A server communicates if its row or column holds more than one server.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Count Servers that Communicate because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

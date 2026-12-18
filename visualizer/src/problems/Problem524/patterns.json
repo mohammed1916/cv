@@ -21,6 +21,11 @@
           "text": "Sorting by length descending then lexicographically lets the first match be returned."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Longest Word in Dictionary through Deleting Letters because its statement uses string and sorting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

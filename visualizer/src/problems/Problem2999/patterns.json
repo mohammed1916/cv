@@ -15,6 +15,11 @@
     {
       "name": "Digit DP with tight flag",
       "text": "Walk the prefix digits of the bound, adding free choices when a smaller digit is chosen and stopping once a digit exceeds the limit."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Count the Number of Powerful Integers because its statement uses math and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

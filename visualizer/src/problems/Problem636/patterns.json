@@ -25,6 +25,11 @@
           "text": "After a pop, the next stack top resumes from the time just after the child's end."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Exclusive Time of Functions because its statement uses array and stack.",
+      "subpatterns": []
     }
   ],
   "mastery": [

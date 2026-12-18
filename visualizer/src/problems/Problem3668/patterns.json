@@ -15,12 +15,12 @@
     },
     {
       "name": "Order preservation",
-      "text": "Keep the order from the first list.",
+      "text": "Keep the order from the first list. Typical for Restore Finishing Order where the input involves array, hash table.",
       "subpatterns": []
     },
     {
       "name": "Filtering",
-      "text": "Output only the matching elements.",
+      "text": "Output only the matching elements. Typical for Restore Finishing Order where the input involves array, hash table.",
       "subpatterns": []
     }
   ],

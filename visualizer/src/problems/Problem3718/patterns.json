@@ -15,12 +15,12 @@
     },
     {
       "name": "Increasing candidates",
-      "text": "Start from k and step by k.",
+      "text": "Start from k and step by k. Typical for Smallest Missing Multiple of K where the input involves array, hash table.",
       "subpatterns": []
     },
     {
       "name": "First gap",
-      "text": "Return the first missing multiple.",
+      "text": "Return the first missing multiple. Typical for Smallest Missing Multiple of K where the input involves array, hash table.",
       "subpatterns": []
     }
   ],

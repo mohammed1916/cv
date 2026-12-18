@@ -15,6 +15,11 @@
     {
       "name": "Slope sweep",
       "text": "Maintain the current total and the count of pistons moving up versus down, then advance between sorted events to track the maximum total."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximum Total Area Occupied by Pistons because its statement uses array and simulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

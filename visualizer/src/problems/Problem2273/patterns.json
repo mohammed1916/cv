@@ -16,6 +16,11 @@
       "name": "Stack-like result",
       "text": "Building the result list incrementally and checking its tail mirrors the repeated removal process.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Find Resultant Array After Removing Anagrams because its statement uses string and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Flatten 2D to 1D",
       "text": "Number cells as row times columns plus column so a single integer range represents the matrix, and decode the pick back into a row and column.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Random Flip Matrix because its statement uses random and hash map.",
+      "subpatterns": []
     }
   ],
   "mastery": [

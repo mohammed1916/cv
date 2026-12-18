@@ -15,12 +15,12 @@
     },
     {
       "name": "Maximum value",
-      "text": "Keep the best total.",
+      "text": "Keep the best total. Typical for House Robber V where the input involves array, dynamic programming.",
       "subpatterns": []
     },
     {
       "name": "Boundary cases",
-      "text": "The ends may conflict.",
+      "text": "The ends may conflict. Typical for House Robber V where the input involves array, dynamic programming.",
       "subpatterns": []
     }
   ],

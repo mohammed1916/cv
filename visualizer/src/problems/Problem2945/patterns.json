@@ -21,6 +21,11 @@
           "text": "Candidates with a larger key and earlier index are never better, so they are removed."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find Maximum Non-decreasing Array Length because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

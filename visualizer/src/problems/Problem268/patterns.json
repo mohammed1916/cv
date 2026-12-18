@@ -22,6 +22,11 @@
           "subpatterns": []
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Missing Number because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

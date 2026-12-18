@@ -16,6 +16,11 @@
       "name": "Avoid overflow in the test",
       "text": "Compare mid times mid with the target using a bound or division so intermediate products cannot overflow.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Sqrt(x) because its statement uses math and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

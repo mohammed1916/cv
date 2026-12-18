@@ -21,6 +21,11 @@
           "text": "Binary searching the window length and checking every window of that size is also valid."
         }
       ]
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Apply Operations to Maximize Frequency Score because its statement uses greedy and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

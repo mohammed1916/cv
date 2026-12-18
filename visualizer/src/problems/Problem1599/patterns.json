@@ -16,6 +16,11 @@
       "name": "Track the best prefix",
       "text": "Record the rotation count with the highest profit, keeping the earliest one on ties, and return minus one if profit never becomes positive.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Maximum Profit of Operating a Centennial Wheel because its statement uses greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

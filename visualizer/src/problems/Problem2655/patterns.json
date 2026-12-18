@@ -21,6 +21,11 @@
           "text": "After the sweep, any space between the frontier and n minus one is the final gap."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find Maximal Uncovered Ranges because its statement uses array and sorting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

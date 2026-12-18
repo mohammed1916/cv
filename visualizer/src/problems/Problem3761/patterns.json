@@ -20,7 +20,7 @@
     },
     {
       "name": "Minimum distance",
-      "text": "Keep the smallest distance.",
+      "text": "Keep the smallest distance. Typical for Minimum Absolute Distance Between Mirror Pairs where the input involves hash table, math.",
       "subpatterns": []
     }
   ],

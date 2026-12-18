@@ -11,6 +11,11 @@
       "name": "Canonical form",
       "text": "Order children by value so equivalent trees serialize identically.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Flip Equivalent Binary Trees because its statement uses graph and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

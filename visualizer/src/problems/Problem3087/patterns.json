@@ -21,6 +21,11 @@
           "text": "Break equal counts by tag in descending order so output is stable."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find Trending Hashtags because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

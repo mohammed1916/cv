@@ -25,6 +25,11 @@
           "text": "The first time the destination is popped, its distance is already optimal."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Find Shortest Path with K Hops because its statement uses graph and shortest path.",
+      "subpatterns": []
     }
   ],
   "mastery": [

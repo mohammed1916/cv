@@ -21,6 +21,11 @@
           "text": "Storing counts on nodes allows deletions, so the trie can hold a sliding window of values."
         }
       ]
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Maximum Strong Pair XOR I because its statement uses greedy and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

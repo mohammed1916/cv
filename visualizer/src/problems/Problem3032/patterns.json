@@ -16,6 +16,11 @@
       "name": "Digit DP for large ranges",
       "text": "Counting up to a bound with a digit dynamic program over used-digit masks scales when ranges become large, and the answer is f(b)-f(a-1).",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Count Numbers With Unique Digits II because its statement uses math and digit dp.",
+      "subpatterns": []
     }
   ],
   "mastery": [

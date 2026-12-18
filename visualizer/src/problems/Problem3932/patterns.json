@@ -20,7 +20,7 @@
     },
     {
       "name": "Overflow care",
-      "text": "Compare powers without overflowing.",
+      "text": "Compare powers without overflowing. Typical for Count K-th Roots in a Range where the input involves general.",
       "subpatterns": []
     }
   ],

@@ -4,11 +4,16 @@
   "patterns": [
     {
       "name": "Sort by slack",
-      "text": "Do tasks with large minimum-minus-cost first."
+      "text": "Do tasks with large minimum-minus-cost first. Typical for Minimum Initial Energy to Finish Tasks where the input involves greedy, sorting."
     },
     {
       "name": "Binary search on answer",
-      "text": "Feasibility check alternative."
+      "text": "Feasibility check alternative. Typical for Minimum Initial Energy to Finish Tasks where the input involves greedy, sorting."
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Minimum Initial Energy to Finish Tasks because its statement uses greedy and sorting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

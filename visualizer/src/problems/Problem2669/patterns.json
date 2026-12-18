@@ -16,6 +16,11 @@
       "name": "Multi-key ordering with ties",
       "text": "Results are sorted by count descending, and equal counts fall back to artist name ascending.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Count Artist Occurrences On Spotify Ranking List because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

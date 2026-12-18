@@ -21,6 +21,11 @@
           "text": "If the rectangles do not touch on an axis, the overlap length becomes zero instead of negative."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Rectangle Area because its statement uses math and geometry.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -4,7 +4,7 @@
   "patterns": [
     {
       "name": "Finger state DP",
-      "text": "Track position of the other finger.",
+      "text": "Track position of the other finger. Typical for Minimum Distance to Type a Word Using Two Fingers where the input involves string, greedy, bit manipulation.",
       "subpatterns": [
         {
           "name": "Free finger state",
@@ -14,7 +14,12 @@
     },
     {
       "name": "Manhattan cost",
-      "text": "Cost between keys from grid coordinates.",
+      "text": "Cost between keys from grid coordinates. Typical for Minimum Distance to Type a Word Using Two Fingers where the input involves string, greedy, bit manipulation.",
+      "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Minimum Distance to Type a Word Using Two Fingers because its statement uses string and greedy.",
       "subpatterns": []
     }
   ],

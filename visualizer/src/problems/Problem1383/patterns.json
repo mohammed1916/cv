@@ -15,6 +15,11 @@
     {
       "name": "Bounded min-heap",
       "text": "Keep the k largest speeds and their sum."
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Maximum Performance of a Team because its statement uses greedy and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

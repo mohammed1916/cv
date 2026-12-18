@@ -15,6 +15,11 @@
           "text": "Reset a counter on each occupied unit and stop when it reaches the size."
         }
       ]
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Design Memory Allocator because its statement uses design and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

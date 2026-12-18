@@ -25,6 +25,11 @@
           "text": "Compute all three new values from old ones before overwriting."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Paint House because its statement uses dp.",
+      "subpatterns": []
     }
   ],
   "mastery": [

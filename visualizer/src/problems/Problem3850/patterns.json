@@ -15,12 +15,12 @@
     },
     {
       "name": "Modular arithmetic",
-      "text": "Reduce counts modulo the prime.",
+      "text": "Reduce counts modulo the prime. Typical for Count Sequences to K where the input involves array, dynamic programming, math.",
       "subpatterns": []
     },
     {
       "name": "Target count",
-      "text": "Read the count for k.",
+      "text": "Read the count for k. Typical for Count Sequences to K where the input involves array, dynamic programming, math.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply counting sequences reaching a target",
       "text": "Each step multiplies or adds, so counts of sequences leading to k come from DP over values."
-    },
-    {
-      "name": "Refine with value states",
-      "text": "Track counts per reachable value."
     }
   ]
 }

@@ -15,7 +15,7 @@
     },
     {
       "name": "Digit parsing",
-      "text": "Counts are numbers embedded in the string.",
+      "text": "Counts are numbers embedded in the string. Typical for Find Kth Character in Expanded String where the input involves string, simulation.",
       "subpatterns": []
     },
     {

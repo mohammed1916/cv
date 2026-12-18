@@ -16,6 +16,11 @@
       "name": "Inorder must be increasing",
       "text": "An alternative check walks the tree in order and confirms each value exceeds the previous one. The walk stops early at the first violation.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Validate Binary Search Tree because its statement uses tree and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

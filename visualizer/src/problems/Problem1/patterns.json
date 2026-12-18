@@ -16,6 +16,11 @@
       "name": "Trade space for time",
       "text": "A small auxiliary map converts repeated search work into constant-time membership checks.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Two Sum because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

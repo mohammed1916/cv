@@ -15,6 +15,11 @@
     {
       "name": "Minimum tracking",
       "text": "Keep the smallest digit sum seen so far while scanning, starting from the first element's value."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Element After Replacement With Digit Sum because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

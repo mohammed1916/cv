@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "String number comparison",
-      "text": "Compare by length then lexicographically.",
+      "text": "Compare by length then lexicographically. Typical for Find the Kth Largest Integer in the Array where the input involves this kind of input.",
       "subpatterns": []
     },
     {
       "name": "Selection",
-      "text": "Use a heap or quickselect.",
+      "text": "Use a heap or quickselect. Typical for Find the Kth Largest Integer in the Array where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find the Kth Largest Integer in the Array because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using string number comparison; this is the baseline to beat."
+      "text": "Try each candidate directly without string number comparison; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply string number comparison",
-      "text": "Compare by length then lexicographically."
+      "text": "Compare by length then lexicographically. Typical for Find the Kth Largest Integer in the Array where the input involves this kind of input."
     }
   ]
 }

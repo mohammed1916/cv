@@ -4,13 +4,23 @@
   "patterns": [
     {
       "name": "Column state DP",
-      "text": "Enumerate valid columns then compatible transitions.",
+      "text": "Enumerate valid columns then compatible transitions. Typical for Painting a Grid With Three Different Colors where the input involves dynamic programming, bit manipulation, matrix.",
       "subpatterns": [
         {
           "name": "Precompute adjacency",
           "text": "Pairs of compatible columns."
         }
       ]
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Painting a Grid With Three Different Colors because its statement uses dynamic programming and bit manipulation.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Painting a Grid With Three Different Colors because its statement uses dynamic programming and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [
@@ -21,10 +31,6 @@
     {
       "name": "Apply column state dp",
       "text": "Enumerate valid columns then compatible transitions."
-    },
-    {
-      "name": "Refine with precompute adjacency",
-      "text": "Pairs of compatible columns."
     }
   ]
 }

@@ -25,6 +25,11 @@
           "text": "A state of used mask plus last index counts paths for small inputs."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Number of Squareful Arrays because its statement uses array and backtracking.",
+      "subpatterns": []
     }
   ],
   "mastery": [

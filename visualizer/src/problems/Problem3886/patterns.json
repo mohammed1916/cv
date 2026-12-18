@@ -20,7 +20,7 @@
     },
     {
       "name": "Sum",
-      "text": "Add the sortable values.",
+      "text": "Add the sortable values. Typical for Sum of Sortable Integers where the input involves array, math, sorting.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply sum of sortable integers by divisors",
       "text": "An integer k is sortable when its divisibility matches the sorted order, so counting divisors of the array's structure gives the sum."
-    },
-    {
-      "name": "Refine with divisor enumeration",
-      "text": "Check each divisor of n."
     }
   ]
 }

@@ -15,6 +15,11 @@
     {
       "name": "Combine children",
       "text": "A node forms a BST if it lies between left max and right min."
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Maximum Sum BST in Binary Tree because its statement uses graph and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

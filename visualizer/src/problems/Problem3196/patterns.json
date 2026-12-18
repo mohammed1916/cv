@@ -19,6 +19,11 @@
     {
       "name": "Constant-space rolling",
       "text": "Only the previous two states are needed, so they can be kept in two variables."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximize Total Cost of Alternating Subarrays because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -29,6 +29,11 @@
           "text": "When a pair costs at least twice a single, use singles only."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Cost to Equalize Array because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

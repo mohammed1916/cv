@@ -15,12 +15,12 @@
     },
     {
       "name": "State with negation",
-      "text": "Track whether the negation was used.",
+      "text": "Track whether the negation was used. Typical for Longest Subarray Divisible by K with At Most One Negation II where the input involves dynamic programming, array.",
       "subpatterns": []
     },
     {
       "name": "Maximum",
-      "text": "Keep the longest span.",
+      "text": "Keep the longest span. Typical for Longest Subarray Divisible by K with At Most One Negation II where the input involves dynamic programming, array.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply longest divisible subarray, larger input",
       "text": "Like the first version, prefix remainders with one negation allowed, now at larger scale."
-    },
-    {
-      "name": "Refine with remainder first index",
-      "text": "Record first positions per remainder."
     }
   ]
 }

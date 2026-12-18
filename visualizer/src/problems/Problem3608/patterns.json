@@ -15,12 +15,12 @@
     },
     {
       "name": "Sorting edges by time",
-      "text": "Process edges in time order.",
+      "text": "Process edges in time order. Typical for Minimum Time for K Connected Components where the input involves graph, union find, binary search.",
       "subpatterns": []
     },
     {
       "name": "Component counting",
-      "text": "Count components with union-find.",
+      "text": "Count components with union-find. Typical for Minimum Time for K Connected Components where the input involves graph, union find, binary search.",
       "subpatterns": []
     }
   ],

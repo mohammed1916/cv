@@ -20,7 +20,7 @@
     },
     {
       "name": "Greedy choice",
-      "text": "Each zero is moved once.",
+      "text": "Each zero is moved once. Typical for Minimum Swaps to Move Zeros to End where the input involves array, two pointers, greedy.",
       "subpatterns": []
     }
   ],

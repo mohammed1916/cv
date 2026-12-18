@@ -15,6 +15,11 @@
     {
       "name": "Split around the forced point",
       "text": "Run LIS on points strictly below-left of the given point and on those strictly above-right, then add one."
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Length of the Longest Increasing Path because its statement uses dynamic programming and graph.",
+      "subpatterns": []
     }
   ],
   "mastery": [

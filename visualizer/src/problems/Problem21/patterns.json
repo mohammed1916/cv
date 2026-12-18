@@ -16,6 +16,11 @@
       "name": "Relink instead of copy",
       "text": "Reattaching existing nodes uses constant extra space because no new nodes are allocated.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Merge Two Sorted Lists because its statement uses linkedlist.",
+      "subpatterns": []
     }
   ],
   "mastery": [

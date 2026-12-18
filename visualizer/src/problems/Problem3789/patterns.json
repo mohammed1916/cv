@@ -20,7 +20,7 @@
     },
     {
       "name": "Minimum",
-      "text": "Keep the cheapest total.",
+      "text": "Keep the cheapest total. Typical for Minimum Cost to Acquire Required Items where the input involves math, enumeration.",
       "subpatterns": []
     }
   ],

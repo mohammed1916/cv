@@ -21,6 +21,11 @@
           "text": "Follow left children from the right child until none remain."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Inorder Successor in BST because its statement uses bst and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

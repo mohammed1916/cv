@@ -19,6 +19,11 @@
     {
       "name": "Partial overlap accounting",
       "text": "Coins from a segment that is only partly inside the window are counted by the covered length times its rate."
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Maximum Coins From K Consecutive Bags because its statement uses greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "No matching rows",
       "text": "If nothing matches, the result is an empty frame with the requested columns, which is still a valid answer.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Select Data because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

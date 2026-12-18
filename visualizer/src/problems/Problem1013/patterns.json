@@ -11,6 +11,11 @@
       "name": "Greedy cut count",
       "text": "Cut whenever running sum reaches target; need at least three parts.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Partition Array Into Three Parts With Equal Sum because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

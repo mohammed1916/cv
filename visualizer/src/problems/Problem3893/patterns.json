@@ -20,7 +20,7 @@
     },
     {
       "name": "Greedy sorting",
-      "text": "Sorting by start gives a sweep order.",
+      "text": "Sorting by start gives a sweep order. Typical for Maximum Team Size with Overlapping Intervals where the input involves array, sorting, intervals.",
       "subpatterns": []
     }
   ],

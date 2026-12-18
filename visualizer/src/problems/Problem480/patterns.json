@@ -25,6 +25,11 @@
           "text": "Maintain logical sizes separately from physical heap lengths so balancing ignores stale entries."
         }
       ]
+    },
+    {
+      "name": "Sliding window with expanding and shrinking bounds",
+      "text": "Sliding window with expanding and shrinking bounds is a reusable approach that fits Sliding Window Median because its statement uses heap and sliding window.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Tie-break and empty case",
       "text": "Among equal counts choose the smaller value, and return minus one when no even value appears at all.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Most Frequent Even Element because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

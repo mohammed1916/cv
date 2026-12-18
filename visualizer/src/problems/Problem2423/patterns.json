@@ -16,6 +16,11 @@
       "name": "Edge cases",
       "text": "A single distinct letter or a letter whose count drops to zero must be handled, and removal is mandatory.",
       "subpatterns": []
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Remove Letter To Equalize Frequency because its statement uses hash table and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

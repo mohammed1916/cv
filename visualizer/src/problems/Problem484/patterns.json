@@ -16,6 +16,11 @@
       "name": "Stack flush",
       "text": "Push numbers in increasing order and pop everything when an increase or the end of the pattern is reached, emitting them reversed.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Find Permutation because its statement uses greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

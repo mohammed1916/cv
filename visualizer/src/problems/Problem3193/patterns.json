@@ -15,6 +15,11 @@
     {
       "name": "Requirement filtering",
       "text": "At each prefix length that has a requirement, zero out every inversion count except the required one."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Count the Number of Inversions because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

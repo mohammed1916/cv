@@ -20,7 +20,7 @@
     },
     {
       "name": "Digit reversal",
-      "text": "Reverse digits with modulo and division.",
+      "text": "Reverse digits with modulo and division. Typical for Sum of Primes Between Number and Its Reverse where the input involves array, math, bit manipulation.",
       "subpatterns": []
     }
   ],

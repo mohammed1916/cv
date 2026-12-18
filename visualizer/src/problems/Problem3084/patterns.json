@@ -16,6 +16,11 @@
       "name": "Running count alternative",
       "text": "Scanning left to right and adding the number of occurrences seen so far gives the same total without a formula.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Count Substrings Starting and Ending with Given Character because its statement uses math and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

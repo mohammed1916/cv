@@ -21,6 +21,11 @@
           "text": "null is already the target value and must not be treated as an object."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Undefined to Null because its statement uses object and recursion.",
+      "subpatterns": []
     }
   ],
   "mastery": [

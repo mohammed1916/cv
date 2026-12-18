@@ -21,6 +21,11 @@
           "text": "A meeting starting exactly when another ends does not count as an overlap."
         }
       ]
+    },
+    {
+      "name": "Sort then scan for adjacent relations",
+      "text": "Sort then scan for adjacent relations is a reusable approach that fits Meeting Rooms because its statement uses interval and sorting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -25,6 +25,11 @@
           "text": "Update the best only when strictly closer, or equally close and smaller."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Closest Binary Search Tree Value because its statement uses bst and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -21,6 +21,11 @@
           "text": "Push the whole leftward path before popping the next smallest node."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Kth Smallest Element in a BST because its statement uses tree and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

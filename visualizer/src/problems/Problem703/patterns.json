@@ -11,6 +11,11 @@
       "name": "Streaming update",
       "text": "Push each new value and pop the minimum whenever the heap grows beyond k.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Kth Largest Element in a Stream because its statement uses tree and design.",
+      "subpatterns": []
     }
   ],
   "mastery": [

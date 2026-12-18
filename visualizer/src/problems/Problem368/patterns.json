@@ -16,6 +16,11 @@
       "name": "Parent pointers",
       "text": "Store the predecessor for each best chain to rebuild the subset.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Largest Divisible Subset because its statement uses dp and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

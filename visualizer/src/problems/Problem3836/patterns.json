@@ -15,12 +15,12 @@
     },
     {
       "name": "Sorting or DP",
-      "text": "Sorted options speed the search.",
+      "text": "Sorted options speed the search. Typical for Maximum Score Using Exactly K Pairs where the input involves array, dynamic programming, two sequences.",
       "subpatterns": []
     },
     {
       "name": "Maximum sum",
-      "text": "Keep the best score.",
+      "text": "Keep the best score. Typical for Maximum Score Using Exactly K Pairs where the input involves array, dynamic programming, two sequences.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply maximum score using exactly k pairs",
       "text": "Choosing k pairs across two arrays is a DP over indices with the number of pairs used."
-    },
-    {
-      "name": "Refine with pair count state",
-      "text": "Track pairs chosen so far."
     }
   ]
 }

@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Diagonal pairs",
-      "text": "Treat two points as opposite corners.",
+      "text": "Treat two points as opposite corners. Typical for Minimum Area Rectangle where the input involves greedy.",
       "subpatterns": []
     },
     {
       "name": "Point set",
-      "text": "Check the other corners in a set.",
+      "text": "Check the other corners in a set. Typical for Minimum Area Rectangle where the input involves greedy.",
+      "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Minimum Area Rectangle because its statement uses greedy.",
       "subpatterns": []
     }
   ],

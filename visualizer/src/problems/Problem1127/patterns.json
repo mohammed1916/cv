@@ -11,6 +11,11 @@
       "name": "Scaffold join",
       "text": "Cross join dates with platform list to show zero rows.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits User Purchase Platform because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

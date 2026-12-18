@@ -9,6 +9,11 @@
     {
       "name": "Single pass",
       "text": "Track zeros minus ones and add total ones."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Maximum Score After Splitting a String because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

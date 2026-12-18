@@ -15,12 +15,12 @@
     },
     {
       "name": "Simulation",
-      "text": "Toggle the listed bulbs.",
+      "text": "Toggle the listed bulbs. Typical for Toggle Light Bulbs where the input involves array, simulation.",
       "subpatterns": []
     },
     {
       "name": "Result list",
-      "text": "Return the bulbs that are on.",
+      "text": "Return the bulbs that are on. Typical for Toggle Light Bulbs where the input involves array, simulation.",
       "subpatterns": []
     }
   ],

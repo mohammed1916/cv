@@ -9,6 +9,11 @@
     {
       "name": "Sort by score then id",
       "text": "Rank students by score descending, breaking ties by the smaller id."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Reward Top K Students because its statement uses heap.",
+      "subpatterns": []
     }
   ],
   "mastery": [

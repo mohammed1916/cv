@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Predicate filtering",
-      "text": "Keep elements where fn returns truthy.",
+      "text": "Keep elements where fn returns truthy. Typical for Filter Elements from Array where the input involves javascript, array.",
       "subpatterns": []
     },
     {
       "name": "Index argument",
-      "text": "Pass the index to the predicate.",
+      "text": "Pass the index to the predicate. Typical for Filter Elements from Array where the input involves javascript, array.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Filter Elements from Array because its statement uses javascript and array.",
       "subpatterns": []
     }
   ],

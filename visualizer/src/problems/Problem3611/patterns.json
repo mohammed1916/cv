@@ -15,12 +15,12 @@
     },
     {
       "name": "Join to names",
-      "text": "Attach employee details after the count check.",
+      "text": "Attach employee details after the count check. Typical for Find Overbooked Employees where the input involves database, sql.",
       "subpatterns": []
     },
     {
       "name": "Distinct bookings",
-      "text": "Count each booking once.",
+      "text": "Count each booking once. Typical for Find Overbooked Employees where the input involves database, sql.",
       "subpatterns": []
     }
   ],

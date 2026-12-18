@@ -16,6 +16,11 @@
       "name": "Hash map of prefix remainders",
       "text": "Store how often each prefix remainder appeared and add the count of the needed earlier remainder at each step.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Count of Interesting Subarrays because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Casting failures",
       "text": "A cast to integer fails when the column holds missing values, so the input must be clean before casting.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Change Data Type because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

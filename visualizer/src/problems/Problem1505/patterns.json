@@ -11,6 +11,16 @@
           "text": "Count earlier-removed positions to get real cost."
         }
       ]
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Minimum Possible Integer After at Most K Adjacent Swaps On Digits because its statement uses greedy and string.",
+      "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Minimum Possible Integer After at Most K Adjacent Swaps On Digits because its statement uses greedy and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,6 +15,11 @@
     {
       "name": "Suffix sums",
       "text": "Take 1 to 3 stones and subtract the opponent's best lead."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Stone Game III because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

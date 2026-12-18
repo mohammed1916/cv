@@ -9,6 +9,11 @@
     {
       "name": "Closed form",
       "text": "Total sum must be a perfect square, giving x directly."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Find the Pivot Integer because its statement uses math and prefix sum.",
+      "subpatterns": []
     }
   ],
   "mastery": [

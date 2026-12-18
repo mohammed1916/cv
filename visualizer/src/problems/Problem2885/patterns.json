@@ -16,6 +16,11 @@
       "name": "Unmapped columns stay",
       "text": "Columns that are not in the mapping keep their names, so only the listed ones need entries.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Rename Columns because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

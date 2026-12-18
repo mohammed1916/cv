@@ -4,7 +4,7 @@
   "patterns": [
     {
       "name": "Grammar recursion",
-      "text": "Union for commas, product for concatenation.",
+      "text": "Union for commas, product for concatenation. Typical for Brace Expansion II where the input involves string, backtracking, stack.",
       "subpatterns": [
         {
           "name": "Union and product",
@@ -15,6 +15,11 @@
     {
       "name": "Set results",
       "text": "Use sets to dedupe and sort the final words.",
+      "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Brace Expansion II because its statement uses string and backtracking.",
       "subpatterns": []
     }
   ],

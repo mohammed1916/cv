@@ -11,6 +11,11 @@
       "name": "Thread-safe visited set",
       "text": "Guard the visited set so each URL is fetched once.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Web Crawler Multithreaded because its statement uses concurrency and graph.",
+      "subpatterns": []
     }
   ],
   "mastery": [

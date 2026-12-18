@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Argument accumulation",
-      "text": "Collect arguments until reaching fn.length.",
+      "text": "Collect arguments until reaching fn.length. Typical for Curry where the input involves javascript, functions, closure.",
       "subpatterns": []
     },
     {
       "name": "Recursive closures",
-      "text": "Return new functions with more arguments.",
+      "text": "Return new functions with more arguments. Typical for Curry where the input involves javascript, functions, closure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Curry because its statement uses javascript and functions.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using argument accumulation; this is the baseline to beat."
+      "text": "Try each candidate directly without argument accumulation; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply argument accumulation",
-      "text": "Collect arguments until reaching fn.length."
+      "text": "Collect arguments until reaching fn.length. Typical for Curry where the input involves javascript, functions, closure."
     }
   ]
 }

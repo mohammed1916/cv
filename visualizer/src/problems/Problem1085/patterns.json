@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Find minimum",
-      "text": "One pass to find the smallest value.",
+      "text": "One pass to find the smallest value. Typical for Sum of Digits in the Minimum Number where the input involves this kind of input.",
       "subpatterns": []
     },
     {
       "name": "Digit sum parity",
       "text": "Sum digits by repeated mod 10 and check parity.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Sum of Digits in the Minimum Number because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

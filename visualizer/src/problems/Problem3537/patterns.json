@@ -16,6 +16,11 @@
       "name": "Offset by quadrant size",
       "text": "Each quadrant receives an offset equal to the number of cells already filled before it.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Fill a Special Grid because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

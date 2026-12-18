@@ -15,12 +15,12 @@
     },
     {
       "name": "Earliest occurrence map",
-      "text": "Store the first index for each signature.",
+      "text": "Store the first index for each signature. Typical for Longest Balanced Substring II where the input involves string, hash table, counting.",
       "subpatterns": []
     },
     {
       "name": "Maximum span",
-      "text": "Keep the longest matching span.",
+      "text": "Keep the longest matching span. Typical for Longest Balanced Substring II where the input involves string, hash table, counting.",
       "subpatterns": []
     }
   ],

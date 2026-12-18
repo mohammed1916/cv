@@ -16,6 +16,11 @@
       "name": "Keep original copy",
       "text": "Store the initial array so reset is a copy.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Shuffle an Array because its statement uses array and random.",
+      "subpatterns": []
     }
   ],
   "mastery": [

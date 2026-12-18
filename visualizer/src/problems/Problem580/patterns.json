@@ -16,6 +16,11 @@
           "text": "COUNT(*) would report one for empty departments, while COUNT(student_id) correctly reports zero."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Count Student Number in Departments because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

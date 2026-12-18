@@ -21,6 +21,11 @@
           "text": "The first row is a single one and the second row is two ones, with no inner values."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Pascal's Triangle because its statement uses array and dp.",
+      "subpatterns": []
     }
   ],
   "mastery": [

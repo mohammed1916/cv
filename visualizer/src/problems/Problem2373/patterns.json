@@ -9,6 +9,11 @@
     {
       "name": "Separable maximum",
       "text": "Taking row-wise then column-wise maxima of width three reduces work per cell."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Largest Local Values in a Matrix because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

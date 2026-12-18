@@ -11,6 +11,11 @@
       "name": "Top-K via heap or sort",
       "text": "Select the K largest scores with a min-heap.",
       "subpatterns": []
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Design A Leaderboard because its statement uses design and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

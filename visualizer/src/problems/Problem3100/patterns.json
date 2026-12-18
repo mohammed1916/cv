@@ -16,6 +16,11 @@
       "name": "Tracking empties",
       "text": "Keep a counter of empty bottles, subtracting the rate on trade and adding one after drinking the new bottle.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Water Bottles II because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

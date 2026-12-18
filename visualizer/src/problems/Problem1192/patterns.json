@@ -16,6 +16,11 @@
       "name": "Bridge condition",
       "text": "An edge to a child is critical if the child's low time exceeds the parent's discovery time.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Critical Connections in a Network because its statement uses graph and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

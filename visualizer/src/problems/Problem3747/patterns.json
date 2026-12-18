@@ -15,12 +15,12 @@
     },
     {
       "name": "Set of images",
-      "text": "Store the distinct results.",
+      "text": "Store the distinct results. Typical for Count Distinct Integers After Removing Zeros where the input involves math, digit dp.",
       "subpatterns": []
     },
     {
       "name": "Range bound",
-      "text": "Only numbers up to n count.",
+      "text": "Only numbers up to n count. Typical for Count Distinct Integers After Removing Zeros where the input involves math, digit dp.",
       "subpatterns": []
     }
   ],

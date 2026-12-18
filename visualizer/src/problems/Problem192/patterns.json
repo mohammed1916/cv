@@ -25,6 +25,11 @@
           "text": "Print word before count with awk to match the required output layout."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Word Frequency because its statement uses shell.",
+      "subpatterns": []
     }
   ],
   "mastery": [

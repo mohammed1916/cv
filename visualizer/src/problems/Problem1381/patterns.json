@@ -9,6 +9,11 @@
     {
       "name": "Bounded stack",
       "text": "Ignore pushes beyond capacity. The stack never grows past its fixed maximum size."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Design a Stack With Increment Operation because its statement uses array and stack.",
+      "subpatterns": []
     }
   ],
   "mastery": [

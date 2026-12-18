@@ -11,6 +11,11 @@
       "name": "Transition conditions",
       "text": "Allowed transitions depend on order relations of neighbor pairs.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Minimum Swaps To Make Sequences Increasing because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

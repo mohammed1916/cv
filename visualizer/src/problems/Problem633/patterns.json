@@ -25,6 +25,11 @@
           "text": "Round the square root and verify by squaring to avoid floating-point errors."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Sum of Square Numbers because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

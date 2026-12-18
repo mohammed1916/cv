@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Complement counting",
-      "text": "Count numbers with all-distinct digits and subtract.",
+      "text": "Count numbers with all-distinct digits and subtract. Typical for Numbers With Repeated Digits where the input involves math, dynamic programming, counting.",
       "subpatterns": []
     },
     {
       "name": "Digit DP with mask",
       "text": "Walk the bound digits tracking used digits and tightness.",
+      "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Numbers With Repeated Digits because its statement uses math and dynamic programming.",
       "subpatterns": []
     }
   ],

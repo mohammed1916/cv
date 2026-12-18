@@ -4,7 +4,17 @@
   "patterns": [
     {
       "name": "Hash counts",
-      "text": "Count value plus and minus k.",
+      "text": "Count value plus and minus k. Typical for Count Number of Pairs With Absolute Difference K where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Count Number of Pairs With Absolute Difference K because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Count Number of Pairs With Absolute Difference K because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

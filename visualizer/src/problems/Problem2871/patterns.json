@@ -15,6 +15,11 @@
     {
       "name": "Global AND check",
       "text": "If the AND of the whole array is nonzero, the minimum score forces one subarray only."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Split Array Into Maximum Number of Subarrays because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

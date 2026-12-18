@@ -15,6 +15,11 @@
     {
       "name": "Answer from block count",
       "text": "If m complete blocks exist, every sequence of length m appears, so the shortest missing length is m plus one."
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Shortest Impossible Sequence of Rolls because its statement uses greedy and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

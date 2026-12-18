@@ -11,6 +11,11 @@
       "name": "Kadane's algorithm",
       "text": "Track the best sum ending at each position, resetting at zero.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Find the Substring With Maximum Cost because its statement uses string and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Ancestor check",
-      "text": "Walk up parents.",
+      "text": "Walk up parents. Typical for Operations on Tree where the input involves this kind of input.",
       "subpatterns": []
     },
     {
       "name": "Descendant check",
-      "text": "DFS down.",
+      "text": "DFS down. Typical for Operations on Tree where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Operations on Tree because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

@@ -11,6 +11,11 @@
       "name": "Constant space walk",
       "text": "The next value is derived from the current one without recursion.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Lexicographical Numbers because its statement uses dfs and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

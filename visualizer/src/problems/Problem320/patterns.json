@@ -25,6 +25,11 @@
           "text": "A trailing count must be written after the last character is processed."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Generalized Abbreviation because its statement uses backtracking and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

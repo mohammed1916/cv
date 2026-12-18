@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Max-heap simulation",
-      "text": "Pop the two heaviest, push the difference.",
+      "text": "Pop the two heaviest, push the difference. Typical for Last Stone Weight where the input involves this kind of input.",
       "subpatterns": []
     },
     {
       "name": "Termination",
-      "text": "Stop when at most one stone remains.",
+      "text": "Stop when at most one stone remains. Typical for Last Stone Weight where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Last Stone Weight because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

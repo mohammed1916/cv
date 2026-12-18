@@ -6,6 +6,16 @@
       "name": "Run length rules",
       "text": "Each run mod 3 must be 0, except one run with remainder 2.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Check if String Is Decomposable Into Value-Equal Substrings because its statement uses string and dynamic programming.",
+      "subpatterns": []
+    },
+    {
+      "name": "Compare substrings through a sliding or two-pointer window",
+      "text": "Compare substrings through a sliding or two-pointer window is a reusable approach that fits Check if String Is Decomposable Into Value-Equal Substrings because its statement uses string and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -9,6 +9,11 @@
     {
       "name": "Common prefix trim",
       "text": "Drop the shared prefix; replace the rest of the start path with U."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Step-By-Step Directions From a Binary Tree Node to Another because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

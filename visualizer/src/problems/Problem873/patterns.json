@@ -21,6 +21,11 @@
           "text": "Alternatively start from every pair and keep stepping forward with a value set."
         }
       ]
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Length of Longest Fibonacci Subsequence because its statement uses dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

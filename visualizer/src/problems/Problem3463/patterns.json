@@ -20,6 +20,11 @@
       "name": "Difference of two weighted sums",
       "text": "Compare the two final digits by computing both weighted sums, which differ only by a one-position shift.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Check If Digits Are Equal in String After Operations II because its statement uses math and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

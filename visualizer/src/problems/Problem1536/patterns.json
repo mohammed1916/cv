@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Trailing zeros",
-      "text": "Each row needs enough trailing zeros.",
+      "text": "Each row needs enough trailing zeros. Typical for Minimum Swaps to Arrange a Binary Grid where the input involves greedy, matrix.",
       "subpatterns": []
     },
     {
       "name": "Greedy bubble",
-      "text": "Bring nearest valid row up.",
+      "text": "Bring nearest valid row up. Typical for Minimum Swaps to Arrange a Binary Grid where the input involves greedy, matrix.",
+      "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Minimum Swaps to Arrange a Binary Grid because its statement uses greedy and matrix.",
       "subpatterns": []
     }
   ],

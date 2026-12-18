@@ -4,7 +4,7 @@
   "patterns": [
     {
       "name": "Sliding window on positives",
-      "text": "Find every subarray with sum target.",
+      "text": "Find every subarray with sum target. Typical for Find Two Non-overlapping Sub-arrays Each With Target Sum where the input involves array.",
       "subpatterns": []
     },
     {
@@ -16,6 +16,11 @@
           "text": "When a window ends, pair it with best before its start."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find Two Non-overlapping Sub-arrays Each With Target Sum because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

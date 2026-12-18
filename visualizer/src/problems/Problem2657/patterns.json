@@ -21,6 +21,11 @@
           "text": "When both arrays reveal the same value at once, it must be counted only once."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find the Prefix Common Array of Two Arrays because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

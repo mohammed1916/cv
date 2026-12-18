@@ -25,6 +25,11 @@
           "text": "Update the ones mask first, then the twos mask, each excluding bits already held by the other."
         }
       ]
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Single Number II because its statement uses bit manipulation and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

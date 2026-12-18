@@ -15,12 +15,12 @@
     },
     {
       "name": "Pair counting",
-      "text": "Combine groups of parallel segments.",
+      "text": "Combine groups of parallel segments. Typical for Count Number of Trapezoids II where the input involves math, two pointers.",
       "subpatterns": []
     },
     {
       "name": "Duplicate removal",
-      "text": "Count each shape once.",
+      "text": "Count each shape once. Typical for Count Number of Trapezoids II where the input involves math, two pointers.",
       "subpatterns": []
     }
   ],

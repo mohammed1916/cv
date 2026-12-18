@@ -15,12 +15,12 @@
     },
     {
       "name": "Weighted interval scheduling",
-      "text": "Take or skip each meeting.",
+      "text": "Take or skip each meeting. Typical for Maximize Meeting Earnings with Idle Gaps where the input involves array, binary search, dynamic programming.",
       "subpatterns": []
     },
     {
       "name": "Sorting",
-      "text": "Sort by end time.",
+      "text": "Sort by end time. Typical for Maximize Meeting Earnings with Idle Gaps where the input involves array, binary search, dynamic programming.",
       "subpatterns": []
     }
   ],

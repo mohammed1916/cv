@@ -25,6 +25,11 @@
           "text": "Factors above the square root pair with factors below it."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Factor Combinations because its statement uses backtracking.",
+      "subpatterns": []
     }
   ],
   "mastery": [

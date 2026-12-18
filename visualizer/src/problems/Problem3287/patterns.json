@@ -19,6 +19,11 @@
     {
       "name": "Split point combination",
       "text": "For each split, combine every left OR with every right OR and take the maximum XOR."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find the Maximum Sequence Value of Array because its statement uses array and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

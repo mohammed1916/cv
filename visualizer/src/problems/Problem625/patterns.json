@@ -20,6 +20,11 @@
       "name": "Overflow check",
       "text": "Return 0 if the remaining value is not 1 or the built number exceeds the 32-bit range. A leftover prime factor above 7 makes it impossible.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Minimum Factorization because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

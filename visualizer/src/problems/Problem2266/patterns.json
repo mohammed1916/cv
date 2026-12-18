@@ -20,6 +20,11 @@
       "name": "Modular arithmetic",
       "text": "Take the modulus after each addition to keep counts bounded.",
       "subpatterns": []
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Count Number of Texts because its statement uses dynamic programming and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

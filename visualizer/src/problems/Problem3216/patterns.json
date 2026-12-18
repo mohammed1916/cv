@@ -16,6 +16,11 @@
       "name": "Lexicographic greedy",
       "text": "Improving the earliest possible position always yields the smallest string, so only one swap is needed.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Lexicographically Smallest String After a Swap because its statement uses graph and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

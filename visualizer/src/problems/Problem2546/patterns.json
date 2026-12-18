@@ -9,6 +9,11 @@
     {
       "name": "Compare flags",
       "text": "The strings are equivalent iff both have a one or both have none."
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Apply Bitwise Operations to Make Strings Equal because its statement uses string and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

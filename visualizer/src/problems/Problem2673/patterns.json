@@ -21,6 +21,11 @@
           "text": "Add the larger child total to the parent's cost before moving up."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Make Costs of Paths Equal in a Binary Tree because its statement uses graph and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

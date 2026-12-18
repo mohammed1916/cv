@@ -16,6 +16,11 @@
       "name": "Interval intersection",
       "text": "Translate each position's bounds into allowed ranges for the first value and intersect them all.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find the Number of Copy Arrays because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

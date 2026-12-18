@@ -11,6 +11,11 @@
       "name": "Wrap point",
       "text": "At the max-to-min boundary, insert if the value is a new extreme.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Insert into a Sorted Circular Linked List because its statement uses linked list.",
+      "subpatterns": []
     }
   ],
   "mastery": [

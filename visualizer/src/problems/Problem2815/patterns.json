@@ -16,6 +16,11 @@
       "name": "No-pair default",
       "text": "Return minus one when no bucket ever receives two numbers.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Max Pair Sum in an Array because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

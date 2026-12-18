@@ -9,6 +9,11 @@
     {
       "name": "Event simulation",
       "text": "Advance time to the next event instead of stepping each unit."
+    },
+    {
+      "name": "Direct simulation of the stated process",
+      "text": "Direct simulation of the stated process is a reusable approach that fits Time to Cross a Bridge because its statement uses heap and simulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -29,6 +29,11 @@
           "text": "A segment tree over compressed y values keeps the covered length updated in logarithmic time."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Rectangle Area II because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

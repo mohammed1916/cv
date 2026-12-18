@@ -19,6 +19,11 @@
     {
       "name": "Greedy run extension",
       "text": "An existing operation can always extend over the next position, so only the extra height beyond the previous value needs new operations."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Operations to Make Array Equal to Target because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

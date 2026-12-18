@@ -15,12 +15,12 @@
     },
     {
       "name": "Greedy reduction",
-      "text": "Repeatedly apply the largest saving first.",
+      "text": "Repeatedly apply the largest saving first. Typical for Minimize Array Sum Using Divisible Replacements where the input involves array, math, number theory.",
       "subpatterns": []
     },
     {
       "name": "Sum tracking",
-      "text": "Keep the running sum after each replacement.",
+      "text": "Keep the running sum after each replacement. Typical for Minimize Array Sum Using Divisible Replacements where the input involves array, math, number theory.",
       "subpatterns": []
     }
   ],

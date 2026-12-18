@@ -15,12 +15,12 @@
     },
     {
       "name": "Powers before conversion",
-      "text": "Compute the powers first, then convert.",
+      "text": "Compute the powers first, then convert. Typical for Hexadecimal and Hexatrigesimal Conversion where the input involves math, bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Digit mapping",
-      "text": "Digits above nine use letters.",
+      "text": "Digits above nine use letters. Typical for Hexadecimal and Hexatrigesimal Conversion where the input involves math, bit manipulation.",
       "subpatterns": []
     }
   ],

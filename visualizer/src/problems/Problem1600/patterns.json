@@ -21,6 +21,11 @@
           "text": "Deaths are recorded in a set and skipped when outputting, without restructuring the tree."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Throne Inheritance because its statement uses tree and design.",
+      "subpatterns": []
     }
   ],
   "mastery": [

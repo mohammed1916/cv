@@ -21,6 +21,11 @@
           "text": "For a small alphabet, flipping bits in an integer tracks parities without a set."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Palindrome Permutation because its statement uses hash.",
+      "subpatterns": []
     }
   ],
   "mastery": [

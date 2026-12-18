@@ -21,6 +21,11 @@
           "text": "A mask is reachable if its popcount has the same parity as presses and does not exceed them."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Bulb Switcher II because its statement uses math and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -21,6 +21,11 @@
           "text": "A hash map from key to value supplies the old value for the delta."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Map Sum Pairs because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

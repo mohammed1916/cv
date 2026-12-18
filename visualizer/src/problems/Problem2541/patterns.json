@@ -9,6 +9,11 @@
     {
       "name": "Divisibility",
       "text": "Each difference must be a multiple of k."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Operations to Make Array Equal II because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

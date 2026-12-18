@@ -25,6 +25,11 @@
           "text": "Expansion naturally handles cases where repeating nines equal the next larger decimal."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Equal Rational Numbers because its statement uses math and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -21,6 +21,11 @@
           "text": "Include negatives in the comparison since every option may be negative."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Taking Maximum Energy From the Mystic Dungeon because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

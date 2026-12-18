@@ -4,13 +4,23 @@
   "patterns": [
     {
       "name": "Counting DP",
-      "text": "Count ways with strictly decreasing row sizes.",
+      "text": "Count ways with strictly decreasing row sizes. Typical for Number of Ways to Build House of Cards where the input involves math, dynamic programming.",
       "subpatterns": [
         {
           "name": "Memo by cards and row cap",
           "text": "State (remaining, max triangles)."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Number of Ways to Build House of Cards because its statement uses math and dynamic programming.",
+      "subpatterns": []
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Number of Ways to Build House of Cards because its statement uses math and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [
@@ -21,10 +31,6 @@
     {
       "name": "Apply counting dp",
       "text": "Count ways with strictly decreasing row sizes."
-    },
-    {
-      "name": "Refine with memo by cards and row cap",
-      "text": "State (remaining, max triangles)."
     }
   ]
 }

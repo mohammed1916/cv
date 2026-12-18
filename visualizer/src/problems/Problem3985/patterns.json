@@ -15,12 +15,12 @@
     },
     {
       "name": "Prefix sums",
-      "text": "Subarray sums come from prefix sums.",
+      "text": "Subarray sums come from prefix sums. Typical for Palindromic Subarray Sum where the input involves array.",
       "subpatterns": []
     },
     {
       "name": "Count and sum",
-      "text": "Track both count and sum.",
+      "text": "Track both count and sum. Typical for Palindromic Subarray Sum where the input involves array.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply palindromic subarray sums",
       "text": "Palindromic subarrays are found by centre expansion, and their sums are accumulated."
-    },
-    {
-      "name": "Refine with centre expansion",
-      "text": "Expand from each centre."
     }
   ]
 }

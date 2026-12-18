@@ -16,6 +16,11 @@
       "name": "Two minima",
       "text": "Keep smallest and second smallest of the previous row to avoid same column in O(1).",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Falling Path Sum II because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

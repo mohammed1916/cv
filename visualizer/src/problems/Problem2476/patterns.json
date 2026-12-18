@@ -9,6 +9,11 @@
     {
       "name": "Binary search",
       "text": "For each query find the floor and ceiling by bisecting."
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Closest Nodes Queries in a Binary Search Tree because its statement uses tree and binary search tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

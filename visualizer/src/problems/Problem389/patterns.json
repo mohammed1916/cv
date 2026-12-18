@@ -11,6 +11,11 @@
       "name": "Sum difference",
       "text": "The difference of character code sums is the added character.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Find the Difference because its statement uses string and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

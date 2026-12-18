@@ -16,6 +16,11 @@
       "name": "Leftover opens",
       "text": "Any opens still pending at the end each need a matching close, which adds to the answer.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Minimum Add to Make Parentheses Valid because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

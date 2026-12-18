@@ -11,6 +11,16 @@
           "text": "Energy needs exceed the total opponent energy, so that part has a closed form."
         }
       ]
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Minimum Hours of Training to Win a Competition because its statement uses greedy and array.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Hours of Training to Win a Competition because its statement uses greedy and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

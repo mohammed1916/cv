@@ -16,6 +16,11 @@
       "name": "Empty rectangle check",
       "text": "A pair is valid only if no other point lies within the rectangle they define.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find the Number of Ways to Place People I because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -20,6 +20,11 @@
       "name": "Weighted interval scheduling",
       "text": "Offers are weighted intervals that may not overlap, which is the classic take-or-skip choice.",
       "subpatterns": []
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Maximize the Profit as the Salesman because its statement uses dynamic programming and sorting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

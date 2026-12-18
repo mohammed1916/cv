@@ -20,7 +20,7 @@
     },
     {
       "name": "Stable output",
-      "text": "Ties keep a predictable order.",
+      "text": "Ties keep a predictable order. Typical for Coupon Code Validator where the input involves string, sorting.",
       "subpatterns": []
     }
   ],

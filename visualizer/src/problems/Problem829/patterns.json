@@ -25,6 +25,11 @@
           "text": "Break the loop as soon as the triangular number for k passes n."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Consecutive Numbers Sum because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

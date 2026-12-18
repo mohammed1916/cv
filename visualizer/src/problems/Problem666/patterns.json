@@ -21,6 +21,11 @@
           "text": "A node is a leaf when neither child key exists in the map."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Path Sum IV because its statement uses tree and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -5,6 +5,16 @@
     {
       "name": "Bounded enumeration",
       "text": "Check each lattice point in the bounding box."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Count Lattice Points Inside a Circle because its statement uses geometry and array.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prefix sums or prefix state over indices",
+      "text": "Prefix sums or prefix state over indices is a reusable approach that fits Count Lattice Points Inside a Circle because its statement uses geometry and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

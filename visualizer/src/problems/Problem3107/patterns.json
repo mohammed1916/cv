@@ -20,6 +20,11 @@
       "name": "Greedy minimal adjustments",
       "text": "Each forced change moves a value exactly to k, which is the cheapest way to restore the median condition.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Operations to Make Median of Array Equal to K because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,6 +15,11 @@
     {
       "name": "Direction offsets",
       "text": "Use fixed direction arrays for side and diagonal neighbours and skip out-of-bounds cells when summing."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Design Neighbor Sum Service because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

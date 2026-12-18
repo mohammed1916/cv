@@ -21,6 +21,11 @@
           "text": "Use ceil of sqrt(l) and floor of sqrt(r) to bound the candidate primes."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Find the Count of Numbers Which Are Not Special because its statement uses math and number theory.",
+      "subpatterns": []
     }
   ],
   "mastery": [

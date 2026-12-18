@@ -16,6 +16,11 @@
           "text": "Pushing children right to left preserves the left-to-right visiting order."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits N-ary Tree Preorder Traversal because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,12 +15,12 @@
     },
     {
       "name": "Sorting edges",
-      "text": "Edges are considered in increasing weight.",
+      "text": "Edges are considered in increasing weight. Typical for Minimize Maximum Component Cost where the input involves greedy.",
       "subpatterns": []
     },
     {
       "name": "Union-find",
-      "text": "Components merge as edges are added.",
+      "text": "Components merge as edges are added. Typical for Minimize Maximum Component Cost where the input involves greedy.",
       "subpatterns": []
     }
   ],

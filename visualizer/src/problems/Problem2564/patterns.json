@@ -16,6 +16,11 @@
           "text": "Store only the first and shortest occurrence for each value."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Substring XOR Queries because its statement uses tree and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

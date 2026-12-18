@@ -21,6 +21,11 @@
           "text": "If any value is zero the answer is one regardless of the other values."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimizing Array After Replacing Pairs With Their Product because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,12 +15,12 @@
     },
     {
       "name": "Sorting by difference",
-      "text": "Sort tasks by the difference between techniques.",
+      "text": "Sort tasks by the difference between techniques. Typical for Maximize Points After Choosing K Tasks where the input involves greedy.",
       "subpatterns": []
     },
     {
       "name": "Top k selection",
-      "text": "Take the best k.",
+      "text": "Take the best k. Typical for Maximize Points After Choosing K Tasks where the input involves greedy.",
       "subpatterns": []
     }
   ],

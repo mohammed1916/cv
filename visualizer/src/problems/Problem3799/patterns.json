@@ -15,12 +15,12 @@
     },
     {
       "name": "Backtracking",
-      "text": "Build rows and check columns.",
+      "text": "Build rows and check columns. Typical for Word Squares II where the input involves string, bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Distinct words",
-      "text": "Each word is used at most once.",
+      "text": "Each word is used at most once. Typical for Word Squares II where the input involves string, bit manipulation.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply word squares by prefix lookup",
       "text": "A word square needs each row and column to match, so a prefix map finds candidates for each position."
-    },
-    {
-      "name": "Refine with prefix index",
-      "text": "Index words by their prefixes."
     }
   ]
 }

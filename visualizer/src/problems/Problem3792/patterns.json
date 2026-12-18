@@ -15,12 +15,12 @@
     },
     {
       "name": "Iterative simulation",
-      "text": "Walk blocks in order and accumulate.",
+      "text": "Walk blocks in order and accumulate. Typical for Sum of Increasing Product Blocks where the input involves math, simulation.",
       "subpatterns": []
     },
     {
       "name": "Modular arithmetic",
-      "text": "Keep large sums under the required modulus.",
+      "text": "Keep large sums under the required modulus. Typical for Sum of Increasing Product Blocks where the input involves math, simulation.",
       "subpatterns": []
     }
   ],

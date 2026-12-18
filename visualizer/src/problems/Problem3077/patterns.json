@@ -20,6 +20,11 @@
       "name": "Space compression",
       "text": "Only the previous element's layer is needed, so the table can be rolled into arrays indexed by subarray count.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximum Strength of K Disjoint Subarrays because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

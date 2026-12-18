@@ -15,12 +15,12 @@
     },
     {
       "name": "Priority search",
-      "text": "A heap orders states by time.",
+      "text": "A heap orders states by time. Typical for Minimum Time to Reach Target With Limited Power where the input involves graph, shortest path, heap.",
       "subpatterns": []
     },
     {
       "name": "Target check",
-      "text": "Stop when the target is reached.",
+      "text": "Stop when the target is reached. Typical for Minimum Time to Reach Target With Limited Power where the input involves graph, shortest path, heap.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply shortest path with a power budget",
       "text": "The power limit adds a dimension to the search state."
-    },
-    {
-      "name": "Refine with power as state",
-      "text": "Track remaining power per node."
     }
   ]
 }

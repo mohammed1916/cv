@@ -25,6 +25,11 @@
           "text": "The answer is the sum over mismatches of the smaller of the two costs."
         }
       ]
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Minimum Cost to Make All Characters Equal because its statement uses greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

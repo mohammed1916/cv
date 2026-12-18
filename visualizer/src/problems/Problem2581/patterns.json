@@ -16,6 +16,11 @@
       "name": "Guess hash set",
       "text": "A set of directed parent-child guesses gives constant-time checks.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Count Number of Possible Root Nodes because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

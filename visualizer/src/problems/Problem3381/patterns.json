@@ -15,6 +15,11 @@
     {
       "name": "Initialisation with infinity",
       "text": "Residue classes not yet seen must start as unusable, while the empty prefix at index zero seeds class zero."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximum Subarray Sum With Length Divisible by K because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Shared removal",
       "text": "Matching ends can disappear with the inner palindrome removal.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Palindrome Removal because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

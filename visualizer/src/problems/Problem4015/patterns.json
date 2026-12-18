@@ -15,12 +15,12 @@
     },
     {
       "name": "Depth-first search",
-      "text": "Traverse to accumulate.",
+      "text": "Traverse to accumulate. Typical for Weighted Sum of a Tree where the input involves graph, tree, array.",
       "subpatterns": []
     },
     {
       "name": "Array values",
-      "text": "Node values weight the sum.",
+      "text": "Node values weight the sum. Typical for Weighted Sum of a Tree where the input involves graph, tree, array.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply tree weighted sum",
       "text": "A weighted sum over a tree is computed by traversal with depth or subtree contributions."
-    },
-    {
-      "name": "Refine with subtree sizes",
-      "text": "Contributions depend on subtree sizes."
     }
   ]
 }

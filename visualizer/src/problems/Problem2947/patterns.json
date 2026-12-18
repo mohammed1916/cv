@@ -21,6 +21,11 @@
           "text": "A substring is balanced when two prefix differences are equal."
         }
       ]
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Count Beautiful Substrings I because its statement uses hash table and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

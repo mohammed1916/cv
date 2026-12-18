@@ -15,12 +15,12 @@
     },
     {
       "name": "Range counting",
-      "text": "Count up to the bound and subtract.",
+      "text": "Count up to the bound and subtract. Typical for Total Waviness of Numbers in Range I where the input involves math, digits.",
       "subpatterns": []
     },
     {
       "name": "Digit sums",
-      "text": "Each digit contributes to the waviness.",
+      "text": "Each digit contributes to the waviness. Typical for Total Waviness of Numbers in Range I where the input involves math, digits.",
       "subpatterns": []
     }
   ],

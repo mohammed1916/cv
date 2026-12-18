@@ -11,6 +11,11 @@
       "name": "Membership array",
       "text": "A boolean array answers availability checks and guards double release.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Design Phone Directory because its statement uses data structure and queue.",
+      "subpatterns": []
     }
   ],
   "mastery": [

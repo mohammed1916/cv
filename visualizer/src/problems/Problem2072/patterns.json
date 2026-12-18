@@ -9,6 +9,11 @@
     {
       "name": "CASE comparison",
       "text": "Compare two scalar counts to name the winner or tie."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits The Winner University because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

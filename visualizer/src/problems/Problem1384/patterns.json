@@ -8,7 +8,12 @@
     },
     {
       "name": "Day count multiply",
-      "text": "Multiply overlapping days by the daily average."
+      "text": "Multiply overlapping days by the daily average. Typical for Total Sales Amount by Year where the input involves database, sql, dates."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Total Sales Amount by Year because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

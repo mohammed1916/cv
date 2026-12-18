@@ -9,6 +9,11 @@
     {
       "name": "Distinct counting",
       "text": "The answer is the number of distinct positive numbers, collected in a set."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Make Array Zero by Subtracting Equal Amounts because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

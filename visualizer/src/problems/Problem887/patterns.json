@@ -16,6 +16,11 @@
       "name": "Recurrence",
       "text": "Coverage with m moves and k eggs equals coverage below after a break plus coverage above after survival, plus the floor dropped from. Both branches use one fewer move.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Super Egg Drop because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

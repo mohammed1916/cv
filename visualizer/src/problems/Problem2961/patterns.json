@@ -16,6 +16,11 @@
       "name": "Index filtering",
       "text": "Collect indices whose formula result equals the target, preserving the input order.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Double Modular Exponentiation because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

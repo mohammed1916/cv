@@ -21,6 +21,11 @@
           "text": "Treat each square as covering [left, left+size) so touching squares do not stack."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Falling Squares because its statement uses array and ordered set.",
+      "subpatterns": []
     }
   ],
   "mastery": [

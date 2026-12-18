@@ -4,11 +4,16 @@
   "patterns": [
     {
       "name": "Group and count",
-      "text": "Aggregate participants per activity with GROUP BY."
+      "text": "Aggregate participants per activity with GROUP BY. Typical for Activity Participants where the input involves database, aggregation, window bounds."
     },
     {
       "name": "Exclude extremes",
       "text": "Compare each count with the overall maximum and minimum using subqueries."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Activity Participants because its statement uses database and aggregation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

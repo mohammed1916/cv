@@ -21,6 +21,11 @@
           "text": "With one person and no trust pairs, that person is the judge."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find the Town Judge because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

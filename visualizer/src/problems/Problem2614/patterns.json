@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Diagonal traversal",
-      "text": "Visit both diagonals with i and n-1-i.",
+      "text": "Visit both diagonals with i and n-1-i. Typical for Prime In Diagonal where the input involves array, math, matrix.",
       "subpatterns": []
     },
     {
       "name": "Primality test",
-      "text": "Trial division up to sqrt decides primality.",
+      "text": "Trial division up to sqrt decides primality. Typical for Prime In Diagonal where the input involves array, math, matrix.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Prime In Diagonal because its statement uses array and math.",
       "subpatterns": []
     }
   ],

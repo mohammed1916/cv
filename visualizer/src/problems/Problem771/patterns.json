@@ -16,6 +16,11 @@
       "name": "Linear scan",
       "text": "One pass over the stones gives the total because each stone is checked independently in constant time.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Jewels and Stones because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

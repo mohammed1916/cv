@@ -16,6 +16,11 @@
       "name": "Sentinel replacement",
       "text": "Replace every -1 entry with its column maximum while leaving other cells unchanged.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Modify the Matrix because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

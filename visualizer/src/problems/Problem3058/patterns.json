@@ -21,6 +21,11 @@
           "text": "Join the adjacency list to itself on the common neighbour to detect mutual friends."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Friends With No Mutual Friends because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

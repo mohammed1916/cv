@@ -25,6 +25,11 @@
           "text": "Only rooms still holding the large sentinel value are unvisited and may be updated."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Walls and Gates because its statement uses bfs and graph.",
+      "subpatterns": []
     }
   ],
   "mastery": [

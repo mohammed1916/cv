@@ -11,6 +11,11 @@
       "name": "Word boundary scan",
       "text": "Find each word's limits by scanning for spaces, then reverse that segment independently while leaving the spaces in place.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Reverse Words in String III because its statement uses string and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

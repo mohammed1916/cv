@@ -9,7 +9,12 @@
     },
     {
       "name": "Two-sided check",
-      "text": "Search from both source and target.",
+      "text": "Search from both source and target. Typical for Escape a Large Maze where the input involves array, hash table, depth-first search.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Escape a Large Maze because its statement uses array and hash table.",
       "subpatterns": []
     }
   ],

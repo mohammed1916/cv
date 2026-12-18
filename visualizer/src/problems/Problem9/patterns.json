@@ -16,6 +16,11 @@
       "name": "Mirror comparison from both ends",
       "text": "Compare the outermost digits and move inward, which is the same two-end check used for palindromic sequences.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Palindrome Number because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

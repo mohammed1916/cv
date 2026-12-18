@@ -16,6 +16,11 @@
       "name": "Edge cases on m",
       "text": "When m exceeds n there are no multiples, and when m is one every number is a multiple, and the formula covers both.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Divisible and Non-divisible Sums Difference because its statement uses array and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

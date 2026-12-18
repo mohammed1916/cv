@@ -8,7 +8,12 @@
     },
     {
       "name": "Modular product",
-      "text": "Multiply all choices modulo the prime."
+      "text": "Multiply all choices modulo the prime. Typical for Number of Ways to Divide a Long Corridor where the input involves this kind of input."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Number of Ways to Divide a Long Corridor because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

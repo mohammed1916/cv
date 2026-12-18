@@ -15,6 +15,11 @@
     {
       "name": "Single-member and rounding handling",
       "text": "Guard the size-one department to return zero and round the result to two decimals."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Compute the Rank as a Percentage because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

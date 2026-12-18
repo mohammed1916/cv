@@ -20,6 +20,11 @@
       "name": "Prefix sums with binary search",
       "text": "Prefix sums of interval lengths plus a binary search for the carpet end give each placement's coverage.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Maximum White Tiles Covered by a Carpet because its statement uses greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

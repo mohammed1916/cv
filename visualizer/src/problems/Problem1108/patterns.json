@@ -11,6 +11,11 @@
       "name": "Builder output",
       "text": "Append to a buffer rather than repeated string concatenation.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Defanging an IP Address because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

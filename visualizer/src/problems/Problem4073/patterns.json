@@ -15,12 +15,12 @@
     },
     {
       "name": "Combinatorics",
-      "text": "Counts combine by binomial coefficients.",
+      "text": "Counts combine by binomial coefficients. Typical for Count Good Strings where the input involves math, dynamic programming, matrix.",
       "subpatterns": []
     },
     {
       "name": "Modular arithmetic",
-      "text": "Reduce results modulo the requirement.",
+      "text": "Reduce results modulo the requirement. Typical for Count Good Strings where the input involves math, dynamic programming, matrix.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply counting good strings with matrix paths",
       "text": "Good strings are counted by transitions between states, a matrix-power or DP structure."
-    },
-    {
-      "name": "Refine with transition matrix",
-      "text": "Use state transitions per character."
     }
   ]
 }

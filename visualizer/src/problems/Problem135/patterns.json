@@ -21,6 +21,11 @@
           "text": "Neighbours with equal ratings impose no constraint, so either can keep the minimum."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Candy because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -11,6 +11,11 @@
       "name": "Distinct counting",
       "text": "Count distinct comments per distinct post, keeping posts with zero.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Number of Comments per Post because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

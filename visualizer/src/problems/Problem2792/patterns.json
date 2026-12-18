@@ -16,6 +16,11 @@
       "name": "Post-order traversal",
       "text": "Children are processed before the parent so their summaries are ready to merge.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Count Nodes That Are Great Enough because its statement uses tree and depth-first search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

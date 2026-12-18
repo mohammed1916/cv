@@ -15,12 +15,12 @@
     },
     {
       "name": "Binary search on sorted values",
-      "text": "Locate the threshold position.",
+      "text": "Locate the threshold position. Typical for Count Elements With at Least K Greater Values where the input involves array, counting, sorting.",
       "subpatterns": []
     },
     {
       "name": "Equal values",
-      "text": "Ties need care.",
+      "text": "Ties need care. Typical for Count Elements With at Least K Greater Values where the input involves array, counting, sorting.",
       "subpatterns": []
     }
   ],

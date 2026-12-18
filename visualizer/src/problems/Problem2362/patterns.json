@@ -15,6 +15,11 @@
     {
       "name": "Join for detail rows",
       "text": "Join the chosen invoice back to its purchases to list each product line and cost."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Generate the Invoice because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

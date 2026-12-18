@@ -21,6 +21,11 @@
           "text": "Precompute factorials and inverses to evaluate the binomial modulo the prime."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Number of Sets of K Non-Overlapping Line Segments because its statement uses math and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

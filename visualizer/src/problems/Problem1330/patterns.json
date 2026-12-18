@@ -4,7 +4,7 @@
   "patterns": [
     {
       "name": "Boundary effect",
-      "text": "Only ends of reversal change the value.",
+      "text": "Only ends of reversal change the value. Typical for Reverse Subarray To Maximize Array Value where the input involves array, greedy, math.",
       "subpatterns": [
         {
           "name": "Endpoint effect",
@@ -15,6 +15,11 @@
     {
       "name": "Min-max trick",
       "text": "Use max of mins and min of maxes.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Reverse Subarray To Maximize Array Value because its statement uses array and greedy.",
       "subpatterns": []
     }
   ],

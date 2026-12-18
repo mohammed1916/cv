@@ -15,12 +15,12 @@
     },
     {
       "name": "Single scan",
-      "text": "One pass computes prefix maxima.",
+      "text": "One pass computes prefix maxima. Typical for Maximum Valid Pair Sum where the input involves array, prefix maximum.",
       "subpatterns": []
     },
     {
       "name": "Pair sum",
-      "text": "Maximise the pair sum.",
+      "text": "Maximise the pair sum. Typical for Maximum Valid Pair Sum where the input involves array, prefix maximum.",
       "subpatterns": []
     }
   ],

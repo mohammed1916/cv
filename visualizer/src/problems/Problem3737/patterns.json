@@ -20,7 +20,7 @@
     },
     {
       "name": "Hash of prefixes",
-      "text": "Count earlier prefixes with smaller values.",
+      "text": "Count earlier prefixes with smaller values. Typical for Count Subarrays With Majority Element I where the input involves array, bit manipulation.",
       "subpatterns": []
     }
   ],

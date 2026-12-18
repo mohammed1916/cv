@@ -21,6 +21,11 @@
           "text": "Changing a letter to its successor lets excess cover a deficit of the next letter in one operation."
         }
       ]
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Minimum Operations to Make Character Frequencies Equal because its statement uses hash table and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

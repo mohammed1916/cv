@@ -15,6 +15,11 @@
           "text": "Generate added, removed and replaced variants of each mask."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Groups of Strings because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

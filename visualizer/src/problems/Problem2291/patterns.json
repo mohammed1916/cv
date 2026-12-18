@@ -19,6 +19,11 @@
     {
       "name": "Budget-indexed table",
       "text": "dp[b] holds the best profit using at most b money, filled item by item."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximum Profit From Trading Stocks because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

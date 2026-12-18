@@ -16,6 +16,11 @@
       "name": "Join",
       "text": "Collect transformed words in a list and join them with spaces to rebuild the sentence.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Goat Latin because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

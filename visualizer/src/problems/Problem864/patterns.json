@@ -25,6 +25,11 @@
           "text": "Use a visited array indexed by row, column and mask."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Shortest Path to Get All Keys because its statement uses graph and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

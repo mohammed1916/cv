@@ -21,6 +21,11 @@
           "text": "Both single-character and between-character centers are expanded to cover all palindromes."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Palindrome Partitioning II because its statement uses string and dp.",
+      "subpatterns": []
     }
   ],
   "mastery": [

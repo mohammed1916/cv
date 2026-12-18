@@ -21,6 +21,11 @@
           "text": "Write each limit as its own predicate for clarity."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Invalid Tweets II because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -9,6 +9,11 @@
     {
       "name": "Null to zero",
       "text": "Use IFNULL/COALESCE and order by distance then name."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Top Travellers because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

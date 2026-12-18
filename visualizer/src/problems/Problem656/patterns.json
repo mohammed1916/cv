@@ -25,6 +25,11 @@
           "text": "A single array of successors turns the cost table into a concrete path in linear time."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Coin Path because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

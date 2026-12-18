@@ -21,6 +21,11 @@
           "text": "A factory maps operator symbols to node classes so new operators can be added without editing the evaluator."
         }
       ]
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Design an Expression Tree With Evaluate Function because its statement uses design and stack.",
+      "subpatterns": []
     }
   ],
   "mastery": [

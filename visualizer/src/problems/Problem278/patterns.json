@@ -16,6 +16,11 @@
       "name": "Overflow-safe midpoint",
       "text": "Compute the midpoint as lo plus half the distance to hi so large indices do not overflow.",
       "subpatterns": []
+    },
+    {
+      "name": "Binary search on the answer or a sorted range",
+      "text": "Binary search on the answer or a sorted range is a reusable approach that fits First Bad Version because its statement uses binary search and interactive.",
+      "subpatterns": []
     }
   ],
   "mastery": [

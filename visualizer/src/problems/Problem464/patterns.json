@@ -21,6 +21,11 @@
           "text": "If the sum of all numbers is below the target, nobody can win, so return false early."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Can I Win because its statement uses game theory and backtracking.",
+      "subpatterns": []
     }
   ],
   "mastery": [

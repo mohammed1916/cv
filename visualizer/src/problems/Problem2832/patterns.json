@@ -20,6 +20,11 @@
       "name": "Range length from boundaries",
       "text": "The maximal range is everything strictly between the two larger neighbours, so its length is right minus left minus one.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximal Range That Each Element Is Maximum in It because its statement uses array and stack.",
+      "subpatterns": []
     }
   ],
   "mastery": [

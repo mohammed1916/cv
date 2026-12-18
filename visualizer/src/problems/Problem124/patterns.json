@@ -21,6 +21,11 @@
           "text": "The global answer starts at the lowest value so a tree of only negative values still returns its largest node."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Binary Tree Maximum Path Sum because its statement uses tree and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

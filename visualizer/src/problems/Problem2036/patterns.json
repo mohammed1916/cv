@@ -4,7 +4,17 @@
   "patterns": [
     {
       "name": "Two state Kadane",
-      "text": "Track best ending with plus or minus.",
+      "text": "Track best ending with plus or minus. Typical for Maximum Alternating Subarray Sum where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Maximum Alternating Subarray Sum because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Maximum Alternating Subarray Sum because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

@@ -21,6 +21,11 @@
           "text": "With sixteen-bit values, scanning the whole table per element is an alternative when submask enumeration is not used."
         }
       ]
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Triples with Bitwise AND Equal To Zero because its statement uses bit manipulation and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

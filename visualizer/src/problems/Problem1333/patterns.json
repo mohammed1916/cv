@@ -9,7 +9,12 @@
     },
     {
       "name": "Custom sort",
-      "text": "Sort by rating desc then id desc.",
+      "text": "Sort by rating desc then id desc. Typical for Filter Restaurants by Vegan-Friendly, Price and Distance where the input involves array, sorting.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Filter Restaurants by Vegan-Friendly, Price and Distance because its statement uses array and sorting.",
       "subpatterns": []
     }
   ],

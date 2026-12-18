@@ -4,7 +4,7 @@
   "patterns": [
     {
       "name": "Binary search on length",
-      "text": "If a length works, shorter ones do.",
+      "text": "If a length works, shorter ones do. Typical for Longest Common Subpath where the input involves array, binary search, rolling hash.",
       "subpatterns": []
     },
     {
@@ -16,6 +16,11 @@
           "text": "Reduce collisions."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Longest Common Subpath because its statement uses array and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

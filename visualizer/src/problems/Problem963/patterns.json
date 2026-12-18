@@ -25,6 +25,11 @@
           "text": "Take one point of the first pair and measure its distances to both points of the second pair."
         }
       ]
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Minimum Area Rectangle II because its statement uses geometry and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

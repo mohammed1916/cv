@@ -4,11 +4,16 @@
   "patterns": [
     {
       "name": "Persistent union-find",
-      "text": "Record union time on each node."
+      "text": "Record union time on each node. Typical for Checking Existence of Edge Length Limited Paths II where the input involves graph, union find, design."
     },
     {
       "name": "MST bottleneck",
-      "text": "Paths on MST give bottleneck answers."
+      "text": "Paths on MST give bottleneck answers. Typical for Checking Existence of Edge Length Limited Paths II where the input involves graph, union find, design."
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Checking Existence of Edge Length Limited Paths II because its statement uses graph and union find.",
+      "subpatterns": []
     }
   ],
   "mastery": [

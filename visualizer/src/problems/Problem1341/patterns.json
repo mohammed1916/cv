@@ -11,6 +11,11 @@
       "name": "Tiebreak",
       "text": "Order each query by its measure and then by name, and limit it to one row.",
       "subpatterns": []
+    },
+    {
+      "name": "Sort then scan for adjacent relations",
+      "text": "Sort then scan for adjacent relations is a reusable approach that fits Movie Rating because its statement uses database and aggregation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

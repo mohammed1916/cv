@@ -20,7 +20,7 @@
     },
     {
       "name": "Bottom-up values",
-      "text": "Values are finalised before parents use them.",
+      "text": "Values are finalised before parents use them. Typical for Finish Time of Tasks II where the input involves tree, depth-first search, dynamic programming.",
       "subpatterns": []
     }
   ],

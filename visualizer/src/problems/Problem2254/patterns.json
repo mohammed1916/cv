@@ -25,6 +25,11 @@
           "text": "Watching returns the slice from start to the smaller of end and the last index."
         }
       ]
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Design Video Sharing Platform because its statement uses design and heap.",
+      "subpatterns": []
     }
   ],
   "mastery": [

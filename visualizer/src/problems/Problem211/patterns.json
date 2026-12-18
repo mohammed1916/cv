@@ -25,6 +25,11 @@
           "text": "Stop exploring sibling branches as soon as one recursive call reports a full match."
         }
       ]
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Add and Search Word because its statement uses trie and design.",
+      "subpatterns": []
     }
   ],
   "mastery": [

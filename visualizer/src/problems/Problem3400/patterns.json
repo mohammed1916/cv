@@ -15,6 +15,11 @@
     {
       "name": "Track the best count",
       "text": "The maximum match count over all shifts is kept, and all shifts must be tried since matches are not monotone."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximum Number of Matching Indices After Right Shifts because its statement uses array and enumeration.",
+      "subpatterns": []
     }
   ],
   "mastery": [

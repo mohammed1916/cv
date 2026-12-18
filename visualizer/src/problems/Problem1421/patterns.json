@@ -9,6 +9,11 @@
     {
       "name": "Default zero",
       "text": "Coalesce missing values to zero. Queries without a matching record report zero instead of NULL."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits NPV Queries because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

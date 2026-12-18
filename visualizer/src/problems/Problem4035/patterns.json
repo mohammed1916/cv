@@ -15,12 +15,12 @@
     },
     {
       "name": "Enumeration",
-      "text": "Check each position.",
+      "text": "Check each position. Typical for Maximum Valid Split Positions I where the input involves array, math, number theory.",
       "subpatterns": []
     },
     {
       "name": "Count",
-      "text": "Count valid positions.",
+      "text": "Count valid positions. Typical for Maximum Valid Split Positions I where the input involves array, math, number theory.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply valid split positions by number theory",
       "text": "Split positions are valid when gcd and divisibility conditions hold, checked by enumeration."
-    },
-    {
-      "name": "Refine with prefix gcd",
-      "text": "Track gcd of prefixes."
     }
   ]
 }

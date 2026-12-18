@@ -15,6 +15,11 @@
     {
       "name": "Scan from the greatest letter",
       "text": "Check letters from Z down to A so the first match is the answer, returning empty when none exists."
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Greatest English Letter in Upper and Lower Case because its statement uses bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

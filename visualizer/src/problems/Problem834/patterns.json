@@ -25,6 +25,11 @@
           "text": "Each node's size is one plus the sizes of its children, computed after visiting them."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Sum of Distances in Tree because its statement uses graph and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

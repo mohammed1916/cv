@@ -16,6 +16,11 @@
       "name": "Shoelace formula",
       "text": "Compute triangle area as half the absolute value of the cross product of two edge vectors, avoiding square roots.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Largest Triangle Area because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

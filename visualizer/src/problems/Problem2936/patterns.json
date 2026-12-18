@@ -16,6 +16,11 @@
       "name": "Divide and conquer counting",
       "text": "If both ends of a range hold the same value it is one block; otherwise split and merge counts, subtracting a shared block at the seam.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Number of Equal Numbers Blocks because its statement uses array and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

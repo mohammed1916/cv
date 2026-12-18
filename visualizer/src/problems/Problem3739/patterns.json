@@ -15,12 +15,12 @@
     },
     {
       "name": "Prefix sums",
-      "text": "Count subarrays with positive balance.",
+      "text": "Count subarrays with positive balance. Typical for Count Subarrays With Majority Element II where the input involves array, bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Hash of prefixes",
-      "text": "Store prefix values.",
+      "text": "Store prefix values. Typical for Count Subarrays With Majority Element II where the input involves array, bit manipulation.",
       "subpatterns": []
     }
   ],

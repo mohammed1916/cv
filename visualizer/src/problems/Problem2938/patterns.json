@@ -16,6 +16,11 @@
       "name": "Target-position distance",
       "text": "Equivalently, the k-th white ball's cost is its index minus k, since whites end in positions zero through k.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Separate Black and White Balls because its statement uses string and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -21,6 +21,11 @@
           "text": "Computing ((sum mod k) plus k) mod k fixes languages whose modulo keeps the sign."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Subarray Sums Divisible by K because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

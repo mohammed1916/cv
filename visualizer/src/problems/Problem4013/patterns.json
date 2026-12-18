@@ -15,12 +15,12 @@
     },
     {
       "name": "Prefix sums",
-      "text": "Prefix values give subarray tests.",
+      "text": "Prefix values give subarray tests. Typical for Count Subarrays With Even Odd Ratio II where the input involves array.",
       "subpatterns": []
     },
     {
       "name": "Linear scan",
-      "text": "One pass for all counts.",
+      "text": "One pass for all counts. Typical for Count Subarrays With Even Odd Ratio II where the input involves array.",
       "subpatterns": []
     }
   ],

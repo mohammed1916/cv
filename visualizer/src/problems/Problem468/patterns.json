@@ -16,6 +16,11 @@
       "name": "Leading zero rules",
       "text": "Reject IPv4 segments with leading zeros or values above 255, and IPv6 groups longer than four hex digits.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Validate IP Address because its statement uses string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -11,6 +11,11 @@
       "name": "Two-digit composition",
       "text": "Otherwise combine the minimums of each array, smaller digit first.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Form Smallest Number From Two Digit Arrays because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -25,6 +25,11 @@
           "text": "Sums quickly fall below a few hundred, so the set stays small."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Happy Number because its statement uses math and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

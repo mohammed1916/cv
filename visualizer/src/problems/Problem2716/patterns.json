@@ -21,6 +21,11 @@
           "text": "A 26-entry boolean array works as a faster set for lowercase letters."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Minimize String Length because its statement uses string and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

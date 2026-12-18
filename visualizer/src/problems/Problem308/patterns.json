@@ -21,6 +21,11 @@
           "text": "One-based indexing makes the corner subtraction safe at the edges."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Range Sum Query 2D - Mutable because its statement uses 2d and segment tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

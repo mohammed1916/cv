@@ -15,6 +15,11 @@
     {
       "name": "Absolute difference of aggregates",
       "text": "The two department maxima are subtracted and wrapped in ABS so the order of departments does not matter."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Highest Salaries Difference because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

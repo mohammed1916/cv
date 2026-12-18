@@ -9,6 +9,11 @@
     {
       "name": "GCD power of two",
       "text": "The target is reachable exactly when its gcd is a power of two."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Check if Point Is Reachable because its statement uses math and gcd.",
+      "subpatterns": []
     }
   ],
   "mastery": [

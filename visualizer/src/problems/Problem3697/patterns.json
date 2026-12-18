@@ -15,12 +15,12 @@
     },
     {
       "name": "Place values",
-      "text": "Powers of ten give the positions.",
+      "text": "Powers of ten give the positions. Typical for Compute Decimal Representation where the input involves general.",
       "subpatterns": []
     },
     {
       "name": "Concatenation",
-      "text": "Join the terms in order.",
+      "text": "Join the terms in order. Typical for Compute Decimal Representation where the input involves general.",
       "subpatterns": []
     }
   ],

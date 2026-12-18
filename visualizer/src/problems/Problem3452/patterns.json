@@ -16,6 +16,11 @@
       "name": "Single-pass accumulation",
       "text": "Walk the array once and add qualifying values to a running sum, so no extra storage is needed.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Sum of Good Numbers because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

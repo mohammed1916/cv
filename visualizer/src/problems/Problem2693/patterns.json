@@ -16,6 +16,11 @@
       "name": "Prototype extension",
       "text": "The method is added to Function.prototype so every function gains it.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Call Function with Custom Context because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

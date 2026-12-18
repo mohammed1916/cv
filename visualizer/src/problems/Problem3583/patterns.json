@@ -20,7 +20,7 @@
     },
     {
       "name": "Modular total",
-      "text": "Reduce the answer modulo the prime.",
+      "text": "Reduce the answer modulo the prime. Typical for Count Special Triplets where the input involves general.",
       "subpatterns": []
     }
   ],

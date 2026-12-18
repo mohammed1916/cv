@@ -15,6 +15,11 @@
     {
       "name": "Small modulus state",
       "text": "Because k is tiny, the per-index state is a short array of counts."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find X Value of Array I because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

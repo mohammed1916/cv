@@ -16,6 +16,11 @@
       "name": "Skip or descend",
       "text": "If k is larger than the current prefix's subtree size, the whole subtree is skipped by moving to the next prefix, otherwise the walk steps into the first child.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits K-th Smallest in Lexicographical Order because its statement uses math and trie.",
+      "subpatterns": []
     }
   ],
   "mastery": [

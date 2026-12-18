@@ -21,6 +21,11 @@
           "text": "Zero cross products are collinear points and do not break convexity."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Convex Polygon because its statement uses geometry.",
+      "subpatterns": []
     }
   ],
   "mastery": [

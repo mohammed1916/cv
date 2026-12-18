@@ -16,6 +16,11 @@
       "name": "Stretch rule",
       "text": "Runs must have the same letter; a target run may differ from the query run only if it is at least three long and not shorter than the query run.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Expressive Words because its statement uses string and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

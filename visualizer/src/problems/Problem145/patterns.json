@@ -25,6 +25,11 @@
           "text": "Remember the last output node to know whether a right child is already done."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Binary Tree Postorder Traversal because its statement uses tree and stack.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,7 +15,7 @@
     },
     {
       "name": "Sorting by value",
-      "text": "Sorting helps find the largest candidates quickly.",
+      "text": "Sorting helps find the largest candidates quickly. Typical for Maximize Y-Sum by Picking a Triplet of Distinct X-Values where the input involves array, greedy.",
       "subpatterns": []
     },
     {

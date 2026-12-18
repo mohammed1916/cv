@@ -16,6 +16,11 @@
       "name": "Zero elements are free",
       "text": "Zeros never need removal, so they reset the stack.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Operations to Convert All Elements to Zero because its statement uses array and stack.",
+      "subpatterns": []
     }
   ],
   "mastery": [

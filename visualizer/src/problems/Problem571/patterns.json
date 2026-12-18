@@ -20,6 +20,11 @@
       "name": "Median coverage test",
       "text": "A value is a median when its block of positions overlaps the middle, which is checked by comparing both running totals with half the grand total; averaging the qualifying values handles even counts.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find Median Given Frequency of Numbers because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

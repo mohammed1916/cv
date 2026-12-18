@@ -4,23 +4,29 @@
   "patterns": [
     {
       "name": "Tree re-linking",
-      "text": "Detach and reattach subtrees.",
+      "text": "Detach and reattach subtrees. Typical for Move Sub-Tree of N-Ary Tree where the input involves tree, depth-first search.",
       "subpatterns": [
         {
           "name": "Descendant case",
           "text": "If new parent is in subtree, reattach it first."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Move Sub-Tree of N-Ary Tree because its statement uses tree and depth-first search.",
+      "subpatterns": []
+    },
+    {
+      "name": "Depth-first traversal with an explicit or recursive stack",
+      "text": "Depth-first traversal with an explicit or recursive stack is a reusable approach that fits Move Sub-Tree of N-Ary Tree because its statement uses tree and depth-first search.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
       "text": "Try each candidate directly without using tree re-linking; this is the baseline to beat."
-    },
-    {
-      "name": "Apply tree re-linking",
-      "text": "Detach and reattach subtrees."
     },
     {
       "name": "Refine with descendant case",

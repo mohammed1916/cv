@@ -20,6 +20,11 @@
       "name": "Close or extend a segment",
       "text": "At each element either continue the current segment or close it when its AND equals the target and add that element's value.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Sum of Values by Dividing Array because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

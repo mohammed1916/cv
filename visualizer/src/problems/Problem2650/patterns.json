@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Generator driving",
-      "text": "Advance a generator with resolved values.",
+      "text": "Advance a generator with resolved values. Typical for Design Cancellable Function where the input involves javascript, async, cancellation.",
       "subpatterns": []
     },
     {
       "name": "Cancellation",
-      "text": "Throw into the generator on cancel.",
+      "text": "Throw into the generator on cancel. Typical for Design Cancellable Function where the input involves javascript, async, cancellation.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Design Cancellable Function because its statement uses javascript and async.",
       "subpatterns": []
     }
   ],

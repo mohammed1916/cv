@@ -20,7 +20,7 @@
     },
     {
       "name": "Obstacles",
-      "text": "Walls block movement.",
+      "text": "Walls block movement. Typical for Minimum Moves to Clean the Classroom where the input involves greedy.",
       "subpatterns": []
     }
   ],

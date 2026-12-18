@@ -21,6 +21,11 @@
           "text": "Track letters seen and report success when any letter appears a second time."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Buddy Strings because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,6 +15,11 @@
           "text": "The dominant value needs enough partners to be resolved."
         }
       ]
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Minimum Total Cost to Make Arrays Unequal because its statement uses greedy and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
           "text": "All numbers in one block share the same floor value."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Sum of Floored Pairs because its statement uses array and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

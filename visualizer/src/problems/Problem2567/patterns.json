@@ -11,6 +11,11 @@
       "name": "Case enumeration",
       "text": "Only three cases exist: drop two smallest, two largest, or one of each.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Score by Changing Two Elements because its statement uses array and sorting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

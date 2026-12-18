@@ -20,7 +20,7 @@
     },
     {
       "name": "Threshold check",
-      "text": "Compare counts with the threshold.",
+      "text": "Compare counts with the threshold. Typical for Threshold Majority Queries where the input involves bit manipulation.",
       "subpatterns": []
     }
   ],

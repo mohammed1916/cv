@@ -4,7 +4,17 @@
   "patterns": [
     {
       "name": "Distinct counting",
-      "text": "COUNT DISTINCT customers with a large bill."
+      "text": "COUNT DISTINCT customers with a large bill. Typical for The Number of Rich Customers where the input involves database."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits The Number of Rich Customers because its statement uses database.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits The Number of Rich Customers because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

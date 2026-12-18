@@ -16,6 +16,11 @@
       "name": "Rounding and multi-key ordering",
       "text": "Percentages are rounded to two decimals and sorted descending with contest id breaking ties.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Percentage of Users Attended a Contest because its statement uses database and aggregation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

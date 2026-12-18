@@ -15,12 +15,12 @@
     },
     {
       "name": "Frequency of mismatches",
-      "text": "Count values that must move.",
+      "text": "Count values that must move. Typical for Minimum Cost to Equalize Arrays Using Swaps where the input involves array, hash table, greedy.",
       "subpatterns": []
     },
     {
       "name": "Cost choice",
-      "text": "Take the cheaper of two operation types.",
+      "text": "Take the cheaper of two operation types. Typical for Minimum Cost to Equalize Arrays Using Swaps where the input involves array, hash table, greedy.",
       "subpatterns": []
     }
   ],

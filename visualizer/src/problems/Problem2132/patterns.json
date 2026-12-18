@@ -9,6 +9,11 @@
     {
       "name": "2D difference array",
       "text": "Mark every legal stamp, then check every empty cell got covered."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Stamping the Grid because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

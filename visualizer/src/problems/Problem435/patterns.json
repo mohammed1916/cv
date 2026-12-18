@@ -20,6 +20,11 @@
       "name": "Count conflicts",
       "text": "The number of removals equals the total count minus the size of the largest non-overlapping set chosen by the greedy scan.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Non-overlapping Intervals because its statement uses greedy and interval.",
+      "subpatterns": []
     }
   ],
   "mastery": [

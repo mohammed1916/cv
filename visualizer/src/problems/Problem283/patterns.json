@@ -21,6 +21,11 @@
           "text": "Because nonzeros are written in scan order their relative order is preserved."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Move Zeroes because its statement uses array and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

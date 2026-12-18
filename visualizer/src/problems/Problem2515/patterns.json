@@ -9,6 +9,11 @@
     {
       "name": "Scan matches",
       "text": "Evaluate every index holding the target and keep the smallest distance."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Shortest Distance to Target String in a Circular Array because its statement uses array and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

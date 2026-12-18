@@ -15,12 +15,12 @@
     },
     {
       "name": "Game reasoning",
-      "text": "Optimal play reduces to simple choices.",
+      "text": "Optimal play reduces to simple choices. Typical for Final Element After Subarray Deletions where the input involves array, game theory.",
       "subpatterns": []
     },
     {
       "name": "Extremes",
-      "text": "The largest or smallest value often wins.",
+      "text": "The largest or smallest value often wins. Typical for Final Element After Subarray Deletions where the input involves array, game theory.",
       "subpatterns": []
     }
   ],

@@ -15,12 +15,12 @@
     },
     {
       "name": "Greedy move",
-      "text": "Move elements in order.",
+      "text": "Move elements in order. Typical for Minimum Adjacent Swaps to Partition Array where the input involves array, counting, greedy.",
       "subpatterns": []
     },
     {
       "name": "Sum of distances",
-      "text": "Swap cost equals distances moved.",
+      "text": "Swap cost equals distances moved. Typical for Minimum Adjacent Swaps to Partition Array where the input involves array, counting, greedy.",
       "subpatterns": []
     }
   ],

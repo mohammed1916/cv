@@ -16,6 +16,11 @@
       "name": "Edge case of too few elements",
       "text": "Arrays with fewer than three elements cannot have a value that is neither smallest nor largest, so the answer is the failure value.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Neither Minimum nor Maximum because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

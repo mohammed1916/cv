@@ -25,6 +25,11 @@
           "text": "Reject inserts when full and deletes or peeks when empty."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Design Circular Deque because its statement uses array and linked list.",
+      "subpatterns": []
     }
   ],
   "mastery": [

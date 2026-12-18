@@ -11,6 +11,11 @@
       "name": "Sentinel head",
       "text": "A dummy zero node absorbs an overflow carry.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Plus One Linked List because its statement uses linkedlist and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

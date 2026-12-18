@@ -9,6 +9,11 @@
     {
       "name": "Running balance",
       "text": "Track a single running score and remember the earliest best index."
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Minimum Penalty for a Shop because its statement uses greedy and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

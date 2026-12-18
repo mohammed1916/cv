@@ -15,12 +15,12 @@
     },
     {
       "name": "Dynamic programming",
-      "text": "Store the best cost per state.",
+      "text": "Store the best cost per state. Typical for Elevator Requests IV where the input involves bit manipulation, dynamic programming, bitmask.",
       "subpatterns": []
     },
     {
       "name": "Minimum",
-      "text": "Find the minimum over reachable states.",
+      "text": "Find the minimum over reachable states. Typical for Elevator Requests IV where the input involves bit manipulation, dynamic programming, bitmask.",
       "subpatterns": []
     }
   ],

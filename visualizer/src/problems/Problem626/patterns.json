@@ -21,6 +21,11 @@
           "text": "Use LEAD and LAG to fetch the neighbour's name instead."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Exchange Seats because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

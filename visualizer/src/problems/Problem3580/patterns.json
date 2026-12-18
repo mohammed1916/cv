@@ -15,12 +15,12 @@
     },
     {
       "name": "Streak filtering",
-      "text": "Keep employees whose every consecutive comparison passes.",
+      "text": "Keep employees whose every consecutive comparison passes. Typical for Find Consistently Improving Employees where the input involves database, window function, join.",
       "subpatterns": []
     },
     {
       "name": "Join for names",
-      "text": "Attach employee details after the streak check.",
+      "text": "Attach employee details after the streak check. Typical for Find Consistently Improving Employees where the input involves database, window function, join.",
       "subpatterns": []
     }
   ],

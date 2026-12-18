@@ -15,12 +15,12 @@
     },
     {
       "name": "Query reuse",
-      "text": "Precompute to answer many queries.",
+      "text": "Precompute to answer many queries. Typical for Good Subsequence Queries where the input involves dynamic programming.",
       "subpatterns": []
     },
     {
       "name": "Counting",
-      "text": "Sum valid counts.",
+      "text": "Sum valid counts. Typical for Good Subsequence Queries where the input involves dynamic programming.",
       "subpatterns": []
     }
   ],

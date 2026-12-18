@@ -15,12 +15,12 @@
     },
     {
       "name": "Prefix sums over values",
-      "text": "Each step sums counts over a range.",
+      "text": "Each step sums counts over a range. Typical for Number of ZigZag Arrays I where the input involves dynamic programming, prefix sum.",
       "subpatterns": []
     },
     {
       "name": "Modular count",
-      "text": "Reduce counts modulo the prime.",
+      "text": "Reduce counts modulo the prime. Typical for Number of ZigZag Arrays I where the input involves dynamic programming, prefix sum.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply zigzag arrays by recurrence",
       "text": "A zigzag array alternates up and down, so counts depend on the last value and direction."
-    },
-    {
-      "name": "Refine with last value and direction state",
-      "text": "Track both at each position."
     }
   ]
 }

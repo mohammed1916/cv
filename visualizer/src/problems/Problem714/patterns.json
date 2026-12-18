@@ -16,6 +16,11 @@
       "name": "Fee on transaction",
       "text": "Subtract the fee once per completed trade when selling.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Best Time to Buy and Sell Stock with Transaction Fee because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

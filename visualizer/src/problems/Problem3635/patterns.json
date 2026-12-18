@@ -20,7 +20,7 @@
     },
     {
       "name": "Sorting",
-      "text": "Sort both sides.",
+      "text": "Sort both sides. Typical for Earliest Finish Time for Land and Water Rides II where the input involves array, greedy, two pointers.",
       "subpatterns": []
     }
   ],

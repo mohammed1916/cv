@@ -15,7 +15,7 @@
     },
     {
       "name": "Breadth-first search",
-      "text": "A queue visits each level in turn.",
+      "text": "A queue visits each level in turn. Typical for Zigzag Level Sum of Binary Tree where the input involves tree, breadth-first search, binary tree.",
       "subpatterns": []
     },
     {

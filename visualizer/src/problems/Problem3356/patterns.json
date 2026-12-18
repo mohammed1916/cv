@@ -21,6 +21,11 @@
           "text": "The query pointer only moves forward, so all applications total linear work."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Zero Array Transformation II because its statement uses array and prefix sum.",
+      "subpatterns": []
     }
   ],
   "mastery": [

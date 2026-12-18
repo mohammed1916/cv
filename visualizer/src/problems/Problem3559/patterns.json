@@ -20,7 +20,7 @@
     },
     {
       "name": "Modular exponentiation",
-      "text": "Compute the power quickly.",
+      "text": "Compute the power quickly. Typical for Number of Ways to Assign Edge Weights II where the input involves greedy, math.",
       "subpatterns": []
     }
   ],

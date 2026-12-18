@@ -21,6 +21,11 @@
           "text": "The first group's length is the remainder of the cleaned length divided by the group size, when nonzero."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits License Key Formatting because its statement uses string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

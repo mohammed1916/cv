@@ -15,6 +15,11 @@
     {
       "name": "Best adjacent zero pair",
       "text": "The trade gains the sum of the two zero runs adjacent to a surrounded one block, so add the maximum such sum to the original count of ones."
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Maximize Active Section with Trade I because its statement uses string and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

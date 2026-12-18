@@ -11,6 +11,11 @@
       "name": "Track resolved pairs",
       "text": "Mark adjacent row pairs already strictly ordered so later columns ignore them.",
       "subpatterns": []
+    },
+    {
+      "name": "Binary search on the answer or a sorted range",
+      "text": "Binary search on the answer or a sorted range is a reusable approach that fits Delete Columns to Make Sorted II because its statement uses binary search and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

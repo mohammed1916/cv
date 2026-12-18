@@ -16,6 +16,11 @@
       "name": "Precomputed left and right maxima",
       "text": "The water above a bar is the smaller of its left and right maxima minus its own height, which can be computed in two prefix passes.",
       "subpatterns": []
+    },
+    {
+      "name": "Two pointers moving inward or in one direction",
+      "text": "Two pointers moving inward or in one direction is a reusable approach that fits Trapping Rain Water because its statement uses dp and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

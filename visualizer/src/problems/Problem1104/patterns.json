@@ -4,7 +4,7 @@
   "patterns": [
     {
       "name": "Heap parent",
-      "text": "In normal labeling the parent is label/2.",
+      "text": "In normal labeling the parent is label/2. Typical for Path In Zigzag Labelled Binary Tree where the input involves math, tree, binary tree.",
       "subpatterns": [
         {
           "name": "Mirror label",
@@ -15,6 +15,11 @@
     {
       "name": "Mirror within level",
       "text": "Reflect labels via level min+max minus label to account for alternating direction.",
+      "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Path In Zigzag Labelled Binary Tree because its statement uses math and tree.",
       "subpatterns": []
     }
   ],

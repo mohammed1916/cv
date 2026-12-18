@@ -16,6 +16,11 @@
       "name": "Group-by-length counting",
       "text": "There are 2^L lucky numbers of length L, so subtract group sizes from k until the remaining rank falls inside one length.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Find The K-th Lucky Number because its statement uses math and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

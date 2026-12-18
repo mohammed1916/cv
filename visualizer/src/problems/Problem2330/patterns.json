@@ -15,6 +15,11 @@
     {
       "name": "Edge case of short strings",
       "text": "Very short strings and the middle character of odd lengths never create a mismatched pair, so they need no special handling."
+    },
+    {
+      "name": "Two pointers moving inward or in one direction",
+      "text": "Two pointers moving inward or in one direction is a reusable approach that fits Valid Palindrome IV because its statement uses two pointers and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -11,6 +11,11 @@
       "name": "Recursive CTE",
       "text": "Alternatively walk the hierarchy recursively with a depth limit.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits All People Report to the Given Manager because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

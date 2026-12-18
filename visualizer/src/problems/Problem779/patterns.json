@@ -21,6 +21,11 @@
           "text": "Counting ones in k minus one and taking it modulo two gives the symbol in constant time."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits K-th Symbol in Grammar because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,12 +15,12 @@
     },
     {
       "name": "Dynamic programming",
-      "text": "Count subsequences per state.",
+      "text": "Count subsequences per state. Typical for Number of Stable Subsequences where the input involves dynamic programming, math.",
       "subpatterns": []
     },
     {
       "name": "Modular count",
-      "text": "Reduce the count modulo the prime.",
+      "text": "Reduce the count modulo the prime. Typical for Number of Stable Subsequences where the input involves dynamic programming, math.",
       "subpatterns": []
     }
   ],

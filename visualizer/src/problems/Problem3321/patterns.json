@@ -20,6 +20,11 @@
       "name": "Sliding window frequency map",
       "text": "A hash map tracks frequencies so each window step changes just two values.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find X-Sum of All K-Long Subarrays II because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

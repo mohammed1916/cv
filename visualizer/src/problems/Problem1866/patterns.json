@@ -11,6 +11,16 @@
           "text": "dp[n][k] = dp[n-1][k-1] + (n-1)*dp[n-1][k]."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Number of Ways to Rearrange Sticks With K Sticks Visible because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Number of Ways to Rearrange Sticks With K Sticks Visible because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [
@@ -21,10 +31,6 @@
     {
       "name": "Apply combinatorial dp",
       "text": "Place the smallest stick last-in reasoning: it is visible only at the front."
-    },
-    {
-      "name": "Refine with stirling-like recurrence",
-      "text": "dp[n][k] = dp[n-1][k-1] + (n-1)*dp[n-1][k]."
     }
   ]
 }

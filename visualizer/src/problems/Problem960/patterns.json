@@ -25,6 +25,11 @@
           "text": "dp[j] stores the longest valid chain ending at column j, built from every earlier compatible column."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Delete Columns to Make Sorted III because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

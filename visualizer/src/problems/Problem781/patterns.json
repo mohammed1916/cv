@@ -21,6 +21,11 @@
           "text": "Partially filled groups still count their unseen rabbits toward the minimum total."
         }
       ]
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Rabbits in Forest because its statement uses bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

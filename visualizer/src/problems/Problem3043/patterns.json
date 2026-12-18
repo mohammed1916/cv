@@ -20,6 +20,11 @@
       "name": "Track maximum length",
       "text": "Convert the longest found prefix to its digit count and keep the global maximum.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find the Length of the Longest Common Prefix because its statement uses array and trie.",
+      "subpatterns": []
     }
   ],
   "mastery": [

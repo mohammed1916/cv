@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Graph BFS/DFS",
-      "text": "Each index has two neighbors, i±arr[i].",
+      "text": "Each index has two neighbors, i±arr[i]. Typical for Jump Game III where the input involves this kind of input.",
       "subpatterns": []
     },
     {
       "name": "Visited marking",
-      "text": "Avoid cycles by marking visited.",
+      "text": "Avoid cycles by marking visited. Typical for Jump Game III where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Jump Game III because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

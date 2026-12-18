@@ -11,6 +11,11 @@
       "name": "Trie of segments",
       "text": "Split paths on slashes and walk nodes as an alternative structure.",
       "subpatterns": []
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Design File System because its statement uses design and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

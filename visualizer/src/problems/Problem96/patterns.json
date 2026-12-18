@@ -16,6 +16,11 @@
       "name": "Bottom-up table",
       "text": "Fill counts for sizes zero to n in order, so each size only reads smaller sizes that are already known.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Unique Binary Search Trees because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

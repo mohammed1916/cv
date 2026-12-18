@@ -9,6 +9,11 @@
     {
       "name": "Union of primes",
       "text": "The product's distinct primes are the union of each value's primes."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Distinct Prime Factors of Product of Array because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

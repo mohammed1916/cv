@@ -15,6 +15,11 @@
     {
       "name": "Adjacent pair scan",
       "text": "Scan neighbouring pairs left to right and return the first pair of distinct valid digits."
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Find Valid Pair of Adjacent Digits in String because its statement uses string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

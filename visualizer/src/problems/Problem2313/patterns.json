@@ -19,6 +19,11 @@
     {
       "name": "Post-order evaluation",
       "text": "Children must be processed before parents, so a post-order traversal fills the DP."
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Minimum Flips in Binary Tree to Get Result because its statement uses tree and depth-first search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

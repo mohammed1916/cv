@@ -21,6 +21,11 @@
           "text": "Area inside radius r grows with r squared, so inverting that cumulative distribution needs a square root."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Generate Random Point in a Circle because its statement uses geometry and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

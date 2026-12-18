@@ -16,6 +16,11 @@
       "name": "Early exit on exact match",
       "text": "If a sum equals the target, the distance is zero and the search can stop immediately.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits 3Sum Closest because its statement uses array and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

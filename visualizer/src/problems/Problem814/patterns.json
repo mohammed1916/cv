@@ -16,6 +16,11 @@
       "name": "Return new subtree",
       "text": "Have the recursion return either the node or null, and assign the result back to the parent's child pointers to detach removed parts.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Binary Tree Pruning because its statement uses graph and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -11,6 +11,11 @@
       "name": "Random promotion",
       "text": "Raise a new node level by level with coin flips.",
       "subpatterns": []
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Design Skiplist because its statement uses linked list and design.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -9,7 +9,12 @@
     },
     {
       "name": "Modular arithmetic",
-      "text": "Keeping only remainders avoids huge numbers.",
+      "text": "Keeping only remainders avoids huge numbers. Typical for Find the Divisibility Array of a String where the input involves string, array.",
+      "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Find the Divisibility Array of a String because its statement uses string and array.",
       "subpatterns": []
     }
   ],

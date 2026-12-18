@@ -16,6 +16,11 @@
       "name": "Capacity comparison",
       "text": "A passenger is confirmed when their rank is within capacity and waitlisted otherwise.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Status of Flight Tickets because its statement uses database and window functions.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -25,6 +25,11 @@
           "text": "The first tracker may move after the second, yet the second still certifies a valid pair."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Increasing Triplet Subsequence because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

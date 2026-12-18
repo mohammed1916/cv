@@ -9,6 +9,11 @@
     {
       "name": "Position versus count check",
       "text": "For each index, verify that the digit stored there equals the count of the index digit, failing on the first mismatch."
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Check if Number Has Equal Digit Count and Digit Value because its statement uses string and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

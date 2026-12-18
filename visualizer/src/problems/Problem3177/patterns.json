@@ -19,6 +19,11 @@
     {
       "name": "Layer update order",
       "text": "Process change counts from high to low for each element so updates of the current element are not reused within the same step."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find the Maximum Length of a Good Subsequence II because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

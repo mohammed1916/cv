@@ -15,12 +15,12 @@
     },
     {
       "name": "Inclusion exclusion",
-      "text": "Subtract subsets missing a bit.",
+      "text": "Subtract subsets missing a bit. Typical for Number of Effective Subsequences where the input involves array, bit manipulation, math.",
       "subpatterns": []
     },
     {
       "name": "Modular count",
-      "text": "Reduce the count modulo the prime.",
+      "text": "Reduce the count modulo the prime. Typical for Number of Effective Subsequences where the input involves array, bit manipulation, math.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply effective subsequences by bitwise or",
       "text": "Subsequences are effective when their OR reaches the target, which counts subsets by the bits they cover."
-    },
-    {
-      "name": "Refine with bit coverage",
-      "text": "Track which bits are covered."
     }
   ]
 }

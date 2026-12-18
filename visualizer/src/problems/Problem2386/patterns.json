@@ -15,6 +15,11 @@
           "text": "From each state, either add the next value or swap the last value for the next one."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find the K-Sum of an Array because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

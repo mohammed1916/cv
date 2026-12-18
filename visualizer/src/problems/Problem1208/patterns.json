@@ -11,6 +11,11 @@
       "name": "Per-index cost",
       "text": "Cost of position i is the absolute difference of the two characters.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Get Equal Substrings Within Budget because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

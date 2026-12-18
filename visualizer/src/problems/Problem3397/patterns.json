@@ -15,6 +15,11 @@
     {
       "name": "Track last used value",
       "text": "Keeping only the last assigned value is enough because sorted order ensures earlier choices never block later ones unnecessarily."
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Maximum Number of Distinct Elements After Operations because its statement uses greedy and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -25,6 +25,11 @@
           "text": "A second Dijkstra uses distances to the destination from the first pass to set each free edge's weight exactly."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Modify Graph Edge Weights because its statement uses graph.",
+      "subpatterns": []
     }
   ],
   "mastery": [

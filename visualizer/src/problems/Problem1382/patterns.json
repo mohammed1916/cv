@@ -9,6 +9,11 @@
     {
       "name": "Middle as root",
       "text": "Recursively pick the middle element to build a balanced tree."
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Balance a Binary Search Tree because its statement uses graph and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

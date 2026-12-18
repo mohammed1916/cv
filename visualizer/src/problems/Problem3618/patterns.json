@@ -15,12 +15,12 @@
     },
     {
       "name": "Running sums",
-      "text": "Accumulate sums per group.",
+      "text": "Accumulate sums per group. Typical for Split Array by Prime Indices where the input involves array, math, number theory.",
       "subpatterns": []
     },
     {
       "name": "Absolute difference",
-      "text": "Report the gap between the two sums.",
+      "text": "Report the gap between the two sums. Typical for Split Array by Prime Indices where the input involves array, math, number theory.",
       "subpatterns": []
     }
   ],

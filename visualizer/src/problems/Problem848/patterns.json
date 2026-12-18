@@ -21,6 +21,11 @@
           "text": "Convert each letter to an offset, add the shift, take modulo, and convert back."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Shifting Letters because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,6 +15,11 @@
     {
       "name": "Pair counting by running total",
       "text": "Add the size of each component times the count of nodes seen before it to count cross pairs without double counting."
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Count Unreachable Pairs of Nodes in an Undirected Graph because its statement uses graph and union find.",
+      "subpatterns": []
     }
   ],
   "mastery": [

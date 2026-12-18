@@ -25,6 +25,11 @@
           "text": "Alternatively, repeatedly erase any rectangle whose cells are its own colour or already erased."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Strange Printer II because its statement uses array and graph.",
+      "subpatterns": []
     }
   ],
   "mastery": [

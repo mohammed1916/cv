@@ -9,6 +9,11 @@
     {
       "name": "Early exit",
       "text": "Stop once more than four divisors are found."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Four Divisors because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

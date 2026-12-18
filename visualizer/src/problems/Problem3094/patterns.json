@@ -16,6 +16,11 @@
       "name": "Interpreting XOR answers",
       "text": "Responses involve the hidden number combined with a fixed unknown, so compare answers to cancel the unknown part.",
       "subpatterns": []
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Guess the Number Using Bitwise Questions II because its statement uses bit manipulation and interactive.",
+      "subpatterns": []
     }
   ],
   "mastery": [

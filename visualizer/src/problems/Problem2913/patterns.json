@@ -16,6 +16,11 @@
       "name": "Square and accumulate",
       "text": "Square each subarray's distinct count and add it to the running total.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Subarrays Distinct Element Sum of Squares I because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

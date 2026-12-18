@@ -4,7 +4,17 @@
   "patterns": [
     {
       "name": "Group with string aggregation",
-      "text": "Count distinct products and concatenate them sorted.",
+      "text": "Count distinct products and concatenate them sorted. Typical for Group Sold Products By The Date where the input involves database, aggregation.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Group Sold Products By The Date because its statement uses database and aggregation.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Group Sold Products By The Date because its statement uses database and aggregation.",
       "subpatterns": []
     }
   ],

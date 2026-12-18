@@ -21,6 +21,11 @@
           "text": "Comparing the midpoint with the left end tells which side is sorted and whether the target fits inside it."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Search in Rotated Sorted Array because its statement uses array and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

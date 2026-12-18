@@ -16,6 +16,11 @@
           "text": "Treat a node as a leaf when its left child's right pointer returns to it."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Height of Special Binary Tree because its statement uses tree and depth-first search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

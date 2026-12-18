@@ -14,7 +14,12 @@
     },
     {
       "name": "Count-limited DP",
-      "text": "State includes index and slices taken."
+      "text": "State includes index and slices taken. Typical for Pizza With 3n Slices where the input involves this kind of input."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Pizza With 3n Slices because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

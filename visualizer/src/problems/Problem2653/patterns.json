@@ -21,6 +21,11 @@
           "text": "Only the negative buckets need scanning, and zero is reported when fewer than x negatives exist."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Sliding Subarray Beauty because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

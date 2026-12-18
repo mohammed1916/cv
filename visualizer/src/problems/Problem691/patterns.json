@@ -25,6 +25,11 @@
           "text": "Precompute letter counts for each sticker to apply it to a state quickly."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Stickers to Spell Word because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

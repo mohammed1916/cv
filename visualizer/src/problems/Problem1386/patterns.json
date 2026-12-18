@@ -8,7 +8,12 @@
     },
     {
       "name": "Fixed block checks",
-      "text": "Test the three candidate four-seat blocks directly."
+      "text": "Test the three candidate four-seat blocks directly. Typical for Cinema Seat Allocation where the input involves array, greedy, bit manipulation."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Cinema Seat Allocation because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

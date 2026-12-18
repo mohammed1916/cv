@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Promise race",
-      "text": "Race the function against a rejecting timer.",
+      "text": "Race the function against a rejecting timer. Typical for Promise Time Limit where the input involves javascript, promise, timers.",
       "subpatterns": []
     },
     {
       "name": "Timer cleanup",
-      "text": "Clear the timer when done.",
+      "text": "Clear the timer when done. Typical for Promise Time Limit where the input involves javascript, promise, timers.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Promise Time Limit because its statement uses javascript and promise.",
       "subpatterns": []
     }
   ],

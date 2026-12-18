@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Recursive comparison",
-      "text": "Compare types, keys and values recursively.",
+      "text": "Compare types, keys and values recursively. Typical for JSON Deep Equal where the input involves object, array, recursion.",
       "subpatterns": []
     },
     {
       "name": "Array vs object check",
-      "text": "Arrays and objects must not compare equal.",
+      "text": "Arrays and objects must not compare equal. Typical for JSON Deep Equal where the input involves object, array, recursion.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits JSON Deep Equal because its statement uses object and array.",
       "subpatterns": []
     }
   ],

@@ -15,12 +15,12 @@
     },
     {
       "name": "Binary search",
-      "text": "Search the answer with a feasibility check.",
+      "text": "Search the answer with a feasibility check. Typical for Minimum Possible Maximum Waiting Time where the input involves greedy.",
       "subpatterns": []
     },
     {
       "name": "Greedy assignment",
-      "text": "Assign as early as possible.",
+      "text": "Assign as early as possible. Typical for Minimum Possible Maximum Waiting Time where the input involves greedy.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply minimax waiting times",
       "text": "The maximum waiting time is minimised by assigning intervals greedily."
-    },
-    {
-      "name": "Refine with sorted schedule",
-      "text": "Sort the arrivals."
     }
   ]
 }

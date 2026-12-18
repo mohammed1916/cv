@@ -16,6 +16,11 @@
       "name": "Choose the cheaper direction",
       "text": "For each character pair compute both the forward and backward total and add the minimum.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Shift Distance Between Two Strings because its statement uses string and prefix sum.",
+      "subpatterns": []
     }
   ],
   "mastery": [

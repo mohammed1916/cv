@@ -21,6 +21,11 @@
           "text": "Pairs where at least one index has the bit set equal all pairs minus those where neither does."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Maximum Sized Array because its statement uses math and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

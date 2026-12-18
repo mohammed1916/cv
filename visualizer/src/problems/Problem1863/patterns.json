@@ -4,7 +4,7 @@
   "patterns": [
     {
       "name": "Subset enumeration",
-      "text": "Recurse with include/exclude or loop over bitmasks.",
+      "text": "Recurse with include/exclude or loop over bitmasks. Typical for Sum of All Subset XOR Totals where the input involves this kind of input.",
       "subpatterns": []
     },
     {
@@ -16,6 +16,11 @@
           "text": "The answer is the OR of all values shifted by n-1."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Sum of All Subset XOR Totals because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

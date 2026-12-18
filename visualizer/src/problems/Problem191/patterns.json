@@ -21,6 +21,11 @@
           "text": "Use an unsigned shift so a high sign bit does not loop forever."
         }
       ]
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Number of 1 Bits because its statement uses divide and conquer and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

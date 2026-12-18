@@ -21,6 +21,11 @@
           "text": "Summing over m rows gives the count in O(m) per guess."
         }
       ]
+    },
+    {
+      "name": "Binary search on the answer or a sorted range",
+      "text": "Binary search on the answer or a sorted range is a reusable approach that fits Kth Smallest Number in Multiplication Table because its statement uses binary search and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

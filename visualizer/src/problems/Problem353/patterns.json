@@ -16,6 +16,11 @@
       "name": "Hash set occupancy",
       "text": "Track body cells in a set for constant-time self-collision checks; remove the tail before checking.",
       "subpatterns": []
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Design Snake Game because its statement uses design and simulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

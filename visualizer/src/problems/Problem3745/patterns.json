@@ -15,12 +15,12 @@
     },
     {
       "name": "Expression structure",
-      "text": "The formula picks specific positions.",
+      "text": "The formula picks specific positions. Typical for Maximize Expression of Three Elements where the input involves array, prefix max, suffix min.",
       "subpatterns": []
     },
     {
       "name": "Single pass",
-      "text": "Compute the best per role.",
+      "text": "Compute the best per role. Typical for Maximize Expression of Three Elements where the input involves array, prefix max, suffix min.",
       "subpatterns": []
     }
   ],

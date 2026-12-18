@@ -20,7 +20,7 @@
     },
     {
       "name": "Leading zeros",
-      "text": "Handle numbers shorter than the bound.",
+      "text": "Handle numbers shorter than the bound. Typical for Number of Balanced Integers in a Range where the input involves math.",
       "subpatterns": []
     }
   ],

@@ -20,6 +20,11 @@
       "name": "Bit disjointness",
       "text": "Pairwise AND being zero means every set bit belongs to at most one element, so the window can hold at most about thirty values.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Longest Nice Subarray because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

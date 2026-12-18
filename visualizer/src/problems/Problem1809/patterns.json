@@ -6,6 +6,16 @@
       "name": "Anti-join",
       "text": "Find playback sessions with no ad inside them.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Ad-Free Sessions because its statement uses database.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Ad-Free Sessions because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

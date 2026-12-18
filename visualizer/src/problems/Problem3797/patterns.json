@@ -15,12 +15,12 @@
     },
     {
       "name": "Path counting",
-      "text": "Each cell sums the routes from below.",
+      "text": "Each cell sums the routes from below. Typical for Count Routes to Climb a Rectangular Grid where the input involves array, dynamic programming, matrix.",
       "subpatterns": []
     },
     {
       "name": "Modular result",
-      "text": "Reduce modulo the prime.",
+      "text": "Reduce modulo the prime. Typical for Count Routes to Climb a Rectangular Grid where the input involves array, dynamic programming, matrix.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply counting routes up a grid",
       "text": "Routes climb cell by cell, so a DP over cells counts ways from the bottom."
-    },
-    {
-      "name": "Refine with obstacles and moves",
-      "text": "Blocked cells remove options."
     }
   ]
 }

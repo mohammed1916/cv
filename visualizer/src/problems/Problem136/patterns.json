@@ -25,6 +25,11 @@
           "text": "One integer variable holds the whole state of the scan."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Single Number because its statement uses array and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -4,11 +4,16 @@
   "patterns": [
     {
       "name": "Node map",
-      "text": "Create nodes on demand by value."
+      "text": "Create nodes on demand by value. Typical for Create Binary Tree From Descriptions where the input involves this kind of input."
     },
     {
       "name": "Root detection",
       "text": "Root is the only value never seen as a child."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Create Binary Tree From Descriptions because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

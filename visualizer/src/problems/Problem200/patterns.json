@@ -25,6 +25,11 @@
           "text": "Start with the land count and subtract one for every successful union."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Number of Islands because its statement uses array and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

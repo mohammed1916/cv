@@ -15,12 +15,12 @@
     },
     {
       "name": "Restrictions as limits",
-      "text": "Restrictions set upper limits per index.",
+      "text": "Restrictions set upper limits per index. Typical for Find Maximum Value in a Constrained Sequence where the input involves greedy.",
       "subpatterns": []
     },
     {
       "name": "Maximum",
-      "text": "Pick the largest feasible value.",
+      "text": "Pick the largest feasible value. Typical for Find Maximum Value in a Constrained Sequence where the input involves greedy.",
       "subpatterns": []
     }
   ],

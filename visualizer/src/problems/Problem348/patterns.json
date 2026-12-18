@@ -20,6 +20,11 @@
       "name": "Constant-time win check",
       "text": "A move wins when any counter it touched reaches magnitude n, since only one player filled that line.",
       "subpatterns": []
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Design Tic-Tac-Toe because its statement uses design and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

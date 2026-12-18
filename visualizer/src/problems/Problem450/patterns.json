@@ -21,6 +21,11 @@
           "text": "The in-order successor is found by stepping right once and then left as far as possible."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Delete Node in a BST because its statement uses tree and bst.",
+      "subpatterns": []
     }
   ],
   "mastery": [

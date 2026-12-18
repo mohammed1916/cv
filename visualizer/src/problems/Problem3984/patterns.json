@@ -15,12 +15,12 @@
     },
     {
       "name": "Divisor enumeration",
-      "text": "Moves are divisors.",
+      "text": "Moves are divisors. Typical for Divisible Game where the input involves array, math, dynamic programming.",
       "subpatterns": []
     },
     {
       "name": "Game recursion",
-      "text": "Win/lose propagates backward.",
+      "text": "Win/lose propagates backward. Typical for Divisible Game where the input involves array, math, dynamic programming.",
       "subpatterns": []
     }
   ],

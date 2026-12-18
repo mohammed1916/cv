@@ -20,6 +20,11 @@
       "name": "Running unmarked sum",
       "text": "Maintain the sum of unmarked elements and subtract each value at the moment it becomes marked so each query answer is immediate.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Mark Elements on Array by Performing Queries because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

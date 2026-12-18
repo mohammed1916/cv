@@ -20,7 +20,7 @@
     },
     {
       "name": "Count occurrences",
-      "text": "Counts come from the two boundaries.",
+      "text": "Counts come from the two boundaries. Typical for Limit Occurrences in Sorted Array where the input involves array, binary search, bit manipulation.",
       "subpatterns": []
     }
   ],

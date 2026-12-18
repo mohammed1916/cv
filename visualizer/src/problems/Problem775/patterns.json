@@ -11,6 +11,11 @@
       "name": "Prefix max check",
       "text": "Track max of elements two or more behind and compare.",
       "subpatterns": []
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Global and Local Inversions because its statement uses bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

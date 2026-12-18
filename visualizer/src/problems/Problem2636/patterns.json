@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Concurrency limit",
-      "text": "Run at most n promises at once.",
+      "text": "Run at most n promises at once. Typical for Promise Pool where the input involves javascript, promise, concurrency.",
       "subpatterns": []
     },
     {
       "name": "Worker loop",
       "text": "Each worker pulls the next task when done.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Promise Pool because its statement uses javascript and promise.",
       "subpatterns": []
     }
   ],

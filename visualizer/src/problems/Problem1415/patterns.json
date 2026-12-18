@@ -9,6 +9,11 @@
     {
       "name": "Counting skip",
       "text": "Each block size is a power of two, so the k-th can be built directly."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits The k-th Lexicographical String of All Happy Strings of Length n because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

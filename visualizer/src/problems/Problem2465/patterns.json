@@ -15,6 +15,11 @@
           "text": "Comparing sums avoids floating point."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Number of Distinct Averages because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

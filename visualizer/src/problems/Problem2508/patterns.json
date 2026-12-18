@@ -15,6 +15,11 @@
           "text": "Store existing edges in a set for constant-time adjacency checks."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Add Edges to Make Degrees of All Nodes Even because its statement uses graph and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

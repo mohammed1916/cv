@@ -11,6 +11,11 @@
       "name": "Ordered flattening",
       "text": "Appending each number's digits in order builds one flat output list.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Separate the Digits in an Array because its statement uses array and simulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -20,7 +20,7 @@
     },
     {
       "name": "Accumulate",
-      "text": "Fold OR across the filtered values.",
+      "text": "Fold OR across the filtered values. Typical for Bitwise OR of Even Numbers in an Array where the input involves array, math, bit manipulation.",
       "subpatterns": []
     }
   ],

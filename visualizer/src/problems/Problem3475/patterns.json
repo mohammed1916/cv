@@ -20,6 +20,11 @@
       "name": "Ordered output",
       "text": "Return all rows with their flag columns, sorted by sample identifier.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits DNA Pattern Recognition because its statement uses database and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

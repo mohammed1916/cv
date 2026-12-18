@@ -20,7 +20,7 @@
     },
     {
       "name": "Two-residue state",
-      "text": "Residues in alternating positions are compared.",
+      "text": "Residues in alternating positions are compared. Typical for Minimum Operations to Make Array Modulo Alternating II where the input involves array, math, greedy.",
       "subpatterns": []
     }
   ],

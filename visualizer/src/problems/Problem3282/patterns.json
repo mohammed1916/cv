@@ -15,6 +15,11 @@
     {
       "name": "Exchange argument",
       "text": "Replacing a jump origin by a larger earlier value never lowers the score, justifying the greedy."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Reach End of Array With Max Score because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

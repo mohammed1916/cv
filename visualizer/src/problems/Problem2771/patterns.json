@@ -16,6 +16,11 @@
       "name": "Rolling variables",
       "text": "Only the previous index's two states are needed, so space is constant.",
       "subpatterns": []
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Longest Non-decreasing Subarray From Two Arrays because its statement uses dynamic programming and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

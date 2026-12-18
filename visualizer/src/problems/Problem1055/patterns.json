@@ -16,6 +16,11 @@
       "name": "Next-occurrence table",
       "text": "Precompute next index of each letter to jump instead of scanning.",
       "subpatterns": []
+    },
+    {
+      "name": "Two pointers moving inward or in one direction",
+      "text": "Two pointers moving inward or in one direction is a reusable approach that fits Shortest Way to Form String because its statement uses two pointers and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

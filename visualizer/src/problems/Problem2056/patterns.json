@@ -15,6 +15,11 @@
     {
       "name": "Time-step simulation",
       "text": "Advance all pieces second by second and reject any collision."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Number of Valid Move Combinations On Chessboard because its statement uses backtracking and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

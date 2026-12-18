@@ -21,6 +21,11 @@
           "text": "Dividing out powers of two until one count is odd decides the receptor quickly."
         }
       ]
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Mirror Reflection because its statement uses bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

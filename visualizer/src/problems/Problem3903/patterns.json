@@ -15,12 +15,12 @@
     },
     {
       "name": "Single scan",
-      "text": "Check each index.",
+      "text": "Check each index. Typical for Smallest Stable Index I where the input involves array.",
       "subpatterns": []
     },
     {
       "name": "Smallest index",
-      "text": "Return the first stable index.",
+      "text": "Return the first stable index. Typical for Smallest Stable Index I where the input involves array.",
       "subpatterns": []
     }
   ],

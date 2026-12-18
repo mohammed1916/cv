@@ -11,6 +11,11 @@
       "name": "Overcount correction",
       "text": "Subtract pairs whose shared edges push them falsely over.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Count Pairs Of Nodes because its statement uses graph and sorting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

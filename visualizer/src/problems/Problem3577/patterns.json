@@ -20,7 +20,7 @@
     },
     {
       "name": "Modular counting",
-      "text": "Reduce the product modulo the prime.",
+      "text": "Reduce the product modulo the prime. Typical for Count the Number of Computer Unlocking Permutations where the input involves backtracking, math.",
       "subpatterns": []
     }
   ],

@@ -11,6 +11,11 @@
       "name": "Greedy smallest fill",
       "text": "Build 0,1,2,... while the needed residue class still has numbers.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Smallest Missing Non-negative Integer After Operations because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

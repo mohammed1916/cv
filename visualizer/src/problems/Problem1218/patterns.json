@@ -11,6 +11,11 @@
       "name": "Single pass order",
       "text": "Scanning left to right guarantees the predecessor value was seen earlier in the sequence.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Longest Arithmetic Subsequence of Given Difference because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

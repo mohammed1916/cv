@@ -16,6 +16,11 @@
       "name": "Clamping the result",
       "text": "The formula's value must be capped at the server count so that no more servers are upgraded than exist.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximum Number of Upgradable Servers because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -25,6 +25,11 @@
           "text": "Keep only the last three values to use constant memory."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Domino and Tromino Tiling because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

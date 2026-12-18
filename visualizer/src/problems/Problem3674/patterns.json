@@ -15,7 +15,7 @@
     },
     {
       "name": "Greedy merge",
-      "text": "Merging runs reduces operations.",
+      "text": "Merging runs reduces operations. Typical for Minimum Operations to Equalize Array where the input involves array, bit manipulation.",
       "subpatterns": []
     },
     {
@@ -32,10 +32,6 @@
     {
       "name": "Apply equalising by subarray operations",
       "text": "Replacing a subarray by one value makes equal runs, so the answer is the number of distinct blocks adjusted."
-    },
-    {
-      "name": "Refine with run compression",
-      "text": "Collapse equal neighbours into runs."
     }
   ]
 }

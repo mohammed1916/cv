@@ -11,6 +11,11 @@
       "name": "Fixed alphabet",
       "text": "A size-26 array replaces a general hash map.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits First Unique Character in String because its statement uses string and hash map.",
+      "subpatterns": []
     }
   ],
   "mastery": [

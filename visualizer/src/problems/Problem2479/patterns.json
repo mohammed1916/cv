@@ -4,7 +4,7 @@
   "patterns": [
     {
       "name": "Subtree sums",
-      "text": "Compute each subtree's value sum by DFS."
+      "text": "Compute each subtree's value sum by DFS. Typical for Maximum XOR of Two Non-Overlapping Subtrees where the input involves tree, depth-first search, bit manipulation."
     },
     {
       "name": "Binary trie",
@@ -15,6 +15,11 @@
           "text": "Add a subtree sum only after its DFS ends so ancestors are excluded."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Maximum XOR of Two Non-Overlapping Subtrees because its statement uses tree and depth-first search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

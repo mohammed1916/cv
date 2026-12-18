@@ -15,6 +15,11 @@
           "text": "A value appearing once can never be removed, so the answer is minus one."
         }
       ]
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Minimum Number of Operations to Make Array Empty because its statement uses hash table and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

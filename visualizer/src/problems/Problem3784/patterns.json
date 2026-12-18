@@ -15,12 +15,12 @@
     },
     {
       "name": "Frequency cost sums",
-      "text": "Sum costs per letter.",
+      "text": "Sum costs per letter. Typical for Minimum Deletion Cost to Make All Characters Equal where the input involves greedy.",
       "subpatterns": []
     },
     {
       "name": "Result is one letter",
-      "text": "All characters become one kind.",
+      "text": "All characters become one kind. Typical for Minimum Deletion Cost to Make All Characters Equal where the input involves greedy.",
       "subpatterns": []
     }
   ],

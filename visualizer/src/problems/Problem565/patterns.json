@@ -16,6 +16,11 @@
           "text": "Overwriting visited entries with a sentinel avoids a separate visited array."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Array Nesting because its statement uses array and depth-first search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Two pointers",
       "text": "Keep one pointer at the light end and one at the heavy end, moving inward as boats are filled. Every iteration removes the heaviest person, so the count of iterations is the boat count.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Boats to Save People because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

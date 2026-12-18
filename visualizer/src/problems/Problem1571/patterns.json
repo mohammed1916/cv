@@ -16,6 +16,11 @@
       "name": "Group by warehouse name",
       "text": "Grouping by name merges multiple products stored in the same warehouse.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Warehouse Manager because its statement uses database and join.",
+      "subpatterns": []
     }
   ],
   "mastery": [

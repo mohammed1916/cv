@@ -21,6 +21,11 @@
           "text": "Use 26-length arrays so each comparison is constant time."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Word Subsets because its statement uses string and backtracking.",
+      "subpatterns": []
     }
   ],
   "mastery": [

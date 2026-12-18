@@ -9,6 +9,11 @@
     {
       "name": "Stay at leaf",
       "text": "A frog that cannot move remains, so check time and leaf status at the target."
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Frog Position After T Seconds because its statement uses tree and breadth-first search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

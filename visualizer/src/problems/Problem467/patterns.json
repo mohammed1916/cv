@@ -21,6 +21,11 @@
           "text": "Treat z followed by a as consecutive by comparing differences modulo 26."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Unique Substrings in Wraparound String because its statement uses dp and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

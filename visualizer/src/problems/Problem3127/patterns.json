@@ -25,6 +25,11 @@
           "text": "Accept when the black count is not equal to two."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Make a Square with the Same Color because its statement uses array and matrix.",
+      "subpatterns": []
     }
   ],
   "mastery": [

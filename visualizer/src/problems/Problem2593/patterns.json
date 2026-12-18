@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Order by value",
-      "text": "Process elements by increasing value and index.",
+      "text": "Process elements by increasing value and index. Typical for Find Score of an Array After Marking All Elements where the input involves array, sorting, simulation.",
       "subpatterns": []
     },
     {
       "name": "Marking neighbours",
       "text": "A marked array skips elements adjacent to chosen ones.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find Score of an Array After Marking All Elements because its statement uses array and sorting.",
       "subpatterns": []
     }
   ],

@@ -16,6 +16,11 @@
       "name": "Valid shapes check",
       "text": "After each prefix test the few shapes where removing one element equalises frequencies.",
       "subpatterns": []
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Maximum Equal Frequency because its statement uses hash table and prefix.",
+      "subpatterns": []
     }
   ],
   "mastery": [

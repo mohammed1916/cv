@@ -9,6 +9,11 @@
     {
       "name": "Duplicates count",
       "text": "Each occurrence counts separately. Repeated values each contribute when their successor exists."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Counting Elements because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

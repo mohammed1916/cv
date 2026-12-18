@@ -16,6 +16,11 @@
       "name": "Two pointer merge",
       "text": "Compare the tails of the two sorted inputs and move the pointer of the larger one. Once one input is exhausted, the rest of the other is already in place.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Merge Sorted Array because its statement uses array and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

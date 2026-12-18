@@ -9,6 +9,11 @@
     {
       "name": "Incremental trimmed length",
       "text": "Update the repeated-element count while extending the piece."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Cost to Split an Array because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -21,6 +21,11 @@
           "text": "Replace the answer only for a strictly shorter word so the first one wins ties."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Shortest Completing Word because its statement uses string and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

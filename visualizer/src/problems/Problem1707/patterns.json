@@ -4,23 +4,29 @@
   "patterns": [
     {
       "name": "Binary trie",
-      "text": "Greedy opposite bits.",
+      "text": "Greedy opposite bits. Typical for Maximum XOR With an Element From Array where the input involves array, bit manipulation, trie.",
       "subpatterns": [
         {
           "name": "Offline sort",
           "text": "Insert numbers up to each query limit."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximum XOR With an Element From Array because its statement uses array and bit manipulation.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prefix sums or prefix state over indices",
+      "text": "Prefix sums or prefix state over indices is a reusable approach that fits Maximum XOR With an Element From Array because its statement uses array and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
       "text": "Try each candidate directly without using binary trie; this is the baseline to beat."
-    },
-    {
-      "name": "Apply binary trie",
-      "text": "Greedy opposite bits."
     },
     {
       "name": "Refine with offline sort",

@@ -15,6 +15,11 @@
     {
       "name": "Handle no answer",
       "text": "When no special substring reaches three occurrences return minus one, which also covers short strings."
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Find Longest Special Substring That Occurs Thrice I because its statement uses string and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

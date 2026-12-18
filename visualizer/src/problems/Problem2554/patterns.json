@@ -11,6 +11,11 @@
       "name": "Hash set exclusion",
       "text": "A set of banned values gives constant-time checks while scanning.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Maximum Number of Integers to Choose From a Range I because its statement uses greedy and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

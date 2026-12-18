@@ -20,6 +20,11 @@
       "name": "Stop at hole",
       "text": "While rolling, check every cell passed; if the ball reaches the hole it drops in immediately, so the roll ends there rather than at the wall.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits The Maze III because its statement uses bfs and backtracking.",
+      "subpatterns": []
     }
   ],
   "mastery": [

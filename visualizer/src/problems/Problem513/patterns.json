@@ -16,6 +16,11 @@
       "name": "Right-to-left trick",
       "text": "Enqueue the right child before the left so the very last node dequeued is the leftmost node of the deepest row.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Find Bottom Left Tree Value because its statement uses tree and bfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

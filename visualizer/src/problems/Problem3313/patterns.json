@@ -20,6 +20,11 @@
       "name": "Tie-breaking by distance comparison",
       "text": "For each node, the answer is whichever endpoint is farther, and equal distances follow the required tie rule.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Find the Last Marked Nodes in Tree because its statement uses tree and depth-first search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

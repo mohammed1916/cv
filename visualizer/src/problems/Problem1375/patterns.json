@@ -8,7 +8,12 @@
     },
     {
       "name": "Single pass",
-      "text": "Track the running max and count matches."
+      "text": "Track the running max and count matches. Typical for Number of Times Binary String Is Prefix-Aligned where the input involves array, simulation."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Number of Times Binary String Is Prefix-Aligned because its statement uses array and simulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

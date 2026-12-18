@@ -16,6 +16,11 @@
       "name": "Modular shift accumulation",
       "text": "The total number of shifts is taken modulo 26 to find the final letter from the starting a.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Find the K-th Character in String Game II because its statement uses math and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

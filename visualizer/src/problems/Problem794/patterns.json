@@ -16,6 +16,11 @@
           "text": "Check the three rows, three columns and two diagonals for each player."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Valid Tic-Tac-Toe State because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

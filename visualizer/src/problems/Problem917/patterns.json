@@ -21,6 +21,11 @@
           "text": "Pushing letters onto a stack and popping them in letter slots also works with extra space."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Reverse Only Letters because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

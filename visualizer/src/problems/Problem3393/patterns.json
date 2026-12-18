@@ -19,6 +19,11 @@
     {
       "name": "Bounded state space",
       "text": "Because grid values are below a small power of two, the XOR state has a fixed small number of options."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Count Paths With the Given XOR Value because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

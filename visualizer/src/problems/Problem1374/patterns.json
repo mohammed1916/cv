@@ -9,6 +9,11 @@
     {
       "name": "Constructive answer",
       "text": "Any valid output is accepted, so pick the simplest."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Generate a String With Characters That Have Odd Counts because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

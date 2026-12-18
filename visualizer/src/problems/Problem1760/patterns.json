@@ -14,7 +14,12 @@
     },
     {
       "name": "Greedy counting",
-      "text": "Each bag needs ceil(x/limit)-1 splits.",
+      "text": "Each bag needs ceil(x/limit)-1 splits. Typical for Minimum Limit of Balls in a Bag where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Minimum Limit of Balls in a Bag because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

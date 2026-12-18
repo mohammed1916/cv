@@ -16,6 +16,11 @@
       "name": "Wildcard handling",
       "text": "A question mark matches any digit, but limits like hours below 24 make the tens and units digits interdependent, which enumeration handles naturally.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Number of Valid Clock Times because its statement uses math and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

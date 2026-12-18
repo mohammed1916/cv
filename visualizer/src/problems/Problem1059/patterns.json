@@ -16,6 +16,11 @@
       "name": "Leaf check",
       "text": "Any dead-end node reached must be the destination.",
       "subpatterns": []
+    },
+    {
+      "name": "Depth-first traversal with an explicit or recursive stack",
+      "text": "Depth-first traversal with an explicit or recursive stack is a reusable approach that fits All Paths from Source Lead to Destination because its statement uses depth-first search and graph.",
+      "subpatterns": []
     }
   ],
   "mastery": [

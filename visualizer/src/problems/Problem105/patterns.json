@@ -16,6 +16,11 @@
       "name": "Index map",
       "text": "Hash each inorder value to its position for constant-time splits.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Construct Binary Tree from Preorder and Inorder Traversal because its statement uses array and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

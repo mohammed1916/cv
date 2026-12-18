@@ -15,6 +15,11 @@
     {
       "name": "All-negative fallback",
       "text": "If every value is negative removing one value cannot help, so return the plain maximum element."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximize Subarray Sum After Removing All Occurrences of One Element because its statement uses array and kadane.",
+      "subpatterns": []
     }
   ],
   "mastery": [

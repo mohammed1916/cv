@@ -4,7 +4,7 @@
   "patterns": [
     {
       "name": "Two monotonic deques",
-      "text": "Keep window max and min in deques.",
+      "text": "Keep window max and min in deques. Typical for Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit where the input involves this kind of input.",
       "subpatterns": [
         {
           "name": "Max and min deques",
@@ -15,6 +15,11 @@
     {
       "name": "Shrinking window",
       "text": "Move the left edge while max minus min exceeds the limit."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

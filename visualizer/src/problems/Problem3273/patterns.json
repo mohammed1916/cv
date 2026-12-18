@@ -19,6 +19,11 @@
     {
       "name": "Prefix time accumulation",
       "text": "Each enemy deals damage for the total time elapsed until it dies, so a running time sum gives the cost."
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Minimum Amount of Damage Dealt to Bob because its statement uses greedy and sorting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

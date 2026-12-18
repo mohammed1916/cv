@@ -15,12 +15,12 @@
     },
     {
       "name": "Row choice",
-      "text": "Each row contributes exactly one value.",
+      "text": "Each row contributes exactly one value. Typical for Minimum Bitwise OR From Grid where the input involves array, bit manipulation, greedy.",
       "subpatterns": []
     },
     {
       "name": "Bitwise OR",
-      "text": "Combine choices with OR.",
+      "text": "Combine choices with OR. Typical for Minimum Bitwise OR From Grid where the input involves array, bit manipulation, greedy.",
       "subpatterns": []
     }
   ],

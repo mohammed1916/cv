@@ -20,6 +20,11 @@
       "name": "Answer from end position",
       "text": "Once a match ends at index i, the start index is i minus the pattern length plus one.",
       "subpatterns": []
+    },
+    {
+      "name": "Sliding window with expanding and shrinking bounds",
+      "text": "Sliding window with expanding and shrinking bounds is a reusable approach that fits Find Pattern in Infinite Stream I because its statement uses stream and string matching.",
+      "subpatterns": []
     }
   ],
   "mastery": [

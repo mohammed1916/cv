@@ -16,6 +16,11 @@
       "name": "Rank-key sort",
       "text": "Alternatively sort characters by their rank in the order string, giving unmentioned characters any fixed rank.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Custom Sort String because its statement uses string and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

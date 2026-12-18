@@ -11,6 +11,11 @@
       "name": "Single pass",
       "text": "Walk the list once from head to tail.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Convert Binary Number in a Linked List to Integer because its statement uses linked list and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

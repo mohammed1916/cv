@@ -16,6 +16,11 @@
       "name": "Uniform membership",
       "text": "A word is accepted only when every letter shares the row of its first letter, and the check stops at the first mismatch.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Keyboard Row because its statement uses array and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

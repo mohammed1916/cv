@@ -11,6 +11,11 @@
       "name": "Product backtracking",
       "text": "Replace each word by every member of its sorted group to generate sentences in order.",
       "subpatterns": []
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Synonymous Sentences because its statement uses hash table and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -14,7 +14,12 @@
     },
     {
       "name": "Modular arithmetic",
-      "text": "Keep counts reduced modulo a prime.",
+      "text": "Keep counts reduced modulo a prime. Typical for Count Vowels Permutation where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Count Vowels Permutation because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

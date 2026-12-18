@@ -20,6 +20,11 @@
       "name": "Greedy case split",
       "text": "Splitting transactions into losing and non-losing groups makes the worst order easy to reason about without permutations.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Minimum Money Required Before Transactions because its statement uses greedy and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

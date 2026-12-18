@@ -15,12 +15,12 @@
     },
     {
       "name": "Pair combinations",
-      "text": "Choose two segments from the groups.",
+      "text": "Choose two segments from the groups. Typical for Count Number of Trapezoids I where the input involves array, hash table, math.",
       "subpatterns": []
     },
     {
       "name": "Slope uniqueness",
-      "text": "Duplicate slopes need care.",
+      "text": "Duplicate slopes need care. Typical for Count Number of Trapezoids I where the input involves array, hash table, math.",
       "subpatterns": []
     }
   ],

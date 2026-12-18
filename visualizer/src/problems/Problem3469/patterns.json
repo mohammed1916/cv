@@ -16,6 +16,11 @@
       "name": "Tail handling",
       "text": "When fewer than three elements remain, remove them together and pay their maximum.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find Minimum Cost to Remove Array Elements because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

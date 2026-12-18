@@ -21,6 +21,11 @@
           "text": "Both formats end with three digits, a dash and four digits, so only the prefix alternates."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Valid Phone Numbers because its statement uses shell and regex.",
+      "subpatterns": []
     }
   ],
   "mastery": [

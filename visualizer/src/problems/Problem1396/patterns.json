@@ -4,11 +4,16 @@
   "patterns": [
     {
       "name": "Check-in map",
-      "text": "Store each traveller's start station and time."
+      "text": "Store each traveller's start station and time. Typical for Design Underground System where the input involves design."
     },
     {
       "name": "Route aggregates",
       "text": "Accumulate total time and trip counts per route for averages."
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Design Underground System because its statement uses design.",
+      "subpatterns": []
     }
   ],
   "mastery": [

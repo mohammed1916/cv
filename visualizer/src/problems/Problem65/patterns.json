@@ -21,6 +21,11 @@
           "text": "Separate flags for digits before and after the exponent catch inputs like a bare dot or trailing e."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Valid Number because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

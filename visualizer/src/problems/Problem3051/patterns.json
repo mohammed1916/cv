@@ -19,6 +19,11 @@
     {
       "name": "Duplicate-safe ordering",
       "text": "Count distinct skills so repeated rows cannot inflate a candidate, then sort the identifiers as requested."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find Candidates for Data Scientist Position because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

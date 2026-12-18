@@ -15,12 +15,12 @@
     },
     {
       "name": "Minimum difference",
-      "text": "Choose the split with the smallest difference.",
+      "text": "Choose the split with the smallest difference. Typical for Split Array With Minimum Difference where the input involves array, greedy.",
       "subpatterns": []
     },
     {
       "name": "Two-sided scan",
-      "text": "Scan from both ends.",
+      "text": "Scan from both ends. Typical for Split Array With Minimum Difference where the input involves array, greedy.",
       "subpatterns": []
     }
   ],

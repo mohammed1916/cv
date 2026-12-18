@@ -19,6 +19,11 @@
     {
       "name": "Prime sieve filter",
       "text": "A sieve marks primes up to the largest value so that prime states can be rejected in constant time, including the start and target themselves."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Digit Operations to Make Two Integers Equal because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

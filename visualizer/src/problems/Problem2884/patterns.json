@@ -16,6 +16,11 @@
       "name": "Return the modified table",
       "text": "The function must return the full DataFrame after the update, not just the changed column.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Modify Columns because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -19,6 +19,11 @@
     {
       "name": "Hash map bucketing",
       "text": "Grouping tasks in a dictionary keyed by requirement turns per-worker lookups into constant-time bucket access."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximize Profit from Task Assignment because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

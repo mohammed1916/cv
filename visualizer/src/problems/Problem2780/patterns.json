@@ -16,6 +16,11 @@
       "name": "Prefix count split",
       "text": "Sweep split points while tracking the dominant value's count on the left and deriving the right count from the total.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Minimum Index of a Valid Split because its statement uses greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

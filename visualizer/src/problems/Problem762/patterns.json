@@ -11,6 +11,11 @@
       "name": "Small prime set",
       "text": "Bit counts are tiny, so check membership in a fixed prime set.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Prime Number of Set Bits in Binary Representation because its statement uses math and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Maximise over candidates",
       "text": "Try every element as the outlier and keep the largest valid one.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Identify the Largest Outlier in an Array because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -20,6 +20,11 @@
       "name": "XOR fallback",
       "text": "XOR of all values cancels every pair and leaves the single one, though it ignores the sorted order and takes linear time.",
       "subpatterns": []
+    },
+    {
+      "name": "Binary search on the answer or a sorted range",
+      "text": "Binary search on the answer or a sorted range is a reusable approach that fits Single Element in Sorted Array because its statement uses binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Map with expiry",
-      "text": "Store value and timer per key.",
+      "text": "Store value and timer per key. Typical for Cache With Time Limit where the input involves javascript, hash table, design.",
       "subpatterns": []
     },
     {
       "name": "Timer cleanup",
-      "text": "Clear old timeouts on overwrite.",
+      "text": "Clear old timeouts on overwrite. Typical for Cache With Time Limit where the input involves javascript, hash table, design.",
+      "subpatterns": []
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Cache With Time Limit because its statement uses javascript and hash table.",
       "subpatterns": []
     }
   ],

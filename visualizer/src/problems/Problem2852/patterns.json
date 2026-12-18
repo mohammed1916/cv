@@ -21,6 +21,11 @@
           "text": "Every cell in a component contributes the same outside sum, so multiply it by the component size."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Sum of Remoteness of All Cells because its statement uses array and matrix.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -9,6 +9,11 @@
     {
       "name": "Reference identity",
       "text": "Compare by node identity, not value. Values may repeat, so the target is the node object itself."
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Find a Corresponding Node of a Binary Tree in a Clone of That Tree because its statement uses graph and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

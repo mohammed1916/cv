@@ -16,6 +16,11 @@
       "name": "Coverage boundary",
       "text": "Once the free range reaches the end of the array, no further purchase is needed.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Minimum Number of Coins for Fruits because its statement uses greedy and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

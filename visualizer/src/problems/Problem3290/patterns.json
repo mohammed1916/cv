@@ -19,6 +19,11 @@
     {
       "name": "Prefix maximum view",
       "text": "Equivalently, keep the best value of each partial sum seen so far while scanning."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximum Multiplication Score because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

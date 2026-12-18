@@ -15,6 +15,11 @@
     {
       "name": "Pairing lower bound",
       "text": "Each operation reduces two numbers, so the answer for a range is the ceiling of half the total steps."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Minimum Operations to Make Array Elements Zero because its statement uses math and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

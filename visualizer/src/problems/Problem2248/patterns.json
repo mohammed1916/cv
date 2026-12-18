@@ -4,7 +4,17 @@
   "patterns": [
     {
       "name": "Counting",
-      "text": "Count values appearing in all arrays."
+      "text": "Count values appearing in all arrays. Typical for Intersection of Multiple Arrays where the input involves array."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Intersection of Multiple Arrays because its statement uses array.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prefix sums or prefix state over indices",
+      "text": "Prefix sums or prefix state over indices is a reusable approach that fits Intersection of Multiple Arrays because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

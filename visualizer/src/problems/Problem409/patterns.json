@@ -16,6 +16,11 @@
       "name": "Counting map",
       "text": "Tally character frequencies first, keeping upper and lower case distinct, since the palindrome only depends on counts and not order.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Longest Palindrome because its statement uses hash map and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

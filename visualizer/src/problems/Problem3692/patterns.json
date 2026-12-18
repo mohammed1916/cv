@@ -20,7 +20,7 @@
     },
     {
       "name": "Output characters",
-      "text": "Return the characters in the chosen group.",
+      "text": "Return the characters in the chosen group. Typical for Majority Frequency Characters where the input involves bit manipulation.",
       "subpatterns": []
     }
   ],

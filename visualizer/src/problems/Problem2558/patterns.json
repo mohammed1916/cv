@@ -11,6 +11,11 @@
       "name": "Repeated reduction",
       "text": "Each step replaces the top value with its reduced version and repeats k times.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Take Gifts From the Richest Pile because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

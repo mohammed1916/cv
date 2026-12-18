@@ -15,6 +15,11 @@
     {
       "name": "Local update of neighbours",
       "text": "Changing one value can affect only itself and its two neighbours, so recompute those three flags on each update."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Peaks in Array because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

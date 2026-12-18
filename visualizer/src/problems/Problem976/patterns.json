@@ -21,6 +21,11 @@
           "text": "Return zero when every consecutive triple fails the inequality."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Largest Perimeter Triangle because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,12 +15,12 @@
     },
     {
       "name": "Group aggregate",
-      "text": "Sum or average per bucket.",
+      "text": "Sum or average per bucket. Typical for Aggregate Two Time Series where the input involves general.",
       "subpatterns": []
     },
     {
       "name": "Output ordering",
-      "text": "Sort by time.",
+      "text": "Sort by time. Typical for Aggregate Two Time Series where the input involves general.",
       "subpatterns": []
     }
   ],

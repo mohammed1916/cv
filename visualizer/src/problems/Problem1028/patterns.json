@@ -11,6 +11,11 @@
       "name": "Attach left first",
       "text": "Attach a new node as left child if empty, otherwise right.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Recover a Tree From Preorder Traversal because its statement uses graph and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

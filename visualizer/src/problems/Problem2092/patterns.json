@@ -4,7 +4,7 @@
   "patterns": [
     {
       "name": "Time-grouped union-find",
-      "text": "Process meetings at the same time together.",
+      "text": "Process meetings at the same time together. Typical for Find All People With Secret where the input involves this kind of input.",
       "subpatterns": [
         {
           "name": "Reset non-secret",
@@ -15,6 +15,11 @@
     {
       "name": "BFS per time",
       "text": "Alternative: BFS within the meeting graph at each time."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find All People With Secret because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -11,6 +11,11 @@
       "name": "Sum positive diffs",
       "text": "The positive differences are letters that must be replaced, and their sum is the answer.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Minimum Number of Steps to Make Two Strings Anagram because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

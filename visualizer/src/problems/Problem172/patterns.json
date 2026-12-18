@@ -21,6 +21,11 @@
           "text": "Dividing n by five repeatedly and summing the quotients avoids overflow in the growing divisor."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Factorial Trailing Zeroes because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

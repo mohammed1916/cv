@@ -15,12 +15,12 @@
     },
     {
       "name": "Repeated merges",
-      "text": "Merges can cascade.",
+      "text": "Merges can cascade. Typical for Merge Adjacent Equal Elements where the input involves array, stack, simulation.",
       "subpatterns": []
     },
     {
       "name": "Result",
-      "text": "Return the final array.",
+      "text": "Return the final array. Typical for Merge Adjacent Equal Elements where the input involves array, stack, simulation.",
       "subpatterns": []
     }
   ],

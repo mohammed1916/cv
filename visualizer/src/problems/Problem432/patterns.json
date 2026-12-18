@@ -16,6 +16,11 @@
       "name": "Key to bucket map",
       "text": "A hash map from each key to its bucket lets an increment or decrement move the key to the neighbouring bucket in constant time.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits All O(1) Data Structure because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

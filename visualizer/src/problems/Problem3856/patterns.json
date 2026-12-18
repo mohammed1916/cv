@@ -15,12 +15,12 @@
     },
     {
       "name": "Slice",
-      "text": "Return the prefix.",
+      "text": "Return the prefix. Typical for Trim Trailing Vowels where the input involves string.",
       "subpatterns": []
     },
     {
       "name": "Vowel set",
-      "text": "Check membership in a set.",
+      "text": "Check membership in a set. Typical for Trim Trailing Vowels where the input involves string.",
       "subpatterns": []
     }
   ],

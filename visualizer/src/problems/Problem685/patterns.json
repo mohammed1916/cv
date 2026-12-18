@@ -25,6 +25,11 @@
           "text": "Union-find tracks undirected connectivity, which suffices once parent conflicts are handled."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Redundant Connection II because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

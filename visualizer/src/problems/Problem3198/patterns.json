@@ -15,6 +15,11 @@
     {
       "name": "Output ordering",
       "text": "Sort the result rows by state so ties and output order are deterministic."
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Find Cities in Each State because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

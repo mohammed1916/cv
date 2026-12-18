@@ -21,6 +21,11 @@
           "text": "A part can be a prefix only when it is not longer than the part it should start."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Count Beautiful Splits in an Array because its statement uses array and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

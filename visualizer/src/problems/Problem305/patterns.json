@@ -25,6 +25,11 @@
           "text": "Adding the same cell twice must not change the count."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Number of Islands II because its statement uses union-find and grid.",
+      "subpatterns": []
     }
   ],
   "mastery": [

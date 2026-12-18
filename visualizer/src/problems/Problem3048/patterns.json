@@ -21,6 +21,11 @@
           "text": "Accumulate free seconds and subtract each index's required decrements at its marking time."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Earliest Second to Mark Indices I because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

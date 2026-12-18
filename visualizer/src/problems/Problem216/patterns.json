@@ -21,6 +21,11 @@
           "text": "Because digits are tried in increasing order, overshooting the sum means every later digit overshoots too."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Combination Sum III because its statement uses backtracking and combination.",
+      "subpatterns": []
     }
   ],
   "mastery": [

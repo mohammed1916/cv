@@ -20,6 +20,11 @@
       "name": "Prefix sums",
       "text": "Precompute prefix sums so the average of any contiguous segment is available in constant time.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Largest Sum of Averages because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

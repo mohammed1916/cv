@@ -16,6 +16,11 @@
       "name": "Ragged bounds",
       "text": "Rows can have different lengths, so a position that exists on one side but not its mirror must be treated as a mismatch instead of being skipped.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Valid Word Square because its statement uses array and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

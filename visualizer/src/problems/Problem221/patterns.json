@@ -21,6 +21,11 @@
           "text": "Store the overwritten value before updating so it can serve as the next cell's top-left."
         }
       ]
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Maximal Square because its statement uses dynamic programming and 2d grid.",
+      "subpatterns": []
     }
   ],
   "mastery": [

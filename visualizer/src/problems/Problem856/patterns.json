@@ -25,6 +25,11 @@
           "text": "Track current depth and add two to that depth whenever an open bracket is immediately closed."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Score of Parentheses because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

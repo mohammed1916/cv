@@ -21,6 +21,11 @@
           "text": "The first visited node has no predecessor and only sets the previous value."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Minimum Absolute Difference in BST because its statement uses bst and inorder traversal.",
+      "subpatterns": []
     }
   ],
   "mastery": [

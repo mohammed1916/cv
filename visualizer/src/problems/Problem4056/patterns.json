@@ -15,12 +15,12 @@
     },
     {
       "name": "Complement counting",
-      "text": "Count non-intersecting pairs and subtract.",
+      "text": "Count non-intersecting pairs and subtract. Typical for Number of Intersecting Interval Pairs I where the input involves array, math.",
       "subpatterns": []
     },
     {
       "name": "Pair formula",
-      "text": "Use combinations.",
+      "text": "Use combinations. Typical for Number of Intersecting Interval Pairs I where the input involves array, math.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply intersecting interval pairs by counting",
       "text": "Pairs of intervals that intersect are counted by sorting endpoints and counting overlaps."
-    },
-    {
-      "name": "Refine with endpoint sweep",
-      "text": "Count starts and ends."
     }
   ]
 }

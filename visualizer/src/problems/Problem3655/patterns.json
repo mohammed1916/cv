@@ -15,12 +15,12 @@
     },
     {
       "name": "XOR of final values",
-      "text": "Output the XOR of the final array.",
+      "text": "Output the XOR of the final array. Typical for XOR After Range Multiplication Queries II where the input involves array, simulation.",
       "subpatterns": []
     },
     {
       "name": "Modular multiplication",
-      "text": "Reduce modulo the prime.",
+      "text": "Reduce modulo the prime. Typical for XOR After Range Multiplication Queries II where the input involves array, simulation.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply range multiplication on xor, larger input",
       "text": "The larger version keeps the same update idea with an efficient structure for the many queries."
-    },
-    {
-      "name": "Refine with batched updates",
-      "text": "Group updates by step size."
     }
   ]
 }

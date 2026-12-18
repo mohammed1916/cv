@@ -21,6 +21,11 @@
           "text": "First-row and first-column cells can only be reached from one direction."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Path Sum because its statement uses dp and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

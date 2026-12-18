@@ -9,7 +9,12 @@
     },
     {
       "name": "Distinct set",
-      "text": "Track found echoes in a set.",
+      "text": "Track found echoes in a set. Typical for Distinct Echo Substrings where the input involves string, hash table, rolling hash.",
+      "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Distinct Echo Substrings because its statement uses string and hash table.",
       "subpatterns": []
     }
   ],

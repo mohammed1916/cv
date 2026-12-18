@@ -21,6 +21,11 @@
           "text": "Removing a row deletes its map entry and later selects must not find it."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Design SQL because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

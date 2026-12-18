@@ -16,6 +16,11 @@
       "name": "Equal depths merge",
       "text": "When both sides are equally deep, the current node is the answer.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Lowest Common Ancestor of Deepest Leaves because its statement uses tree and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

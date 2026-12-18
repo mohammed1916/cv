@@ -9,6 +9,11 @@
     {
       "name": "Inclusion-exclusion counts",
       "text": "Count numbers usable by each array and by either, using the least common multiple of the divisors."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimize the Maximum of Two Arrays because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -11,6 +11,16 @@
           "text": "Mirror positions to reduce states."
         }
       ]
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits The Earliest and Latest Rounds Where Players Compete because its statement uses dynamic programming and simulation.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct simulation of the stated process",
+      "text": "Direct simulation of the stated process is a reusable approach that fits The Earliest and Latest Rounds Where Players Compete because its statement uses dynamic programming and simulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [
@@ -21,10 +31,6 @@
     {
       "name": "Apply memoised search over states",
       "text": "State is player count and the two positions."
-    },
-    {
-      "name": "Refine with symmetry reduction",
-      "text": "Mirror positions to reduce states."
     }
   ]
 }

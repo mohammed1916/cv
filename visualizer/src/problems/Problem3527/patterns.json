@@ -21,6 +21,11 @@
           "text": "Compare (-count, response) so the best answer is the minimum tuple."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find the Most Common Response because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

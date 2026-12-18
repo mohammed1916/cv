@@ -11,6 +11,11 @@
       "name": "Count turning points",
       "text": "Greedily count sign changes of consecutive differences, ignoring zeros.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Wiggle Subsequence because its statement uses dp and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

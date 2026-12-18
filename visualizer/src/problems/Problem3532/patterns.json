@@ -21,6 +21,11 @@
           "text": "Answer each query by comparing two precomputed ids."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Path Existence Queries in a Graph I because its statement uses graph.",
+      "subpatterns": []
     }
   ],
   "mastery": [

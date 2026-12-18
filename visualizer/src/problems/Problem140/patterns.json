@@ -25,6 +25,11 @@
           "text": "A boolean table over suffixes lets the search skip dead branches immediately."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Word Break II because its statement uses backtracking and memoization.",
+      "subpatterns": []
     }
   ],
   "mastery": [

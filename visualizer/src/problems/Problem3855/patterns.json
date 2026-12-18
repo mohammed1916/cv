@@ -15,12 +15,12 @@
     },
     {
       "name": "Modular sums",
-      "text": "Reduce the total modulo the prime.",
+      "text": "Reduce the total modulo the prime. Typical for Sum of K-Digit Numbers in a Range where the input involves math, combinatorics, modular arithmetic.",
       "subpatterns": []
     },
     {
       "name": "Range bounds",
-      "text": "Limit by l and r.",
+      "text": "Limit by l and r. Typical for Sum of K-Digit Numbers in a Range where the input involves math, combinatorics, modular arithmetic.",
       "subpatterns": []
     }
   ],

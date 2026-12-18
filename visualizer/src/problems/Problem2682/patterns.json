@@ -16,6 +16,11 @@
       "name": "Visited marking",
       "text": "A boolean array records who has touched the ball; unvisited friends at the end are the losers.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find the Losers of the Circular Game because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -9,7 +9,12 @@
     },
     {
       "name": "Closed form",
-      "text": "Summing the arithmetic series gives 2n(n-1)+1.",
+      "text": "Summing the arithmetic series gives 2n(n-1)+1. Typical for Count Total Number of Colored Cells where the input involves math, bit manipulation.",
+      "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Count Total Number of Colored Cells because its statement uses math and bit manipulation.",
       "subpatterns": []
     }
   ],

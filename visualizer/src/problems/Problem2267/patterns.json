@@ -20,6 +20,11 @@
       "name": "Parity precheck",
       "text": "Path length must be even and the corners must be an opening and a closing bracket.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Check if There Is a Valid Parentheses String Path because its statement uses graph and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

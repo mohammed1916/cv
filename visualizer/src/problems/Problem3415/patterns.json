@@ -15,6 +15,11 @@
     {
       "name": "Ordered output",
       "text": "Return the matching rows sorted by product id as required."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find Products with Three Consecutive Digits because its statement uses database and pattern matching.",
+      "subpatterns": []
     }
   ],
   "mastery": [

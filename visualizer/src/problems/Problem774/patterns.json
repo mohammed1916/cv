@@ -16,6 +16,11 @@
       "name": "Ceil division per gap",
       "text": "Each gap needs ceil(gap/d)-1 extra stations to bring every piece down to at most d.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimize Max Distance to Gas Station because its statement uses array and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

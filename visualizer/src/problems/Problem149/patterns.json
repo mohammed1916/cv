@@ -25,6 +25,11 @@
           "text": "Zero differences normalise to fixed keys such as (0,1) and (1,0)."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Max Points on a Line because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

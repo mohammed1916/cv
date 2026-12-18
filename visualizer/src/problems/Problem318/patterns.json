@@ -25,6 +25,11 @@
           "text": "For every disjoint pair, the product of their lengths updates the best answer."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximum Product of Word Lengths because its statement uses array and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

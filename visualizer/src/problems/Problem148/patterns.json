@@ -25,6 +25,11 @@
           "text": "A helper detaches the next run of a given length and returns the remainder."
         }
       ]
+    },
+    {
+      "name": "Two pointers moving inward or in one direction",
+      "text": "Two pointers moving inward or in one direction is a reusable approach that fits Sort List because its statement uses linked list and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

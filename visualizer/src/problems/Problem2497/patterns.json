@@ -4,7 +4,7 @@
   "patterns": [
     {
       "name": "Adjacency values",
-      "text": "Gather neighbour values for each node."
+      "text": "Gather neighbour values for each node. Typical for Maximum Star Sum of a Graph where the input involves graph, array, greedy."
     },
     {
       "name": "Top-k positives",
@@ -15,6 +15,11 @@
           "text": "Select largest values without full sorting if desired."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Maximum Star Sum of a Graph because its statement uses graph and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

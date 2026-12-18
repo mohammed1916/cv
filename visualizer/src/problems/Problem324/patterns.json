@@ -25,6 +25,11 @@
           "text": "Taking halves in reverse order prevents median copies from becoming neighbours."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Wiggle Sort II because its statement uses array and sorting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

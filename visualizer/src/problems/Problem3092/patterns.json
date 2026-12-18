@@ -21,6 +21,11 @@
           "text": "Compare the heap top with the live count before trusting it."
         }
       ]
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Most Frequent IDs because its statement uses hash table and heap.",
+      "subpatterns": []
     }
   ],
   "mastery": [

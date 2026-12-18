@@ -20,6 +20,11 @@
       "name": "Answer lookup map",
       "text": "Store each resolved value's next greater element in a hash map so every query from the smaller array is answered in constant time without rescanning.",
       "subpatterns": []
+    },
+    {
+      "name": "Monotonic or plain stack for pending items",
+      "text": "Monotonic or plain stack for pending items is a reusable approach that fits Next Greater Element I because its statement uses stack and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

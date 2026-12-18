@@ -4,11 +4,16 @@
   "patterns": [
     {
       "name": "Row and column counts",
-      "text": "Precompute ones per row and per column."
+      "text": "Precompute ones per row and per column. Typical for Difference Between Ones and Zeros in Row and Column where the input involves bit manipulation."
     },
     {
       "name": "Formula per cell",
       "text": "Combine counts with row and column lengths to fill each cell."
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Difference Between Ones and Zeros in Row and Column because its statement uses bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

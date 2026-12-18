@@ -15,6 +15,11 @@
     {
       "name": "Constant-time formula",
       "text": "Return n/2 for even n, n for odd n above one."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Minimum Cuts to Divide a Circle because its statement uses math and geometry.",
+      "subpatterns": []
     }
   ],
   "mastery": [

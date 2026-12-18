@@ -16,6 +16,11 @@
           "text": "Sort excess items and match cheap ones against expensive ones."
         }
       ]
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Rearranging Fruits because its statement uses greedy and sorting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

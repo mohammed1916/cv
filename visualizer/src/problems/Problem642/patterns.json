@@ -29,6 +29,11 @@
           "text": "The terminator adds the typed sentence or bumps its count, then resets the input."
         }
       ]
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Design Search Autocomplete System because its statement uses design and trie.",
+      "subpatterns": []
     }
   ],
   "mastery": [

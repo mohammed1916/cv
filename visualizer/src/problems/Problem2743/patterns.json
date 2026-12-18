@@ -16,6 +16,11 @@
       "name": "Count per right end",
       "text": "Every substring ending at the right edge and starting inside the window is valid, so add the window length.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Count Substrings Without Repeating Character because its statement uses string and sliding window.",
+      "subpatterns": []
     }
   ],
   "mastery": [

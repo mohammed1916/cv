@@ -21,6 +21,11 @@
           "text": "Add two right-edge points, one point at the end, or nothing depending on how many picks already lie inside."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Set Intersection Size At Least Two because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

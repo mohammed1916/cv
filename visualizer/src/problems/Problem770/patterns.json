@@ -21,6 +21,11 @@
           "text": "Replace variables that have given values with constants while tokenising."
         }
       ]
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Basic Calculator IV because its statement uses bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

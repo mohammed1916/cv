@@ -16,6 +16,11 @@
       "name": "Wide integers",
       "text": "Sums can exceed 32 bits, so use a 64-bit type for the running total.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Number of Ways to Split Array because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Group count",
-      "text": "Count employees per project.",
+      "text": "Count employees per project. Typical for Project Employees II where the input involves database.",
       "subpatterns": []
     },
     {
       "name": "Ties for max",
       "text": "Compare each group count with the maximum count to keep all ties.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Project Employees II because its statement uses database.",
       "subpatterns": []
     }
   ],

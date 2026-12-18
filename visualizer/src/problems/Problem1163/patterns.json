@@ -16,6 +16,11 @@
       "name": "Two-candidate pointers",
       "text": "Compare candidates i and j with offset k and skip whole losing ranges for linear time.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Last Substring in Lexicographical Order because its statement uses string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

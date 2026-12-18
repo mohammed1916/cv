@@ -4,7 +4,17 @@
   "patterns": [
     {
       "name": "Track one index",
-      "text": "Follow index 1 until it returns.",
+      "text": "Follow index 1 until it returns. Typical for Minimum Number of Operations to Reinitialize a Permutation where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Minimum Number of Operations to Reinitialize a Permutation because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Minimum Number of Operations to Reinitialize a Permutation because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

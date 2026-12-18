@@ -15,12 +15,12 @@
     },
     {
       "name": "Backtracking",
-      "text": "Enumerating subsets is possible for small trees.",
+      "text": "Enumerating subsets is possible for small trees. Typical for Count Non Adjacent Subsets in a Rooted Tree where the input involves graph, tree, backtracking.",
       "subpatterns": []
     },
     {
       "name": "Rooted order",
-      "text": "Process children before parents.",
+      "text": "Process children before parents. Typical for Count Non Adjacent Subsets in a Rooted Tree where the input involves graph, tree, backtracking.",
       "subpatterns": []
     }
   ],

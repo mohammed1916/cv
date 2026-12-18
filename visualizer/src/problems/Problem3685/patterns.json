@@ -15,12 +15,12 @@
     },
     {
       "name": "Subset sum check",
-      "text": "Test whether a target sum is reachable.",
+      "text": "Test whether a target sum is reachable. Typical for Subsequence Sum After Capping Elements where the input involves array, dynamic programming, subset sum.",
       "subpatterns": []
     },
     {
       "name": "Binary search on cap",
-      "text": "Feasibility is monotone in the cap.",
+      "text": "Feasibility is monotone in the cap. Typical for Subsequence Sum After Capping Elements where the input involves array, dynamic programming, subset sum.",
       "subpatterns": []
     }
   ],

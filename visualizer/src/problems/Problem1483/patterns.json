@@ -4,13 +4,23 @@
   "patterns": [
     {
       "name": "Binary lifting",
-      "text": "Store 2^j-th ancestors for each node.",
+      "text": "Store 2^j-th ancestors for each node. Typical for Kth Ancestor of a Tree Node where the input involves tree, binary lifting, design.",
       "subpatterns": [
         {
           "name": "Jump by bits",
           "text": "Decompose k into powers of two."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Kth Ancestor of a Tree Node because its statement uses tree and binary lifting.",
+      "subpatterns": []
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Kth Ancestor of a Tree Node because its statement uses tree and binary lifting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -29,6 +29,11 @@
           "text": "Enumerate sums of each half and match complementary pairs after centring values on the mean."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Split Array With Same Average because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

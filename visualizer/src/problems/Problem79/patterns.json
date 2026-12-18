@@ -16,6 +16,11 @@
       "name": "Early exit on match",
       "text": "Check the next character before recursing, and return as soon as the full word is matched. Failing branches are abandoned immediately.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Word Search because its statement uses backtracking and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

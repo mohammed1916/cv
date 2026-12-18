@@ -15,6 +15,11 @@
     {
       "name": "Hat-to-people lists",
       "text": "Invert preferences so each hat knows who can wear it."
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Number of Ways to Wear Different Hats to Each Other because its statement uses bit manipulation and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

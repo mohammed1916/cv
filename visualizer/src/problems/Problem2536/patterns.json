@@ -8,7 +8,12 @@
     },
     {
       "name": "Prefix sums",
-      "text": "Two prefix passes recover the final matrix."
+      "text": "Two prefix passes recover the final matrix. Typical for Increment Submatrices by One where the input involves array, matrix, prefix sum."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Increment Submatrices by One because its statement uses array and matrix.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -25,6 +25,11 @@
           "text": "Search for the substring inside itself doubled, skipping the first character; the first hit position gives the smallest repeating unit."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Encode String with Shortest Length because its statement uses dp and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

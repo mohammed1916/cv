@@ -25,6 +25,11 @@
           "text": "Stop the scan once two violations are seen."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Non-decreasing Array because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

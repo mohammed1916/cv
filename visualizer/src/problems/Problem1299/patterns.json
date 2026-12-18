@@ -9,7 +9,12 @@
     },
     {
       "name": "In-place replace",
-      "text": "Store old value before overwriting.",
+      "text": "Store old value before overwriting. Typical for Replace Elements with Greatest Element on Right Side where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Replace Elements with Greatest Element on Right Side because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

@@ -15,12 +15,12 @@
     },
     {
       "name": "Partition",
-      "text": "Split requests into groups.",
+      "text": "Split requests into groups. Typical for Elevator Requests II where the input involves dynamic programming, interval.",
       "subpatterns": []
     },
     {
       "name": "Minimum cost",
-      "text": "Take the best split.",
+      "text": "Take the best split. Typical for Elevator Requests II where the input involves dynamic programming, interval.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply elevator interval dp",
       "text": "Serving requests over intervals is interval DP with cost per range."
-    },
-    {
-      "name": "Refine with interval states",
-      "text": "Store best cost per interval."
     }
   ]
 }

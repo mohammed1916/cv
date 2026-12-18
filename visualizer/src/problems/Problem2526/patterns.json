@@ -9,6 +9,11 @@
     {
       "name": "Stream design",
       "text": "Each add updates the counter and answers in constant time."
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Find Consecutive Integers from a Data Stream because its statement uses design and queue.",
+      "subpatterns": []
     }
   ],
   "mastery": [

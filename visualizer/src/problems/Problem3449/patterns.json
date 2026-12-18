@@ -15,6 +15,11 @@
     {
       "name": "Carry-over visits",
       "text": "Extra visits made to the next index while fixing the current one are carried forward to reduce later work."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximize the Minimum Game Score because its statement uses array and search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

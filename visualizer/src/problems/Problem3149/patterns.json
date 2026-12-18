@@ -25,6 +25,11 @@
           "text": "Store cost-to-finish so forward greedy choices respect optimality."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find the Minimum Cost Array Permutation because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

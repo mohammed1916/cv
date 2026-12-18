@@ -25,6 +25,11 @@
           "text": "Both pointers must run out at the same time for the strings to match."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Backspace String Compare because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

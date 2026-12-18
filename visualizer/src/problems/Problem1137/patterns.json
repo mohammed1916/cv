@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Rolling variables",
-      "text": "Keep the last three terms only.",
+      "text": "Keep the last three terms only. Typical for N-th Tribonacci Number where the input involves this kind of input.",
       "subpatterns": []
     },
     {
       "name": "Iterative recurrence",
-      "text": "Build upward from base cases.",
+      "text": "Build upward from base cases. Typical for N-th Tribonacci Number where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits N-th Tribonacci Number because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

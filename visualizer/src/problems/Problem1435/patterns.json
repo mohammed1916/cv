@@ -4,11 +4,16 @@
   "patterns": [
     {
       "name": "Binning with CASE",
-      "text": "Place each session into its duration bucket."
+      "text": "Place each session into its duration bucket. Typical for Create a Session Bar Chart where the input involves database."
     },
     {
       "name": "Union of buckets",
       "text": "Union fixed bucket rows so empty bins still appear with zero."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Create a Session Bar Chart because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

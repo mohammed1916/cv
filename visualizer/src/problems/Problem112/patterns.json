@@ -21,6 +21,11 @@
           "text": "An internal node with a matching sum does not count, because the path must continue until a node with no children."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Path Sum because its statement uses tree and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,6 +15,11 @@
     {
       "name": "Single-friend edge case",
       "text": "When there is only one friend the whole word is the only piece, so return it unchanged."
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Find the Lexicographically Largest String From the Box I because its statement uses graph and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

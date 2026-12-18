@@ -16,6 +16,11 @@
       "name": "Reformulate cost",
       "text": "Recasting the cost as a choice of start positions removes the need to consider splits directly.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Divide an Array Into Subarrays With Minimum Cost I because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

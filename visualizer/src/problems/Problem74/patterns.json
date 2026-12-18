@@ -21,6 +21,11 @@
           "text": "The search runs from zero to rows times columns minus one."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Search a 2D Matrix because its statement uses array and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

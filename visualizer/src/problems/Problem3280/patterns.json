@@ -15,6 +15,11 @@
     {
       "name": "Reassemble with separators",
       "text": "Join the converted parts with the original separator so the output keeps the year-month-day structure."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Convert Date to Binary because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

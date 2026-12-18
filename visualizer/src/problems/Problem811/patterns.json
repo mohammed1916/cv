@@ -16,6 +16,11 @@
       "name": "Counter map",
       "text": "Accumulate counts per domain string in a hash map and then format each entry as count plus domain.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Subdomain Visit Count because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

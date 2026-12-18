@@ -16,6 +16,11 @@
       "name": "Reuse leftovers",
       "text": "Rejected values are still uniform over a smaller range and can seed the next attempt to reduce expected calls.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Implement Rand10() because its statement uses probability.",
+      "subpatterns": []
     }
   ],
   "mastery": [

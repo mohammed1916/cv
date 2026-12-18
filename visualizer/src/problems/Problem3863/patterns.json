@@ -20,7 +20,7 @@
     },
     {
       "name": "Sorted target",
-      "text": "The target is the sorted string.",
+      "text": "The target is the sorted string. Typical for Minimum Operations to Sort a String where the input involves string, breadth-first search, sorting.",
       "subpatterns": []
     }
   ],

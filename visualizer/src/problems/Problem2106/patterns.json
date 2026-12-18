@@ -4,7 +4,7 @@
   "patterns": [
     {
       "name": "Sliding window",
-      "text": "Window of positions reachable within k steps.",
+      "text": "Window of positions reachable within k steps. Typical for Maximum Fruits Harvested After at Most K Steps where the input involves this kind of input.",
       "subpatterns": [
         {
           "name": "Turn cost",
@@ -14,7 +14,12 @@
     },
     {
       "name": "Prefix sums",
-      "text": "Alternative fast range totals."
+      "text": "Alternative fast range totals. Typical for Maximum Fruits Harvested After at Most K Steps where the input involves this kind of input."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Maximum Fruits Harvested After at Most K Steps because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

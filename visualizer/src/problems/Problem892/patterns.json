@@ -16,6 +16,11 @@
       "name": "Subtract shared faces",
       "text": "Between adjacent towers, the overlap equals the smaller height, and those faces are hidden on both sides. Subtract twice the minimum for each neighbouring pair.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Surface Area of 3D Shapes because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

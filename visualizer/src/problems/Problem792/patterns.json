@@ -11,6 +11,11 @@
       "name": "Index lists plus binary search",
       "text": "Jump to the next occurrence of each character.",
       "subpatterns": []
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Number of Matching Subsequences because its statement uses dynamic programming and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

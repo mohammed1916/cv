@@ -21,6 +21,11 @@
           "text": "The root holds the overall best word for queries sharing no suffix."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Longest Common Suffix Queries because its statement uses array and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

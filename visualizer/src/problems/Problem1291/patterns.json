@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Sliding window over digits",
-      "text": "Take substrings of '123456789' of each length.",
+      "text": "Take substrings of '123456789' of each length. Typical for Sequential Digits where the input involves this kind of input.",
       "subpatterns": []
     },
     {
       "name": "Range filter",
       "text": "Keep generated numbers that lie in the range, already in order.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Sequential Digits because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

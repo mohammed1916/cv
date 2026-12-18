@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Column snake fill",
-      "text": "Alternate down and up columns.",
+      "text": "Alternate down and up columns. Typical for Snail Traversal where the input involves array, matrix, simulation.",
       "subpatterns": []
     },
     {
       "name": "Index mapping",
-      "text": "Compute row from index and column parity.",
+      "text": "Compute row from index and column parity. Typical for Snail Traversal where the input involves array, matrix, simulation.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Snail Traversal because its statement uses array and matrix.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using column snake fill; this is the baseline to beat."
+      "text": "Try each candidate directly without column snake fill; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply column snake fill",
-      "text": "Alternate down and up columns."
+      "text": "Alternate down and up columns. Typical for Snail Traversal where the input involves array, matrix, simulation."
     }
   ]
 }

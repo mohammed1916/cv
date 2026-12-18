@@ -21,6 +21,11 @@
           "text": "Return false the moment any count would go negative."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Lemonade Change because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

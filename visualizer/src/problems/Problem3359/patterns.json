@@ -21,6 +21,11 @@
           "text": "This mirrors counting rectangles in a histogram, where the stack stores widths with their accumulated contribution."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find Sorted Submatrices With Maximum Element at Most K because its statement uses array and matrix.",
+      "subpatterns": []
     }
   ],
   "mastery": [

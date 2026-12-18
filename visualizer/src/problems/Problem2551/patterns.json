@@ -16,6 +16,11 @@
       "name": "Sorting for extremes",
       "text": "Sorting the pair sums lets the largest and smallest k-1 choices be taken directly.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Put Marbles in Bags because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -20,7 +20,7 @@
     },
     {
       "name": "Visited remainders",
-      "text": "Each remainder is expanded once.",
+      "text": "Each remainder is expanded once. Typical for Smallest All-Ones Multiple where the input involves general.",
       "subpatterns": []
     }
   ],

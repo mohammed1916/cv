@@ -16,6 +16,11 @@
       "name": "Dominance check",
       "text": "Compare the largest with twice the runner-up; if it is at least that, it dominates every other value too.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Largest Number At Least Twice of Others because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

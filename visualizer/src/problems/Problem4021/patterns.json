@@ -15,12 +15,12 @@
     },
     {
       "name": "Counting changes",
-      "text": "Count changes needed.",
+      "text": "Count changes needed. Typical for Minimum Operations to Make a Rotated Palindrome I where the input involves dynamic programming, string, array.",
       "subpatterns": []
     },
     {
       "name": "Minimum",
-      "text": "Take the smallest count.",
+      "text": "Take the smallest count. Typical for Minimum Operations to Make a Rotated Palindrome I where the input involves dynamic programming, string, array.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply rotated palindrome by greedy changes",
       "text": "Rotations that form palindromes are reached by greedy changes at mismatched positions."
-    },
-    {
-      "name": "Refine with rotation check",
-      "text": "Test rotations for palindromes."
     }
   ]
 }

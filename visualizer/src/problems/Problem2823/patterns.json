@@ -16,6 +16,11 @@
       "name": "Undefined as removal signal",
       "text": "Returning undefined from the helper tells the parent to omit that key or element.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Deep Object Filter because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

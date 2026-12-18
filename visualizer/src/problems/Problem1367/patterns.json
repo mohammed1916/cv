@@ -9,6 +9,11 @@
     {
       "name": "KMP on paths",
       "text": "Carry a prefix-function state during DFS to avoid restarting matches."
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Linked List in Binary Tree because its statement uses linked list and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

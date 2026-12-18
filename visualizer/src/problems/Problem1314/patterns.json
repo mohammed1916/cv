@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "2D prefix sums",
-      "text": "Answer each block sum in O(1).",
+      "text": "Answer each block sum in O(1). Typical for Matrix Block Sum where the input involves this kind of input.",
       "subpatterns": []
     },
     {
       "name": "Clamp bounds",
-      "text": "Clip the block to the grid edges.",
+      "text": "Clip the block to the grid edges. Typical for Matrix Block Sum where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Matrix Block Sum because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

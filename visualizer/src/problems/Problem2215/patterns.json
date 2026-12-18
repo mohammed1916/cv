@@ -4,17 +4,27 @@
   "patterns": [
     {
       "name": "Hash sets",
-      "text": "Set differences both ways."
+      "text": "Set differences both ways. Typical for Find the Difference of Two Arrays where the input involves this kind of input."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find the Difference of Two Arrays because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Find the Difference of Two Arrays because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using hash sets; this is the baseline to beat."
+      "text": "Try each candidate directly without hash sets; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply hash sets",
-      "text": "Set differences both ways."
+      "text": "Set differences both ways. Typical for Find the Difference of Two Arrays where the input involves this kind of input."
     }
   ]
 }

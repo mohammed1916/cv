@@ -15,6 +15,11 @@
     {
       "name": "Incremental relaxation",
       "text": "Alternatively update distances forward from the new edge's endpoint, since edges only go to higher indices."
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Shortest Distance After Road Addition Queries I because its statement uses bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

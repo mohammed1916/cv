@@ -11,6 +11,11 @@
       "name": "Neighbour exclusion",
       "text": "Pick the first type not used by neighbours.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Flower Planting With No Adjacent because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

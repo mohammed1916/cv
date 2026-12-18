@@ -16,6 +16,11 @@
           "text": "Concatenate the other pre-oriented pieces once per chosen piece so each candidate reuses that middle."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Split Concatenated Strings because its statement uses string and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

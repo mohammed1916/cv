@@ -21,6 +21,11 @@
           "text": "A string with no letters or digits counts as a palindrome because nothing mismatches."
         }
       ]
+    },
+    {
+      "name": "Two pointers moving inward or in one direction",
+      "text": "Two pointers moving inward or in one direction is a reusable approach that fits Valid Palindrome because its statement uses two pointers and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Distinct counting",
       "text": "Count distinct students so that repeated enrolment rows do not inflate a class size.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Classes With at Least 5 Students because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

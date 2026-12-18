@@ -21,6 +21,11 @@
           "text": "Search left, right, top and bottom boundaries separately, each with a full row or column scan per probe."
         }
       ]
+    },
+    {
+      "name": "Binary search on the answer or a sorted range",
+      "text": "Binary search on the answer or a sorted range is a reusable approach that fits Smallest Rectangle Enclosing Black Pixels because its statement uses binary search and image.",
+      "subpatterns": []
     }
   ],
   "mastery": [

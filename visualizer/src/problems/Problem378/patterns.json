@@ -11,6 +11,11 @@
       "name": "Heap merge",
       "text": "Treat rows as sorted lists and pop k times from a min-heap.",
       "subpatterns": []
+    },
+    {
+      "name": "Binary search on the answer or a sorted range",
+      "text": "Binary search on the answer or a sorted range is a reusable approach that fits Kth Smallest Element in a Sorted Matrix because its statement uses heap and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

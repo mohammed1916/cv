@@ -8,7 +8,12 @@
     },
     {
       "name": "Precompute sequence",
-      "text": "Generate Fibonacci numbers up to k."
+      "text": "Generate Fibonacci numbers up to k. Typical for Find the Minimum Number of Fibonacci Numbers Whose Sum Is K where the input involves this kind of input."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find the Minimum Number of Fibonacci Numbers Whose Sum Is K because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

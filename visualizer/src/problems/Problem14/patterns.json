@@ -21,6 +21,11 @@
           "text": "An empty list gives an empty prefix and a single string is its own prefix."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Longest Common Prefix because its statement uses string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,6 +15,11 @@
     {
       "name": "Gap-respecting sweep",
       "text": "Move the third index forward and add left-side pairs to the map only once they satisfy the spacing rule before querying."
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Count Special Subsequences because its statement uses dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

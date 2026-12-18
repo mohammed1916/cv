@@ -16,6 +16,11 @@
       "name": "Zero instead of null",
       "text": "Default the ELSE branch to zero so dates without odd or even amounts show 0, and order by date.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Odd and Even Transactions because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

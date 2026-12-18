@@ -25,6 +25,11 @@
           "text": "Remove dp[i-limit-1][j][other bit] which counts arrays whose last limit+1 entries are equal."
         }
       ]
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Find All Possible Stable Binary Arrays I because its statement uses dynamic programming and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

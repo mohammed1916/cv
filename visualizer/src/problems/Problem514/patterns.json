@@ -20,6 +20,11 @@
       "name": "Circular distance",
       "text": "Rotation between two ring positions costs the shorter of the clockwise and counter-clockwise distances, plus one press for each key character.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Freedom Trail because its statement uses dp and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

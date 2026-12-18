@@ -15,6 +15,11 @@
     {
       "name": "GCD test",
       "text": "Use gcd to check whether two endpoint values share a factor."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Subarrays in a Valid Split because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -11,6 +11,11 @@
       "name": "Conditional aggregation",
       "text": "Use CASE inside SUM or COUNT to tally only rows meeting a condition.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Page Recommendations because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

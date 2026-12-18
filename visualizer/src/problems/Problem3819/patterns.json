@@ -15,12 +15,12 @@
     },
     {
       "name": "Modular rotation",
-      "text": "Rotation by k uses modulo the count.",
+      "text": "Rotation by k uses modulo the count. Typical for Rotate Non Negative Elements where the input involves array.",
       "subpatterns": []
     },
     {
       "name": "Index mapping",
-      "text": "Map each slot to its new value.",
+      "text": "Map each slot to its new value. Typical for Rotate Non Negative Elements where the input involves array.",
       "subpatterns": []
     }
   ],

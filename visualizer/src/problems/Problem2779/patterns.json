@@ -20,6 +20,11 @@
       "name": "Sweep over interval endpoints",
       "text": "Counting interval starts and ends with a difference array gives the maximum overlap without a window.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximum Beauty of an Array After Applying Operation because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

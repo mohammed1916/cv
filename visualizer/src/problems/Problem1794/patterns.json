@@ -6,6 +6,16 @@
       "name": "Greedy index choice",
       "text": "Use first occurrence in the first string and last in the second.",
       "subpatterns": []
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Count Pairs of Equal Substrings With Minimum Difference because its statement uses hash table and string.",
+      "subpatterns": []
+    },
+    {
+      "name": "Store seen values for constant-time checks",
+      "text": "Store seen values for constant-time checks is a reusable approach that fits Count Pairs of Equal Substrings With Minimum Difference because its statement uses hash table and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

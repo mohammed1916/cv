@@ -11,6 +11,11 @@
       "name": "One pass, no mutation",
       "text": "Use local neighbor checks instead of a flood fill.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Battleships in a Board because its statement uses array and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

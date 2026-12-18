@@ -16,6 +16,11 @@
       "name": "Combine at node",
       "text": "The longest path through a node joins its matching left and right arms, updating a global best measured in edges.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Longest Univalue Path because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

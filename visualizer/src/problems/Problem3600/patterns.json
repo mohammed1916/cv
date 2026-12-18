@@ -15,7 +15,7 @@
     },
     {
       "name": "Union-find connectivity",
-      "text": "Union-find tracks which components are already joined.",
+      "text": "Union-find tracks which components are already joined. Typical for Maximize Spanning Tree Stability with Upgrades where the input involves graph, tree, greedy.",
       "subpatterns": []
     },
     {

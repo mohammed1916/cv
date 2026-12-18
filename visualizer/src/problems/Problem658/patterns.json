@@ -25,6 +25,11 @@
           "text": "Two pointers shrink inward one step at a time in linear time."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find K Closest Elements because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

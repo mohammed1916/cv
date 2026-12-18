@@ -16,6 +16,11 @@
       "name": "Empty tables",
       "text": "A table with zero rows still reports its column count, so the attribute handles empty input without special cases.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Get the Size of a DataFrame because its statement uses pandas and dataframe.",
+      "subpatterns": []
     }
   ],
   "mastery": [

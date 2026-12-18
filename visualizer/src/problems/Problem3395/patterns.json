@@ -25,6 +25,11 @@
           "text": "Splitting by how many extra copies of the middle value appear separates valid from invalid cases."
         }
       ]
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Subsequences with a Unique Middle Mode I because its statement uses dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Hash map of run lengths",
       "text": "Store run lengths in a map keyed by value so lookups of v-1 are constant time.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximize Consecutive Elements in an Array After Modification because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

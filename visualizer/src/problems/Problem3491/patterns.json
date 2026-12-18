@@ -15,6 +15,11 @@
     {
       "name": "Trie insertion",
       "text": "Insert numbers into a trie and report a conflict when passing an end marker or ending on an existing path."
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Phone Number Prefix because its statement uses trie and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

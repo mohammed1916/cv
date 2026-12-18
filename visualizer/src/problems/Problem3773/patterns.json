@@ -15,7 +15,7 @@
     },
     {
       "name": "Hash counting",
-      "text": "Count how many runs have each length.",
+      "text": "Count how many runs have each length. Typical for Maximum Number of Equal Length Runs where the input involves string, hash table.",
       "subpatterns": []
     },
     {

@@ -21,6 +21,11 @@
           "text": "An explicit stack or queue avoids recursion overflow on large open grids."
         }
       ]
+    },
+    {
+      "name": "Grid traversal with direction vectors",
+      "text": "Grid traversal with direction vectors is a reusable approach that fits Surrounded Regions because its statement uses matrix and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

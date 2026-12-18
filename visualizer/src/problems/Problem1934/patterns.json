@@ -6,6 +6,16 @@
       "name": "Left join and conditional average",
       "text": "Average a boolean per user, defaulting to zero.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Confirmation Rate because its statement uses database and aggregation.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Confirmation Rate because its statement uses database and aggregation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

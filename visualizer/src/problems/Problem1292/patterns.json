@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "2D prefix sums",
-      "text": "Get any square sum in O(1).",
+      "text": "Get any square sum in O(1). Typical for Maximum Side Length of a Square with Sum Less than or Equal to Threshold where the input involves this kind of input.",
       "subpatterns": []
     },
     {
       "name": "Grow or binary search",
       "text": "Search on side length, or only try growing the best size by one.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Maximum Side Length of a Square with Sum Less than or Equal to Threshold because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

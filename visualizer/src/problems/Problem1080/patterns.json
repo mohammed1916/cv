@@ -16,6 +16,11 @@
       "name": "Post-order delete",
       "text": "Remove a child if all its leaf paths fall short; drop a node if both children vanish.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Insufficient Nodes in Root to Leaf Paths because its statement uses tree and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

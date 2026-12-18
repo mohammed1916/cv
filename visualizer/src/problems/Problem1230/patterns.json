@@ -14,7 +14,12 @@
     },
     {
       "name": "Rolling array",
-      "text": "Iterate counts backward to reuse one array.",
+      "text": "Iterate counts backward to reuse one array. Typical for Toss Strange Coins where the input involves array, math, dynamic programming.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Toss Strange Coins because its statement uses array and math.",
       "subpatterns": []
     }
   ],

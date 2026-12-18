@@ -19,6 +19,11 @@
     {
       "name": "Permutation search",
       "text": "Trying every order of locks is the baseline, and small lock counts make exhaustive permutation search feasible as a check."
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Minimum Time to Break Locks I because its statement uses bit manipulation and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

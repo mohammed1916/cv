@@ -16,6 +16,11 @@
       "name": "Head insertion",
       "text": "Each new sum digit is placed at the front of the result list, so the output comes out in the correct most-significant-first order without reversing.",
       "subpatterns": []
+    },
+    {
+      "name": "Monotonic or plain stack for pending items",
+      "text": "Monotonic or plain stack for pending items is a reusable approach that fits Add Two Numbers II because its statement uses linkedlist and stack.",
+      "subpatterns": []
     }
   ],
   "mastery": [

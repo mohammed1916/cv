@@ -15,6 +15,11 @@
     {
       "name": "Edge cases for empty and full selection",
       "text": "Selecting nobody or everybody are checked separately using only the smallest or largest value."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Happy Students because its statement uses array and counting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

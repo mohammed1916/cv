@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Self-view filter",
-      "text": "Keep rows where author equals viewer.",
+      "text": "Keep rows where author equals viewer. Typical for Article Views I where the input involves database, sql, filter.",
       "subpatterns": []
     },
     {
       "name": "Distinct ordered",
-      "text": "Select distinct ids sorted ascending.",
+      "text": "Select distinct ids sorted ascending. Typical for Article Views I where the input involves database, sql, filter.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Article Views I because its statement uses database and sql.",
       "subpatterns": []
     }
   ],

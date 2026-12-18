@@ -11,6 +11,11 @@
       "name": "Parent array tree",
       "text": "Build child lists from the parent array before DFS.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Delete Tree Nodes because its statement uses tree and depth-first search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

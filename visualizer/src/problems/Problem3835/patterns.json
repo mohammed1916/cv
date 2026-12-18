@@ -15,7 +15,7 @@
     },
     {
       "name": "Counting windows",
-      "text": "Add window lengths per end.",
+      "text": "Add window lengths per end. Typical for Count Subarrays With Cost Less Than or Equal to K where the input involves array, sliding window, monotonic queue.",
       "subpatterns": []
     },
     {

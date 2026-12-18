@@ -4,17 +4,27 @@
   "patterns": [
     {
       "name": "Self-join or window",
-      "text": "Compare consecutive purchases with LAG."
+      "text": "Compare consecutive purchases with LAG. Typical for Users With Two Purchases Within Seven Days where the input involves database."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Users With Two Purchases Within Seven Days because its statement uses database.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Users With Two Purchases Within Seven Days because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using self-join or window; this is the baseline to beat."
+      "text": "Try each candidate directly without self-join or window; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply self-join or window",
-      "text": "Compare consecutive purchases with LAG."
+      "text": "Compare consecutive purchases with LAG. Typical for Users With Two Purchases Within Seven Days where the input involves database."
     }
   ]
 }

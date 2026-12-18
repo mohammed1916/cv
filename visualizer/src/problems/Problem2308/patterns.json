@@ -15,6 +15,11 @@
     {
       "name": "Interleaving sort key",
       "text": "Order the result first by the rank and then by a fixed gender priority so the output cycles through the genders."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Arrange Table by Gender because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

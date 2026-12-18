@@ -11,6 +11,11 @@
       "name": "Bit formula",
       "text": "The step count equals bit length plus number of set bits minus one.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Number of Steps to Reduce a Number to Zero because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -4,28 +4,33 @@
   "patterns": [
     {
       "name": "Dijkstra",
-      "text": "Distances from the last node.",
+      "text": "Distances from the last node. Typical for Number of Restricted Paths From First to Last Node where the input involves graph, math.",
       "subpatterns": []
     },
     {
       "name": "DP on DAG",
-      "text": "Count paths moving to strictly smaller distance.",
+      "text": "Count paths moving to strictly smaller distance. Typical for Number of Restricted Paths From First to Last Node where the input involves graph, math.",
       "subpatterns": [
         {
           "name": "Process by distance order",
           "text": "Sorted order is a topological order."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Number of Restricted Paths From First to Last Node because its statement uses graph and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using dijkstra; this is the baseline to beat."
+      "text": "Try each candidate directly without dijkstra; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply dijkstra",
-      "text": "Distances from the last node."
+      "text": "Distances from the last node. Typical for Number of Restricted Paths From First to Last Node where the input involves graph, math."
     }
   ]
 }

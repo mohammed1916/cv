@@ -15,12 +15,12 @@
     },
     {
       "name": "Prefix count differences",
-      "text": "Differences of prefix counts give substring counts.",
+      "text": "Differences of prefix counts give substring counts. Typical for Longest Balanced Substring I where the input involves string, hash table, counting.",
       "subpatterns": []
     },
     {
       "name": "Hash of count vectors",
-      "text": "Store prefix count signatures.",
+      "text": "Store prefix count signatures. Typical for Longest Balanced Substring I where the input involves string, hash table, counting.",
       "subpatterns": []
     }
   ],

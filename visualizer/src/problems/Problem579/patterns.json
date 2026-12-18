@@ -16,6 +16,11 @@
       "name": "Exclude latest month",
       "text": "Each employee's most recent month must be dropped, which is done by comparing with MAX(month) per employee or a descending row number before output.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find Cumulative Salary of an Employee because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

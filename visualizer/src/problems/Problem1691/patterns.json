@@ -4,11 +4,16 @@
   "patterns": [
     {
       "name": "Sort dimensions",
-      "text": "Sort each cuboid internally, then all cuboids."
+      "text": "Sort each cuboid internally, then all cuboids. Typical for Maximum Height by Stacking Cuboids  where the input involves this kind of input."
     },
     {
       "name": "LIS weighted DP",
-      "text": "dp[i] max height ending at i."
+      "text": "dp[i] max height ending at i. Typical for Maximum Height by Stacking Cuboids  where the input involves this kind of input."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Maximum Height by Stacking Cuboids  because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

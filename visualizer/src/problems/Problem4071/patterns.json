@@ -15,12 +15,12 @@
     },
     {
       "name": "Circular distance",
-      "text": "Use the shorter direction.",
+      "text": "Use the shorter direction. Typical for Minimum Rotations to Dial a Number II where the input involves math, string, prefix sum.",
       "subpatterns": []
     },
     {
       "name": "Sum",
-      "text": "Add the costs.",
+      "text": "Add the costs. Typical for Minimum Rotations to Dial a Number II where the input involves math, string, prefix sum.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply dialling with prefix sums",
       "text": "Like the first version, circular distances summed by prefix totals over a longer input."
-    },
-    {
-      "name": "Refine with prefix totals",
-      "text": "Accumulate costs with prefix sums."
     }
   ]
 }

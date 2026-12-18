@@ -20,6 +20,11 @@
       "name": "Neighbour key lookup",
       "text": "Only checking value plus one avoids counting each pair twice and correctly ignores sequences of a single repeated value.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Longest Harmonious Subsequence because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

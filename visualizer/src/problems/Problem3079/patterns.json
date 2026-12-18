@@ -21,6 +21,11 @@
           "text": "Grow the result by multiplying by ten and adding the digit for each position."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find the Sum of Encrypted Integers because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

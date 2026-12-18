@@ -15,12 +15,12 @@
     },
     {
       "name": "Maximising items",
-      "text": "The answer is the best count.",
+      "text": "The answer is the best count. Typical for Maximum Number of Items From Sale II where the input involves array, dynamic programming, knapsack.",
       "subpatterns": []
     },
     {
       "name": "Order independent",
-      "text": "Each item is used at most once.",
+      "text": "Each item is used at most once. Typical for Maximum Number of Items From Sale II where the input involves array, dynamic programming, knapsack.",
       "subpatterns": []
     }
   ],

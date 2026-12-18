@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Trie of maps",
-      "text": "Nested Maps key by each argument identity.",
+      "text": "Nested Maps key by each argument identity. Typical for Memoize II where the input involves general.",
       "subpatterns": []
     },
     {
       "name": "Sentinel result key",
       "text": "Store the result at the end of the path.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Memoize II because its statement uses general.",
       "subpatterns": []
     }
   ],

@@ -15,12 +15,12 @@
     },
     {
       "name": "Frequency tables",
-      "text": "Counts per mask give totals quickly.",
+      "text": "Counts per mask give totals quickly. Typical for Count Valid Word Occurrences where the input involves string, bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Inclusion-exclusion",
-      "text": "Overlaps are removed by alternating sums.",
+      "text": "Overlaps are removed by alternating sums. Typical for Count Valid Word Occurrences where the input involves string, bit manipulation.",
       "subpatterns": []
     }
   ],

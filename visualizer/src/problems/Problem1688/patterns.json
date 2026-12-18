@@ -4,21 +4,26 @@
   "patterns": [
     {
       "name": "Simulation",
-      "text": "Halve teams each round."
+      "text": "Halve teams each round. Typical for Count of Matches in Tournament where the input involves this kind of input."
     },
     {
       "name": "Elimination counting",
       "text": "Each match removes one team, so answer is n-1."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Count of Matches in Tournament because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using simulation; this is the baseline to beat."
+      "text": "Try each candidate directly without simulation; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply simulation",
-      "text": "Halve teams each round."
+      "text": "Halve teams each round. Typical for Count of Matches in Tournament where the input involves this kind of input."
     }
   ]
 }

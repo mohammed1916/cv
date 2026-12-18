@@ -20,7 +20,7 @@
     },
     {
       "name": "Sum of counts",
-      "text": "Add the counts for all nodes.",
+      "text": "Add the counts for all nodes. Typical for Sum of Perfect Square Ancestors where the input involves array, bit manipulation.",
       "subpatterns": []
     }
   ],

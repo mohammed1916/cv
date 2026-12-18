@@ -11,6 +11,11 @@
       "name": "Union states",
       "text": "Tag success and failure rows, then group by state and island key.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Report Contiguous Dates because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

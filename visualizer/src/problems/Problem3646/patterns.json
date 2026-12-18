@@ -20,7 +20,7 @@
     },
     {
       "name": "Palindrome mirror",
-      "text": "Half the digits determine the palindrome.",
+      "text": "Half the digits determine the palindrome. Typical for Next Special Palindrome Number where the input involves dynamic programming, string, math.",
       "subpatterns": []
     }
   ],

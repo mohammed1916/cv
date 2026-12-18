@@ -16,6 +16,11 @@
       "name": "Sum of sizes",
       "text": "That value also equals the number of squares ending there, so sum it.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Count Square Submatrices with All Ones because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

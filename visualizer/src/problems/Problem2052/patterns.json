@@ -19,6 +19,11 @@
     {
       "name": "Running width check",
       "text": "Extend a row word by word until the width limit stops it."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Minimum Cost to Separate Sentence Into Rows because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -21,6 +21,11 @@
           "text": "Replacing the shrink loop with a single step keeps the best width without extra bookkeeping."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Max Consecutive Ones III because its statement uses array and sliding window.",
+      "subpatterns": []
     }
   ],
   "mastery": [

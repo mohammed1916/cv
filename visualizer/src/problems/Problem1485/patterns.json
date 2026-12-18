@@ -6,6 +6,16 @@
       "name": "Old-to-new map",
       "text": "Map each original node to its copy, then wire pointers.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Clone Binary Tree With Random Pointer because its statement uses tree and hash table.",
+      "subpatterns": []
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Clone Binary Tree With Random Pointer because its statement uses tree and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

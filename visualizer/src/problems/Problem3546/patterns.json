@@ -16,6 +16,11 @@
       "name": "Both directions",
       "text": "Check horizontal and vertical cuts separately; both must be non-empty.",
       "subpatterns": []
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Equal Sum Grid Partition I because its statement uses dynamic programming and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

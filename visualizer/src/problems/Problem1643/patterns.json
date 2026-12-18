@@ -11,6 +11,11 @@
       "name": "Binomial coefficients",
       "text": "Remaining arrangements of moves are counted with combinations, often precomputed with Pascal's triangle.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Kth Smallest Instructions because its statement uses math and combinatorics.",
+      "subpatterns": []
     }
   ],
   "mastery": [

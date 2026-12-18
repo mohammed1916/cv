@@ -15,12 +15,12 @@
     },
     {
       "name": "Simulation of rotations",
-      "text": "Rotate and count.",
+      "text": "Rotate and count. Typical for Count Rotations With Exactly K Equal Adjacent Pairs where the input involves string, simulation.",
       "subpatterns": []
     },
     {
       "name": "Prefix trick",
-      "text": "Double the string to handle wrap.",
+      "text": "Double the string to handle wrap. Typical for Count Rotations With Exactly K Equal Adjacent Pairs where the input involves string, simulation.",
       "subpatterns": []
     }
   ],

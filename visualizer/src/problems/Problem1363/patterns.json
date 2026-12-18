@@ -19,6 +19,11 @@
     {
       "name": "Counting sort output",
       "text": "Emit digits from 9 down to 0 using counts."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Largest Multiple of Three because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -21,6 +21,11 @@
           "text": "Check that n is greater than zero first because the bit trick misfires on zero."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Power of Two because its statement uses math and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

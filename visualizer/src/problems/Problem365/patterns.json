@@ -16,6 +16,11 @@
       "name": "State BFS",
       "text": "Alternatively search over jug fill pairs with the six pour moves.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Water and Jug Problem because its statement uses math and gcd.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -8,7 +8,12 @@
     },
     {
       "name": "Group by date",
-      "text": "Aggregate rows and order by date."
+      "text": "Aggregate rows and order by date. Typical for Apples & Oranges where the input involves database."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Apples & Oranges because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

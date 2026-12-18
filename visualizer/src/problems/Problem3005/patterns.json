@@ -16,6 +16,11 @@
       "name": "Tie handling",
       "text": "All values sharing the maximum frequency contribute, so ties must be summed rather than one chosen.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Count Elements With Maximum Frequency because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

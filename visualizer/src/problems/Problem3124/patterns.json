@@ -16,6 +16,11 @@
       "name": "Formatting durations",
       "text": "Convert seconds to hh:mm:ss with time formatting functions and order the final output.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find Longest Calls because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

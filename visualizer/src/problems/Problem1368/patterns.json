@@ -15,6 +15,11 @@
     {
       "name": "Grid as graph",
       "text": "Each cell links to four neighbours with weighted edges."
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Minimum Cost to Make at Least One Valid Path in a Grid because its statement uses graph and breadth-first search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Third vertex split",
       "text": "Choose k between i and j forming triangle i,k,j.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Minimum Score Triangulation of Polygon because its statement uses greedy and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

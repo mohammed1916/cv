@@ -16,6 +16,11 @@
       "name": "Seed with zero",
       "text": "Insert prefix sum zero with count one before scanning so subarrays that start at the first index are counted.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Subarray Sum Equals K because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

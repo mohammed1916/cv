@@ -15,12 +15,12 @@
     },
     {
       "name": "Accumulate scores",
-      "text": "Each position contributes a score.",
+      "text": "Each position contributes a score. Typical for Digit Frequency Score where the input involves bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Loop over bits",
-      "text": "Process bits from low to high.",
+      "text": "Process bits from low to high. Typical for Digit Frequency Score where the input involves bit manipulation.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply bit-level digit sum",
       "text": "Digit frequency score follows the binary digits of values."
-    },
-    {
-      "name": "Refine with bit counting",
-      "text": "Count set bits per position."
     }
   ]
 }

@@ -11,6 +11,11 @@
       "name": "Capacity as budget",
       "text": "Treat the basket limit as a budget spent on the cheapest items first to maximise count.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits How Many Apples Can You Put into the Basket because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

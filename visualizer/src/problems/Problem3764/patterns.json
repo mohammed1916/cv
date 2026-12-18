@@ -15,12 +15,12 @@
     },
     {
       "name": "Top results",
-      "text": "Keep the pairs with the highest counts.",
+      "text": "Keep the pairs with the highest counts. Typical for Most Common Course Pairs where the input involves database.",
       "subpatterns": []
     },
     {
       "name": "Tie-breaking",
-      "text": "Ties need a deterministic order.",
+      "text": "Ties need a deterministic order. Typical for Most Common Course Pairs where the input involves database.",
       "subpatterns": []
     }
   ],

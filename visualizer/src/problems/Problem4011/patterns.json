@@ -15,12 +15,12 @@
     },
     {
       "name": "Hash counting",
-      "text": "Count matching prefix balances.",
+      "text": "Count matching prefix balances. Typical for Count Subarrays With Even Odd Ratio I where the input involves array, prefix sum, counting.",
       "subpatterns": []
     },
     {
       "name": "Counting subarrays",
-      "text": "Each matching pair is one subarray.",
+      "text": "Each matching pair is one subarray. Typical for Count Subarrays With Even Odd Ratio I where the input involves array, prefix sum, counting.",
       "subpatterns": []
     }
   ],

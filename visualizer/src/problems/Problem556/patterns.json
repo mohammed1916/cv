@@ -16,6 +16,11 @@
       "name": "Overflow check",
       "text": "After building the candidate, reject it if it exceeds the 32-bit signed limit, because a valid permutation can still be too large.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Next Greater Element III because its statement uses math and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

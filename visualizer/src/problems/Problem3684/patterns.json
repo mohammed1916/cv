@@ -15,12 +15,12 @@
     },
     {
       "name": "Set for distinctness",
-      "text": "Repeated values are skipped.",
+      "text": "Repeated values are skipped. Typical for Maximize Sum of At Most K Distinct Elements where the input involves array, sorting, greedy.",
       "subpatterns": []
     },
     {
       "name": "Count limit",
-      "text": "Stop after k items.",
+      "text": "Stop after k items. Typical for Maximize Sum of At Most K Distinct Elements where the input involves array, sorting, greedy.",
       "subpatterns": []
     }
   ],

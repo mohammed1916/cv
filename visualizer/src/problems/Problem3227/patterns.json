@@ -15,6 +15,11 @@
     {
       "name": "Character counting",
       "text": "A single scan that detects any vowel is enough, and the empty-vowel case is the only losing position for Alice."
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Vowels Game in a String because its statement uses string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

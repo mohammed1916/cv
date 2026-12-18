@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Two pointers expanding from k",
-      "text": "Grow toward the larger neighbour.",
+      "text": "Grow toward the larger neighbour. Typical for Maximum Score of a Good Subarray where the input involves this kind of input.",
       "subpatterns": []
     },
     {
       "name": "Monotonic stack",
-      "text": "Histogram view also works.",
+      "text": "Histogram view also works. Typical for Maximum Score of a Good Subarray where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Maximum Score of a Good Subarray because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using two pointers expanding from k; this is the baseline to beat."
+      "text": "Try each candidate directly without two pointers expanding from k; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply two pointers expanding from k",
-      "text": "Grow toward the larger neighbour."
+      "text": "Grow toward the larger neighbour. Typical for Maximum Score of a Good Subarray where the input involves this kind of input."
     }
   ]
 }

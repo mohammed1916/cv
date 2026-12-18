@@ -21,6 +21,11 @@
           "text": "The distance walked since the last closed door gives the number of houses when the starting marker is reached."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Count Houses in a Circular Street II because its statement uses graph and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

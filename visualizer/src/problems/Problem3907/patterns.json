@@ -32,10 +32,6 @@
     {
       "name": "Apply sorted offline counting",
       "text": "Counting smaller elements with opposite parity uses sorted data and binary search on each parity class."
-    },
-    {
-      "name": "Refine with parity buckets",
-      "text": "Keep sorted lists per parity."
     }
   ]
 }

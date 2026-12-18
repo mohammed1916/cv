@@ -21,6 +21,11 @@
           "text": "An equation saying a variable differs from itself fails immediately because it is always in its own set."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Satisfiability of Equality Equations because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

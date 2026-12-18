@@ -16,6 +16,11 @@
       "name": "Cycle and tail decomposition",
       "text": "The extra edge forms a cycle with two tails, and pair distances can be counted by region.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Count the Number of Houses at a Certain Distance II because its statement uses math and graph.",
+      "subpatterns": []
     }
   ],
   "mastery": [

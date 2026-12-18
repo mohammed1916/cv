@@ -9,6 +9,11 @@
     {
       "name": "Range of totals",
       "text": "Subtract the minimum total from the maximum total across all students to report the class spread."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Class Performance because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

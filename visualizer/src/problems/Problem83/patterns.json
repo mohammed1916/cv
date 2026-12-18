@@ -16,6 +16,11 @@
       "name": "Single pass pointer rewiring",
       "text": "Only one pointer moves through the list, so the job takes linear time and constant extra space. Nodes are reused rather than copied.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Remove Duplicates from Sorted List because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

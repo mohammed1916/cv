@@ -16,6 +16,11 @@
       "name": "Sorting",
       "text": "When more than one choice is allowed, the smallest reachable string is simply the sorted string. No simulation is needed in that case.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Orderly Queue because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

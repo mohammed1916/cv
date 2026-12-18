@@ -16,6 +16,11 @@
       "name": "Binary search on reachable index",
       "text": "Alternatively, test a prefix by sorting its climbs and checking bricks cover all but the largest ones.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Furthest Building You Can Reach because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

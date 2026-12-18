@@ -21,6 +21,11 @@
           "text": "When a later element pops an earlier one, that earlier element can jump to it."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Jump Game VIII because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

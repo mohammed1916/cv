@@ -8,7 +8,12 @@
     },
     {
       "name": "Maximum",
-      "text": "Take the maximum value over all strings."
+      "text": "Take the maximum value over all strings. Typical for Maximum Value of a String in an Array where the input involves string, array, greedy."
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Maximum Value of a String in an Array because its statement uses string and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -21,6 +21,11 @@
           "text": "The turn is determined by how many pawns are already taken, so it need not be stored."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximum Number of Moves to Kill All Pawns because its statement uses array and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

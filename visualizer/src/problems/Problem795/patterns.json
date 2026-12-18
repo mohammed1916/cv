@@ -21,6 +21,11 @@
           "text": "Add the gap between the last in-range index and the last too-large index."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Number of Subarrays with Bounded Maximum because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

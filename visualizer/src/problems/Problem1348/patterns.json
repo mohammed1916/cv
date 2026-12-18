@@ -11,6 +11,11 @@
       "name": "Bucket",
       "text": "Divide the query range into frequency-sized chunks and count times falling in each.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Tweet Counts Per Frequency because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

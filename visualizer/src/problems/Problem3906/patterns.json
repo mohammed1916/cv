@@ -15,12 +15,12 @@
     },
     {
       "name": "Range bounds",
-      "text": "Count between l and r.",
+      "text": "Count between l and r. Typical for Count Good Integers on a Grid Path where the input involves dynamic programming, digit dp, grid.",
       "subpatterns": []
     },
     {
       "name": "Grid moves",
-      "text": "Directions fix the moves.",
+      "text": "Directions fix the moves. Typical for Count Good Integers on a Grid Path where the input involves dynamic programming, digit dp, grid.",
       "subpatterns": []
     }
   ],

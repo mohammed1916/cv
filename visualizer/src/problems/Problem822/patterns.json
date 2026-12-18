@@ -16,6 +16,11 @@
       "name": "Minimum remaining",
       "text": "Among all values on any face that are not forbidden, the smallest one is the answer, or zero if none exist.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Card Flipping Game because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,6 +15,11 @@
     {
       "name": "Neighbour scoring",
       "text": "Add score changes from left and up neighbours."
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Maximize Grid Happiness because its statement uses dynamic programming and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

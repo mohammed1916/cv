@@ -25,6 +25,11 @@
           "text": "A write index copies characters forward, inserting a single space only between words."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Reverse Words in a String because its statement uses string and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

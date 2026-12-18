@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Pass ancestors",
-      "text": "Carry parent and grandparent values through DFS.",
+      "text": "Carry parent and grandparent values through DFS. Typical for Sum of Nodes with Even-Valued Grandparent where the input involves tree, dfs.",
       "subpatterns": []
     },
     {
       "name": "Conditional accumulate",
       "text": "Add a node when its grandparent is even.",
+      "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Sum of Nodes with Even-Valued Grandparent because its statement uses tree and dfs.",
       "subpatterns": []
     }
   ],

@@ -15,12 +15,12 @@
     },
     {
       "name": "Window of valid pairs",
-      "text": "Valid runs form windows.",
+      "text": "Valid runs form windows. Typical for Longest Subarray With Restricted Pair Sums where the input involves dynamic programming, array.",
       "subpatterns": []
     },
     {
       "name": "Maximum length",
-      "text": "Record the best length.",
+      "text": "Record the best length. Typical for Longest Subarray With Restricted Pair Sums where the input involves dynamic programming, array.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply longest subarray with restricted pair sums",
       "text": "Restricting pair sums forbids certain adjacent pairs, so a DP tracks the last value."
-    },
-    {
-      "name": "Refine with last value state",
-      "text": "Track the last element used."
     }
   ]
 }

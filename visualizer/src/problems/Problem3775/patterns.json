@@ -15,12 +15,12 @@
     },
     {
       "name": "String rebuild",
-      "text": "Join the transformed words.",
+      "text": "Join the transformed words. Typical for Reverse Words With Same Vowel Count where the input involves string, bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Word splitting",
-      "text": "Split on single spaces.",
+      "text": "Split on single spaces. Typical for Reverse Words With Same Vowel Count where the input involves string, bit manipulation.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply reverse words with equal vowel counts",
       "text": "Each word's vowel count decides whether it is reversed, so a count per word is computed first."
-    },
-    {
-      "name": "Refine with vowel count per word",
-      "text": "Count vowels in each word."
     }
   ]
 }

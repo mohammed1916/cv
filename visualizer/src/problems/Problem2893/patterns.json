@@ -20,6 +20,11 @@
       "name": "Grouped aggregation and ordering",
       "text": "After deriving the key, group by it, sum the order counts and sort by the interval number ascending to match the required output.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Calculate Orders Within Each Interval because its statement uses database and aggregation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

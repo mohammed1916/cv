@@ -15,12 +15,12 @@
     },
     {
       "name": "Length difference",
-      "text": "The extra element must be placed.",
+      "text": "The extra element must be placed. Typical for Minimum Operations to Transform Array where the input involves array, greedy, sorting.",
       "subpatterns": []
     },
     {
       "name": "Total cost",
-      "text": "Sum the required adjustments.",
+      "text": "Sum the required adjustments. Typical for Minimum Operations to Transform Array where the input involves array, greedy, sorting.",
       "subpatterns": []
     }
   ],

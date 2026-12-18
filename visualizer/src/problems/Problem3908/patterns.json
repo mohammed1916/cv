@@ -15,12 +15,12 @@
     },
     {
       "name": "String check",
-      "text": "Convert to string and test.",
+      "text": "Convert to string and test. Typical for Valid Digit Number where the input involves math, string.",
       "subpatterns": []
     },
     {
       "name": "Boolean output",
-      "text": "Return true or false.",
+      "text": "Return true or false. Typical for Valid Digit Number where the input involves math, string.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply valid digit number check",
       "text": "A number is valid when it contains a given digit and meets the stated count, checked by scanning digits."
-    },
-    {
-      "name": "Refine with digit occurrence count",
-      "text": "Count the target digit."
     }
   ]
 }

@@ -15,12 +15,12 @@
     },
     {
       "name": "Minimum window",
-      "text": "Shrink while the condition holds.",
+      "text": "Shrink while the condition holds. Typical for Minimum Subarray Length With Distinct Sum At Least K where the input involves array, greedy.",
       "subpatterns": []
     },
     {
       "name": "Prefix sums",
-      "text": "Compare sums quickly.",
+      "text": "Compare sums quickly. Typical for Minimum Subarray Length With Distinct Sum At Least K where the input involves array, greedy.",
       "subpatterns": []
     }
   ],

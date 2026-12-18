@@ -29,6 +29,11 @@
           "text": "Ceiling the tier cutoffs decides which side borderline teams fall on."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Premier League Table Ranking II because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

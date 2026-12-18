@@ -15,12 +15,12 @@
     },
     {
       "name": "Query handling",
-      "text": "Answer queries in order as edges arrive.",
+      "text": "Answer queries in order as edges arrive. Typical for Incremental Even-Weighted Cycle Queries where the input involves graph, union find, parity.",
       "subpatterns": []
     },
     {
       "name": "Cycle detection",
-      "text": "A conflicting parity marks an even cycle.",
+      "text": "A conflicting parity marks an even cycle. Typical for Incremental Even-Weighted Cycle Queries where the input involves graph, union find, parity.",
       "subpatterns": []
     }
   ],

@@ -16,6 +16,11 @@
       "name": "Order preservation",
       "text": "Dropping duplicates keeps the original order of the surviving rows, so no re-sorting is needed.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Drop Duplicate Rows because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

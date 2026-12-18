@@ -25,6 +25,11 @@
           "text": "More than 1440 times must contain a duplicate."
         }
       ]
+    },
+    {
+      "name": "Sort then scan for adjacent relations",
+      "text": "Sort then scan for adjacent relations is a reusable approach that fits Minimum Time Difference because its statement uses sorting and time.",
+      "subpatterns": []
     }
   ],
   "mastery": [

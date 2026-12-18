@@ -15,12 +15,12 @@
     },
     {
       "name": "Matrix scan",
-      "text": "Read each entry once.",
+      "text": "Read each entry once. Typical for Find the Degree of Each Vertex where the input involves general.",
       "subpatterns": []
     },
     {
       "name": "Output",
-      "text": "Return the degree list.",
+      "text": "Return the degree list. Typical for Find the Degree of Each Vertex where the input involves general.",
       "subpatterns": []
     }
   ],

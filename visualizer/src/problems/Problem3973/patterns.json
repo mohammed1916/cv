@@ -15,12 +15,12 @@
     },
     {
       "name": "DP over topological order",
-      "text": "Path counts flow along edges.",
+      "text": "Path counts flow along edges. Typical for Distinct Gate Paths to LCA where the input involves graph.",
       "subpatterns": []
     },
     {
       "name": "Distinct paths",
-      "text": "Avoid double counting shared edges.",
+      "text": "Avoid double counting shared edges. Typical for Distinct Gate Paths to LCA where the input involves graph.",
       "subpatterns": []
     }
   ],

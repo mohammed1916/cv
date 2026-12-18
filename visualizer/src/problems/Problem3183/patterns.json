@@ -15,6 +15,11 @@
     {
       "name": "Limited coin enumeration",
       "text": "The coin of value 4 is used at most twice, so add the DP answers for n, n minus 4 and n minus 8."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits The Number of Ways to Make the Sum because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

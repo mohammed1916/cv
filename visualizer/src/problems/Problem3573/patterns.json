@@ -15,12 +15,12 @@
     },
     {
       "name": "Best profit per state",
-      "text": "Keep the maximum profit for each state.",
+      "text": "Keep the maximum profit for each state. Typical for Best Time to Buy and Sell Stock V where the input involves bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Transitions per day",
-      "text": "Each day moves the state forward.",
+      "text": "Each day moves the state forward. Typical for Best Time to Buy and Sell Stock V where the input involves bit manipulation.",
       "subpatterns": []
     }
   ],

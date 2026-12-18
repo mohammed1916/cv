@@ -16,6 +16,11 @@
       "name": "Tie merging",
       "text": "Add ways when neighboring options tie on score.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Number of Paths with Max Score because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

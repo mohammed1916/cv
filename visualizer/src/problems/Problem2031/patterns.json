@@ -4,7 +4,17 @@
   "patterns": [
     {
       "name": "Prefix balance counts",
-      "text": "Count earlier prefixes lower than current.",
+      "text": "Count earlier prefixes lower than current. Typical for Count Subarrays With More Ones Than Zeros where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Count Subarrays With More Ones Than Zeros because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Count Subarrays With More Ones Than Zeros because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

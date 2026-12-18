@@ -15,7 +15,7 @@
     },
     {
       "name": "Flood fill",
-      "text": "Explore four-way neighbours.",
+      "text": "Explore four-way neighbours. Typical for Count Islands With Total Value Divisible by K where the input involves graph, bit manipulation.",
       "subpatterns": []
     },
     {

@@ -9,6 +9,11 @@
     {
       "name": "Wraparound",
       "text": "Also compare the final word to the first."
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Circular Sentence because its statement uses string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

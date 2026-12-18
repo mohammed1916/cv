@@ -15,6 +15,11 @@
     {
       "name": "Count by last digit",
       "text": "At each position, add the count of substrings with remainder zero for the divisor equal to the current digit."
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Count Substrings Divisible By Last Digit because its statement uses string and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

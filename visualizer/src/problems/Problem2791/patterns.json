@@ -21,6 +21,11 @@
           "text": "Check the same mask plus each one-bit flip."
         }
       ]
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Count Paths That Can Form a Palindrome in a Tree because its statement uses dynamic programming and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

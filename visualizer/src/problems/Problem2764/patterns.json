@@ -21,6 +21,11 @@
           "text": "The first pair must be the root with no parent."
         }
       ]
+    },
+    {
+      "name": "Monotonic or plain stack for pending items",
+      "text": "Monotonic or plain stack for pending items is a reusable approach that fits Is Array a Preorder of Some Binary Tree because its statement uses stack and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

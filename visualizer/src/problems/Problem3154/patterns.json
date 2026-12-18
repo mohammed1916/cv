@@ -21,6 +21,11 @@
           "text": "Stop expanding once the stair exceeds k plus one, since down-steps can only lower it by one at a time."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Find Number of Ways to Reach the K-th Stair because its statement uses math and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
           "text": "Using x & (x-1) runs once per set bit rather than once per bit position."
         }
       ]
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Hamming Distance because its statement uses bit manipulation and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

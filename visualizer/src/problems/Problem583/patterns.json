@@ -20,6 +20,11 @@
           "text": "Only the previous row is needed, reducing memory to one string's length."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Delete Operation for Two Strings because its statement uses dp and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

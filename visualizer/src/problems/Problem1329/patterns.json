@@ -16,6 +16,11 @@
       "name": "Sort per diagonal",
       "text": "Gather each diagonal's values, sort them, and write them back along the same diagonal.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Sort the Matrix Diagonally because its statement uses array and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

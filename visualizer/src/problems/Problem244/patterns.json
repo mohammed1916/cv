@@ -21,6 +21,11 @@
           "text": "Moving the smaller index is the only move that can shrink the gap."
         }
       ]
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Shortest Word Distance II because its statement uses hash table and design.",
+      "subpatterns": []
     }
   ],
   "mastery": [

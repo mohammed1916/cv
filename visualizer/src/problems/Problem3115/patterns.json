@@ -16,6 +16,11 @@
       "name": "First and last index",
       "text": "The answer is the distance between the first and last prime index, found by scanning from both ends.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximum Prime Difference because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

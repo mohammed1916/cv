@@ -9,7 +9,12 @@
     },
     {
       "name": "Digit check",
-      "text": "Test via string or division.",
+      "text": "Test via string or division. Typical for Convert Integer to the Sum of Two No-Zero Integers where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Convert Integer to the Sum of Two No-Zero Integers because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

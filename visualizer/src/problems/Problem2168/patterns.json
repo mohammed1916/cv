@@ -9,6 +9,11 @@
     {
       "name": "Distinctness",
       "text": "Use a hash set or rolling hash for unique substrings."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Unique Substrings With Equal Digit Frequency because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

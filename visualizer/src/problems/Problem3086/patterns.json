@@ -21,6 +21,11 @@
           "text": "Window cost to the median is computed in constant time from prefix sums."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Moves to Pick K Ones because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

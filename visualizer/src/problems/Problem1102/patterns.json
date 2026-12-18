@@ -16,6 +16,11 @@
       "name": "Union-find by descending value",
       "text": "Add cells high to low until start and end connect.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Path With Maximum Minimum Value because its statement uses array and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

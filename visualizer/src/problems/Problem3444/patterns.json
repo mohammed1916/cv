@@ -15,6 +15,11 @@
     {
       "name": "Precompute subset costs",
       "text": "For each number and subset, the increment to the next multiple of the lcm is computed once."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Increments for Target Multiples in an Array because its statement uses array and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

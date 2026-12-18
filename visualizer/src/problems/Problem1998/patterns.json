@@ -4,7 +4,7 @@
   "patterns": [
     {
       "name": "Union-find by factor",
-      "text": "Join numbers sharing a prime factor.",
+      "text": "Join numbers sharing a prime factor. Typical for GCD Sort of an Array where the input involves this kind of input.",
       "subpatterns": [
         {
           "name": "Sieve factors",
@@ -16,6 +16,11 @@
       "name": "Sorted comparison",
       "text": "Each position must be in the same component as the sorted value.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits GCD Sort of an Array because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [
@@ -26,10 +31,6 @@
     {
       "name": "Apply union-find by factor",
       "text": "Join numbers sharing a prime factor."
-    },
-    {
-      "name": "Refine with sieve factors",
-      "text": "Use smallest prime factor sieve."
     }
   ]
 }

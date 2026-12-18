@@ -16,6 +16,11 @@
       "name": "Memoise subproblems by range",
       "text": "The same value range produces the same subtrees, so caching lists by range avoids rebuilding them. Sharing the cached subtrees is safe when they are not modified.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Unique Binary Search Trees II because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

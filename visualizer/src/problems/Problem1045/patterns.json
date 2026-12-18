@@ -9,7 +9,12 @@
     },
     {
       "name": "HAVING filter",
-      "text": "Filter groups after aggregation.",
+      "text": "Filter groups after aggregation. Typical for Customers Who Bought All Products where the input involves database.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Customers Who Bought All Products because its statement uses database.",
       "subpatterns": []
     }
   ],

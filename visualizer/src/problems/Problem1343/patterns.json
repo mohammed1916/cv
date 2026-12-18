@@ -11,6 +11,11 @@
       "name": "Threshold compare",
       "text": "Compare the window sum with k times the threshold to avoid division.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Number of Sub-arrays of Size K and Average Greater than or Equal to Threshold because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

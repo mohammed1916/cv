@@ -20,7 +20,7 @@
     },
     {
       "name": "Counting subarrays",
-      "text": "Each valid range contributes one count.",
+      "text": "Each valid range contributes one count. Typical for Valid Subarrays With Exactly One Peak where the input involves array, counting, enumeration.",
       "subpatterns": []
     }
   ],

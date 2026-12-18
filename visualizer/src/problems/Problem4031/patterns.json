@@ -15,12 +15,12 @@
     },
     {
       "name": "Count result",
-      "text": "Report the count of valid choices.",
+      "text": "Report the count of valid choices. Typical for Find All Numbers Disappeared in an Array II where the input involves array, math.",
       "subpatterns": []
     },
     {
       "name": "Scan order",
-      "text": "Scan in increasing order.",
+      "text": "Scan in increasing order. Typical for Find All Numbers Disappeared in an Array II where the input involves array, math.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply greedy inside a range",
       "text": "Choices over a range are made greedily from the smallest feasible value."
-    },
-    {
-      "name": "Refine with range check",
-      "text": "Test feasibility per candidate."
     }
   ]
 }

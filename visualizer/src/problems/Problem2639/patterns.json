@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Column scan",
-      "text": "Inspect each column independently.",
+      "text": "Inspect each column independently. Typical for Find the Width of Columns of a Grid where the input involves array, matrix, simulation.",
       "subpatterns": []
     },
     {
       "name": "String length",
       "text": "Width is the length of the string form.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find the Width of Columns of a Grid because its statement uses array and matrix.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using column scan; this is the baseline to beat."
+      "text": "Try each candidate directly without column scan; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply column scan",
-      "text": "Inspect each column independently."
+      "text": "Inspect each column independently. Typical for Find the Width of Columns of a Grid where the input involves array, matrix, simulation."
     }
   ]
 }

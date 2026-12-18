@@ -25,6 +25,11 @@
           "text": "Each tag name is checked for length bounds and uppercase-only content before pushing."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Tag Validator because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

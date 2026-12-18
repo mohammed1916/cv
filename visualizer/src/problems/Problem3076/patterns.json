@@ -20,6 +20,11 @@
       "name": "Brute-force feasibility",
       "text": "Short strings and a small array make enumerating all substrings affordable, which keeps the solution simple and safe.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Shortest Uncommon Substring in an Array because its statement uses tree and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

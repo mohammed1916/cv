@@ -19,6 +19,11 @@
     {
       "name": "Subquery or self-join membership",
       "text": "Use IN with a subquery or a left self-join to test whether a node has children, taking care that NULL values in the subquery do not break NOT IN."
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Binary Tree Nodes because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Level-order BFS",
       "text": "Process the queue one full layer at a time and count the layers, which gives the depth without recursion.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Maximum Depth of N-ary Tree because its statement uses tree and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

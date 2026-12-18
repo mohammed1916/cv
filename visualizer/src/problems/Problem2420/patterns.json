@@ -16,6 +16,11 @@
       "name": "Linear precomputation",
       "text": "Each run array is filled in one pass by extending or resetting based on the neighbour comparison.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find All Good Indices because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

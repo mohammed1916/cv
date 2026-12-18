@@ -11,6 +11,16 @@
           "text": "Matching masks or masks differing in one bit form good substrings."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Number of Wonderful Substrings because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Number of Wonderful Substrings because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

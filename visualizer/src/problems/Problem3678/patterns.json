@@ -15,12 +15,12 @@
     },
     {
       "name": "Average threshold",
-      "text": "Compute the average once.",
+      "text": "Compute the average once. Typical for Smallest Absent Positive Greater Than Average where the input involves general.",
       "subpatterns": []
     },
     {
       "name": "Increasing scan",
-      "text": "Check candidates in order.",
+      "text": "Check candidates in order. Typical for Smallest Absent Positive Greater Than Average where the input involves general.",
       "subpatterns": []
     }
   ],

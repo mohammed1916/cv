@@ -15,12 +15,12 @@
     },
     {
       "name": "Range counting",
-      "text": "Count up to a bound and subtract.",
+      "text": "Count up to a bound and subtract. Typical for Count Evenly Good Integers where the input involves math, dynamic programming, digit dp.",
       "subpatterns": []
     },
     {
       "name": "Modular",
-      "text": "Reduce counts modulo the requirement.",
+      "text": "Reduce counts modulo the requirement. Typical for Count Evenly Good Integers where the input involves math, dynamic programming, digit dp.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply evenly good integers by digit dp",
       "text": "Good integers with even digit properties are counted by digit DP over positions."
-    },
-    {
-      "name": "Refine with digit states",
-      "text": "Track parity and bounds."
     }
   ]
 }

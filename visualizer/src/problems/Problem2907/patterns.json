@@ -16,6 +16,11 @@
       "name": "Missing side handling",
       "text": "If either side has no valid partner the middle index is skipped, and minus one is returned when no triplet exists.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximum Profitable Triplets With Increasing Prices I because its statement uses array and binary indexed tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

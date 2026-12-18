@@ -16,6 +16,11 @@
       "name": "Brute-force window check",
       "text": "For each start, comparing k blocks directly is simple and fits small inputs.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Detect Pattern of Length M Repeated K or More Times because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

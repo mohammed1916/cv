@@ -15,12 +15,12 @@
     },
     {
       "name": "Best split",
-      "text": "Choose the rotation point maximising the value.",
+      "text": "Choose the rotation point maximising the value. Typical for Maximum Pulse Value After One Subarray Rotation where the input involves array, prefix sum, dynamic programming.",
       "subpatterns": []
     },
     {
       "name": "DP state",
-      "text": "Track whether the rotation has been used.",
+      "text": "Track whether the rotation has been used. Typical for Maximum Pulse Value After One Subarray Rotation where the input involves array, prefix sum, dynamic programming.",
       "subpatterns": []
     }
   ],

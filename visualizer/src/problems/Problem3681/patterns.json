@@ -15,12 +15,12 @@
     },
     {
       "name": "Bit greedy",
-      "text": "Set high bits first when possible.",
+      "text": "Set high bits first when possible. Typical for Maximum XOR of Subsequences where the input involves array, bit manipulation, linear algebra.",
       "subpatterns": []
     },
     {
       "name": "Subsequence freedom",
-      "text": "Subsequences can share or skip elements.",
+      "text": "Subsequences can share or skip elements. Typical for Maximum XOR of Subsequences where the input involves array, bit manipulation, linear algebra.",
       "subpatterns": []
     }
   ],

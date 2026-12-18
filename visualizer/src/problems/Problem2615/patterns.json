@@ -11,6 +11,11 @@
       "name": "Prefix sums of indices",
       "text": "Sum of distances to other positions uses left and right counts.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Sum of Distances because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -9,6 +9,11 @@
     {
       "name": "Subset-sum DP",
       "text": "Count subsets whose sum is less than k with a bounded knapsack table."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Number of Great Partitions because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

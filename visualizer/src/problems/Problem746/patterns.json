@@ -16,6 +16,11 @@
       "name": "Rolling variables",
       "text": "Only the two previous values are needed, so two variables replace the whole table and memory becomes constant.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Min Cost Climbing Stairs because its statement uses array and dp.",
+      "subpatterns": []
     }
   ],
   "mastery": [

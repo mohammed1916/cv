@@ -16,6 +16,11 @@
       "name": "Implicit grid graph",
       "text": "Expand the four neighbours on the fly and keep the best time per cell.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Find Minimum Time to Reach Last Room II because its statement uses greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

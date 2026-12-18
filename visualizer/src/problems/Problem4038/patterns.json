@@ -15,12 +15,12 @@
     },
     {
       "name": "Hash counting",
-      "text": "Map values to their blocks.",
+      "text": "Map values to their blocks. Typical for Count Integers Appearing in a Single Block where the input involves array, hash table.",
       "subpatterns": []
     },
     {
       "name": "Count",
-      "text": "Count qualifying values.",
+      "text": "Count qualifying values. Typical for Count Integers Appearing in a Single Block where the input involves array, hash table.",
       "subpatterns": []
     }
   ],

@@ -8,7 +8,12 @@
     },
     {
       "name": "Maintained count",
-      "text": "Track ones count so count/all/one are O(1)."
+      "text": "Track ones count so count/all/one are O(1). Typical for Design Bitset where the input involves this kind of input."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Design Bitset because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -8,7 +8,12 @@
     },
     {
       "name": "Descending order",
-      "text": "Higher scores come first."
+      "text": "Higher scores come first. Typical for Sort the Students by Their Kth Score where the input involves array, matrix, sorting."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Sort the Students by Their Kth Score because its statement uses array and matrix.",
+      "subpatterns": []
     }
   ],
   "mastery": [

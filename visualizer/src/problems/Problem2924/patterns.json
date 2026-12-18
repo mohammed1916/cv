@@ -16,6 +16,11 @@
       "name": "Edge list counting",
       "text": "Only the target end of each edge matters, so one pass over edges fills the counts.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Find Champion II because its statement uses graph and directed graph.",
+      "subpatterns": []
     }
   ],
   "mastery": [

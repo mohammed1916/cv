@@ -20,7 +20,7 @@
     },
     {
       "name": "Overlap handling",
-      "text": "Walls covered by two robots count once.",
+      "text": "Walls covered by two robots count once. Typical for Maximum Walls Destroyed by Robots where the input involves array, binary search, dynamic programming.",
       "subpatterns": []
     }
   ],

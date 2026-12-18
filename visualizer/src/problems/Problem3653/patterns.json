@@ -20,7 +20,7 @@
     },
     {
       "name": "Modular multiplication",
-      "text": "Keep values reduced modulo the prime.",
+      "text": "Keep values reduced modulo the prime. Typical for XOR After Range Multiplication Queries I where the input involves bit manipulation.",
       "subpatterns": []
     }
   ],

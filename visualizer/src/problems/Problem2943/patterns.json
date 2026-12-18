@@ -16,6 +16,11 @@
       "name": "Independent dimensions",
       "text": "Horizontal and vertical openings are chosen independently, and the square side is the smaller of the two.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Maximize Area of Square Hole in Grid because its statement uses greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

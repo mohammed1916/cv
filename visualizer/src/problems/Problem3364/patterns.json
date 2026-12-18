@@ -16,6 +16,11 @@
       "name": "Sentinel for no answer",
       "text": "Initialise the best to infinity and return minus one when no positive sum was found.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Positive Sum Subarray because its statement uses array and prefix sum.",
+      "subpatterns": []
     }
   ],
   "mastery": [

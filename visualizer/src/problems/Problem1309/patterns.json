@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Look-ahead decode",
-      "text": "If i+2 is '#', decode two digits.",
+      "text": "If i+2 is '#', decode two digits. Typical for Decrypt String from Alphabet to Integer Mapping where the input involves this kind of input.",
       "subpatterns": []
     },
     {
       "name": "Right-to-left parsing",
-      "text": "Scanning backward avoids look-ahead.",
+      "text": "Scanning backward avoids look-ahead. Typical for Decrypt String from Alphabet to Integer Mapping where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Decrypt String from Alphabet to Integer Mapping because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

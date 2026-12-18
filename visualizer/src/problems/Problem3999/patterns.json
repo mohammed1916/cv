@@ -15,12 +15,12 @@
     },
     {
       "name": "Hash grouping",
-      "text": "Count distinct canonical forms.",
+      "text": "Count distinct canonical forms. Typical for Minimum Number of String Groups Through Transformations where the input involves string, hash table, rotation.",
       "subpatterns": []
     },
     {
       "name": "Set output",
-      "text": "Report the number of groups.",
+      "text": "Report the number of groups. Typical for Minimum Number of String Groups Through Transformations where the input involves string, hash table, rotation.",
       "subpatterns": []
     }
   ],

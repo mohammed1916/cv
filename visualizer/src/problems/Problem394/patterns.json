@@ -20,6 +20,11 @@
       "name": "Multi-digit counts",
       "text": "Accumulate consecutive digits into a single number before the bracket, because repeat counts can have more than one digit.",
       "subpatterns": []
+    },
+    {
+      "name": "Monotonic or plain stack for pending items",
+      "text": "Monotonic or plain stack for pending items is a reusable approach that fits Decode String because its statement uses stack and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

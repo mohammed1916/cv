@@ -20,6 +20,11 @@
       "name": "Simulation as verification",
       "text": "A direct bouncing simulation confirms the rule on small inputs and explains why the sums matter.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Make Array Elements Equal to Zero because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

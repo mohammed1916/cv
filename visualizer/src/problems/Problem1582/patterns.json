@@ -16,6 +16,11 @@
       "name": "Condition check per cell",
       "text": "A one is special exactly when its row count and column count both equal one, which is checked in a second pass.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Special Positions in a Binary Matrix because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

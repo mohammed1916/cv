@@ -11,6 +11,11 @@
       "name": "Heap or sort",
       "text": "Order rows by soldier count then index and take the first k.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits The K Weakest Rows in a Matrix because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

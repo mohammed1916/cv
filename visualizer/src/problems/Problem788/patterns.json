@@ -25,6 +25,11 @@
           "text": "Track whether a changing digit has appeared yet."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Rotated Digits because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

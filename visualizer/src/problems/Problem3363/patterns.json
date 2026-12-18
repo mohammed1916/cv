@@ -21,6 +21,11 @@
           "text": "The second off-diagonal child is the first one mirrored, so transposing the grid reuses the same DP."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find the Maximum Number of Fruits Collected because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

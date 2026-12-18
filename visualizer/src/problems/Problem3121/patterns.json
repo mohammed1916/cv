@@ -16,6 +16,11 @@
       "name": "Single pass bookkeeping",
       "text": "Updating positions in one scan gives linear time with constant memory.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Count the Number of Special Characters II because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

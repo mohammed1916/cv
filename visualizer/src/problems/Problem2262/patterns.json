@@ -16,6 +16,11 @@
       "name": "Running ending-here sum",
       "text": "Keep the total appeal of substrings ending at the current index and update it from the previous one.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Total Appeal of A String because its statement uses string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

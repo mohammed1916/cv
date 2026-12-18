@@ -21,6 +21,11 @@
           "text": "After sorting, a duplicate exists exactly when some element equals the one before it."
         }
       ]
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Contains Duplicate because its statement uses hash table and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

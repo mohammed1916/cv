@@ -16,6 +16,11 @@
       "name": "Gap classification",
       "text": "Each run of missing values is checked differently depending on its length and whether it touches an array end, since long runs may need both fillers.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimize the Maximum Adjacent Element Difference because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

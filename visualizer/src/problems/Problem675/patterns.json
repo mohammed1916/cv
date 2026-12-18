@@ -25,6 +25,11 @@
           "text": "A heuristic search can speed up each pairwise distance query."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Cut Off Trees for Golf Event because its statement uses array and breadth-first search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

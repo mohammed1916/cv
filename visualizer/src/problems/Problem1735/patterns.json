@@ -4,21 +4,26 @@
   "patterns": [
     {
       "name": "Prime factorisation",
-      "text": "Split k into prime powers."
+      "text": "Split k into prime powers. Typical for Count Ways to Make Array With Product where the input involves array, math, number theory."
     },
     {
       "name": "Stars and bars",
-      "text": "Each exponent distributes as C(e+n-1, n-1)."
+      "text": "Each exponent distributes as C(e+n-1, n-1). Typical for Count Ways to Make Array With Product where the input involves array, math, number theory."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Count Ways to Make Array With Product because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using prime factorisation; this is the baseline to beat."
+      "text": "Try each candidate directly without prime factorisation; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply prime factorisation",
-      "text": "Split k into prime powers."
+      "text": "Split k into prime powers. Typical for Count Ways to Make Array With Product where the input involves array, math, number theory."
     }
   ]
 }

@@ -15,12 +15,12 @@
     },
     {
       "name": "Greedy count",
-      "text": "Count changes per position.",
+      "text": "Count changes per position. Typical for Minimum Operations to Make Array Parity Alternating where the input involves array, greedy, parity.",
       "subpatterns": []
     },
     {
       "name": "Minimum",
-      "text": "Take the smaller total.",
+      "text": "Take the smaller total. Typical for Minimum Operations to Make Array Parity Alternating where the input involves array, greedy, parity.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply minimum operations for alternating parity",
       "text": "Each position needs a parity pattern, so the cost is the count of mismatches for each starting parity, minimised."
-    },
-    {
-      "name": "Refine with two starting parities",
-      "text": "Compare both alternating patterns."
     }
   ]
 }

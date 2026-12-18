@@ -25,6 +25,11 @@
           "text": "dp[n][k] equals dp[n][k-1] plus dp[n-1][k] minus the term that falls out of the window."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits K Inverse Pairs Array because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

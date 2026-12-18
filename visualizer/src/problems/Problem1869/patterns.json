@@ -6,6 +6,16 @@
       "name": "Run length scan",
       "text": "Track the current run length and best per character in one pass.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Longer Contiguous Segments of Ones than Zeros because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Longer Contiguous Segments of Ones than Zeros because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

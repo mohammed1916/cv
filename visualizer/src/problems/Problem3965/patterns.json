@@ -20,7 +20,7 @@
     },
     {
       "name": "Traversal order",
-      "text": "Children are processed first.",
+      "text": "Children are processed first. Typical for Finish Time of Tasks I where the input involves tree, depth-first search, dynamic programming.",
       "subpatterns": []
     }
   ],

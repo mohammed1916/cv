@@ -21,6 +21,11 @@
           "text": "Pick the node with the largest credit, breaking ties by smallest index."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Minimize Malware Spread II because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

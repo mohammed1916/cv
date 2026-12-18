@@ -9,7 +9,12 @@
     },
     {
       "name": "Async functions",
-      "text": "async/await makes the delay readable.",
+      "text": "async/await makes the delay readable. Typical for Sleep where the input involves javascript, promise, timers.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Sleep because its statement uses javascript and promise.",
       "subpatterns": []
     }
   ],

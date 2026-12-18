@@ -20,6 +20,11 @@
       "name": "Why greedy is optimal",
       "text": "Making each piece as long as possible can never force more pieces later, since any cut earlier only shortens the remaining work less.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Optimal Partition of String because its statement uses greedy and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

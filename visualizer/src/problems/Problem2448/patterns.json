@@ -21,6 +21,11 @@
           "text": "Compare cost at x and x+1 to decide which half holds the minimum."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Cost to Make Array Equal because its statement uses array and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

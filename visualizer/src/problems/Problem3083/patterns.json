@@ -16,6 +16,11 @@
       "name": "Constant alphabet table",
       "text": "With only lowercase letters, a 26 by 26 boolean grid replaces a hash set for fast checks.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Existence of a Substring in a String and Its Reverse because its statement uses tree and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

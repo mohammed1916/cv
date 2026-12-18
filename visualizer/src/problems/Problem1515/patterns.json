@@ -4,23 +4,29 @@
   "patterns": [
     {
       "name": "Convex optimisation",
-      "text": "Geometric median via iterative search.",
+      "text": "Geometric median via iterative search. Typical for Best Position for a Service Centre where the input involves math, geometry.",
       "subpatterns": [
         {
           "name": "Shrinking step search",
           "text": "Move towards lower cost, halve the step."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Best Position for a Service Centre because its statement uses math and geometry.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Best Position for a Service Centre because its statement uses math and geometry.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
       "text": "Try each candidate directly without using convex optimisation; this is the baseline to beat."
-    },
-    {
-      "name": "Apply convex optimisation",
-      "text": "Geometric median via iterative search."
     },
     {
       "name": "Refine with shrinking step search",

@@ -9,6 +9,11 @@
     {
       "name": "Lazy queue",
       "text": "Pop the queue front while it is no longer unique."
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits First Unique Number because its statement uses design and queue.",
+      "subpatterns": []
     }
   ],
   "mastery": [

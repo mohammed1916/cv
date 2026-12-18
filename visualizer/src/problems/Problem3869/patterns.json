@@ -20,7 +20,7 @@
     },
     {
       "name": "Leading zeros",
-      "text": "Shorter numbers need separate handling.",
+      "text": "Shorter numbers need separate handling. Typical for Count Fancy Numbers in a Range where the input involves math, dynamic programming, digit dp.",
       "subpatterns": []
     }
   ],

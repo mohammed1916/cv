@@ -16,6 +16,11 @@
       "name": "Avoid double count",
       "text": "When a divisor equals its partner at a perfect square, add it only once, and treat one as not perfect since its proper divisor sum is zero.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Perfect Number because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

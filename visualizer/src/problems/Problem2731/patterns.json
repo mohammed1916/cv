@@ -25,6 +25,11 @@
           "text": "The total is reduced modulo the given prime while summing."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Movement of Robots because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

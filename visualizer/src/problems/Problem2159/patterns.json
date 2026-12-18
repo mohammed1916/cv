@@ -4,11 +4,16 @@
   "patterns": [
     {
       "name": "Independent ranking",
-      "text": "Rank each column separately with ROW_NUMBER."
+      "text": "Rank each column separately with ROW_NUMBER. Typical for Order Two Columns Independently where the input involves database."
     },
     {
       "name": "Join on rank",
       "text": "Pair the k-th of one ordering with the k-th of the other."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Order Two Columns Independently because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

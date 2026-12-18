@@ -20,7 +20,7 @@
     },
     {
       "name": "Combinatorial product",
-      "text": "Independent choices multiply.",
+      "text": "Independent choices multiply. Typical for Number of Ways to Paint Sheets where the input involves math, enumeration.",
       "subpatterns": []
     }
   ],

@@ -16,6 +16,11 @@
       "name": "Deque with direction flag",
       "text": "Instead of reversing, track a direction flag and append to the front or back of a deque, reversing once at the end if needed.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Faulty Keyboard because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

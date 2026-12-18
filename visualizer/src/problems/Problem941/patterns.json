@@ -9,7 +9,12 @@
     },
     {
       "name": "Edge peaks",
-      "text": "Peak cannot be first or last.",
+      "text": "Peak cannot be first or last. Typical for Valid Mountain Array where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Valid Mountain Array because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

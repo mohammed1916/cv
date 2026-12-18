@@ -16,6 +16,11 @@
       "name": "Bit counting shortcut",
       "text": "The k-th character is shifted once for each set bit in k minus one, because every set bit means that position lies in an appended half.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Find the K-th Character in String Game I because its statement uses string and simulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

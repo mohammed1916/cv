@@ -21,6 +21,11 @@
           "text": "Choosing the pivot randomly keeps the expected running time linear despite adversarial order."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits K Closest Points to Origin because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

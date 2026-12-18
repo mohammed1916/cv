@@ -25,6 +25,11 @@
           "text": "The number of digits beyond ten decides how many stars appear in the plus-prefixed country part."
         }
       ]
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Masking Personal Information because its statement uses bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

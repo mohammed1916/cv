@@ -15,12 +15,12 @@
     },
     {
       "name": "Digit palindromes",
-      "text": "Palindrome checks on digits.",
+      "text": "Palindrome checks on digits. Typical for Minimum Operations to Make Every Element Palindromic where the input involves array, math, binary search.",
       "subpatterns": []
     },
     {
       "name": "Cost sum",
-      "text": "Sum the operation costs.",
+      "text": "Sum the operation costs. Typical for Minimum Operations to Make Every Element Palindromic where the input involves array, math, binary search.",
       "subpatterns": []
     }
   ],

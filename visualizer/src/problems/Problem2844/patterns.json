@@ -16,6 +16,11 @@
       "name": "Fallback to zero",
       "text": "If no ending works, delete all digits except a single zero when one exists, otherwise delete everything.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Minimum Operations to Make a Special Number because its statement uses string and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

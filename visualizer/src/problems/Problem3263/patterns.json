@@ -15,6 +15,11 @@
     {
       "name": "Empty and single-node lists",
       "text": "The loop naturally handles a single node and stops cleanly at the null tail."
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Convert Doubly Linked List to Array I because its statement uses linked list and design.",
+      "subpatterns": []
     }
   ],
   "mastery": [

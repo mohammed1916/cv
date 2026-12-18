@@ -15,12 +15,12 @@
     },
     {
       "name": "Level search",
-      "text": "Each level is one more jump.",
+      "text": "Each level is one more jump. Typical for Minimum Jumps to Reach End via Prime Teleportation where the input involves array, breadth-first search, math.",
       "subpatterns": []
     },
     {
       "name": "Visited marks for primes",
-      "text": "Each prime group is expanded once.",
+      "text": "Each prime group is expanded once. Typical for Minimum Jumps to Reach End via Prime Teleportation where the input involves array, breadth-first search, math.",
       "subpatterns": []
     }
   ],

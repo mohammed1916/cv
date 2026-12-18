@@ -20,7 +20,7 @@
     },
     {
       "name": "Total cost",
-      "text": "Sum the chosen costs.",
+      "text": "Sum the chosen costs. Typical for Minimum Cost to Make Two Binary Strings Equal where the input involves string, greedy, dynamic programming.",
       "subpatterns": []
     }
   ],

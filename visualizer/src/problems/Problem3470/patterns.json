@@ -16,6 +16,11 @@
       "name": "Capped factorials",
       "text": "Completion counts grow huge, so cap them at a value above the maximum k to avoid overflow.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Permutations IV because its statement uses backtracking.",
+      "subpatterns": []
     }
   ],
   "mastery": [

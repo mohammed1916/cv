@@ -15,12 +15,12 @@
     },
     {
       "name": "Binary search",
-      "text": "Search over the answer.",
+      "text": "Search over the answer. Typical for K-th Smallest Remaining Even Integer in Subarray Queries where the input involves array, math.",
       "subpatterns": []
     },
     {
       "name": "Sorted array",
-      "text": "The sorted order allows counting.",
+      "text": "The sorted order allows counting. Typical for K-th Smallest Remaining Even Integer in Subarray Queries where the input involves array, math.",
       "subpatterns": []
     }
   ],

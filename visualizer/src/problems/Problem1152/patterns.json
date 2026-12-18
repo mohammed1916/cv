@@ -14,7 +14,7 @@
     },
     {
       "name": "Tie-break ordering",
-      "text": "Pick the highest count, breaking ties lexicographically.",
+      "text": "Pick the highest count, breaking ties lexicographically. Typical for Analyze User Website Visit Pattern where the input involves array, hash table, sorting.",
       "subpatterns": []
     }
   ],

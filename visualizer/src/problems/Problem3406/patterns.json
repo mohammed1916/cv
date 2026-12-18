@@ -15,6 +15,11 @@
     {
       "name": "Truncate to allowed length",
       "text": "The answer is the largest suffix cut to the maximum piece length, with the single-friend case returning the whole word."
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Find the Lexicographically Largest String From the Box II because its statement uses string and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

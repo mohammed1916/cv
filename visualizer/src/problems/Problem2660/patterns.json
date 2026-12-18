@@ -16,6 +16,11 @@
       "name": "Comparison with tie result",
       "text": "After summing both players, the outcome is the larger score or a draw when they are equal.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Determine the Winner of a Bowling Game because its statement uses greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

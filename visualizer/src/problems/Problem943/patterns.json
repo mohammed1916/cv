@@ -4,7 +4,7 @@
   "patterns": [
     {
       "name": "Overlap matrix",
-      "text": "Precompute overlap between each ordered pair.",
+      "text": "Precompute overlap between each ordered pair. Typical for Find the Shortest Superstring where the input involves string, bit manipulation.",
       "subpatterns": []
     },
     {
@@ -16,6 +16,11 @@
           "text": "State is the set used and the last word."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Find the Shortest Superstring because its statement uses string and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

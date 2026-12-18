@@ -11,6 +11,11 @@
       "name": "Local lowering",
       "text": "Each valley must be below both neighbours; cost is the excess plus one.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Decrease Elements To Make Array Zigzag because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -20,6 +20,11 @@
       "name": "Blocked set",
       "text": "Mark dead-end codes as visited up front so they are never expanded, and return -1 if the start itself is dead.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Open the Lock because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

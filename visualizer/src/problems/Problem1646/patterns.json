@@ -11,6 +11,11 @@
       "name": "Running maximum with edge cases",
       "text": "Track the maximum while filling and handle n equal to zero separately.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Get Maximum in Generated Array because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

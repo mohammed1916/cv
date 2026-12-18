@@ -14,7 +14,12 @@
     },
     {
       "name": "Cartesian backtracking",
-      "text": "Build every combination in lexicographic order.",
+      "text": "Build every combination in lexicographic order. Typical for Brace Expansion where the input involves string, backtracking.",
+      "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Brace Expansion because its statement uses string and backtracking.",
       "subpatterns": []
     }
   ],

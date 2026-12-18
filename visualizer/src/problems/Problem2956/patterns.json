@@ -16,6 +16,11 @@
       "name": "Symmetric two-direction count",
       "text": "Compute the same count in both directions independently and return the two numbers as a pair.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find Common Elements Between Two Arrays because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

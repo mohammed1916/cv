@@ -20,7 +20,7 @@
     },
     {
       "name": "Result string",
-      "text": "Return what remains.",
+      "text": "Return what remains. Typical for Remove K-Balanced Substrings where the input involves tree, string.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply removing balanced blocks with a stack",
       "text": "Blocks of k consecutive opening brackets matched by closings are removed greedily with a stack-style scan."
-    },
-    {
-      "name": "Refine with run lengths",
-      "text": "Track consecutive open brackets."
     }
   ]
 }

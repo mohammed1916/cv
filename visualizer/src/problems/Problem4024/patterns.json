@@ -15,12 +15,12 @@
     },
     {
       "name": "Simulation",
-      "text": "Update availability over time.",
+      "text": "Update availability over time. Typical for Nearest Available Drone where the input involves array, simulation.",
       "subpatterns": []
     },
     {
       "name": "Tie breaking",
-      "text": "Ties follow the stated rule.",
+      "text": "Ties follow the stated rule. Typical for Nearest Available Drone where the input involves array, simulation.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply nearest available drone",
       "text": "The nearest drone is found by comparing distances to each available drone."
-    },
-    {
-      "name": "Refine with distance metric",
-      "text": "Use the problem's distance measure."
     }
   ]
 }

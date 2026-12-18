@@ -9,6 +9,11 @@
     {
       "name": "Kadane reformulation",
       "text": "Middle cost sums 2 per illegal cell; minimise left+middle+right."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Minimum Time to Remove All Cars Containing Illegal Goods because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

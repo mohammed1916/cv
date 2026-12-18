@@ -20,7 +20,7 @@
     },
     {
       "name": "Counting paths",
-      "text": "Sum the counts into each cell.",
+      "text": "Sum the counts into each cell. Typical for Twisted Mirror Path Count where the input involves array, dynamic programming, matrix.",
       "subpatterns": []
     }
   ],

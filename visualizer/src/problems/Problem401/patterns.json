@@ -21,6 +21,11 @@
           "text": "Print minutes with two digits and hours without padding while enumerating."
         }
       ]
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Binary Watch because its statement uses backtracking and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Drop zero coefficients",
       "text": "When equal powers cancel to zero the term is skipped so the result stays canonical.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Add Two Polynomials Represented as Linked Lists because its statement uses linked list and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

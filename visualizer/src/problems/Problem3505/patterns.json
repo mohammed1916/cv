@@ -21,6 +21,11 @@
           "text": "The table indexes how many windows have been placed and the current prefix length."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Operations to Make Elements Within K Subarrays Equal because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

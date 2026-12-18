@@ -20,6 +20,11 @@
       "name": "Last-occurrence map",
       "text": "Remember each value's previous index to know which starting positions gain a new distinct element.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Subarrays Distinct Element Sum of Squares II because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

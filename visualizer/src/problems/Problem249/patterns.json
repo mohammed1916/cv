@@ -25,6 +25,11 @@
           "text": "All length-one strings share the empty difference key and form one group."
         }
       ]
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Group Shifted Strings because its statement uses hash table and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Shift and add",
-      "text": "Carry value*2+bit down each path.",
+      "text": "Carry value*2+bit down each path. Typical for Sum of Root To Leaf Binary Numbers where the input involves tree, depth-first search, binary tree.",
       "subpatterns": []
     },
     {
       "name": "Leaf sum",
       "text": "Add the accumulated value when reaching a leaf.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Sum of Root To Leaf Binary Numbers because its statement uses tree and depth-first search.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using shift and add; this is the baseline to beat."
+      "text": "Try each candidate directly without shift and add; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply shift and add",
-      "text": "Carry value*2+bit down each path."
+      "text": "Carry value*2+bit down each path. Typical for Sum of Root To Leaf Binary Numbers where the input involves tree, depth-first search, binary tree."
     }
   ]
 }

@@ -4,13 +4,23 @@
   "patterns": [
     {
       "name": "Triangle counting",
-      "text": "Count length-3 cycles using adjacency sets.",
+      "text": "Count length-3 cycles using adjacency sets. Typical for Paths in Maze That Lead to Same Room where the input involves this kind of input.",
       "subpatterns": [
         {
           "name": "Ordered orientation",
           "text": "Only count u<v<w once."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Paths in Maze That Lead to Same Room because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Paths in Maze That Lead to Same Room because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [
@@ -21,10 +31,6 @@
     {
       "name": "Apply triangle counting",
       "text": "Count length-3 cycles using adjacency sets."
-    },
-    {
-      "name": "Refine with ordered orientation",
-      "text": "Only count u<v<w once."
     }
   ]
 }

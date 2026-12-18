@@ -11,6 +11,16 @@
           "text": "Ignore children with equal letter."
         }
       ]
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Longest Path With Different Adjacent Characters because its statement uses dynamic programming and graph.",
+      "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Longest Path With Different Adjacent Characters because its statement uses dynamic programming and graph.",
+      "subpatterns": []
     }
   ],
   "mastery": [
@@ -21,10 +31,6 @@
     {
       "name": "Apply tree dp",
       "text": "Return longest downward chain; combine top two children."
-    },
-    {
-      "name": "Refine with skip same char",
-      "text": "Ignore children with equal letter."
     }
   ]
 }

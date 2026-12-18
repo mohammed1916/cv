@@ -16,6 +16,11 @@
       "name": "Bitmask enumeration",
       "text": "Each integer from 0 to 2^n minus 1 encodes one subset, where bit i says whether element i is included. This gives the same answer without recursion.",
       "subpatterns": []
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Subsets because its statement uses backtracking and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

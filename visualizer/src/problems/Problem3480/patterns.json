@@ -15,6 +15,11 @@
     {
       "name": "Gain from removing one constraint",
       "text": "Removing the pair that defines the current maximum left bound frees extra starts, and that gain is accumulated per pair to pick the best removal."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximize Subarrays After Removing One Conflicting Pair because its statement uses array and enumeration.",
+      "subpatterns": []
     }
   ],
   "mastery": [

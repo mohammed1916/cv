@@ -9,6 +9,11 @@
     {
       "name": "Slice rotation",
       "text": "Apply one rotation using slicing. The net shift is applied once to the whole string."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Perform String Shifts because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

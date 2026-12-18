@@ -21,6 +21,11 @@
           "text": "Mapping balance zero to index minus one counts balanced prefixes from the start."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Contiguous Array because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

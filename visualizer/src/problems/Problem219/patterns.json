@@ -21,6 +21,11 @@
           "text": "When the window exceeds k elements, remove the value that just fell out of range."
         }
       ]
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Contains Duplicate II because its statement uses hash table and sliding window.",
+      "subpatterns": []
     }
   ],
   "mastery": [

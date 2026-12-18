@@ -16,6 +16,11 @@
       "name": "Sum equations",
       "text": "Using the expected sum and sum of squares gives two equations that determine both values without extra memory.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find Missing and Repeated Values because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

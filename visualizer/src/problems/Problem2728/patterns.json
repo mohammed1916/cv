@@ -20,6 +20,11 @@
       "name": "Interactive query budget",
       "text": "Only movement and door operations are available, so the plan must reveal the length using a bounded number of calls.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Count Houses in a Circular Street because its statement uses array and interactive.",
+      "subpatterns": []
     }
   ],
   "mastery": [

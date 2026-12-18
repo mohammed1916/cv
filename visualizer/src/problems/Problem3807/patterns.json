@@ -20,7 +20,7 @@
     },
     {
       "name": "Edge weight comparison",
-      "text": "Edges above the threshold need repair.",
+      "text": "Edges above the threshold need repair. Typical for Minimum Cost to Repair Edges to Traverse a Graph where the input involves graph, binary search, breadth-first search.",
       "subpatterns": []
     }
   ],

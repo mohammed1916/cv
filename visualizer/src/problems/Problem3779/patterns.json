@@ -15,12 +15,12 @@
     },
     {
       "name": "Counting operations",
-      "text": "Each step removes three elements.",
+      "text": "Each step removes three elements. Typical for Minimum Number of Operations to Have Distinct Elements where the input involves array, hash table, simulation.",
       "subpatterns": []
     },
     {
       "name": "Distinct check",
-      "text": "Use a set to test distinctness.",
+      "text": "Use a set to test distinctness. Typical for Minimum Number of Operations to Have Distinct Elements where the input involves array, hash table, simulation.",
       "subpatterns": []
     }
   ],

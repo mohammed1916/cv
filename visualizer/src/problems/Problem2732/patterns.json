@@ -21,6 +21,11 @@
           "text": "Two masks are compatible exactly when their bitwise AND is zero."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find a Good Subset of the Matrix because its statement uses array and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

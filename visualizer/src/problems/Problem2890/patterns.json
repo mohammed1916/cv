@@ -16,6 +16,11 @@
       "name": "Naming the new columns",
       "text": "The variable and value columns must be given the required names so the output matches the expected schema.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Reshape Data: Melt because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

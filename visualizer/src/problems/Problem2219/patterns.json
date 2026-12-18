@@ -5,6 +5,16 @@
     {
       "name": "Prefix sums",
       "text": "Score at i is max of prefix and suffix sums."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximum Sum Score of Array because its statement uses array and prefix sum.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prefix sums or prefix state over indices",
+      "text": "Prefix sums or prefix state over indices is a reusable approach that fits Maximum Sum Score of Array because its statement uses array and prefix sum.",
+      "subpatterns": []
     }
   ],
   "mastery": [

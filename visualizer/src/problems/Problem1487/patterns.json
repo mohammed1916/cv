@@ -6,6 +6,16 @@
       "name": "Hash map of next suffix",
       "text": "Remember the next k to try for each base name.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Making File Names Unique because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Making File Names Unique because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

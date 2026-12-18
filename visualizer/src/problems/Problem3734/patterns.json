@@ -15,12 +15,12 @@
     },
     {
       "name": "Next permutation rule",
-      "text": "Find the next arrangement greater than target.",
+      "text": "Find the next arrangement greater than target. Typical for Lexicographically Smallest Palindromic Permutation Greater Than Target where the input involves hash table, backtracking, string.",
       "subpatterns": []
     },
     {
       "name": "Feasibility check",
-      "text": "Odd letter counts make palindromes impossible.",
+      "text": "Odd letter counts make palindromes impossible. Typical for Lexicographically Smallest Palindromic Permutation Greater Than Target where the input involves hash table, backtracking, string.",
       "subpatterns": []
     }
   ],

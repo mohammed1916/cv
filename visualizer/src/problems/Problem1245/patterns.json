@@ -11,6 +11,11 @@
       "name": "Two longest branches",
       "text": "DFS returning depth and combining the two deepest child paths.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Tree Diameter because its statement uses tree and breadth-first search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

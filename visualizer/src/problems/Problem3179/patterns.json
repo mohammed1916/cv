@@ -15,6 +15,11 @@
     {
       "name": "Modular arithmetic and binomial form",
       "text": "Values grow quickly so every addition is reduced modulo the prime, and the last value equals a binomial coefficient of n plus k minus one."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find the N-th Value After K Seconds because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

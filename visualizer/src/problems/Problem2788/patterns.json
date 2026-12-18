@@ -16,6 +16,11 @@
       "name": "Flattening results",
       "text": "Pieces from all words are concatenated in original order into a single flat list.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Split Strings by Separator because its statement uses array and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

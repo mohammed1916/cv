@@ -16,6 +16,11 @@
       "name": "Sign handling",
       "text": "Convert the absolute value and prefix a minus sign for negative inputs, since remainders of negative numbers behave inconsistently across languages.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Base 7 because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

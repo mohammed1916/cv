@@ -20,7 +20,7 @@
     },
     {
       "name": "Counting",
-      "text": "Each valid window adds one.",
+      "text": "Each valid window adds one. Typical for Count Prime-Gap Balanced Subarrays where the input involves array, math.",
       "subpatterns": []
     }
   ],

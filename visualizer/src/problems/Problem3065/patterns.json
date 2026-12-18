@@ -15,6 +15,11 @@
     {
       "name": "Sort as a baseline",
       "text": "Sorting and walking from the smallest shows the same answer and explains why the count is enough."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Operations to Exceed Threshold Value I because its statement uses array and simulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,12 +15,12 @@
     },
     {
       "name": "Binary search",
-      "text": "Find the first box meeting the need.",
+      "text": "Find the first box meeting the need. Typical for Minimum Capacity Box where the input involves array, greedy.",
       "subpatterns": []
     },
     {
       "name": "Counting",
-      "text": "Count the boxes used.",
+      "text": "Count the boxes used. Typical for Minimum Capacity Box where the input involves array, greedy.",
       "subpatterns": []
     }
   ],

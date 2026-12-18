@@ -21,6 +21,11 @@
           "text": "Zeroing visited indices after a failure keeps the total work linear."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Circular Array Loop because its statement uses array and cycle detection.",
+      "subpatterns": []
     }
   ],
   "mastery": [

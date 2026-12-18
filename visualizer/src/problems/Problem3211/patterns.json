@@ -16,6 +16,11 @@
       "name": "Bitmask filter",
       "text": "Alternatively enumerate all n-bit masks and keep those whose complement has no two adjacent set bits.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Generate Binary Strings Without Adjacent Zeros because its statement uses string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

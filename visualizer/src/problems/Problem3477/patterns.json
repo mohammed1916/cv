@@ -15,6 +15,11 @@
     {
       "name": "Count unplaced items",
       "text": "Any fruit whose scan reaches the end without finding a basket contributes one to the answer."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Fruits Into Baskets II because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

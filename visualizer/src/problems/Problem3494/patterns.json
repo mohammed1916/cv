@@ -21,6 +21,11 @@
           "text": "Alternatively compute forward finish times then pass backward to fix the exact handoff times without idle gaps."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find the Minimum Amount of Time to Brew Potions because its statement uses array and prefix sum.",
+      "subpatterns": []
     }
   ],
   "mastery": [

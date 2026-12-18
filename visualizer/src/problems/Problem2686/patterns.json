@@ -25,6 +25,11 @@
           "text": "Multiply by 100 and round to the required precision."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Immediate Food Delivery III because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -25,6 +25,11 @@
           "text": "Within a gap the ones count grows by one per step, so the valid ends form a suffix of the gap."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Count the Number of Substrings With Dominant Ones because its statement uses string and prefix sum.",
+      "subpatterns": []
     }
   ],
   "mastery": [

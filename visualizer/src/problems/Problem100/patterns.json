@@ -16,6 +16,11 @@
       "name": "Base cases decide early",
       "text": "Two empty subtrees match, and an empty against a non-empty subtree fails. Checking these first stops the recursion before it reaches deeper nodes.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Same Tree because its statement uses tree and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

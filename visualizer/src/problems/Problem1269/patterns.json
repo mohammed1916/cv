@@ -16,6 +16,11 @@
       "name": "Bound positions",
       "text": "Never consider positions beyond steps/2 since you must return.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Number of Ways to Stay in the Same Place After Some Steps because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [
@@ -26,10 +31,6 @@
     {
       "name": "Apply position dp",
       "text": "dp[step][pos] counts ways; move left, right or stay."
-    },
-    {
-      "name": "Refine with reachable bound",
-      "text": "Positions beyond steps/2 cannot return."
     }
   ]
 }

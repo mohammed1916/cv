@@ -15,12 +15,12 @@
     },
     {
       "name": "Prefix counting",
-      "text": "Count pairs of prefix values.",
+      "text": "Count pairs of prefix values. Typical for Valid Subarrays With Matching Sum Digits I where the input involves array, math, prefix sum.",
       "subpatterns": []
     },
     {
       "name": "Hash counts",
-      "text": "Store prefix frequencies.",
+      "text": "Store prefix frequencies. Typical for Valid Subarrays With Matching Sum Digits I where the input involves array, math, prefix sum.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply subarrays with matching digit sums",
       "text": "Matching digit sums use prefix sums of digit totals."
-    },
-    {
-      "name": "Refine with digit sum per value",
-      "text": "Precompute digit sums."
     }
   ]
 }

@@ -9,7 +9,12 @@
     },
     {
       "name": "Group then filter",
-      "text": "Use HAVING over per-product date bounds.",
+      "text": "Use HAVING over per-product date bounds. Typical for Sales Analysis III where the input involves database.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Sales Analysis III because its statement uses database.",
       "subpatterns": []
     }
   ],

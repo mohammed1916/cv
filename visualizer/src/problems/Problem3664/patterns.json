@@ -15,12 +15,12 @@
     },
     {
       "name": "Greedy pairing",
-      "text": "Pair the most common matches first.",
+      "text": "Pair the most common matches first. Typical for Two-Letter Card Game where the input involves array, string, greedy.",
       "subpatterns": []
     },
     {
       "name": "Subset choice",
-      "text": "Only cards containing the given letter count.",
+      "text": "Only cards containing the given letter count. Typical for Two-Letter Card Game where the input involves array, string, greedy.",
       "subpatterns": []
     }
   ],

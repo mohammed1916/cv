@@ -20,6 +20,11 @@
       "name": "Count remaining free cells",
       "text": "After marking, the answer is the number of cells that are neither guards, walls nor marked.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Count Unguarded Cells in the Grid because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

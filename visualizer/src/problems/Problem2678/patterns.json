@@ -16,6 +16,11 @@
       "name": "Filtered counting",
       "text": "Scan all records once and count those whose extracted value passes a threshold test.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Number of Senior Citizens because its statement uses array and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Group filter",
       "text": "Count rows per group key and keep only rows in groups whose size meets the threshold.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Human Traffic of Stadium because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,12 +15,12 @@
     },
     {
       "name": "Counting even paths",
-      "text": "Count move sequences with the right parity.",
+      "text": "Count move sequences with the right parity. Typical for Even Number of Knight Moves where the input involves math, graph, parity.",
       "subpatterns": []
     },
     {
       "name": "Combinatorics",
-      "text": "Counts follow binomial structure.",
+      "text": "Counts follow binomial structure. Typical for Even Number of Knight Moves where the input involves math, graph, parity.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply knight moves parity",
       "text": "Knight moves change colour each step, so parity decides reachability."
-    },
-    {
-      "name": "Refine with parity check",
-      "text": "Compare parity of coordinates."
     }
   ]
 }

@@ -21,6 +21,11 @@
           "text": "Positions with the same remainder form a subsequence whose mirrored pairs must match."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Minimum Changes to Make K Semi-palindromes because its statement uses string and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

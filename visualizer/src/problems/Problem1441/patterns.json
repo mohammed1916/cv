@@ -9,6 +9,11 @@
     {
       "name": "Stop early",
       "text": "Stop once the last target value is reached."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Build an Array With Stack Operations because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,6 +15,11 @@
           "text": "Processing values in sorted order avoids counting a chain from its middle."
         }
       ]
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Longest Square Streak in an Array because its statement uses dynamic programming and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -11,6 +11,11 @@
       "name": "Tokenizing",
       "text": "Read element names and numbers by character class.",
       "subpatterns": []
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Number of Atoms because its statement uses hash table and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

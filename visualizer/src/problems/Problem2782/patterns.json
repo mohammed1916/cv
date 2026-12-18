@@ -16,6 +16,11 @@
       "name": "Union-find merging",
       "text": "Disjoint sets merge elements reported as sharing a category and the number of roots is the answer.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Number of Unique Categories because its statement uses interactive and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

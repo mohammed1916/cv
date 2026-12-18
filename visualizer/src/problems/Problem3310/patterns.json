@@ -16,6 +16,11 @@
       "name": "Incoming edge validation",
       "text": "If any non-suspicious method calls a suspicious one, the group cannot be removed and every method is kept; otherwise the unmarked methods are returned.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Remove Methods From Project because its statement uses graph and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -21,6 +21,11 @@
           "text": "Among equal lengths keep the lexicographically smallest result."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Shortest String That Contains Three Strings because its statement uses string and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -25,6 +25,11 @@
           "text": "Advance through both sorted arrays and count mismatches skipped in the first."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find the Integer Added to Array II because its statement uses array and sorting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,12 +15,12 @@
     },
     {
       "name": "Carry propagation",
-      "text": "Digit sums combine with a carry.",
+      "text": "Digit sums combine with a carry. Typical for Count No-Zero Pairs That Sum to N where the input involves array.",
       "subpatterns": []
     },
     {
       "name": "Count result",
-      "text": "Sum over digit choices.",
+      "text": "Sum over digit choices. Typical for Count No-Zero Pairs That Sum to N where the input involves array.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply counting no-zero pairs by digit dp",
       "text": "Pairs with digit sum n and no zero digits are counted by digit DP over the two numbers."
-    },
-    {
-      "name": "Refine with digit dp states",
-      "text": "Track carry and zero-free constraints."
     }
   ]
 }

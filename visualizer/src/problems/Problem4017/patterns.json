@@ -15,12 +15,12 @@
     },
     {
       "name": "Point updates",
-      "text": "Changes affect neighbouring peaks.",
+      "text": "Changes affect neighbouring peaks. Typical for Peaks in Array II where the input involves segment tree, array.",
       "subpatterns": []
     },
     {
       "name": "Lazy structure",
-      "text": "Sums update efficiently.",
+      "text": "Sums update efficiently. Typical for Peaks in Array II where the input involves segment tree, array.",
       "subpatterns": []
     }
   ],

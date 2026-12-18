@@ -20,6 +20,11 @@
       "name": "Modulo counting",
       "text": "Path counts grow quickly, so every addition is reduced by the given large prime.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Paths in Matrix Whose Sum Is Divisible by K because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

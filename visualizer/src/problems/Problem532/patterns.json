@@ -20,6 +20,11 @@
       "name": "Sort and two pointers",
       "text": "Sort the array and move two pointers so their difference approaches k, skipping repeated values to keep pairs unique.",
       "subpatterns": []
+    },
+    {
+      "name": "Two pointers moving inward or in one direction",
+      "text": "Two pointers moving inward or in one direction is a reusable approach that fits K-Diff Pairs in Array because its statement uses hash map and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

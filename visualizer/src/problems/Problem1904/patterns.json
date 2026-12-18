@@ -11,6 +11,11 @@
       "name": "Round to quarter boundaries",
       "text": "Round login up and logout down to multiples of 15.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits The Number of Full Rounds You Have Played because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

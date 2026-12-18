@@ -11,6 +11,11 @@
       "name": "Decrement and fill nines",
       "text": "Lower that digit, back up over equal digits, and set the rest to 9.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Monotone Increasing Digits because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

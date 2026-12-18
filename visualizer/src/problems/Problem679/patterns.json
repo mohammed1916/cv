@@ -20,6 +20,11 @@
       "name": "Float tolerance",
       "text": "Division produces fractions, so compare the final value with 24 using a small epsilon instead of exact equality.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits 24 Game because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

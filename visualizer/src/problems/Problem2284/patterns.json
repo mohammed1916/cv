@@ -15,6 +15,11 @@
     {
       "name": "Max with lexicographic tie-break",
       "text": "Pick the sender with the largest total, breaking ties by the lexicographically larger name."
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Sender With Largest Word Count because its statement uses hash table and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

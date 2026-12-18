@@ -9,6 +9,11 @@
     {
       "name": "Binary search per row",
       "text": "Each sorted row can be searched for its first 1."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Leftmost Column with at Least a One because its statement uses array and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

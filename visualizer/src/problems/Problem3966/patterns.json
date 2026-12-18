@@ -20,7 +20,7 @@
     },
     {
       "name": "Leading zeros",
-      "text": "Leading zeros need separate handling.",
+      "text": "Leading zeros need separate handling. Typical for Count Good Integers in a Range where the input involves math.",
       "subpatterns": []
     }
   ],

@@ -15,12 +15,12 @@
     },
     {
       "name": "Length filter",
-      "text": "Keep groups longer than the threshold.",
+      "text": "Keep groups longer than the threshold. Typical for Find Users with Persistent Behavior Patterns where the input involves database, gaps and islands.",
       "subpatterns": []
     },
     {
       "name": "Distinct users",
-      "text": "Count each user once.",
+      "text": "Count each user once. Typical for Find Users with Persistent Behavior Patterns where the input involves database, gaps and islands.",
       "subpatterns": []
     }
   ],

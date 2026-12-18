@@ -19,6 +19,11 @@
     {
       "name": "Two independent directions",
       "text": "Rows and columns are processed separately and their visible counts added per cell."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Number of People That Can Be Seen in a Grid because its statement uses array and stack.",
+      "subpatterns": []
     }
   ],
   "mastery": [

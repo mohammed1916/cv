@@ -4,7 +4,17 @@
   "patterns": [
     {
       "name": "Anti-join",
-      "text": "Find manager ids not present in employees.",
+      "text": "Find manager ids not present in employees. Typical for Employees Whose Manager Left the Company where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Employees Whose Manager Left the Company because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Employees Whose Manager Left the Company because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

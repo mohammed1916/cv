@@ -21,6 +21,11 @@
           "text": "Children pointers are reassigned rather than copying nodes."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Trim a Binary Search Tree because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

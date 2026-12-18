@@ -20,7 +20,7 @@
     },
     {
       "name": "Boundary handling",
-      "text": "The ends may need separate treatment.",
+      "text": "The ends may need separate treatment. Typical for Minimum Operations to Make the Array Beautiful where the input involves array, dynamic programming.",
       "subpatterns": []
     }
   ],

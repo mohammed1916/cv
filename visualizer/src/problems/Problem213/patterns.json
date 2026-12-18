@@ -25,6 +25,11 @@
           "text": "At each house choose the larger of skipping it or adding it to the total from two houses back."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits House Robber II because its statement uses array and dp.",
+      "subpatterns": []
     }
   ],
   "mastery": [

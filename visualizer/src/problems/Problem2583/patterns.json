@@ -11,6 +11,11 @@
       "name": "Kth selection",
       "text": "Sorting or a size-k min-heap finds the kth largest sum.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Kth Largest Sum in a Binary Tree because its statement uses graph and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

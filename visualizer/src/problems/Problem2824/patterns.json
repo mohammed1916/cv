@@ -16,6 +16,11 @@
       "name": "Brute-force pair check",
       "text": "With small input, checking every pair directly is also acceptable and easy to verify.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Count Pairs Whose Sum is Less than Target because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -25,6 +25,11 @@
           "text": "Each cell's count of larger neighbours decides when it joins a layer."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Longest Increasing Path in a Matrix because its statement uses array and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

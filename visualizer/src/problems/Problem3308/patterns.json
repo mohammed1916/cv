@@ -20,6 +20,11 @@
       "name": "Tie-breaking and rounding",
       "text": "Ties on rating fall back to distance and then the smallest driver id, and averages are rounded as required before comparison.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find Top Performing Driver because its statement uses database and aggregate.",
+      "subpatterns": []
     }
   ],
   "mastery": [

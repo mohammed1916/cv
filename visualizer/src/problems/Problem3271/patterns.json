@@ -15,6 +15,11 @@
     {
       "name": "Alphabet modular arithmetic",
       "text": "Convert letters to 0 to 25, add them, take the result modulo 26, and convert back."
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Hash Divided String because its statement uses string and simulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

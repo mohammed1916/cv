@@ -21,6 +21,11 @@
           "text": "Walk both sorted lists, placing a box whenever it fits the current room."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Put Boxes Into the Warehouse II because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

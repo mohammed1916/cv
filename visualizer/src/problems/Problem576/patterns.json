@@ -20,6 +20,11 @@
       "name": "Modulo arithmetic",
       "text": "Path counts grow exponentially, so every addition is reduced modulo the given prime to keep numbers bounded while preserving the final remainder.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Out of Boundary Paths because its statement uses dp and grid.",
+      "subpatterns": []
     }
   ],
   "mastery": [

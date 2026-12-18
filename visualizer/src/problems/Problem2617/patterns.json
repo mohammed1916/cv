@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "BFS over cells",
-      "text": "Minimum visited cells come from BFS.",
+      "text": "Minimum visited cells come from BFS. Typical for Minimum Number of Visited Cells in a Grid where the input involves array, dynamic programming, matrix.",
       "subpatterns": []
     },
     {
       "name": "Unvisited sets per row and column",
       "text": "Sorted sets remove cells once they are visited.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Number of Visited Cells in a Grid because its statement uses array and dynamic programming.",
       "subpatterns": []
     }
   ],

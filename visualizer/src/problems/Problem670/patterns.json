@@ -21,6 +21,11 @@
           "text": "Check digits from 9 down to current plus one to find the best candidate."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Maximum Swap because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

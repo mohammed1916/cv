@@ -16,6 +16,11 @@
       "name": "Monotone AND property",
       "text": "Extending a subarray leftwards never sets new bits, which also allows a two-pointer or binary search count.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Number of Subarrays With AND Value of K because its statement uses array and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -20,6 +20,11 @@
       "name": "Extend or close",
       "text": "A subarray ending at position i can extend the previous position's open subarray or start a new one of exact length m.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Sum of K Subarrays With Length at Least M because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

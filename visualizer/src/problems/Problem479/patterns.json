@@ -25,6 +25,11 @@
           "text": "When n is one the answer is handled directly since the general construction does not apply."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Largest Palindrome Product because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

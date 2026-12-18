@@ -11,6 +11,11 @@
       "name": "HAVING filter",
       "text": "Keep buyers with one product count positive and the other zero.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Sales Analysis II because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

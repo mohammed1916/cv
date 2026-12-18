@@ -15,12 +15,12 @@
     },
     {
       "name": "Aggregate per customer",
-      "text": "Group the qualifying rows by customer.",
+      "text": "Group the qualifying rows by customer. Typical for Find Golden Hour Customers where the input involves database, aggregation, sql.",
       "subpatterns": []
     },
     {
       "name": "Join for output",
-      "text": "Attach names last.",
+      "text": "Attach names last. Typical for Find Golden Hour Customers where the input involves database, aggregation, sql.",
       "subpatterns": []
     }
   ],

@@ -20,6 +20,11 @@
       "name": "In place",
       "text": "The partition rearranges values within the input array, so no extra array is needed beyond a few indices.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Sort Array By Parity because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

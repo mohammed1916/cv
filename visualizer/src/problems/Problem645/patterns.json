@@ -21,6 +21,11 @@
           "text": "The sum difference gives dup minus missing and the squares difference divided by it gives dup plus missing."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Set Mismatch because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

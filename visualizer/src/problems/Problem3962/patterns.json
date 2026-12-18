@@ -15,12 +15,12 @@
     },
     {
       "name": "Prefix sums",
-      "text": "Prefix sums measure subarray totals.",
+      "text": "Prefix sums measure subarray totals. Typical for Maximum Subarray Sum After at Most K Swaps where the input involves array, greedy, sorting.",
       "subpatterns": []
     },
     {
       "name": "Swap budget",
-      "text": "At most k swaps limit gains.",
+      "text": "At most k swaps limit gains. Typical for Maximum Subarray Sum After at Most K Swaps where the input involves array, greedy, sorting.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply subarray sum with swaps",
       "text": "Swaps move values, so the best subarray is chosen greedily in sorted order."
-    },
-    {
-      "name": "Refine with sorted values",
-      "text": "Take largest values first."
     }
   ]
 }

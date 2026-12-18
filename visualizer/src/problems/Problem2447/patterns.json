@@ -16,6 +16,11 @@
       "name": "Distinct gcd compression",
       "text": "For each end, the gcds of subarrays ending there take only logarithmically many values, which can be kept as a value-count list.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Number of Subarrays With GCD Equal to K because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

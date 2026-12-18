@@ -15,6 +15,11 @@
     {
       "name": "Subsequence order irrelevance",
       "text": "Because subsequences can pick any elements, only the multiset matters and sorting is safe."
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Partition Array Such That Maximum Difference Is K because its statement uses greedy and sorting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

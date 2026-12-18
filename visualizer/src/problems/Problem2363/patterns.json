@@ -15,6 +15,11 @@
           "text": "Values are small, so an indexed array also avoids sorting."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Merge Similar Items because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

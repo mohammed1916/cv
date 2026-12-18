@@ -25,6 +25,11 @@
           "text": "The new pair (j,i) is added to the map but not to the answer, since it has only two elements."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Arithmetic Slices II because its statement uses dp and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

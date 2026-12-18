@@ -25,6 +25,11 @@
           "text": "Any piece starting with zero is rejected immediately."
         }
       ]
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Partition String Into Minimum Beautiful Substrings because its statement uses dynamic programming and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

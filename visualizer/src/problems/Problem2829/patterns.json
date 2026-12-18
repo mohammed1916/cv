@@ -16,6 +16,11 @@
       "name": "Skip the forbidden middle",
       "text": "After using values below half of k, jump to k itself and continue upward since nothing from there on conflicts.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Determine the Minimum Sum of a k-avoiding Array because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

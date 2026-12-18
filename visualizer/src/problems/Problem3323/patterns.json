@@ -20,6 +20,11 @@
       "name": "Count reduction",
       "text": "The answer is the merged group count minus the most groups that one inserted interval can join, minus one.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimize Connected Groups by Inserting Interval because its statement uses array and sorting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

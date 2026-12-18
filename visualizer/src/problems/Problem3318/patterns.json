@@ -16,6 +16,11 @@
       "name": "Tie-breaking by value",
       "text": "Equal frequencies are ordered by the larger value first, and if fewer than x distinct values exist the whole window sum is used.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find X-Sum of All K-Long Subarrays I because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

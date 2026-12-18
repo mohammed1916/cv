@@ -16,6 +16,11 @@
       "name": "Memoise on substring pairs",
       "text": "Cache results by the start positions of both substrings and their length. Many splits revisit the same pair, so the cache removes most of the work.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Scramble String because its statement uses string and dp.",
+      "subpatterns": []
     }
   ],
   "mastery": [

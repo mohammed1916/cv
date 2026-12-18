@@ -11,6 +11,11 @@
       "name": "Single pass",
       "text": "Keeping one running left sum avoids storing two arrays.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Left and Right Sum Differences because its statement uses array and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

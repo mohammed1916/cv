@@ -15,6 +15,11 @@
     {
       "name": "Emptiness check",
       "text": "A candidate is valid only when no other point lies inside or on its border, which for small inputs can be checked by scanning all points."
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Maximum Area Rectangle With Point Constraints I because its statement uses greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

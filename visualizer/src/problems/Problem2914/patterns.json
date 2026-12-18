@@ -16,6 +16,11 @@
       "name": "Greedy local decision",
       "text": "Because pairs are independent, counting mismatched aligned pairs gives the minimum with no further interaction.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Minimum Number of Changes to Make Binary String Beautiful because its statement uses string and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

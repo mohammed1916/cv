@@ -16,6 +16,11 @@
       "name": "Optional repetition by skip or repeat",
       "text": "A token that may repeat is handled by either skipping it entirely or consuming one more matching character from the text.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Regular Expression Matching because its statement uses dp and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

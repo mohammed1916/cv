@@ -15,12 +15,12 @@
     },
     {
       "name": "Minimal length search",
-      "text": "Try lengths from smallest up.",
+      "text": "Try lengths from smallest up. Typical for Smallest Unique Subarray where the input involves array, hash table, string matching.",
       "subpatterns": []
     },
     {
       "name": "Pattern matching",
-      "text": "Rolling hashes compare substrings quickly.",
+      "text": "Rolling hashes compare substrings quickly. Typical for Smallest Unique Subarray where the input involves array, hash table, string matching.",
       "subpatterns": []
     }
   ],

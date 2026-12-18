@@ -21,6 +21,11 @@
           "text": "Rest parameters pass every call argument through unchanged."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Bind Function to Context because its statement uses function and object.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -21,6 +21,11 @@
           "text": "The linear form of the transition also permits a convex hull trick for larger inputs."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Cost to Divide Array Into Subarrays because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

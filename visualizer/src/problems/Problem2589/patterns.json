@@ -11,6 +11,11 @@
       "name": "Fill from the right",
       "text": "Missing time is placed at the latest free seconds of each interval to maximise sharing.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Minimum Time to Complete All Tasks because its statement uses greedy and sorting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

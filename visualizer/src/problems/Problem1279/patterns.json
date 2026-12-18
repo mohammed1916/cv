@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Mutual exclusion",
-      "text": "Guard shared light state with a lock.",
+      "text": "Guard shared light state with a lock. Typical for Traffic Light Controlled Intersection where the input involves concurrency, mutual exclusion, design.",
       "subpatterns": []
     },
     {
       "name": "State check then act",
       "text": "Switch the light only when the requesting road is not green.",
+      "subpatterns": []
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Traffic Light Controlled Intersection because its statement uses concurrency and mutual exclusion.",
       "subpatterns": []
     }
   ],

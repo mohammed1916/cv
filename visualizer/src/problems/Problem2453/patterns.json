@@ -21,6 +21,11 @@
           "text": "Store the smallest member of every remainder class."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Destroy Sequential Targets because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

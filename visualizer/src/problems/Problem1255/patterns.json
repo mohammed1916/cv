@@ -11,6 +11,11 @@
       "name": "Count budget",
       "text": "Maintain a 26-letter count array and undo changes on return.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Maximum Score Words Formed by Letters because its statement uses string and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

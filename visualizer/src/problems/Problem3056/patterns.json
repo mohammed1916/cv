@@ -19,6 +19,11 @@
     {
       "name": "Safe division",
       "text": "Guard the denominator so groups with zero total time do not produce division errors or nulls."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Snaps Analysis because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

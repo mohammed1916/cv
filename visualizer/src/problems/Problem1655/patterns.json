@@ -4,7 +4,7 @@
   "patterns": [
     {
       "name": "Bitmask DP",
-      "text": "State is which customers are already served.",
+      "text": "State is which customers are already served. Typical for Distribute Repeating Integers where the input involves array, dynamic programming, bit manipulation.",
       "subpatterns": [
         {
           "name": "Submask enumeration",
@@ -15,6 +15,11 @@
     {
       "name": "Frequency compression",
       "text": "Only counts of each value matter, not the values."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Distribute Repeating Integers because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

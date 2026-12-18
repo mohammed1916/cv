@@ -4,7 +4,17 @@
   "patterns": [
     {
       "name": "Running sum",
-      "text": "Cumulative salary with window functions.",
+      "text": "Cumulative salary with window functions. Typical for The Number of Seniors and Juniors to Join the Company where the input involves database.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits The Number of Seniors and Juniors to Join the Company because its statement uses database.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits The Number of Seniors and Juniors to Join the Company because its statement uses database.",
       "subpatterns": []
     }
   ],

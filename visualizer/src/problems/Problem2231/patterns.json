@@ -4,7 +4,17 @@
   "patterns": [
     {
       "name": "Parity buckets",
-      "text": "Sort odd and even digits separately."
+      "text": "Sort odd and even digits separately. Typical for Largest Number After Digit Swaps by Parity where the input involves this kind of input."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Largest Number After Digit Swaps by Parity because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Largest Number After Digit Swaps by Parity because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

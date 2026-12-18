@@ -25,6 +25,11 @@
           "text": "A zero can be either sign, and the counting update naturally doubles the ways for it."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Target Sum because its statement uses dp and backtracking.",
+      "subpatterns": []
     }
   ],
   "mastery": [

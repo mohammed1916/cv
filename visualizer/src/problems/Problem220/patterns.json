@@ -25,6 +25,11 @@
           "text": "A balanced ordered set finds the nearest value above and below the current one in logarithmic time."
         }
       ]
+    },
+    {
+      "name": "Sliding window with expanding and shrinking bounds",
+      "text": "Sliding window with expanding and shrinking bounds is a reusable approach that fits Contains Duplicate III because its statement uses bst and bucket.",
+      "subpatterns": []
     }
   ],
   "mastery": [

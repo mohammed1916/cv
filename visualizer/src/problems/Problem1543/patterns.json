@@ -4,18 +4,28 @@
   "patterns": [
     {
       "name": "Normalise and group",
-      "text": "Trim, lowercase, format month.",
+      "text": "Trim, lowercase, format month. Typical for Fix Product Name Format where the input involves database, string.",
+      "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Fix Product Name Format because its statement uses database and string.",
+      "subpatterns": []
+    },
+    {
+      "name": "Compare substrings through a sliding or two-pointer window",
+      "text": "Compare substrings through a sliding or two-pointer window is a reusable approach that fits Fix Product Name Format because its statement uses database and string.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using normalise and group; this is the baseline to beat."
+      "text": "Try each candidate directly without normalise and group; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply normalise and group",
-      "text": "Trim, lowercase, format month."
+      "text": "Trim, lowercase, format month. Typical for Fix Product Name Format where the input involves database, string."
     }
   ]
 }

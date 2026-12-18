@@ -20,6 +20,11 @@
       "name": "Remainder and balance state",
       "text": "Carry the value modulo k and the even-minus-odd digit difference so the final check is constant time at the end.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Number of Beautiful Integers in the Range because its statement uses math and digit dp.",
+      "subpatterns": []
     }
   ],
   "mastery": [

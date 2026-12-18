@@ -20,7 +20,7 @@
     },
     {
       "name": "Minimum over choices",
-      "text": "Take the smaller of the two options.",
+      "text": "Take the smaller of the two options. Typical for Minimum Flips to Make Binary String Coherent where the input involves string, greedy.",
       "subpatterns": []
     }
   ],

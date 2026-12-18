@@ -11,6 +11,11 @@
       "name": "Feasibility count",
       "text": "With time t, a mechanic of rank r repairs floor(sqrt(t/r)) cars.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Minimum Time to Repair Cars because its statement uses greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

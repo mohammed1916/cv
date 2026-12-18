@@ -9,6 +9,11 @@
     {
       "name": "Priority simulation",
       "text": "Apply the rule that depends on how the door was used in the previous second."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Time Taken to Cross the Door because its statement uses array and simulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

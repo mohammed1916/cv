@@ -20,6 +20,11 @@
       "name": "Modular arithmetic",
       "text": "Large counts are kept modulo a prime, using a modular inverse of two or equivalent doubling for skipped elements.",
       "subpatterns": []
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Find the Sum of the Power of All Subsequences because its statement uses dynamic programming and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

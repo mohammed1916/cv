@@ -16,6 +16,11 @@
       "name": "What counts as missing",
       "text": "Both None and NaN are treated as missing, so a single check covers both forms.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Drop Missing Data because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

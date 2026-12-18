@@ -16,6 +16,11 @@
           "text": "lcp[i][j] = s[i]==s[j] ? lcp[i+1][j+1]+1 : 0."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find the String with LCP because its statement uses array and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

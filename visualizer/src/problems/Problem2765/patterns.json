@@ -16,6 +16,11 @@
       "name": "Restart at a fresh pair",
       "text": "When a run breaks, the breaking pair may itself start a new run, so restart rather than resetting to zero.",
       "subpatterns": []
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Longest Alternating Subarray because its statement uses dynamic programming and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

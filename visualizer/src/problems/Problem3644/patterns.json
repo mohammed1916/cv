@@ -15,12 +15,12 @@
     },
     {
       "name": "Binary search on k",
-      "text": "Check feasibility for each candidate bound.",
+      "text": "Check feasibility for each candidate bound. Typical for Maximum K to Sort a Permutation where the input involves bit manipulation, permutation, graph.",
       "subpatterns": []
     },
     {
       "name": "Union-find groups",
-      "text": "Positions reachable together form groups.",
+      "text": "Positions reachable together form groups. Typical for Maximum K to Sort a Permutation where the input involves bit manipulation, permutation, graph.",
       "subpatterns": []
     }
   ],

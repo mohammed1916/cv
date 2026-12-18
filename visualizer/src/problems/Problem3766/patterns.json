@@ -15,12 +15,12 @@
     },
     {
       "name": "Bit reversal",
-      "text": "Compare bits from both ends.",
+      "text": "Compare bits from both ends. Typical for Minimum Operations to Make Binary Palindrome where the input involves array, math, binary search.",
       "subpatterns": []
     },
     {
       "name": "Minimum cost per element",
-      "text": "Sum the costs.",
+      "text": "Sum the costs. Typical for Minimum Operations to Make Binary Palindrome where the input involves array, math, binary search.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply minimum operations to a binary palindrome",
       "text": "Each number can move toward a palindrome in bit form, so the cost is found by checking nearby palindromes."
-    },
-    {
-      "name": "Refine with nearest palindrome in binary",
-      "text": "Search palindromes around the value."
     }
   ]
 }

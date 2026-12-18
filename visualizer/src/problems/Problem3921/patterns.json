@@ -20,7 +20,7 @@
     },
     {
       "name": "Early rejection",
-      "text": "Stop as soon as a rule fails.",
+      "text": "Stop as soon as a rule fails. Typical for Score Validator where the input involves array, simulation, string.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply rule checking on strings",
       "text": "A score is valid when each token obeys the rules, which is a scan with validators."
-    },
-    {
-      "name": "Refine with token classes",
-      "text": "Classify each token before scoring."
     }
   ]
 }

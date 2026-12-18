@@ -25,6 +25,11 @@
           "text": "lcp[i][j] equals lcp[i+1][j+1]+1 when the characters match, otherwise zero."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Maximum Deletions on a String because its statement uses string and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

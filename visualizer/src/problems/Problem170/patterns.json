@@ -20,6 +20,11 @@
       "name": "Counts for duplicates",
       "text": "Storing a frequency per value, instead of a plain set, distinguishes a single copy from two copies when the complement equals the value.",
       "subpatterns": []
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Two Sum III - Data structure Design because its statement uses hash table and design.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Out-of-range lookback",
       "text": "When the lookback distance exceeds the history length the answer for that command is minus one.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Last Visited Integers because its statement uses array and simulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

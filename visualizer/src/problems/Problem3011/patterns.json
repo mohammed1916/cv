@@ -16,6 +16,11 @@
       "name": "Compare group ranges",
       "text": "Sorting is possible exactly when each run's maximum does not exceed the next run's minimum.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find if Array Can Be Sorted because its statement uses array and sorting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

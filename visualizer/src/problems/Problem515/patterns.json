@@ -16,6 +16,11 @@
       "name": "DFS with depth index",
       "text": "Pass depth down recursive calls and update the result entry for that depth, appending when a depth is reached for the first time.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Find Largest Value in Each Tree Row because its statement uses tree and bfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,12 +15,12 @@
     },
     {
       "name": "Prefix differences",
-      "text": "Balance is a difference of prefix values.",
+      "text": "Balance is a difference of prefix values. Typical for Longest Balanced Subarray II where the input involves array, hash table, counting.",
       "subpatterns": []
     },
     {
       "name": "Counting",
-      "text": "Count balanced subarrays.",
+      "text": "Count balanced subarrays. Typical for Longest Balanced Subarray II where the input involves array, hash table, counting.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply balanced subarray, larger input",
       "text": "The larger version keeps the distinct count balance with a faster structure."
-    },
-    {
-      "name": "Refine with segment tree of counts",
-      "text": "Track differences over ranges."
     }
   ]
 }

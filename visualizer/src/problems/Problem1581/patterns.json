@@ -21,6 +21,11 @@
           "text": "COUNT over the grouped rows gives each customer's number of visits without transactions."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Customer Who Visited but Did Not Make Any Transactions because its statement uses database and join.",
+      "subpatterns": []
     }
   ],
   "mastery": [

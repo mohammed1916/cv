@@ -11,6 +11,11 @@
       "name": "BFS from target",
       "text": "The first leaf reached by breadth-first search is the closest.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Closest Leaf in a Binary Tree because its statement uses tree and bfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

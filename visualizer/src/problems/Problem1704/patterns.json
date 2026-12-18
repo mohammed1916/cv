@@ -4,17 +4,27 @@
   "patterns": [
     {
       "name": "Count in halves",
-      "text": "Count vowels in each half."
+      "text": "Count vowels in each half. Typical for Determine if String Halves Are Alike where the input involves this kind of input."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Determine if String Halves Are Alike because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Determine if String Halves Are Alike because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using count in halves; this is the baseline to beat."
+      "text": "Try each candidate directly without count in halves; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply count in halves",
-      "text": "Count vowels in each half."
+      "text": "Count vowels in each half. Typical for Determine if String Halves Are Alike where the input involves this kind of input."
     }
   ]
 }

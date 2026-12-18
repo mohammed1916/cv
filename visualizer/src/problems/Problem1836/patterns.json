@@ -4,18 +4,28 @@
   "patterns": [
     {
       "name": "Counting",
-      "text": "Two passes.",
+      "text": "Two passes. Typical for Remove Duplicates From an Unsorted Linked List where the input involves linked list, hash table.",
+      "subpatterns": []
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Remove Duplicates From an Unsorted Linked List because its statement uses linked list and hash table.",
+      "subpatterns": []
+    },
+    {
+      "name": "Store seen values for constant-time checks",
+      "text": "Store seen values for constant-time checks is a reusable approach that fits Remove Duplicates From an Unsorted Linked List because its statement uses linked list and hash table.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using counting; this is the baseline to beat."
+      "text": "Try each candidate directly without counting; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply counting",
-      "text": "Two passes."
+      "text": "Two passes. Typical for Remove Duplicates From an Unsorted Linked List where the input involves linked list, hash table."
     }
   ]
 }

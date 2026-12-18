@@ -15,6 +15,11 @@
           "text": "Odd and even lengths allow balance zero or one."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Count Subarrays With Median K because its statement uses array and heap.",
+      "subpatterns": []
     }
   ],
   "mastery": [

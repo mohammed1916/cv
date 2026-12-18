@@ -4,18 +4,28 @@
   "patterns": [
     {
       "name": "Halving comparison",
-      "text": "Compare halves to narrow down.",
+      "text": "Compare halves to narrow down. Typical for Find the Index of the Large Integer where the input involves array, binary search, interactive.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find the Index of the Large Integer because its statement uses array and binary search.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prefix sums or prefix state over indices",
+      "text": "Prefix sums or prefix state over indices is a reusable approach that fits Find the Index of the Large Integer because its statement uses array and binary search.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using halving comparison; this is the baseline to beat."
+      "text": "Try each candidate directly without halving comparison; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply halving comparison",
-      "text": "Compare halves to narrow down."
+      "text": "Compare halves to narrow down. Typical for Find the Index of the Large Integer where the input involves array, binary search, interactive."
     }
   ]
 }

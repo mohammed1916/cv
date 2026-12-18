@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Id reuse heap",
-      "text": "Min-heap of freed ids.",
+      "text": "Min-heap of freed ids. Typical for Design a File Sharing System where the input involves design, hash table, heap.",
       "subpatterns": []
     },
     {
       "name": "Chunk owner maps",
-      "text": "Map chunk to users holding it.",
+      "text": "Map chunk to users holding it. Typical for Design a File Sharing System where the input involves design, hash table, heap.",
+      "subpatterns": []
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Design a File Sharing System because its statement uses design and hash table.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using id reuse heap; this is the baseline to beat."
+      "text": "Try each candidate directly without id reuse heap; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply id reuse heap",
-      "text": "Min-heap of freed ids."
+      "text": "Min-heap of freed ids. Typical for Design a File Sharing System where the input involves design, hash table, heap."
     }
   ]
 }

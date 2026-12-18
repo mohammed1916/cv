@@ -20,7 +20,7 @@
     },
     {
       "name": "Maximum length",
-      "text": "Keep the best bridged length.",
+      "text": "Keep the best bridged length. Typical for Longest Non-Decreasing Subarray After Replacing at Most One Element where the input involves dynamic programming, array.",
       "subpatterns": []
     }
   ],

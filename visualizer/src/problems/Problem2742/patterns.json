@@ -20,6 +20,11 @@
       "name": "Reformulating the objective",
       "text": "Turning a two-painter schedule into a single covering count removes the time interaction.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Painting the Walls because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

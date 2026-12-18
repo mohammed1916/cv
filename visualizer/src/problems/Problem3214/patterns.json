@@ -16,6 +16,11 @@
       "name": "Growth rate with null handling",
       "text": "Compute (current - previous) * 100 / previous rounded to two decimals, leaving null when no prior year exists.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Year on Year Growth Rate because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

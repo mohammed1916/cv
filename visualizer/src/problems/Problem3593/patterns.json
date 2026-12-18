@@ -20,7 +20,7 @@
     },
     {
       "name": "Sum of adjustments",
-      "text": "Total increments are summed over the tree.",
+      "text": "Total increments are summed over the tree. Typical for Minimum Increments to Equalize Leaf Paths where the input involves graph, greedy.",
       "subpatterns": []
     }
   ],

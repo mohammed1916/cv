@@ -15,12 +15,12 @@
     },
     {
       "name": "Bit operations",
-      "text": "Flipping bits changes counts.",
+      "text": "Flipping bits changes counts. Typical for Minimum Operations to Transform Binary String where the input involves string, greedy, bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Greedy scan",
-      "text": "Apply the cheapest change.",
+      "text": "Apply the cheapest change. Typical for Minimum Operations to Transform Binary String where the input involves string, greedy, bit manipulation.",
       "subpatterns": []
     }
   ],

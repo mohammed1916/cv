@@ -15,12 +15,12 @@
     },
     {
       "name": "Prefix coverage",
-      "text": "Accumulate coverage until the requirement is met.",
+      "text": "Accumulate coverage until the requirement is met. Typical for Minimum Energy to Maintain Brightness where the input involves array, greedy, sorting.",
       "subpatterns": []
     },
     {
       "name": "Early stop",
-      "text": "Stop once the target is reached.",
+      "text": "Stop once the target is reached. Typical for Minimum Energy to Maintain Brightness where the input involves array, greedy, sorting.",
       "subpatterns": []
     }
   ],

@@ -20,7 +20,7 @@
     },
     {
       "name": "Single operation",
-      "text": "Exactly one operation is applied.",
+      "text": "Exactly one operation is applied. Typical for Lexicographically Smallest String After Reverse where the input involves graph, string.",
       "subpatterns": []
     }
   ],

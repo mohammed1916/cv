@@ -19,12 +19,12 @@
     },
     {
       "name": "Monotone DP",
-      "text": "Store counts by last value.",
+      "text": "Store counts by last value. Typical for Count Non Decreasing Arrays With Given Digit Sums where the input involves array, dynamic programming, prefix sum.",
       "subpatterns": []
     },
     {
       "name": "Modular total",
-      "text": "Reduce modulo the prime.",
+      "text": "Reduce modulo the prime. Typical for Count Non Decreasing Arrays With Given Digit Sums where the input involves array, dynamic programming, prefix sum.",
       "subpatterns": []
     }
   ],

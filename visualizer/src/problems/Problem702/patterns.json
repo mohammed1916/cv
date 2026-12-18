@@ -11,6 +11,11 @@
       "name": "Binary search",
       "text": "Halve the bracketed range by comparing the middle value with the target.",
       "subpatterns": []
+    },
+    {
+      "name": "Binary search on the answer or a sorted range",
+      "text": "Binary search on the answer or a sorted range is a reusable approach that fits Search in a Sorted Array of Unknown Size because its statement uses binary search and interactive.",
+      "subpatterns": []
     }
   ],
   "mastery": [

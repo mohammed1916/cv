@@ -20,6 +20,11 @@
       "name": "Sort digits ascending",
       "text": "After choosing the multiset of digits, write them in increasing order for the smallest number.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Smallest Number With Given Digit Product because its statement uses math and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

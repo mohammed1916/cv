@@ -20,6 +20,11 @@
       "name": "Fixed width masking",
       "text": "Languages with unbounded integers need every intermediate masked to 32 bits, and the final value converted back to a signed number when its top bit is set.",
       "subpatterns": []
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Sum of Two Integers because its statement uses bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Group sum",
-      "text": "Total price per seller.",
+      "text": "Total price per seller. Typical for Sales Analysis I where the input involves database.",
       "subpatterns": []
     },
     {
       "name": "Match maximum",
       "text": "Keep sellers whose total equals the max total.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Sales Analysis I because its statement uses database.",
       "subpatterns": []
     }
   ],

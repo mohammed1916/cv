@@ -14,7 +14,12 @@
     },
     {
       "name": "Rolling hash compare",
-      "text": "Compare prefix and suffix chunks by hash.",
+      "text": "Compare prefix and suffix chunks by hash. Typical for Longest Chunked Palindrome Decomposition where the input involves dynamic programming, string, greedy.",
+      "subpatterns": []
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Longest Chunked Palindrome Decomposition because its statement uses dynamic programming and string.",
       "subpatterns": []
     }
   ],

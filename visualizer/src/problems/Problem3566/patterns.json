@@ -20,7 +20,7 @@
     },
     {
       "name": "Backtracking with pruning",
-      "text": "Skip branches that cannot reach the target.",
+      "text": "Skip branches that cannot reach the target. Typical for Partition Array into Two Equal Product Subsets where the input involves dynamic programming, array, backtracking.",
       "subpatterns": []
     }
   ],

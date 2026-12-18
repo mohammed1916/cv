@@ -20,6 +20,11 @@
       "name": "Two-pointer proximity check",
       "text": "Walk both sorted occurrence lists to test whether each first-pattern index has a close second-pattern index.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Find Beautiful Indices in the Given Array II because its statement uses string and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

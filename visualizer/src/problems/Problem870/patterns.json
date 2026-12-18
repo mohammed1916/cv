@@ -21,6 +21,11 @@
           "text": "Use pointers at both ends of our sorted array to choose winners or sacrifices."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Advantage Shuffle because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

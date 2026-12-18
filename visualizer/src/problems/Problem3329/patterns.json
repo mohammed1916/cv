@@ -16,6 +16,11 @@
       "name": "Frequency array maintenance",
       "text": "A 26-entry counter updated on every expansion and contraction tracks whether any character has reached k occurrences.",
       "subpatterns": []
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Count Substrings With K-Frequency Characters II because its statement uses hash table and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

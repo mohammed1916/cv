@@ -21,6 +21,11 @@
           "text": "Compute the sum minus n times the minimum in a wide integer type to avoid overflow."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Minimum Moves to Equal Array Elements because its statement uses math and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

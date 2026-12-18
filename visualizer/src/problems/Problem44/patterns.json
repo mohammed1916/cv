@@ -16,6 +16,11 @@
       "name": "Prefix DP table",
       "text": "A table where cell (i, j) records whether the first i pattern symbols match the first j text characters gives an exact solution when greedy backtracking is not enough.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Wildcard Matching because its statement uses string and dp.",
+      "subpatterns": []
     }
   ],
   "mastery": [

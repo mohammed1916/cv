@@ -25,6 +25,11 @@
           "text": "Tracking the smallest and largest column avoids sorting the column keys at the end."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Binary Tree Vertical Order Traversal because its statement uses tree and bfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

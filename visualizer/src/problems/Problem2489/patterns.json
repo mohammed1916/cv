@@ -14,7 +14,12 @@
     },
     {
       "name": "Prefix hash counting",
-      "text": "Count equal prefix balances."
+      "text": "Count equal prefix balances. Typical for Number of Substrings With Fixed Ratio where the input involves string, hash table, prefix sum."
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Number of Substrings With Fixed Ratio because its statement uses string and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

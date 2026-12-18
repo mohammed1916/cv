@@ -16,6 +16,11 @@
       "name": "Prefix length tracking",
       "text": "The answer is the count of matched characters from the second string at the moment matching stops.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Longest Common Prefix After at Most One Removal because its statement uses string and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

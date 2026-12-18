@@ -15,6 +15,11 @@
           "text": "Scaling first preserves precision that dividing first would truncate away."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Percentage of Letter in String because its statement uses string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

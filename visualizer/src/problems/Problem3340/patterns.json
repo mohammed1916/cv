@@ -16,6 +16,11 @@
       "name": "Digit character conversion",
       "text": "Convert each character to its numeric value before summing rather than using character codes.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Check Balanced String because its statement uses string and simulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

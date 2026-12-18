@@ -25,6 +25,11 @@
           "text": "All products and sums are reduced modulo the prime to avoid overflow."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Power of Heroes because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

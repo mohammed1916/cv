@@ -16,6 +16,11 @@
       "name": "Duplicates counted separately",
       "text": "Every occurrence in the input list counts on its own, so repeated words are not deduplicated.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Count Prefixes of a Given String because its statement uses string and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

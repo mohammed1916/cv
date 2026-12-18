@@ -21,6 +21,11 @@
           "text": "Collect arguments with rest syntax and spread them into the call."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Allow One Function Call because its statement uses function and closure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -4,11 +4,16 @@
   "patterns": [
     {
       "name": "Bucket by height",
-      "text": "Heights small; store sorted lengths per height."
+      "text": "Heights small; store sorted lengths per height. Typical for Count Number of Rectangles Containing Each Point where the input involves math."
     },
     {
       "name": "Binary search",
-      "text": "Count lengths >= x."
+      "text": "Count lengths >= x. Typical for Count Number of Rectangles Containing Each Point where the input involves math."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Count Number of Rectangles Containing Each Point because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

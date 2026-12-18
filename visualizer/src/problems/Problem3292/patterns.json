@@ -15,6 +15,11 @@
     {
       "name": "Greedy jump cover",
       "text": "Treat reaches as jump lengths and count the minimum jumps, failing if progress stalls."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Number of Valid Strings to Form Target II because its statement uses array and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

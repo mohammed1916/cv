@@ -20,6 +20,11 @@
       "name": "Frequency array over letters",
       "text": "A size-26 array tracks counts so validity checks only inspect the character just added.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Count Substrings With K-Frequency Characters I because its statement uses tree and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

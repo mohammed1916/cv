@@ -15,6 +15,11 @@
     {
       "name": "Mirror construction",
       "text": "Append the reverse of the sorted half after the centre to rebuild the full palindrome."
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Smallest Palindromic Rearrangement I because its statement uses hash table and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

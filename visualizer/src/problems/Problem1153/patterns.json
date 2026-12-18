@@ -16,6 +16,11 @@
       "name": "Free letter argument",
       "text": "Conversion needs a spare unused letter as a temporary unless the strings are already equal.",
       "subpatterns": []
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits String Transforms Into Another String because its statement uses hash table and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -20,7 +20,7 @@
     },
     {
       "name": "Counting",
-      "text": "Count the chosen substrings.",
+      "text": "Count the chosen substrings. Typical for Maximum Substrings With Distinct Start where the input involves string, hash table, greedy.",
       "subpatterns": []
     }
   ],

@@ -21,6 +21,11 @@
           "text": "Keeping used digits per row, column and box makes each candidate check constant time."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Sudoku Solver because its statement uses backtracking.",
+      "subpatterns": []
     }
   ],
   "mastery": [

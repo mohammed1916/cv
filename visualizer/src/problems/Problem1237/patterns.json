@@ -11,6 +11,11 @@
       "name": "Monotonic bound search",
       "text": "Because the function grows in both arguments, binary search on y for each x also works.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Find Positive Integer Solution for a Given Equation because its statement uses math and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

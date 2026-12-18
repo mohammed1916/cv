@@ -25,6 +25,11 @@
           "text": "Indexing by score lets a tree return the best compatible total in logarithmic time."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Best Team With No Conflicts because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

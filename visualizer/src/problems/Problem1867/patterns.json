@@ -11,6 +11,11 @@
       "name": "Compare to global maximum",
       "text": "Keep orders whose max exceeds every order average.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Orders With Maximum Quantity Above Average because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

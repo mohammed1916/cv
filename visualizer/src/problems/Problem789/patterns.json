@@ -21,6 +21,11 @@
           "text": "Arriving at the same time as a ghost counts as being caught."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Escape The Ghosts because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

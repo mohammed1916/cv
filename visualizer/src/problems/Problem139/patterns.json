@@ -29,6 +29,11 @@
           "text": "Store the dictionary in a hash set so each candidate slice is checked in constant expected time."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Word Break because its statement uses array and dp.",
+      "subpatterns": []
     }
   ],
   "mastery": [

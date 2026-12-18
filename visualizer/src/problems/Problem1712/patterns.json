@@ -4,21 +4,26 @@
   "patterns": [
     {
       "name": "Prefix sums",
-      "text": "Segment sums in O(1)."
+      "text": "Segment sums in O(1). Typical for Ways to Split Array Into Three Subarrays where the input involves array."
     },
     {
       "name": "Binary search bounds",
       "text": "For each first cut find valid range of second cut."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Ways to Split Array Into Three Subarrays because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using prefix sums; this is the baseline to beat."
+      "text": "Try each candidate directly without prefix sums; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply prefix sums",
-      "text": "Segment sums in O(1)."
+      "text": "Segment sums in O(1). Typical for Ways to Split Array Into Three Subarrays where the input involves array."
     }
   ]
 }

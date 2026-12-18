@@ -21,6 +21,11 @@
           "text": "Store the minimum cost per second-group point to finish the remaining mask in one sum."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Cost to Connect Two Groups of Points because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

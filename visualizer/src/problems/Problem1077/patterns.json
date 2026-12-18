@@ -9,7 +9,12 @@
     },
     {
       "name": "Per-group max join",
-      "text": "Alternatively join to each project's maximum experience.",
+      "text": "Alternatively join to each project's maximum experience. Typical for Project Employees III where the input involves database.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Project Employees III because its statement uses database.",
       "subpatterns": []
     }
   ],

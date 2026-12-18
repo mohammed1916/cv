@@ -15,6 +15,11 @@
     {
       "name": "Separate output buffer",
       "text": "All reads come from the original array and writes go to a new array, so earlier results never affect later lookups."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Transformed Array because its statement uses array and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

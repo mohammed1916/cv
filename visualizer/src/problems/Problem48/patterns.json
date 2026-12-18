@@ -16,6 +16,11 @@
       "name": "Transpose then reverse",
       "text": "A clockwise turn equals transposing the matrix and then reversing each row, which is an equivalent in-place route.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Rotate Image because its statement uses array and matrix.",
+      "subpatterns": []
     }
   ],
   "mastery": [

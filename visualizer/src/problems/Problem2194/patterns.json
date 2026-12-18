@@ -4,17 +4,27 @@
   "patterns": [
     {
       "name": "Nested enumeration",
-      "text": "Loop columns then rows."
+      "text": "Loop columns then rows. Typical for Cells in a Range on an Excel Sheet where the input involves this kind of input."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Cells in a Range on an Excel Sheet because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Cells in a Range on an Excel Sheet because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using nested enumeration; this is the baseline to beat."
+      "text": "Try each candidate directly without nested enumeration; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply nested enumeration",
-      "text": "Loop columns then rows."
+      "text": "Loop columns then rows. Typical for Cells in a Range on an Excel Sheet where the input involves this kind of input."
     }
   ]
 }

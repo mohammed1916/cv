@@ -25,6 +25,11 @@
           "text": "Numbers from ten to nineteen have unique names and need their own table."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Integer to English Words because its statement uses string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,12 +15,12 @@
     },
     {
       "name": "Kadane style DP",
-      "text": "Extend or restart the subarray.",
+      "text": "Extend or restart the subarray. Typical for Maximum Subarray Sum After Multiplier where the input involves array, dynamic programming, prefix sum.",
       "subpatterns": []
     },
     {
       "name": "Best state",
-      "text": "Keep the best value per state.",
+      "text": "Keep the best value per state. Typical for Maximum Subarray Sum After Multiplier where the input involves array, dynamic programming, prefix sum.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply maximum subarray sum with multiplier",
       "text": "A multiplier changes subarray sums, so DP tracks the best sum with and without applying it."
-    },
-    {
-      "name": "Refine with prefix sums",
-      "text": "Prefix sums give subarray totals."
     }
   ]
 }

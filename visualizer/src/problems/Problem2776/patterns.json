@@ -16,6 +16,11 @@
       "name": "Argument forwarding",
       "text": "Rest parameters collect the caller's arguments and pass them through unchanged ahead of the injected callback.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Convert Callback Based Function to Promise Based Function because its statement uses promise and callback.",
+      "subpatterns": []
     }
   ],
   "mastery": [

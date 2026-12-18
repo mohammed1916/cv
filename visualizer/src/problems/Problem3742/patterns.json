@@ -15,7 +15,7 @@
     },
     {
       "name": "Grid moves",
-      "text": "Paths move right and down.",
+      "text": "Paths move right and down. Typical for Maximum Path Score in a Grid where the input involves grid, dynamic programming.",
       "subpatterns": []
     },
     {

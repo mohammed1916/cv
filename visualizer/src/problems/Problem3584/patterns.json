@@ -15,12 +15,12 @@
     },
     {
       "name": "Greedy best pair",
-      "text": "Keep the maximum product seen while scanning.",
+      "text": "Keep the maximum product seen while scanning. Typical for Maximum Product of First and Last Elements of a Subsequence where the input involves dynamic programming, greedy, bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Size constraint",
-      "text": "Middle elements must fill the size.",
+      "text": "Middle elements must fill the size. Typical for Maximum Product of First and Last Elements of a Subsequence where the input involves dynamic programming, greedy, bit manipulation.",
       "subpatterns": []
     }
   ],

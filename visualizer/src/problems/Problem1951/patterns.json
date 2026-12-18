@@ -21,6 +21,11 @@
           "text": "Compare each count with a window or subquery maximum."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits All the Pairs With the Maximum Number of Common Followers because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

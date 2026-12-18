@@ -25,6 +25,11 @@
           "text": "Success means the number of visited rooms equals the number of rooms."
         }
       ]
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Keys and Rooms because its statement uses bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

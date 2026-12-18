@@ -11,6 +11,11 @@
       "name": "Swap with last",
       "text": "Remove by moving the last element into the hole and popping, keeping the array dense.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Insert Delete GetRandom O(1) because its statement uses hash map and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

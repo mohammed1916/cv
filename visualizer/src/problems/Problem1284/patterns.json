@@ -11,6 +11,11 @@
       "name": "BFS on states",
       "text": "Explore states by flip count until the zero matrix appears.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Number of Flips to Convert Binary Matrix to Zero Matrix because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

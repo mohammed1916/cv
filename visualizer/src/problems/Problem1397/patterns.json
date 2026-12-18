@@ -19,6 +19,11 @@
     {
       "name": "KMP automaton state",
       "text": "Carry matched length of the forbidden string to reject it."
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Find All Good Strings because its statement uses string and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

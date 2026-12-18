@@ -16,6 +16,11 @@
       "name": "Segment tree",
       "text": "Build a max segment tree over the value domain so each element costs one range query and one point update in logarithmic time.",
       "subpatterns": []
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Longest Increasing Subsequence II because its statement uses dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

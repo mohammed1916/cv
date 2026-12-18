@@ -16,6 +16,11 @@
       "name": "Counting pairs of equal boundaries",
       "text": "Each element contributes one for itself plus the number of earlier equal values not blocked by a larger value.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find the Number of Subarrays Where Boundary Elements Are Maximum because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

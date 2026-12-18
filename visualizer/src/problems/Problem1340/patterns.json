@@ -16,6 +16,11 @@
       "name": "Memo DFS",
       "text": "Memoise the longest jump sequence from each index, exploring both directions until a taller bar blocks.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Jump Game V because its statement uses greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

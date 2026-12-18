@@ -21,6 +21,11 @@
           "text": "Mark nodes as seen so the search never walks back to where it came from."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits All Nodes Distance K in Binary Tree because its statement uses graph and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

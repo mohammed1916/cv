@@ -16,6 +16,11 @@
       "name": "Interval reach sweep",
       "text": "Scanning with the furthest last occurrence finds the first index where the prefix closes.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Split the Array to Make Coprime Products because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

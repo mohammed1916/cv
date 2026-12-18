@@ -4,21 +4,26 @@
   "patterns": [
     {
       "name": "Offline queries",
-      "text": "Sort queries by limit."
+      "text": "Sort queries by limit. Typical for Checking Existence of Edge Length Limited Paths where the input involves this kind of input."
     },
     {
       "name": "Union-find",
-      "text": "Add edges below limit."
+      "text": "Add edges below limit. Typical for Checking Existence of Edge Length Limited Paths where the input involves this kind of input."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Checking Existence of Edge Length Limited Paths because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using offline queries; this is the baseline to beat."
+      "text": "Try each candidate directly without offline queries; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply offline queries",
-      "text": "Sort queries by limit."
+      "text": "Sort queries by limit. Typical for Checking Existence of Edge Length Limited Paths where the input involves this kind of input."
     }
   ]
 }

@@ -25,6 +25,11 @@
           "text": "Only the characters after the palindromic prefix need copies, so they are reversed and prepended."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Shortest Palindrome because its statement uses string and rolling hash.",
+      "subpatterns": []
     }
   ],
   "mastery": [

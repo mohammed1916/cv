@@ -16,6 +16,11 @@
       "name": "Move ordering heuristic",
       "text": "Trying cells with the fewest onward moves first, known as Warnsdorff's rule, finds a tour quickly in practice.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits The Knight’s Tour because its statement uses array and backtracking.",
+      "subpatterns": []
     }
   ],
   "mastery": [

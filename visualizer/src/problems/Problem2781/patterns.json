@@ -21,6 +21,11 @@
           "text": "Walking a trie of reversed words from the right end tests all suffix lengths in one pass."
         }
       ]
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Length of the Longest Valid Substring because its statement uses dynamic programming and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

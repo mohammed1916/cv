@@ -20,7 +20,7 @@
     },
     {
       "name": "Modular total",
-      "text": "Reduce the count modulo the prime.",
+      "text": "Reduce the count modulo the prime. Typical for Count Ways to Choose Coprime Integers from Rows where the input involves math.",
       "subpatterns": []
     }
   ],

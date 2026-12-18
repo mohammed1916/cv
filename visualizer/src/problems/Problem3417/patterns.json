@@ -15,6 +15,11 @@
     {
       "name": "Alternate skipping",
       "text": "Keep a global toggle over the whole path so every second visited cell is skipped, across row boundaries."
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Zigzag Grid Traversal With Skip because its statement uses string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

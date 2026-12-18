@@ -16,6 +16,11 @@
       "name": "Arithmetic grouping",
       "text": "The total is computed by summing full groups of eight and the remainder group.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Minimum Number of Pushes to Type Word I because its statement uses string and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

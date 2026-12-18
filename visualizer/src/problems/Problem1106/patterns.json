@@ -14,7 +14,12 @@
     },
     {
       "name": "Short evaluation",
-      "text": "Reduce operands with and/or/not at each close.",
+      "text": "Reduce operands with and/or/not at each close. Typical for Parsing A Boolean Expression where the input involves string, stack, recursion.",
+      "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Parsing A Boolean Expression because its statement uses string and stack.",
       "subpatterns": []
     }
   ],

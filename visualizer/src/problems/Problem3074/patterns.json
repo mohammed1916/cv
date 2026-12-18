@@ -15,6 +15,11 @@
     {
       "name": "Total demand",
       "text": "Sum all apples first because packs may be split, so only the total matters."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Apple Redistribution into Boxes because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

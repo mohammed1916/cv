@@ -16,6 +16,11 @@
       "name": "Interval table of palindrome flags",
       "text": "A table recording whether each substring is a palindrome lets a longer span reuse the answer for its inner span.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Longest Palindromic Substring because its statement uses string and dp.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,12 +15,12 @@
     },
     {
       "name": "Accumulate",
-      "text": "Keep a running sum.",
+      "text": "Keep a running sum. Typical for Compute Alternating Sum where the input involves array.",
       "subpatterns": []
     },
     {
       "name": "Return the total",
-      "text": "The result is the accumulated value.",
+      "text": "The result is the accumulated value. Typical for Compute Alternating Sum where the input involves array.",
       "subpatterns": []
     }
   ],

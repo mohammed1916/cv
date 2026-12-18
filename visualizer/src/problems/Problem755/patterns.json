@@ -11,6 +11,11 @@
       "name": "Simulation",
       "text": "Process units one at a time with simple tie-breaking rules.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Pour Water because its statement uses array and simulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

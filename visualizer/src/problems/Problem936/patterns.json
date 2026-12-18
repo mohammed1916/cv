@@ -9,7 +9,12 @@
     },
     {
       "name": "Wildcard marks",
-      "text": "Undone cells become wildcards that match anything.",
+      "text": "Undone cells become wildcards that match anything. Typical for Stamping The Sequence where the input involves general.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Stamping The Sequence because its statement uses general.",
       "subpatterns": []
     }
   ],

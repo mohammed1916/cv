@@ -9,6 +9,11 @@
     {
       "name": "Pair count update",
       "text": "Adding a value adds as many pairs as its current count."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Count the Number of Good Subarrays because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Order-insensitive swap removal",
       "text": "When order does not matter, swapping a matched value with the last active element removes it in one step with fewer writes.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Remove Element because its statement uses array and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -21,6 +21,11 @@
           "text": "Both strings must have the same number of runs."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Long Pressed Name because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

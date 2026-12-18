@@ -20,6 +20,11 @@
       "name": "Early termination",
       "text": "If no cell in a column is reachable, no later column can be either, so the scan stops.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximum Number of Moves in a Grid because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

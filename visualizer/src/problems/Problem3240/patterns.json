@@ -25,6 +25,11 @@
           "text": "A central cell in odd-by-odd grids must be zero."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Number of Flips to Make Binary Grid Palindromic II because its statement uses array and matrix.",
+      "subpatterns": []
     }
   ],
   "mastery": [

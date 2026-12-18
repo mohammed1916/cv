@@ -11,6 +11,11 @@
       "name": "Group having",
       "text": "Sum units per product and keep products whose total meets the threshold with a HAVING clause.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits List the Products Ordered in a Period because its statement uses database and join.",
+      "subpatterns": []
     }
   ],
   "mastery": [

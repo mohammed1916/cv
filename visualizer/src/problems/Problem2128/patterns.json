@@ -5,6 +5,16 @@
     {
       "name": "Row pattern invariant",
       "text": "Flips only work if every row equals the first row or its complement."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Remove All Ones With Row and Column Flips because its statement uses array and matrix.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prefix sums or prefix state over indices",
+      "text": "Prefix sums or prefix state over indices is a reusable approach that fits Remove All Ones With Row and Column Flips because its statement uses array and matrix.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,12 +15,12 @@
     },
     {
       "name": "Bit masks of operations",
-      "text": "Operations may be tracked by bits.",
+      "text": "Operations may be tracked by bits. Typical for Lexicographically Largest String After Pair Transformations where the input involves string, greedy, bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Result construction",
-      "text": "Build the string.",
+      "text": "Build the string. Typical for Lexicographically Largest String After Pair Transformations where the input involves string, greedy, bit manipulation.",
       "subpatterns": []
     }
   ],

@@ -16,6 +16,11 @@
       "name": "Prefix sum best",
       "text": "Sweep prefix sums of the difference array to get every rotation's score and keep the smallest index with the best score.",
       "subpatterns": []
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Smallest Rotation with Highest Score because its statement uses bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

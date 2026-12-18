@@ -4,11 +4,16 @@
   "patterns": [
     {
       "name": "Graph traversal",
-      "text": "DFS from each node marks descendants."
+      "text": "DFS from each node marks descendants. Typical for All Ancestors of a Node in a Directed Acyclic Graph where the input involves this kind of input."
     },
     {
       "name": "Topological propagation",
-      "text": "Merge parents' ancestor sets in topo order."
+      "text": "Merge parents' ancestor sets in topo order. Typical for All Ancestors of a Node in a Directed Acyclic Graph where the input involves this kind of input."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits All Ancestors of a Node in a Directed Acyclic Graph because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

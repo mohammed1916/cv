@@ -16,6 +16,11 @@
           "text": "After unlinking a node, stay on the same predecessor to check the new next node."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Delete Nodes From Linked List Present in Array because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,12 +15,12 @@
     },
     {
       "name": "Prefix counts of active positions",
-      "text": "Track counts as positions activate.",
+      "text": "Track counts as positions activate. Typical for Minimum Time to Activate String where the input involves string, greedy.",
       "subpatterns": []
     },
     {
       "name": "Earliest time",
-      "text": "Return the first qualifying time.",
+      "text": "Return the first qualifying time. Typical for Minimum Time to Activate String where the input involves string, greedy.",
       "subpatterns": []
     }
   ],

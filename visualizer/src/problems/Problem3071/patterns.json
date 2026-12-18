@@ -15,6 +15,11 @@
     {
       "name": "Try all value pairs",
       "text": "Count values in each region and try every pair of distinct target values, keeping the minimum number of changes."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Operations to Write the Letter Y on a Grid because its statement uses array and counting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

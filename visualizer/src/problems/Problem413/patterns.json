@@ -16,6 +16,11 @@
       "name": "Running total",
       "text": "Add each index's slice count to the answer as you go, which sums every arithmetic slice exactly once.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Arithmetic Slices because its statement uses dp and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

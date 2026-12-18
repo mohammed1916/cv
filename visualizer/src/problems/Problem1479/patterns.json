@@ -4,27 +4,33 @@
   "patterns": [
     {
       "name": "Pivot by conditional sum",
-      "text": "SUM(CASE weekday) per category.",
+      "text": "SUM(CASE weekday) per category. Typical for Sales by Day of the Week where the input involves database.",
       "subpatterns": [
         {
           "name": "Left join categories",
           "text": "Include categories with no orders."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Sales by Day of the Week because its statement uses database.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Sales by Day of the Week because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using pivot by conditional sum; this is the baseline to beat."
+      "text": "Try each candidate directly without pivot by conditional sum; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply pivot by conditional sum",
-      "text": "SUM(CASE weekday) per category."
-    },
-    {
-      "name": "Refine with left join categories",
-      "text": "Include categories with no orders."
+      "text": "SUM(CASE weekday) per category. Typical for Sales by Day of the Week where the input involves database."
     }
   ]
 }

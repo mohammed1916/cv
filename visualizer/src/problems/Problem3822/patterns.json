@@ -15,12 +15,12 @@
     },
     {
       "name": "State transitions",
-      "text": "Each order moves through states.",
+      "text": "Each order moves through states. Typical for Design Order Management System where the input involves hash table, design.",
       "subpatterns": []
     },
     {
       "name": "Query support",
-      "text": "Queries read the current state.",
+      "text": "Queries read the current state. Typical for Design Order Management System where the input involves hash table, design.",
       "subpatterns": []
     }
   ],

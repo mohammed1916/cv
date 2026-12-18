@@ -15,12 +15,12 @@
     },
     {
       "name": "Geometry",
-      "text": "Target lines define reachable cells.",
+      "text": "Target lines define reachable cells. Typical for Minimum Queen Moves to Reach Target where the input involves math, geometry, matrix.",
       "subpatterns": []
     },
     {
       "name": "Level search",
-      "text": "Count moves by levels.",
+      "text": "Count moves by levels. Typical for Minimum Queen Moves to Reach Target where the input involves math, geometry, matrix.",
       "subpatterns": []
     }
   ],

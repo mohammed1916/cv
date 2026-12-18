@@ -16,6 +16,11 @@
       "name": "Tiered rate",
       "text": "Pick a tax rate with CASE and round.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Calculate Salaries because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

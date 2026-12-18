@@ -25,6 +25,11 @@
           "text": "A bottom-up array-based tree avoids recursion overhead."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Range Sum Query - Mutable because its statement uses segment tree and binary indexed tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

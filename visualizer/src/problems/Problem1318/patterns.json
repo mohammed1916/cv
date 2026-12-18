@@ -11,6 +11,11 @@
       "name": "Cost rules",
       "text": "If c bit is 0, flip each set bit; if 1, need one flip only if both are 0.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Minimum Flips to Make a OR b Equal to c because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Leading digit rule",
       "text": "The first digit cannot be zero, so it has nine choices and later ones draw from the rest.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Count Numbers with Unique Digits because its statement uses combinatorics and dp.",
+      "subpatterns": []
     }
   ],
   "mastery": [

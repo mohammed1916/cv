@@ -15,6 +15,11 @@
     {
       "name": "Constant-time branching",
       "text": "Only three outcomes exist, so a couple of comparisons decide the answer without loops."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Find Closest Person because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

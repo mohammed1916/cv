@@ -4,13 +4,23 @@
   "patterns": [
     {
       "name": "Symmetric difference",
-      "text": "Find ids present in only one table.",
+      "text": "Find ids present in only one table. Typical for Employees With Missing Information where the input involves this kind of input.",
       "subpatterns": [
         {
           "name": "Union then count",
           "text": "Union ids and keep those seen once."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Employees With Missing Information because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Employees With Missing Information because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

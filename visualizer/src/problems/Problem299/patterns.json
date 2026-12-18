@@ -21,6 +21,11 @@
           "text": "One array incremented for the secret and decremented for the guess finds cows in a single pass."
         }
       ]
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Bulls and Cows because its statement uses hash table and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -25,6 +25,11 @@
           "text": "Multiply or divide the last term in place as soon as the next number is read."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Basic Calculator II because its statement uses math and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

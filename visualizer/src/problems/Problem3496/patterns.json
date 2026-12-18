@@ -19,6 +19,11 @@
     {
       "name": "Total minus minimum",
       "text": "The score equals the array total minus the smallest allowed leftover."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximize Score After Pair Deletions because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

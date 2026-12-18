@@ -25,6 +25,11 @@
           "text": "Cells never reached by a node stay as empty strings."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Print Binary Tree because its statement uses string and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

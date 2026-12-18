@@ -5,6 +5,16 @@
     {
       "name": "Backtracking largest-first",
       "text": "Try big numbers first at the earliest empty slot."
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Construct the Lexicographically Largest Valid Sequence because its statement uses graph.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Construct the Lexicographically Largest Valid Sequence because its statement uses graph.",
+      "subpatterns": []
     }
   ],
   "mastery": [

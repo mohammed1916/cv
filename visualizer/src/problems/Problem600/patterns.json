@@ -25,6 +25,11 @@
           "text": "If the walk finishes without consecutive ones, n itself is valid and adds one."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Non-negative Integers without Consecutive Ones because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

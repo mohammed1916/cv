@@ -16,6 +16,11 @@
       "name": "Assign sorted values to sorted positions",
       "text": "Within each group, the smallest values go to the smallest indices that group occupies.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Make Lexicographically Smallest Array by Swapping Elements because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

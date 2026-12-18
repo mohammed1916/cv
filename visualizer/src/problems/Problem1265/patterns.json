@@ -11,6 +11,11 @@
       "name": "Sqrt blocks",
       "text": "Save every k-th node to trade memory for repeated scans.",
       "subpatterns": []
+    },
+    {
+      "name": "Monotonic or plain stack for pending items",
+      "text": "Monotonic or plain stack for pending items is a reusable approach that fits Print Immutable Linked List in Reverse because its statement uses linked list and stack.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -14,7 +14,12 @@
     },
     {
       "name": "Partition DP",
-      "text": "Split sorted houses into k groups.",
+      "text": "Split sorted houses into k groups. Typical for Allocate Mailboxes where the input involves array, dynamic programming, sorting.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Allocate Mailboxes because its statement uses array and dynamic programming.",
       "subpatterns": []
     }
   ],

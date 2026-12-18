@@ -15,12 +15,12 @@
     },
     {
       "name": "Sorting",
-      "text": "Sort to expose the gaps.",
+      "text": "Sort to expose the gaps. Typical for Find Missing Elements where the input involves array, hash table, sorting.",
       "subpatterns": []
     },
     {
       "name": "Output order",
-      "text": "Report the missing values in order.",
+      "text": "Report the missing values in order. Typical for Find Missing Elements where the input involves array, hash table, sorting.",
       "subpatterns": []
     }
   ],

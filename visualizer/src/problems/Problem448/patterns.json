@@ -20,6 +20,11 @@
       "name": "Scan unmarked",
       "text": "After marking, every slot that is still positive points to a number that never appeared in the input.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find All Numbers Disappeared in Array because its statement uses array and hash map.",
+      "subpatterns": []
     }
   ],
   "mastery": [

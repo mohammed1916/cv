@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Sort by length",
-      "text": "Process shorter words first.",
+      "text": "Process shorter words first. Typical for Longest String Chain where the input involves dynamic programming, string.",
       "subpatterns": []
     },
     {
       "name": "Delete-one lookup",
       "text": "Each word extends the best predecessor found by removing one letter.",
       "subpatterns": []
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Longest String Chain because its statement uses dynamic programming and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using sort by length; this is the baseline to beat."
+      "text": "Try each candidate directly without sort by length; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply sort by length",
-      "text": "Process shorter words first."
+      "text": "Process shorter words first. Typical for Longest String Chain where the input involves dynamic programming, string."
     }
   ]
 }

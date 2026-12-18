@@ -11,6 +11,11 @@
       "name": "Running best left",
       "text": "Track the best left term seen so far while scanning right.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Best Sightseeing Pair because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -20,6 +20,11 @@
       "name": "Clamp at one",
       "text": "The knight must always have at least one health point, so any computed requirement below one is raised to one.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Dungeon Game because its statement uses array and dp.",
+      "subpatterns": []
     }
   ],
   "mastery": [

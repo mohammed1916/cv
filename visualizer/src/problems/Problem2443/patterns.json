@@ -16,6 +16,11 @@
       "name": "Zero and edge inputs",
       "text": "Zero is reachable as 0 plus 0, so the search must include zero as a candidate.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Sum of Number and Its Reverse because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

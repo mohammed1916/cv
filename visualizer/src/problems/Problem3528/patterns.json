@@ -16,6 +16,11 @@
       "name": "Modular products",
       "text": "Keep each product modulo 1000000007 at every step to avoid overflow.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Unit Conversion I because its statement uses tree and breadth-first search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

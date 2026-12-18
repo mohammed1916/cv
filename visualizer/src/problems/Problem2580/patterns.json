@@ -11,6 +11,11 @@
       "name": "Power of two counting",
       "text": "Each independent group goes to one of two sets, giving 2^groups.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Count Ways to Group Overlapping Ranges because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

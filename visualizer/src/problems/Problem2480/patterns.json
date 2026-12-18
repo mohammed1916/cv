@@ -4,11 +4,16 @@
   "patterns": [
     {
       "name": "Cross join",
-      "text": "Pair every metal with every nonmetal."
+      "text": "Pair every metal with every nonmetal. Typical for Form a Chemical Bond where the input involves database, sql, self join."
     },
     {
       "name": "Filtering by type",
       "text": "Split elements by their type column before pairing."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Form a Chemical Bond because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

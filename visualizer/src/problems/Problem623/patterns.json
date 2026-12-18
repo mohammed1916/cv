@@ -20,6 +20,11 @@
       "name": "Rewire children",
       "text": "The new left node takes the old left subtree and the new right node takes the old right subtree. Saving pointers before rewiring prevents losing them.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Add One Row to Tree because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

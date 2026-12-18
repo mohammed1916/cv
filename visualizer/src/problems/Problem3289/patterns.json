@@ -15,6 +15,11 @@
     {
       "name": "XOR alternative",
       "text": "XOR of all values with 0..n-1 gives a xor b, and a differing bit separates the two numbers in O(1) space."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits The Two Sneaky Numbers of Digitville because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

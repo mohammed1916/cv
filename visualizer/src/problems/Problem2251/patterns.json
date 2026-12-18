@@ -20,6 +20,11 @@
       "name": "Difference events",
       "text": "Treat each interval as a +1 event at its start and a -1 event just after its end, so prefix sums give coverage at any time.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Number of Flowers in Full Bloom because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

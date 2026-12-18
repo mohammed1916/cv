@@ -15,6 +15,11 @@
           "text": "Running totals form all distinct triples."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Number of Unequal Triplets in Array because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Best swap partner",
       "text": "Swap with the largest smaller value to its right, taking the leftmost among duplicates.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Previous Permutation With One Swap because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

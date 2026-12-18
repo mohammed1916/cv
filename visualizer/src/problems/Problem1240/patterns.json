@@ -11,6 +11,11 @@
       "name": "Pruning",
       "text": "Abandon branches once the count reaches the best found.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Tiling a Rectangle with the Fewest Squares because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

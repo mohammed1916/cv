@@ -29,6 +29,11 @@
           "text": "Check for an immediate closing bracket before reading the first element."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Convert JSON String to Object because its statement uses json and parsing.",
+      "subpatterns": []
     }
   ],
   "mastery": [

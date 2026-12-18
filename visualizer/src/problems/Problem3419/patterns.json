@@ -15,6 +15,11 @@
     {
       "name": "Out-degree constraint relaxed",
       "text": "Each node only needs one outgoing edge on its path, so the threshold limit is automatically satisfiable."
+    },
+    {
+      "name": "Binary search on the answer or a sorted range",
+      "text": "Binary search on the answer or a sorted range is a reusable approach that fits Minimize the Maximum Edge Weight of Graph because its statement uses binary search and graph.",
+      "subpatterns": []
     }
   ],
   "mastery": [

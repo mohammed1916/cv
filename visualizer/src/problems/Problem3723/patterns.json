@@ -15,12 +15,12 @@
     },
     {
       "name": "Digit count constraint",
-      "text": "The number of digits is limited.",
+      "text": "The number of digits is limited. Typical for Maximize Sum of Squares of Digits where the input involves array, greedy.",
       "subpatterns": []
     },
     {
       "name": "Remainder digit",
-      "text": "Place the leftover value in one digit.",
+      "text": "Place the leftover value in one digit. Typical for Maximize Sum of Squares of Digits where the input involves array, greedy.",
       "subpatterns": []
     }
   ],

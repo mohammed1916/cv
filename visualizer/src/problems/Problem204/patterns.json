@@ -25,6 +25,11 @@
           "text": "After sieving, the count of entries still marked prime is the answer."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Count Primes because its statement uses math and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

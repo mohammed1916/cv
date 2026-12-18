@@ -8,7 +8,12 @@
     },
     {
       "name": "Check both directions",
-      "text": "Test either direction of domination."
+      "text": "Test either direction of domination. Typical for Check If a String Can Break Another String where the input involves this kind of input."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Check If a String Can Break Another String because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

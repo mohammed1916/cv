@@ -21,6 +21,11 @@
           "text": "Keep the smallest tail for each chain length and update it by binary search."
         }
       ]
+    },
+    {
+      "name": "Binary search on the answer or a sorted range",
+      "text": "Binary search on the answer or a sorted range is a reusable approach that fits Russian Doll Envelopes because its statement uses dp and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

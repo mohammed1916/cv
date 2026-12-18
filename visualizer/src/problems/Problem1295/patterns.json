@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Digit count",
-      "text": "Count digits by division or string length.",
+      "text": "Count digits by division or string length. Typical for Find Numbers with Even Number of Digits where the input involves this kind of input.",
       "subpatterns": []
     },
     {
       "name": "Parity filter",
-      "text": "Count numbers whose digit count is even.",
+      "text": "Count numbers whose digit count is even. Typical for Find Numbers with Even Number of Digits where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find Numbers with Even Number of Digits because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

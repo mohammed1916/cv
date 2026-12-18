@@ -21,6 +21,11 @@
           "text": "This uses constant memory and works when the input arrives as a stream that cannot be revisited."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Max Consecutive Ones II because its statement uses array and sliding window.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Prefix sums",
-      "text": "Sum only positive values between equal endpoints.",
+      "text": "Sum only positive values between equal endpoints. Typical for Maximize the Beauty of the Garden where the input involves array, hash table, prefix sum.",
       "subpatterns": []
     },
     {
       "name": "Hash map of first occurrence",
-      "text": "Pair each value with its first position.",
+      "text": "Pair each value with its first position. Typical for Maximize the Beauty of the Garden where the input involves array, hash table, prefix sum.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximize the Beauty of the Garden because its statement uses array and hash table.",
       "subpatterns": []
     }
   ],

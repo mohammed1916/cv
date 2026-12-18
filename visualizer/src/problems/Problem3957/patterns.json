@@ -15,12 +15,12 @@
     },
     {
       "name": "Linear transitions",
-      "text": "Each step uses constant work.",
+      "text": "Each step uses constant work. Typical for Maximum Sum of M Non-Overlapping Subarrays II where the input involves array, greedy.",
       "subpatterns": []
     },
     {
       "name": "Maximum over choices",
-      "text": "Take the best option per state.",
+      "text": "Take the best option per state. Typical for Maximum Sum of M Non-Overlapping Subarrays II where the input involves array, greedy.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply non-overlapping subarray dp",
       "text": "Like the previous variant, the answer is a DP over count and position with larger bounds."
-    },
-    {
-      "name": "Refine with prefix best",
-      "text": "Keep the best prefix value."
     }
   ]
 }

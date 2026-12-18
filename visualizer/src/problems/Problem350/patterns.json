@@ -25,6 +25,11 @@
           "text": "When one array is on disk, a count map of the small array lets the large one be streamed."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Intersection of Two Arrays II because its statement uses array and hash map.",
+      "subpatterns": []
     }
   ],
   "mastery": [

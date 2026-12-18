@@ -16,6 +16,11 @@
       "name": "Per-index feasibility check",
       "text": "After building coverage, a single scan rejects as soon as some value exceeds its available decrements.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Zero Array Transformation I because its statement uses array and prefix sum.",
+      "subpatterns": []
     }
   ],
   "mastery": [

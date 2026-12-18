@@ -11,6 +11,11 @@
       "name": "Distance answer",
       "text": "The wait is the popping index minus the stored index.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Daily Temperatures because its statement uses array and stack.",
+      "subpatterns": []
     }
   ],
   "mastery": [

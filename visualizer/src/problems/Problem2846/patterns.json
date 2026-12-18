@@ -20,6 +20,11 @@
       "name": "Keep the most common weight",
       "text": "The minimum changes equals path length minus the largest single weight count on the path.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Minimum Edge Weight Equilibrium Queries in a Tree because its statement uses tree and graph.",
+      "subpatterns": []
     }
   ],
   "mastery": [

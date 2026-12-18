@@ -16,6 +16,11 @@
       "name": "Prune by remaining count",
       "text": "Stop a branch as soon as there are not enough remaining values left to fill the group. This cuts the search space without changing the answer.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Combinations because its statement uses backtracking.",
+      "subpatterns": []
     }
   ],
   "mastery": [

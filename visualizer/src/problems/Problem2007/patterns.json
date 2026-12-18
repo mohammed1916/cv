@@ -4,7 +4,17 @@
   "patterns": [
     {
       "name": "Sorted greedy",
-      "text": "Smallest value must pair with its double.",
+      "text": "Smallest value must pair with its double. Typical for Find Original Array From Doubled Array where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find Original Array From Doubled Array because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Find Original Array From Doubled Array because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

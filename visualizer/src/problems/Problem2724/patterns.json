@@ -21,6 +21,11 @@
           "text": "Attach keys, sort pairs, then strip keys."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Sort By because its statement uses array and sorting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -25,6 +25,11 @@
           "text": "Subtrees with no differences are omitted from the output."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Differences Between Two Objects because its statement uses javascript and object.",
+      "subpatterns": []
     }
   ],
   "mastery": [

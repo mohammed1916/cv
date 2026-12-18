@@ -9,6 +9,11 @@
     {
       "name": "Custom comparator",
       "text": "Break full ties alphabetically. When two teams have identical counts at every position, order them by their letter."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Rank Teams by Votes because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

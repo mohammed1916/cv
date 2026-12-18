@@ -4,7 +4,17 @@
   "patterns": [
     {
       "name": "Shifted comparison",
-      "text": "Find first mismatch, test both shifts.",
+      "text": "Find first mismatch, test both shifts. Typical for Faulty Sensor where the input involves array, two pointers.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Faulty Sensor because its statement uses array and two pointers.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prefix sums or prefix state over indices",
+      "text": "Prefix sums or prefix state over indices is a reusable approach that fits Faulty Sensor because its statement uses array and two pointers.",
       "subpatterns": []
     }
   ],

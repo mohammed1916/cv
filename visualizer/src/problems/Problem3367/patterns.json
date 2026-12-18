@@ -16,6 +16,11 @@
       "name": "Post-order traversal",
       "text": "Children are solved before their parent, which needs an iterative stack or raised recursion limit on deep trees.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximize Sum of Weights after Edge Removals because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

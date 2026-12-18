@@ -21,6 +21,11 @@
           "text": "Zero both counters whenever closers outnumber openers, and repeat from the right to catch excess openers."
         }
       ]
+    },
+    {
+      "name": "Monotonic or plain stack for pending items",
+      "text": "Monotonic or plain stack for pending items is a reusable approach that fits Longest Valid Parentheses because its statement uses dp and stack.",
+      "subpatterns": []
     }
   ],
   "mastery": [

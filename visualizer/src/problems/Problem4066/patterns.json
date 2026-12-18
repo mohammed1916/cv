@@ -15,12 +15,12 @@
     },
     {
       "name": "Greedy best value",
-      "text": "Choose the value with the largest gain.",
+      "text": "Choose the value with the largest gain. Typical for Maximum Equal Adjacent Pairs After at Most One Replacement where the input involves array, hash table, counting.",
       "subpatterns": []
     },
     {
       "name": "Hash counting",
-      "text": "Track values in a map.",
+      "text": "Track values in a map. Typical for Maximum Equal Adjacent Pairs After at Most One Replacement where the input involves array, hash table, counting.",
       "subpatterns": []
     }
   ],

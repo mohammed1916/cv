@@ -4,13 +4,23 @@
   "patterns": [
     {
       "name": "Index interleaving",
-      "text": "Output alternates between the two halves.",
+      "text": "Output alternates between the two halves. Typical for Shuffle the Array where the input involves this kind of input.",
       "subpatterns": [
         {
           "name": "Two pointers",
           "text": "Read index i and i+n together."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Shuffle the Array because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Shuffle the Array because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

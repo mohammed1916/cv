@@ -16,6 +16,11 @@
       "name": "Power-of-two counting",
       "text": "Each of the m-1 boundaries between mandatory blocks can independently be cut or not, so the answer is 2^(m-1) modulo a prime.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Count the Number of Good Partitions because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

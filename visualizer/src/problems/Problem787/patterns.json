@@ -21,6 +21,11 @@
           "text": "Skip a state when a cheaper or fewer-stop arrival at that city was already seen."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Cheapest Flights Within K Stops because its statement uses heap.",
+      "subpatterns": []
     }
   ],
   "mastery": [

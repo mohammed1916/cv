@@ -16,6 +16,11 @@
       "name": "Vowel presence tracking",
       "text": "A small map or bitmask records which of the five vowels have appeared so the full-coverage check is constant time.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Count of Substrings Containing Every Vowel and K Consonants I because its statement uses tree and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

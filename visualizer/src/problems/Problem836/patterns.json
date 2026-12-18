@@ -21,6 +21,11 @@
           "text": "Both width and height must be greater than zero for a real overlap."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Rectangle Overlap because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

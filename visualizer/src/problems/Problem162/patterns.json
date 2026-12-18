@@ -25,6 +25,11 @@
           "text": "Comparing only mid with mid plus one keeps every access inside the array."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find Peak Element because its statement uses array and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

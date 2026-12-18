@@ -16,6 +16,11 @@
           "text": "Items cheaper than k cost Bob their price, while items above cost k, so the split point is monotone."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Relative Loss After Buying Chocolates because its statement uses array and sorting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -20,7 +20,7 @@
     },
     {
       "name": "Maximum length",
-      "text": "Keep the best window.",
+      "text": "Keep the best window. Typical for Longest Balanced Substring After One Swap where the input involves string, prefix sum, counting.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply longest balanced substring after one swap",
       "text": "A swap can fix one imbalance, so prefix counts of zeros and ones decide the best window."
-    },
-    {
-      "name": "Refine with prefix count differences",
-      "text": "Track zero and one differences."
     }
   ]
 }

@@ -4,7 +4,7 @@
   "patterns": [
     {
       "name": "Sort by start",
-      "text": "Order events per hall by start time."
+      "text": "Order events per hall by start time. Typical for Merge Overlapping Events in the Same Hall where the input involves database, sql, window functions."
     },
     {
       "name": "Merge running interval",
@@ -15,6 +15,11 @@
           "text": "Track the largest end so far to detect new groups."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Merge Overlapping Events in the Same Hall because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

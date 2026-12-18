@@ -29,6 +29,11 @@
           "text": "Walking a trie from position i finds every matching word in a single forward pass."
         }
       ]
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Extra Characters in a String because its statement uses dynamic programming and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

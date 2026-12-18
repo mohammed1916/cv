@@ -11,6 +11,11 @@
       "name": "Move validity",
       "text": "Check free cells for slide and the 2x2 block for rotation.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Minimum Moves to Reach Target with Rotations because its statement uses graph and bfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

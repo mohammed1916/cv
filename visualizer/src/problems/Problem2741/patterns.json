@@ -20,6 +20,11 @@
       "name": "Adjacency precomputation",
       "text": "Precomputing which pairs satisfy the divisibility rule turns each transition into a table lookup.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Special Permutations because its statement uses backtracking.",
+      "subpatterns": []
     }
   ],
   "mastery": [

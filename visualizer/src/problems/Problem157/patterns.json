@@ -25,6 +25,11 @@
           "text": "Fewer than four characters returned signals that the file has ended."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Read N Characters Given Read4 because its statement uses string and simulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

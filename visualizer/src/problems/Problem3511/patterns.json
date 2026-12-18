@@ -15,6 +15,11 @@
     {
       "name": "Reset after replacement",
       "text": "After a replacement every window crossing that position is positive, so the tracked sums restart from the next index."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Make a Positive Array because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

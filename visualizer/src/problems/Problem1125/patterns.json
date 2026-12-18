@@ -4,7 +4,7 @@
   "patterns": [
     {
       "name": "Skill bitmask",
-      "text": "Encode each person's skills as a mask.",
+      "text": "Encode each person's skills as a mask. Typical for Smallest Sufficient Team where the input involves general.",
       "subpatterns": [
         {
           "name": "Skill coverage mask",
@@ -15,6 +15,11 @@
     {
       "name": "DP over coverage",
       "text": "dp[mask] stores the smallest team reaching that coverage.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Smallest Sufficient Team because its statement uses general.",
       "subpatterns": []
     }
   ],

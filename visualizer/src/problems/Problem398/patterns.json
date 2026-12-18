@@ -11,6 +11,11 @@
       "name": "Index lists",
       "text": "Or precompute positions for each value and pick uniformly.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Random Pick Index because its statement uses random and reservoir sampling.",
+      "subpatterns": []
     }
   ],
   "mastery": [

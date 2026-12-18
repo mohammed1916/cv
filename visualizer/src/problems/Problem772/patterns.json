@@ -11,6 +11,11 @@
       "name": "Pending term stack",
       "text": "Apply * and / immediately to the last term; sum terms at the end.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Basic Calculator III because its statement uses math and stack.",
+      "subpatterns": []
     }
   ],
   "mastery": [

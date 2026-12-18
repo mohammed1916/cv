@@ -11,6 +11,11 @@
       "name": "DP over groups",
       "text": "Track the XOR so far; one group may be fully free.",
       "subpatterns": []
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Make the XOR of All Segments Equal to Zero because its statement uses bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

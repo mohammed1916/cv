@@ -9,6 +9,11 @@
     {
       "name": "1D DP",
       "text": "Best time for i laps = min over last streak plus change time."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Minimum Time to Finish the Race because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

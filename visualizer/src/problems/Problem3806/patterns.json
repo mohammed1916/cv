@@ -15,12 +15,12 @@
     },
     {
       "name": "Budget tracking",
-      "text": "Stop when operations run out.",
+      "text": "Stop when operations run out. Typical for Maximum Bitwise AND After Increment Operations where the input involves greedy, math, bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Sorting",
-      "text": "Sort values to cost bit targets.",
+      "text": "Sort values to cost bit targets. Typical for Maximum Bitwise AND After Increment Operations where the input involves greedy, math, bit manipulation.",
       "subpatterns": []
     }
   ],

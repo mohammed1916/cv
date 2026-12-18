@@ -21,6 +21,11 @@
           "text": "Every query reads exactly four prefix values."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Range Sum Query 2D - Immutable because its statement uses array and design.",
+      "subpatterns": []
     }
   ],
   "mastery": [

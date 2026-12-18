@@ -16,6 +16,11 @@
       "name": "Result shaping",
       "text": "Each word becomes one output row, typically by unioning separate aggregate queries with a label column.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Count Occurrences in Text because its statement uses database and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

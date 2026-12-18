@@ -4,11 +4,16 @@
   "patterns": [
     {
       "name": "Keyword matching join",
-      "text": "Join posts to keywords via word-boundary match."
+      "text": "Join posts to keywords via word-boundary match. Typical for Finding the Topic of Each Post where the input involves database."
     },
     {
       "name": "Aggregation",
-      "text": "Group and concatenate distinct topic ids."
+      "text": "Group and concatenate distinct topic ids. Typical for Finding the Topic of Each Post where the input involves database."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Finding the Topic of Each Post because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

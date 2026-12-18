@@ -16,6 +16,11 @@
       "name": "Binary search alternative",
       "text": "Check whether a time budget suffices with a greedy simulation.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Time to Build Blocks because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

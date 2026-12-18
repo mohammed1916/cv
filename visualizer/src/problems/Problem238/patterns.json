@@ -25,6 +25,11 @@
           "text": "One scalar replaces the whole suffix array during the backward pass."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Product of Array Except Self because its statement uses array and prefix sum.",
+      "subpatterns": []
     }
   ],
   "mastery": [

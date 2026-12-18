@@ -16,6 +16,11 @@
       "name": "Type after filling",
       "text": "Once nulls are filled the column can hold integers again, which may matter for later casts.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Fill Missing Data because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

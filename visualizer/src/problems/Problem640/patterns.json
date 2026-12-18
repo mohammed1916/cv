@@ -25,6 +25,11 @@
           "text": "A term like 0x must count as zero rather than defaulting to one."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Solve the Equation because its statement uses math and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

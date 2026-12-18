@@ -15,12 +15,12 @@
     },
     {
       "name": "Monotonic stack",
-      "text": "Stack ideas still apply.",
+      "text": "Stack ideas still apply. Typical for Count Shadow Pairs II where the input involves array, ordered set, monotonic stack.",
       "subpatterns": []
     },
     {
       "name": "Pair counting",
-      "text": "Each pair counted once.",
+      "text": "Each pair counted once. Typical for Count Shadow Pairs II where the input involves array, ordered set, monotonic stack.",
       "subpatterns": []
     }
   ],

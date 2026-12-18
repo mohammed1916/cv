@@ -21,6 +21,11 @@
           "text": "With minus, pass a sign down so right subtrees of minus nodes flip their counts."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Check If Two Expression Trees are Equivalent because its statement uses tree and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

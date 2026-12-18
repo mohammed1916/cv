@@ -21,6 +21,11 @@
           "text": "When one list runs out, the rest of the other list is returned in order."
         }
       ]
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Zigzag Iterator because its statement uses design and iterator.",
+      "subpatterns": []
     }
   ],
   "mastery": [

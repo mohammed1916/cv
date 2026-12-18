@@ -21,6 +21,11 @@
           "text": "A null input node returns null immediately without creating anything."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Clone Graph because its statement uses graph and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

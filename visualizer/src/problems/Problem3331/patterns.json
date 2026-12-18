@@ -16,6 +16,11 @@
       "name": "Subtree sizes on the rebuilt tree",
       "text": "After reparenting, a second post-order pass sums child sizes to get every subtree size.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Find Subtree Sizes After Changes because its statement uses tree and depth-first search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

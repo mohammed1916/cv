@@ -15,12 +15,12 @@
     },
     {
       "name": "Aggregation per driver",
-      "text": "Aggregate by driver before comparing.",
+      "text": "Aggregate by driver before comparing. Typical for Find Drivers with Improved Fuel Efficiency where the input involves database, sql.",
       "subpatterns": []
     },
     {
       "name": "Filter output",
-      "text": "Keep drivers meeting the improvement threshold.",
+      "text": "Keep drivers meeting the improvement threshold. Typical for Find Drivers with Improved Fuel Efficiency where the input involves database, sql.",
       "subpatterns": []
     }
   ],

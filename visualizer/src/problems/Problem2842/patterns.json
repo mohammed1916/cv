@@ -21,6 +21,11 @@
           "text": "If fewer than k distinct letters exist, the answer is zero."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Count K-Subsequences of a String With Maximum Beauty because its statement uses string and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

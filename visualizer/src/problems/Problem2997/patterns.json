@@ -15,6 +15,11 @@
           "text": "Use built-in popcount or repeated clearing of the lowest set bit."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Number of Operations to Make Array XOR Equal to K because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

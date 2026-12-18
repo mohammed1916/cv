@@ -20,6 +20,11 @@
           "text": "If no element is ever out of place the bounds stay unset and the answer is zero."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Shortest Unsorted Continuous Subarray because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

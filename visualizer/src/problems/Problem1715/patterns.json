@@ -4,7 +4,17 @@
   "patterns": [
     {
       "name": "Left join with coalesce",
-      "text": "Add chest contents to box counts."
+      "text": "Add chest contents to box counts. Typical for Count Apples and Oranges where the input involves database."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Count Apples and Oranges because its statement uses database.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Count Apples and Oranges because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

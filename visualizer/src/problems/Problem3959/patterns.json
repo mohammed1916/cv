@@ -15,12 +15,12 @@
     },
     {
       "name": "Simulation rules",
-      "text": "Apply rules in order.",
+      "text": "Apply rules in order. Typical for Check Good Integer where the input involves math, simulation.",
       "subpatterns": []
     },
     {
       "name": "Early reject",
-      "text": "Stop when a rule fails.",
+      "text": "Stop when a rule fails. Typical for Check Good Integer where the input involves math, simulation.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply check digit condition",
       "text": "A good integer satisfies a condition on its digits, checked by a simulation."
-    },
-    {
-      "name": "Refine with digit iteration",
-      "text": "Read digits with modulo."
     }
   ]
 }

@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Component DFS",
-      "text": "Explore the connected same-colour component.",
+      "text": "Explore the connected same-colour component. Typical for Coloring A Border where the input involves array, depth-first search, breadth-first search.",
       "subpatterns": []
     },
     {
       "name": "Border test",
       "text": "A cell is border if on the edge or next to a different cell; recolour after DFS.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Coloring A Border because its statement uses array and depth-first search.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using component dfs; this is the baseline to beat."
+      "text": "Try each candidate directly without component dfs; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply component dfs",
-      "text": "Explore the connected same-colour component."
+      "text": "Explore the connected same-colour component. Typical for Coloring A Border where the input involves array, depth-first search, breadth-first search."
     }
   ]
 }

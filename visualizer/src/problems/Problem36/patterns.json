@@ -16,6 +16,11 @@
       "name": "Derived group index",
       "text": "The box index can be computed from row and column with integer division, so one pass over the cells covers all three constraint families.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Valid Sudoku because its statement uses hash map and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

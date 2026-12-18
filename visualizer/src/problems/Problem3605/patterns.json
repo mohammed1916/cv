@@ -15,12 +15,12 @@
     },
     {
       "name": "Sliding window",
-      "text": "Extend while the constraint holds.",
+      "text": "Extend while the constraint holds. Typical for Minimum Stability Factor of Array where the input involves array, greedy, bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Factor reduction",
-      "text": "Limited removals relax the constraint.",
+      "text": "Limited removals relax the constraint. Typical for Minimum Stability Factor of Array where the input involves array, greedy, bit manipulation.",
       "subpatterns": []
     }
   ],

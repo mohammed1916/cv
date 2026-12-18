@@ -15,12 +15,12 @@
     },
     {
       "name": "Max tracking",
-      "text": "Keep the largest distance seen.",
+      "text": "Keep the largest distance seen. Typical for Maximum Manhattan Distance After All Moves where the input involves string, math, simulation.",
       "subpatterns": []
     },
     {
       "name": "Direction parsing",
-      "text": "Map each character to a move.",
+      "text": "Map each character to a move. Typical for Maximum Manhattan Distance After All Moves where the input involves string, math, simulation.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply maximum distance by moves",
       "text": "Manhattan distance after moves is tracked as the coordinates change."
-    },
-    {
-      "name": "Refine with position tracking",
-      "text": "Update coordinates step by step."
     }
   ]
 }

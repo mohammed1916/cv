@@ -21,6 +21,11 @@
           "text": "The middle character of odd-length words can use any leftover single."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximum Palindromes After Operations because its statement uses array and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

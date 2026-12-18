@@ -16,6 +16,11 @@
       "name": "Order by ratio",
       "text": "Sort questions by the computed answer rate descending and break ties by the smaller question id before taking the first row, so the result is deterministic.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Get Highest Answer Rate Question because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

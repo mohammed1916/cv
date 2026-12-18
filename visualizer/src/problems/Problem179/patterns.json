@@ -20,6 +20,11 @@
       "name": "Leading zero cleanup",
       "text": "If the first element after sorting is zero, every element is zero, so the answer is a single zero rather than a string of zeros.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Largest Number because its statement uses array and sorting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

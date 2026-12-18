@@ -15,12 +15,12 @@
     },
     {
       "name": "Hash map of events",
-      "text": "Look up events by id.",
+      "text": "Look up events by id. Typical for Design Event Manager where the input involves design, hash table, simulation.",
       "subpatterns": []
     },
     {
       "name": "Design operations",
-      "text": "Each method updates the state.",
+      "text": "Each method updates the state. Typical for Design Event Manager where the input involves design, hash table, simulation.",
       "subpatterns": []
     }
   ],

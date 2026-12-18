@@ -9,6 +9,11 @@
     {
       "name": "Greedy smallest digits",
       "text": "Using the smallest unused digits and reversing only D-runs keeps the number lexicographically minimal."
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Construct Smallest Number From DI String because its statement uses string and stack.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,12 +15,12 @@
     },
     {
       "name": "Modulo cycle",
-      "text": "A cycle length repeats the phases.",
+      "text": "A cycle length repeats the phases. Typical for Traffic Signal Color where the input involves simulation.",
       "subpatterns": []
     },
     {
       "name": "Return the colour",
-      "text": "Output the matching name.",
+      "text": "Output the matching name. Typical for Traffic Signal Color where the input involves simulation.",
       "subpatterns": []
     }
   ],

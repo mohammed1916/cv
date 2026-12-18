@@ -21,6 +21,11 @@
           "text": "Each subset of letter positions to capitalise can be listed by a mask."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Letter Case Permutation because its statement uses backtracking.",
+      "subpatterns": []
     }
   ],
   "mastery": [

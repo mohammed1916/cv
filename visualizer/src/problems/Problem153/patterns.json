@@ -25,6 +25,11 @@
           "text": "Using a strict condition avoids infinite loops when the bounds converge."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find Minimum in Rotated Sorted Array because its statement uses array and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

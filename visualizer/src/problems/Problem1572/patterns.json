@@ -16,6 +16,11 @@
       "name": "Single pass summation",
       "text": "Adding both diagonal cells per row gives linear time without touching other cells.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Matrix Diagonal Sum because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

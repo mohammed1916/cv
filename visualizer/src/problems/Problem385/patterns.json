@@ -11,6 +11,11 @@
       "name": "Number accumulation",
       "text": "Read signed digits until a delimiter, then emit an integer element.",
       "subpatterns": []
+    },
+    {
+      "name": "Monotonic or plain stack for pending items",
+      "text": "Monotonic or plain stack for pending items is a reusable approach that fits Mini Parser because its statement uses stack and parsing.",
+      "subpatterns": []
     }
   ],
   "mastery": [

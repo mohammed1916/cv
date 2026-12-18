@@ -19,6 +19,11 @@
     {
       "name": "Divisibility check at the end",
       "text": "At the last digit, the number qualifies if the product is divisible by the digit sum."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Count Beautiful Numbers because its statement uses math and digit dp.",
+      "subpatterns": []
     }
   ],
   "mastery": [

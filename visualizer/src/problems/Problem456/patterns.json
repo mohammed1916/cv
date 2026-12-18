@@ -21,6 +21,11 @@
           "text": "Return true as soon as the current element is below the tracked third value."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits 132 Pattern because its statement uses array and stack.",
+      "subpatterns": []
     }
   ],
   "mastery": [

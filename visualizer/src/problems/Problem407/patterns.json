@@ -16,6 +16,11 @@
       "name": "Level carried forward",
       "text": "Water at a cell is the max seen boundary height minus its height.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Trapping Rain Water II because its statement uses heap and bfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

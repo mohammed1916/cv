@@ -15,12 +15,12 @@
     },
     {
       "name": "Modular sums",
-      "text": "Reduce each word's total modulo the base.",
+      "text": "Reduce each word's total modulo the base. Typical for Weighted Word Mapping where the input involves array, string, simulation.",
       "subpatterns": []
     },
     {
       "name": "Output concatenation",
-      "text": "Join the mapped characters.",
+      "text": "Join the mapped characters. Typical for Weighted Word Mapping where the input involves array, string, simulation.",
       "subpatterns": []
     }
   ],

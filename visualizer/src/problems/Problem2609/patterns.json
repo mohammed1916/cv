@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Run-length counting",
-      "text": "Track consecutive zeros followed by consecutive ones.",
+      "text": "Track consecutive zeros followed by consecutive ones. Typical for Find the Longest Balanced Substring of a Binary String where the input involves string, counting, enumeration.",
       "subpatterns": []
     },
     {
       "name": "Balanced length",
       "text": "A balanced block length is twice the min of the two runs.",
+      "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Find the Longest Balanced Substring of a Binary String because its statement uses string and counting.",
       "subpatterns": []
     }
   ],

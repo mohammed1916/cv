@@ -15,12 +15,12 @@
     },
     {
       "name": "Single scan",
-      "text": "Update the closest distance as you go.",
+      "text": "Update the closest distance as you go. Typical for Minimum Absolute Difference Between Two Values where the input involves array, two pointers.",
       "subpatterns": []
     },
     {
       "name": "Minimum",
-      "text": "Keep the smallest difference.",
+      "text": "Keep the smallest difference. Typical for Minimum Absolute Difference Between Two Values where the input involves array, two pointers.",
       "subpatterns": []
     }
   ],

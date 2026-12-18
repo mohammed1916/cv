@@ -25,6 +25,11 @@
           "text": "Marking values as visited stops BFS from expanding the same remainder twice."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Perfect Squares because its statement uses dp and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

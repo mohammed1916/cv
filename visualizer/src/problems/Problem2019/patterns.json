@@ -4,7 +4,7 @@
   "patterns": [
     {
       "name": "Interval DP",
-      "text": "Possible results per interval.",
+      "text": "Possible results per interval. Typical for The Score of Students Solving Math Expression where the input involves this kind of input.",
       "subpatterns": [
         {
           "name": "Cap results",
@@ -14,22 +14,23 @@
     },
     {
       "name": "Correct evaluation",
-      "text": "Stack based.",
+      "text": "Stack based. Typical for The Score of Students Solving Math Expression where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits The Score of Students Solving Math Expression because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using interval dp; this is the baseline to beat."
+      "text": "Try each candidate directly without interval dp; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply interval dp",
-      "text": "Possible results per interval."
-    },
-    {
-      "name": "Refine with cap results",
-      "text": "Cap at 1000."
+      "text": "Possible results per interval. Typical for The Score of Students Solving Math Expression where the input involves this kind of input."
     }
   ]
 }

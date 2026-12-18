@@ -16,6 +16,11 @@
       "name": "Two-pass DP",
       "text": "Sweep from top-left using up and left neighbours, then from bottom-right using down and right, keeping the minimum plus one.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits 01 Matrix because its statement uses bfs and multi-source.",
+      "subpatterns": []
     }
   ],
   "mastery": [

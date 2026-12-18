@@ -16,6 +16,11 @@
       "name": "Single-pass maximum",
       "text": "Update the answer at every element so no run boundary is missed.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Adjacent Increasing Subarrays Detection II because its statement uses array and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

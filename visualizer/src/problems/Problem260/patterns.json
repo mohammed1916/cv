@@ -25,6 +25,11 @@
           "text": "XOR within each group yields one of the two singles."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Single Number III because its statement uses bitmanipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

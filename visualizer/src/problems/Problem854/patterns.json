@@ -25,6 +25,11 @@
           "text": "A swap that corrects both positions at once is always at least as good as other choices."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits K-Similar Strings because its statement uses string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

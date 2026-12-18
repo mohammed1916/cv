@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Custom sort key",
-      "text": "Letter logs sort by content then identifier.",
+      "text": "Letter logs sort by content then identifier. Typical for Reorder Data in Log Files where the input involves bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Stable digits",
-      "text": "Digit logs keep their order.",
+      "text": "Digit logs keep their order. Typical for Reorder Data in Log Files where the input involves bit manipulation.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Reorder Data in Log Files because its statement uses bit manipulation.",
       "subpatterns": []
     }
   ],

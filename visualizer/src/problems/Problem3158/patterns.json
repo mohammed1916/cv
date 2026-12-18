@@ -16,6 +16,11 @@
       "name": "XOR accumulation",
       "text": "Combine all duplicate values with XOR, starting from zero so that no duplicates naturally yields zero.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Find the XOR of Numbers Which Appear Twice because its statement uses math and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

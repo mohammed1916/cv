@@ -16,6 +16,11 @@
       "name": "Combine at a node",
       "text": "At each node, join the decreasing chain from one child with the increasing chain from another through the node to form a path that turns at it.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Binary Tree Longest Consecutive Sequence II because its statement uses tree and depth-first search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

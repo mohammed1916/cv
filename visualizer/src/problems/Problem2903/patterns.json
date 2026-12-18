@@ -16,6 +16,11 @@
       "name": "No-answer sentinel",
       "text": "Return the pair of minus ones when no pair satisfies both gaps, including when the index gap exceeds the array length.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find Indices With Index and Value Difference I because its statement uses array and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

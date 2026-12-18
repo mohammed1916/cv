@@ -15,12 +15,12 @@
     },
     {
       "name": "Rooted traversal",
-      "text": "Children are processed before parents.",
+      "text": "Children are processed before parents. Typical for Subtree Inversion Sum II where the input involves graph, tree, array.",
       "subpatterns": []
     },
     {
       "name": "Sum optimisation",
-      "text": "Keep the best total.",
+      "text": "Keep the best total. Typical for Subtree Inversion Sum II where the input involves graph, tree, array.",
       "subpatterns": []
     }
   ],

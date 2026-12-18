@@ -21,6 +21,11 @@
           "text": "A special road costing more than walking can be ignored safely."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Minimum Cost of a Path With Special Roads because its statement uses graph and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

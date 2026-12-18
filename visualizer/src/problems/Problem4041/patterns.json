@@ -15,12 +15,12 @@
     },
     {
       "name": "Reachable sums",
-      "text": "Track visited sums.",
+      "text": "Track visited sums. Typical for Minimum Operations to Form Subset Sum II where the input involves array, dynamic programming, breadth-first search.",
       "subpatterns": []
     },
     {
       "name": "DP link",
-      "text": "The BFS matches a DP over counts.",
+      "text": "The BFS matches a DP over counts. Typical for Minimum Operations to Form Subset Sum II where the input involves array, dynamic programming, breadth-first search.",
       "subpatterns": []
     }
   ],

@@ -15,12 +15,12 @@
     },
     {
       "name": "Digit sum",
-      "text": "Add the digits.",
+      "text": "Add the digits. Typical for Concatenate Non-Zero Digits and Multiply by Sum I where the input involves math, simulation.",
       "subpatterns": []
     },
     {
       "name": "Large product",
-      "text": "Keep the product within the required type.",
+      "text": "Keep the product within the required type. Typical for Concatenate Non-Zero Digits and Multiply by Sum I where the input involves math, simulation.",
       "subpatterns": []
     }
   ],

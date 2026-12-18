@@ -11,6 +11,11 @@
       "name": "Top per group",
       "text": "Rank players per group by points then lowest id.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Tournament Winners because its statement uses database and aggregation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

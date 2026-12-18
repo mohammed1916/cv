@@ -11,6 +11,11 @@
       "name": "Binary search version",
       "text": "Find the last change at or before the requested snapshot.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Snapshot Array because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

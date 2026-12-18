@@ -11,6 +11,11 @@
       "name": "Circular buckets",
       "text": "Use fixed buckets indexed by time modulo the window and reset stale ones.",
       "subpatterns": []
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Design Hit Counter because its statement uses data structure and queue.",
+      "subpatterns": []
     }
   ],
   "mastery": [

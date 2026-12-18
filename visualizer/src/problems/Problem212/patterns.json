@@ -25,6 +25,11 @@
           "text": "Putting the original letter back after recursion lets other paths reuse the cell."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Word Search II because its statement uses trie and backtracking.",
+      "subpatterns": []
     }
   ],
   "mastery": [

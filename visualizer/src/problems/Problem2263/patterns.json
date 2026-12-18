@@ -16,6 +16,11 @@
       "name": "DP over value targets",
       "text": "Alternatively let dp over sorted distinct values store the cheapest cost ending at each value, using prefix minima.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Make Array Non-decreasing or Non-increasing because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

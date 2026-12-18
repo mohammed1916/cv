@@ -21,6 +21,11 @@
           "text": "Factorials and sums are reduced modulo the given prime to stay bounded."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Find the Index of Permutation because its statement uses math and permutation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

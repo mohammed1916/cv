@@ -20,7 +20,7 @@
     },
     {
       "name": "Sum of chosen values",
-      "text": "Sum the result.",
+      "text": "Sum the result. Typical for Maximum Score After Binary Swaps where the input involves greedy, bit manipulation.",
       "subpatterns": []
     }
   ],

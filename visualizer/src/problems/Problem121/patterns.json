@@ -21,6 +21,11 @@
           "text": "Starting the best profit at zero covers prices that only fall, where no trade is made."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Best Time to Buy and Sell Stock because its statement uses array and dp.",
+      "subpatterns": []
     }
   ],
   "mastery": [

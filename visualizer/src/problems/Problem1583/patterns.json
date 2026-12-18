@@ -21,6 +21,11 @@
           "text": "Stop scanning once one qualifying friend is found because a person is counted once."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Count Unhappy Friends because its statement uses array and simulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

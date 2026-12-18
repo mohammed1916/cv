@@ -9,7 +9,12 @@
     },
     {
       "name": "Group and count",
-      "text": "Aggregate orders per buyer.",
+      "text": "Aggregate orders per buyer. Typical for Market Analysis I where the input involves database, sql, join.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Market Analysis I because its statement uses database and sql.",
       "subpatterns": []
     }
   ],

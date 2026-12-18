@@ -16,6 +16,11 @@
       "name": "Greedy suffix maximum",
       "text": "An optimal path always hops to the largest value ahead, so each step contributes the suffix maximum.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximum Array Hopping Score I because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

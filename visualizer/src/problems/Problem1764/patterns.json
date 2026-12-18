@@ -11,6 +11,16 @@
           "text": "Speeds each group search."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Form Array by Concatenating Subarrays of Another Array because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Form Array by Concatenating Subarrays of Another Array because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [
@@ -21,10 +31,6 @@
     {
       "name": "Apply greedy matching",
       "text": "Match each group at the earliest possible position, then continue after it."
-    },
-    {
-      "name": "Refine with kmp matching",
-      "text": "Speeds each group search."
     }
   ]
 }

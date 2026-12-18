@@ -20,6 +20,11 @@
       "name": "Feasibility check",
       "text": "If the capped height ever drops to zero or below, no valid assignment of positive distinct heights exists and the answer is minus one.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Maximize the Total Height of Unique Towers because its statement uses greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

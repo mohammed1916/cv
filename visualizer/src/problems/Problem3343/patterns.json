@@ -25,6 +25,11 @@
           "text": "Precompute factorials and inverse factorials modulo the prime."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Count Number of Balanced Permutations because its statement uses math and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

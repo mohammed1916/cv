@@ -16,6 +16,11 @@
       "name": "Modular counting",
       "text": "Keep counts modulo the given prime because the length grows exponentially.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Total Characters in String After Transformations I because its statement uses string and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

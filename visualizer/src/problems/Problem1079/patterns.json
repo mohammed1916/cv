@@ -16,6 +16,11 @@
       "name": "Count every node",
       "text": "Each non-empty recursion step is a distinct sequence to tally.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Letter Tile Possibilities because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

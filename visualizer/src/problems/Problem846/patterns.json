@@ -25,6 +25,11 @@
           "text": "Subtract the start value's whole count from each following value at once instead of one group at a time."
         }
       ]
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Hand of Straights because its statement uses bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

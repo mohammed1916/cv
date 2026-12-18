@@ -20,6 +20,11 @@
       "name": "Impossible even case",
       "text": "An even target cannot be produced because the expression is always odd, so the answer is minus one.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Construct the Minimum Bitwise Array II because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

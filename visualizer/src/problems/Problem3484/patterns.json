@@ -15,6 +15,11 @@
     {
       "name": "Formula evaluation",
       "text": "Parse a formula of two operands and add their values, resolving each operand as either a literal or a cell lookup."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Design Spreadsheet because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

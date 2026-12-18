@@ -15,12 +15,12 @@
     },
     {
       "name": "Enumerate small choices",
-      "text": "Each operation has few options.",
+      "text": "Each operation has few options. Typical for Minimum Operations to Make Array Modulo Alternating I where the input involves array, math, enumeration.",
       "subpatterns": []
     },
     {
       "name": "Minimum operations",
-      "text": "Count changes needed for each choice.",
+      "text": "Count changes needed for each choice. Typical for Minimum Operations to Make Array Modulo Alternating I where the input involves array, math, enumeration.",
       "subpatterns": []
     }
   ],

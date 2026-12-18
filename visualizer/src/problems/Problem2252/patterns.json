@@ -21,6 +21,11 @@
           "text": "Gather distinct store names in order with GROUP_CONCAT so the generated columns appear in a stable order."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Dynamic Pivoting of a Table because its statement uses database and pivot.",
+      "subpatterns": []
     }
   ],
   "mastery": [

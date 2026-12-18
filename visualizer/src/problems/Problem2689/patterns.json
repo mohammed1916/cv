@@ -16,6 +16,11 @@
       "name": "Leaf lookup",
       "text": "Upon reaching a leaf the character is read directly from its stored value at position k.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Extract Kth Character From The Rope Tree because its statement uses tree and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

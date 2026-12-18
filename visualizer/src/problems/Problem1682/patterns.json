@@ -4,23 +4,29 @@
   "patterns": [
     {
       "name": "Interval DP",
-      "text": "dp over ranges.",
+      "text": "dp over ranges. Typical for Longest Palindromic Subsequence II where the input involves string, dynamic programming, memoization.",
       "subpatterns": [
         {
           "name": "Last chosen char",
           "text": "Extra state avoids equal adjacent pairs."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Longest Palindromic Subsequence II because its statement uses string and dynamic programming.",
+      "subpatterns": []
+    },
+    {
+      "name": "Compare substrings through a sliding or two-pointer window",
+      "text": "Compare substrings through a sliding or two-pointer window is a reusable approach that fits Longest Palindromic Subsequence II because its statement uses string and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
       "text": "Try each candidate directly without using interval dp; this is the baseline to beat."
-    },
-    {
-      "name": "Apply interval dp",
-      "text": "dp over ranges."
     },
     {
       "name": "Refine with last chosen char",

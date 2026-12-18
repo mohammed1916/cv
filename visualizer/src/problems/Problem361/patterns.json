@@ -11,6 +11,11 @@
       "name": "Row and column caches",
       "text": "Keep one row count and a per-column count, refreshing them at segment starts.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Bomb Enemy because its statement uses dp and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

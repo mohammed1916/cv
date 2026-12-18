@@ -9,6 +9,11 @@
     {
       "name": "Adjacent gap",
       "text": "The closest pair is among consecutive primes in the range."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Closest Prime Numbers in Range because its statement uses math and number theory.",
+      "subpatterns": []
     }
   ],
   "mastery": [

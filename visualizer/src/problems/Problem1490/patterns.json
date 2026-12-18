@@ -4,7 +4,17 @@
   "patterns": [
     {
       "name": "Recursive deep copy",
-      "text": "Copy a node then each child.",
+      "text": "Copy a node then each child. Typical for Clone N-ary Tree where the input involves tree, depth-first search.",
+      "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Clone N-ary Tree because its statement uses tree and depth-first search.",
+      "subpatterns": []
+    },
+    {
+      "name": "Depth-first traversal with an explicit or recursive stack",
+      "text": "Depth-first traversal with an explicit or recursive stack is a reusable approach that fits Clone N-ary Tree because its statement uses tree and depth-first search.",
       "subpatterns": []
     }
   ],

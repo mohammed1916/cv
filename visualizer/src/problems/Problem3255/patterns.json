@@ -15,6 +15,11 @@
     {
       "name": "Window answer from streak",
       "text": "A window ending at i is valid exactly when the streak is at least k, and its power is then the last element."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find the Power of K-Size Subarrays II because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

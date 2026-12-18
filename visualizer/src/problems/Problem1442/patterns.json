@@ -15,6 +15,11 @@
     {
       "name": "Index-sum counting",
       "text": "Each pair of equal prefixes contributes its distance minus one."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Count Triplets That Can Form Two Arrays of Equal XOR because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

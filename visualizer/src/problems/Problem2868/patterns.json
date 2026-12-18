@@ -15,6 +15,11 @@
     {
       "name": "Valid move definition",
       "text": "A word is a valid reply when it is lexicographically larger and starts with the same or the next letter."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits The Wording Game because its statement uses array and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,12 +15,12 @@
     },
     {
       "name": "Connectivity check",
-      "text": "Test that the subset is connected.",
+      "text": "Test that the subset is connected. Typical for Count Connected Subgraphs with Even Node Sum where the input involves graph, bit manipulation, enumeration.",
       "subpatterns": []
     },
     {
       "name": "Parity of sums",
-      "text": "Count subsets with even totals.",
+      "text": "Count subsets with even totals. Typical for Count Connected Subgraphs with Even Node Sum where the input involves graph, bit manipulation, enumeration.",
       "subpatterns": []
     }
   ],

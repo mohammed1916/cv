@@ -15,12 +15,12 @@
     },
     {
       "name": "Two-path interaction",
-      "text": "Shared cells complicate simple DP.",
+      "text": "Shared cells complicate simple DP. Typical for Maximum Path Intersection Sum in a Grid where the input involves array, dynamic programming, matrix.",
       "subpatterns": []
     },
     {
       "name": "Boundary handling",
-      "text": "Start and end cells are special.",
+      "text": "Start and end cells are special. Typical for Maximum Path Intersection Sum in a Grid where the input involves array, dynamic programming, matrix.",
       "subpatterns": []
     }
   ],

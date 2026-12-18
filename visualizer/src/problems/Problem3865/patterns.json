@@ -15,7 +15,7 @@
     },
     {
       "name": "Chunk iteration",
-      "text": "Walk the array in steps of k.",
+      "text": "Walk the array in steps of k. Typical for Reverse K Subarrays where the input involves array, two pointers.",
       "subpatterns": []
     },
     {

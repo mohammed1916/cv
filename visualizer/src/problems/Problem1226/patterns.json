@@ -11,6 +11,11 @@
       "name": "Limit diners",
       "text": "Allow at most four philosophers to try at once with a semaphore.",
       "subpatterns": []
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits The Dining Philosophers because its statement uses concurrency and locks.",
+      "subpatterns": []
     }
   ],
   "mastery": [

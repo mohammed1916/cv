@@ -16,6 +16,11 @@
       "name": "Duplicate index-column pairs",
       "text": "Pivot requires each label pair to appear once; repeated pairs would need an aggregating pivot table instead.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Reshape Data: Pivot because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

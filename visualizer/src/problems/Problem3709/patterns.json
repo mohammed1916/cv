@@ -15,12 +15,12 @@
     },
     {
       "name": "Prefix sums",
-      "text": "Maintain prefix totals as scores are added.",
+      "text": "Maintain prefix totals as scores are added. Typical for Design Exam Scores Tracker where the input involves design, prefix sum.",
       "subpatterns": []
     },
     {
       "name": "Design operations",
-      "text": "Each method updates or reads the structure.",
+      "text": "Each method updates or reads the structure. Typical for Design Exam Scores Tracker where the input involves design, prefix sum.",
       "subpatterns": []
     }
   ],

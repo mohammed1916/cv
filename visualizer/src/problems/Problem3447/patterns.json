@@ -15,6 +15,11 @@
     {
       "name": "Lookup per group",
       "text": "Each group size reads its assigned element index directly from the sieve table."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Assign Elements to Groups with Constraints because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

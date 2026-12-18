@@ -21,6 +21,11 @@
           "text": "Distinct counting avoids double counting repeat customers within a month."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Unique Orders and Customers Per Month because its statement uses database and aggregation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

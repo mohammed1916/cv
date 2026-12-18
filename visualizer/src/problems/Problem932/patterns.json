@@ -11,6 +11,11 @@
       "name": "Affine mapping",
       "text": "Map a smaller solution through 2x-1 and 2x.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Beautiful Array because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

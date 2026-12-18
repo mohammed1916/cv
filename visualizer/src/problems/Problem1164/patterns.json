@@ -11,6 +11,11 @@
       "name": "Default value",
       "text": "Products without such a change fall back to the starting price via union or coalesce.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Product Price at a Given Date because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

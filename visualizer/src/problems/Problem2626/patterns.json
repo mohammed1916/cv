@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Fold accumulation",
-      "text": "Thread an accumulator through every element.",
+      "text": "Thread an accumulator through every element. Typical for Array Reduce Transformation where the input involves javascript, array, reduce.",
       "subpatterns": []
     },
     {
       "name": "Initial value",
-      "text": "Start from the provided initial value.",
+      "text": "Start from the provided initial value. Typical for Array Reduce Transformation where the input involves javascript, array, reduce.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Array Reduce Transformation because its statement uses javascript and array.",
       "subpatterns": []
     }
   ],

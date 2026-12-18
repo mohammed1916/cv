@@ -15,12 +15,12 @@
     },
     {
       "name": "Distinct elements",
-      "text": "Distinct values simplify the bounds.",
+      "text": "Distinct values simplify the bounds. Typical for Count Bowl Subarrays where the input involves array, stack.",
       "subpatterns": []
     },
     {
       "name": "Counting pairs of ends",
-      "text": "Each valid end pair gives one bowl.",
+      "text": "Each valid end pair gives one bowl. Typical for Count Bowl Subarrays where the input involves array, stack.",
       "subpatterns": []
     }
   ],

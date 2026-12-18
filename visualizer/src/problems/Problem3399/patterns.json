@@ -15,6 +15,11 @@
     {
       "name": "Run-length encoding",
       "text": "Compressing the string into run lengths once makes each feasibility check linear in the number of runs."
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Smallest Substring With Identical Characters II because its statement uses tree and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

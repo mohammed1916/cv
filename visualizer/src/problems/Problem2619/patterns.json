@@ -9,7 +9,12 @@
     },
     {
       "name": "Edge case return",
-      "text": "An empty array returns -1.",
+      "text": "An empty array returns -1. Typical for Array Prototype Last where the input involves javascript, array.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Array Prototype Last because its statement uses javascript and array.",
       "subpatterns": []
     }
   ],

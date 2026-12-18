@@ -15,12 +15,12 @@
     },
     {
       "name": "Greedy choice",
-      "text": "Pick the largest feasible value first.",
+      "text": "Pick the largest feasible value first. Typical for Lexicographically Largest Power Array where the input involves array, bit manipulation, greedy.",
       "subpatterns": []
     },
     {
       "name": "Output",
-      "text": "Return the arrangement.",
+      "text": "Return the arrangement. Typical for Lexicographically Largest Power Array where the input involves array, bit manipulation, greedy.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply lexicographically largest powers",
       "text": "Arranging values into powers is greedy by sorting bits and values."
-    },
-    {
-      "name": "Refine with bit sorting",
-      "text": "Order by bit patterns."
     }
   ]
 }

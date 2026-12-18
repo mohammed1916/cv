@@ -16,6 +16,11 @@
       "name": "Parity of turns decides the winner",
       "text": "Whoever made the last successful move wins, so the parity of the move count names the winner.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Stone Removal Game because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

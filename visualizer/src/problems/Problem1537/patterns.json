@@ -4,18 +4,28 @@
   "patterns": [
     {
       "name": "Two-pointer merge",
-      "text": "Sum segments between common values.",
+      "text": "Sum segments between common values. Typical for Get the Maximum Score where the input involves greedy, bit manipulation.",
+      "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Get the Maximum Score because its statement uses greedy and bit manipulation.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Get the Maximum Score because its statement uses greedy and bit manipulation.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using two-pointer merge; this is the baseline to beat."
+      "text": "Try each candidate directly without two-pointer merge; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply two-pointer merge",
-      "text": "Sum segments between common values."
+      "text": "Sum segments between common values. Typical for Get the Maximum Score where the input involves greedy, bit manipulation."
     }
   ]
 }

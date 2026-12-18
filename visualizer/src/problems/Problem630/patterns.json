@@ -25,6 +25,11 @@
           "text": "A new course may replace a longer earlier one, which keeps the same count with a smaller total."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Course Schedule III because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

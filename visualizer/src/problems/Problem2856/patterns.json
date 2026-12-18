@@ -15,6 +15,11 @@
     {
       "name": "Parity remainder",
       "text": "When no value dominates, only the parity of the length determines whether one element is left over."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Array Length After Pair Removals because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

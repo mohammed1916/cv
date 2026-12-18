@@ -25,6 +25,11 @@
           "text": "Subtract one from each count so the corner is not paired with itself."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Right Triangles because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

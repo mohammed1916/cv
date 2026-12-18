@@ -25,6 +25,11 @@
           "text": "After finding the target, the next node visited at that depth is its right neighbour."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Find Nearest Right Node in Binary Tree because its statement uses tree and breadth-first search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

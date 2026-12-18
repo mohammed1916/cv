@@ -21,6 +21,11 @@
           "text": "Reverse the second half back afterwards so the input list is left unchanged."
         }
       ]
+    },
+    {
+      "name": "Two pointers moving inward or in one direction",
+      "text": "Two pointers moving inward or in one direction is a reusable approach that fits Palindrome Linked List because its statement uses linked list and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -8,7 +8,12 @@
     },
     {
       "name": "Sorting",
-      "text": "Sort the four digits first."
+      "text": "Sort the four digits first. Typical for Minimum Sum of Four Digit Number After Splitting Digits where the input involves this kind of input."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Minimum Sum of Four Digit Number After Splitting Digits because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

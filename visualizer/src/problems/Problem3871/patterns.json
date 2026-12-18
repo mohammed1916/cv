@@ -15,12 +15,12 @@
     },
     {
       "name": "Arithmetic series",
-      "text": "Closed forms per band.",
+      "text": "Closed forms per band. Typical for Count Commas in Range II where the input involves math, counting.",
       "subpatterns": []
     },
     {
       "name": "Bounds",
-      "text": "Limit by n.",
+      "text": "Limit by n. Typical for Count Commas in Range II where the input involves math, counting.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply commas in writing a larger range",
       "text": "The larger version uses the same length bands with a faster total."
-    },
-    {
-      "name": "Refine with length bands with sums",
-      "text": "Sum the band counts directly."
     }
   ]
 }

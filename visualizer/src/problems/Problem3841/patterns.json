@@ -15,12 +15,12 @@
     },
     {
       "name": "Lowest common ancestor",
-      "text": "Paths split at the ancestor.",
+      "text": "Paths split at the ancestor. Typical for Palindromic Path Queries in a Tree where the input involves tree, hash table, string.",
       "subpatterns": []
     },
     {
       "name": "Hash comparison",
-      "text": "Compare forward and reverse hashes.",
+      "text": "Compare forward and reverse hashes. Typical for Palindromic Path Queries in a Tree where the input involves tree, hash table, string.",
       "subpatterns": []
     }
   ],

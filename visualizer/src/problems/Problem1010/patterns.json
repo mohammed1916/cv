@@ -11,6 +11,11 @@
       "name": "Self-complement remainders",
       "text": "Remainders 0 and 30 pair within their own bucket.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Pairs of Songs With Total Durations Divisible by 60 because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -21,6 +21,11 @@
           "text": "Treat disjoint, overlapping and nested ranges separately when subtracting fixed demands."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Palindrome Rearrangement Queries because its statement uses string and prefix sum.",
+      "subpatterns": []
     }
   ],
   "mastery": [

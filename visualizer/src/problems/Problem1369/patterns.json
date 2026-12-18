@@ -9,6 +9,11 @@
     {
       "name": "Fallback for single rows",
       "text": "Use a count per user to keep the only row when there is just one."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Get the Second Most Recent Activity because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Map through representative",
       "text": "Replace each character of the base string by its group root.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Lexicographically Smallest Equivalent String because its statement uses graph and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

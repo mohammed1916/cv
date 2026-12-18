@@ -16,6 +16,11 @@
       "name": "Combine counts by parity",
       "text": "Sum products of counts over the parity combinations whose total parity is even.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Count Triplets with Even XOR Set Bits II because its statement uses array and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

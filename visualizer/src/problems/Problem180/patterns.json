@@ -20,6 +20,11 @@
       "name": "LAG/LEAD window",
       "text": "Compare each row's number with the previous and next rows using window functions, keeping values equal to both neighbours.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Consecutive Numbers because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

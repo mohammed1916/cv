@@ -20,7 +20,7 @@
     },
     {
       "name": "Accumulate per item",
-      "text": "Sum fees for each item.",
+      "text": "Sum fees for each item. Typical for Library Late Fee Calculator where the input involves array, simulation.",
       "subpatterns": []
     }
   ],

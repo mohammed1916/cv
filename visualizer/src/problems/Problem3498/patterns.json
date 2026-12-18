@@ -15,6 +15,11 @@
     {
       "name": "Single pass",
       "text": "One loop with an accumulator handles the whole string without extra storage."
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Reverse Degree of a String because its statement uses string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

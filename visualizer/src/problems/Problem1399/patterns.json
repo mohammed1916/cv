@@ -9,6 +9,11 @@
     {
       "name": "Count max groups",
       "text": "Find the largest bucket size and count buckets reaching it."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Count Largest Group because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

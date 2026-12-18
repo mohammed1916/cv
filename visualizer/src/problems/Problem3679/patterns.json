@@ -15,12 +15,12 @@
     },
     {
       "name": "Greedy discard choice",
-      "text": "Discard the item that expires soonest.",
+      "text": "Discard the item that expires soonest. Typical for Minimum Discards to Balance Inventory where the input involves greedy, bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Queue of days",
-      "text": "A queue keeps days within the window.",
+      "text": "A queue keeps days within the window. Typical for Minimum Discards to Balance Inventory where the input involves greedy, bit manipulation.",
       "subpatterns": []
     }
   ],

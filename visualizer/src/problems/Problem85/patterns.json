@@ -16,6 +16,11 @@
       "name": "Reuse a solved subroutine",
       "text": "Once a row is a histogram, the largest rectangle under it is solved by the stack method from the previous problem. The answer is the best value over all rows.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximal Rectangle because its statement uses array and dp.",
+      "subpatterns": []
     }
   ],
   "mastery": [

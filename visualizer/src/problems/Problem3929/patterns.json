@@ -20,7 +20,7 @@
     },
     {
       "name": "Transition ranges",
-      "text": "Each transition considers the valid part lengths.",
+      "text": "Each transition considers the valid part lengths. Typical for Minimum Partition Score II where the input involves array, dynamic programming, prefix sum.",
       "subpatterns": []
     }
   ],

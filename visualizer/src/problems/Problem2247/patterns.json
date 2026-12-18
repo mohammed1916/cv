@@ -4,7 +4,17 @@
   "patterns": [
     {
       "name": "Bitmask DP",
-      "text": "State is visited set and current city."
+      "text": "State is visited set and current city. Typical for Maximum Cost of Trip With K Highways where the input involves graph, dynamic programming, bitmask."
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Maximum Cost of Trip With K Highways because its statement uses graph and dynamic programming.",
+      "subpatterns": []
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Maximum Cost of Trip With K Highways because its statement uses graph and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

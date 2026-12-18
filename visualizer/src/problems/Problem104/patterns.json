@@ -16,6 +16,11 @@
       "name": "BFS level count",
       "text": "Count how many levels a breadth-first sweep processes before the queue becomes empty.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Maximum Depth of Binary Tree because its statement uses tree and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

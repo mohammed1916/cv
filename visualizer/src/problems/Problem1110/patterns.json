@@ -16,6 +16,11 @@
       "name": "Collect new roots",
       "text": "Surviving children of deleted nodes become forest roots.",
       "subpatterns": []
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Delete Nodes And Return Forest because its statement uses bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

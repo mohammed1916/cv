@@ -20,6 +20,11 @@
       "name": "Implicit complete graph",
       "text": "Edge weights are computed on demand from coordinates instead of building an adjacency list.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Min Cost to Connect All Points because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

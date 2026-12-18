@@ -21,6 +21,11 @@
           "text": "Only the highest and second-highest degree groups can produce the answer, enabling a faster variant."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Maximal Network Rank because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,12 +15,12 @@
     },
     {
       "name": "Prefix best",
-      "text": "Keep the best square seen so far.",
+      "text": "Keep the best square seen so far. Typical for Maximum Area of Two Non-Overlapping Square Submatrices where the input involves matrix, dynamic programming.",
       "subpatterns": []
     },
     {
       "name": "Overlap check",
-      "text": "Squares must not overlap.",
+      "text": "Squares must not overlap. Typical for Maximum Area of Two Non-Overlapping Square Submatrices where the input involves matrix, dynamic programming.",
       "subpatterns": []
     }
   ],

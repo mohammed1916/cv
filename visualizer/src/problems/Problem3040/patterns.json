@@ -20,6 +20,11 @@
       "name": "Enumerate candidate scores",
       "text": "Only three possible scores exist from the first operation, so run the DP once for each and take the maximum.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximum Number of Operations With the Same Score II because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

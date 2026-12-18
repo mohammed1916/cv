@@ -16,6 +16,11 @@
           "text": "Storing left candidates in a set turns the right-side check into a lookup instead of a nested loop."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Split Array with Equal Sum because its statement uses array and prefix sum.",
+      "subpatterns": []
     }
   ],
   "mastery": [

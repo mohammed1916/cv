@@ -15,12 +15,12 @@
     },
     {
       "name": "Median-like choice",
-      "text": "A median-like target reduces total change.",
+      "text": "A median-like target reduces total change. Typical for Minimum Operations to Make Array Equal III where the input involves array, greedy.",
       "subpatterns": []
     },
     {
       "name": "Sum of differences",
-      "text": "Operations are sums of differences.",
+      "text": "Operations are sums of differences. Typical for Minimum Operations to Make Array Equal III where the input involves array, greedy.",
       "subpatterns": []
     }
   ],

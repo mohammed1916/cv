@@ -11,6 +11,16 @@
           "text": "Gains are 1..5, so counting replaces sorting."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Equal Sum Arrays With Minimum Number of Operations because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Equal Sum Arrays With Minimum Number of Operations because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

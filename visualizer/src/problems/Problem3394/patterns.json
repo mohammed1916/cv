@@ -15,6 +15,11 @@
     {
       "name": "Count gaps after merging",
       "text": "Sorting intervals by start and merging overlaps, two or more gaps between merged blocks mean two cuts are possible."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Check if Grid can be Cut into Sections because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

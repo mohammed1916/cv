@@ -20,6 +20,11 @@
       "name": "Comparison label",
       "text": "Use CASE to output higher, lower or same by comparing the two averages. Equal averages must map to same, not fall through.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Average Salary: Departments VS Company because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

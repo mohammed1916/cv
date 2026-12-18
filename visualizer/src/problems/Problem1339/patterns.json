@@ -11,6 +11,11 @@
       "name": "Maximize product",
       "text": "Cutting above a subtree gives sub*(total-sub); take the maximum before applying the modulus.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Maximum Product of Splitted Binary Tree because its statement uses graph and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

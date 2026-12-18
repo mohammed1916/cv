@@ -16,6 +16,11 @@
       "name": "Handle negative exponents by reciprocal",
       "text": "Compute the positive power first and then invert it, taking care with the smallest negative exponent so it does not overflow.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Pow(x, n) because its statement uses math and recursion.",
+      "subpatterns": []
     }
   ],
   "mastery": [

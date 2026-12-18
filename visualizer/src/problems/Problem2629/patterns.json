@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Right-to-left composition",
-      "text": "Apply functions from last to first.",
+      "text": "Apply functions from last to first. Typical for Function Composition where the input involves javascript, functions.",
       "subpatterns": []
     },
     {
       "name": "Identity base",
-      "text": "An empty list returns the input.",
+      "text": "An empty list returns the input. Typical for Function Composition where the input involves javascript, functions.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Function Composition because its statement uses javascript and functions.",
       "subpatterns": []
     }
   ],

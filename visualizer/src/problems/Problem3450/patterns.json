@@ -15,6 +15,11 @@
     {
       "name": "Maximum over groups",
       "text": "After counting each bench, take the largest count, returning zero for empty input."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Maximum Students on a Single Bench because its statement uses database and aggregation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

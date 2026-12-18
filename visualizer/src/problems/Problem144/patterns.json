@@ -29,6 +29,11 @@
           "text": "Each temporary link is cleared on the second visit so the tree is restored."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Binary Tree Preorder Traversal because its statement uses tree and stack.",
+      "subpatterns": []
     }
   ],
   "mastery": [

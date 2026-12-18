@@ -15,6 +15,11 @@
     {
       "name": "Count uncovered source components",
       "text": "A component with no incoming edge from another component and no crystal inside needs one extra rune, which is the answer count."
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Minimum Runes to Add to Cast Spell because its statement uses graph and strongly connected components.",
+      "subpatterns": []
     }
   ],
   "mastery": [

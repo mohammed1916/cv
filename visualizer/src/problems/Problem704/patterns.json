@@ -11,6 +11,11 @@
       "name": "Loop invariant",
       "text": "If the target exists, it stays inside the current range after every step.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Binary Search because its statement uses array and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

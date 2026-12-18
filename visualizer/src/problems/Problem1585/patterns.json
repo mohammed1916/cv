@@ -21,6 +21,11 @@
           "text": "For each target digit, verify that no smaller digit's next position lies before its chosen position."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Check If String Is Transformable With Substring Sort Operations because its statement uses string and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

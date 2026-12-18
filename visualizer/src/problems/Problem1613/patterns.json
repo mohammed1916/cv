@@ -19,7 +19,7 @@
     },
     {
       "name": "Ordered result",
-      "text": "Missing ids are returned in ascending order.",
+      "text": "Missing ids are returned in ascending order. Typical for Find the Missing IDs where the input involves database, recursive cte.",
       "subpatterns": []
     }
   ],

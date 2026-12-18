@@ -15,12 +15,12 @@
     },
     {
       "name": "Absolute difference",
-      "text": "Compare the value with its reversal.",
+      "text": "Compare the value with its reversal. Typical for Mirror Distance of an Integer where the input involves math, bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Single pass",
-      "text": "One digit loop suffices.",
+      "text": "One digit loop suffices. Typical for Mirror Distance of an Integer where the input involves math, bit manipulation.",
       "subpatterns": []
     }
   ],

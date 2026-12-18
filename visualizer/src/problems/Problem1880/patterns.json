@@ -6,6 +6,16 @@
       "name": "Base-10 conversion",
       "text": "Map each letter to a digit and build the integer left to right.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Check if Word Equals Summation of Two Words because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Check if Word Equals Summation of Two Words because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

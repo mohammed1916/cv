@@ -11,6 +11,11 @@
       "name": "Global accumulator",
       "text": "Add each node's tilt to a running total kept outside the return value, since the function must return sums while the answer is a separate quantity.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Binary Tree Tilt because its statement uses tree and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

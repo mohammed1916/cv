@@ -16,6 +16,11 @@
       "name": "Keep count one",
       "text": "Filter the map for words with frequency one. Words repeated within a single sentence are excluded automatically because their count exceeds one.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Uncommon Words from Two Sentences because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

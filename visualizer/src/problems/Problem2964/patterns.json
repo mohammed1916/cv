@@ -16,6 +16,11 @@
       "name": "Ordered index enumeration",
       "text": "Iterate k as the last index and add pairs ending at k-1 after processing, which ensures i<j<k without double counting.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Number of Divisible Triplet Sums because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

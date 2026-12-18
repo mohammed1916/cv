@@ -25,6 +25,11 @@
           "text": "When counts tie, prefer the larger prime."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Most Frequent Prime because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

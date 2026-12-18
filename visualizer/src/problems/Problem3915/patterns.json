@@ -20,7 +20,7 @@
     },
     {
       "name": "Maximum sum",
-      "text": "Keep the best total.",
+      "text": "Keep the best total. Typical for Maximum Sum of Alternating Subsequence With Distance at Least K where the input involves array, dynamic programming, binary indexed tree.",
       "subpatterns": []
     }
   ],

@@ -21,6 +21,11 @@
           "text": "Return success as soon as the farthest reach is at least the last index."
         }
       ]
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Jump Game because its statement uses greedy and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

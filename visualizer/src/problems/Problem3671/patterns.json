@@ -15,12 +15,12 @@
     },
     {
       "name": "Longest increasing subsequence counting",
-      "text": "Count increasing subsequences with a Fenwick tree.",
+      "text": "Count increasing subsequences with a Fenwick tree. Typical for Sum of Beautiful Subsequences where the input involves array, math, dynamic programming.",
       "subpatterns": []
     },
     {
       "name": "Harmonic sums",
-      "text": "Summing over multiples costs n log n.",
+      "text": "Summing over multiples costs n log n. Typical for Sum of Beautiful Subsequences where the input involves array, math, dynamic programming.",
       "subpatterns": []
     }
   ],

@@ -21,6 +21,11 @@
           "text": "If no index qualifies, the h-index is zero."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits H-Index II because its statement uses binarysearch.",
+      "subpatterns": []
     }
   ],
   "mastery": [

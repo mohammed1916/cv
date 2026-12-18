@@ -21,6 +21,11 @@
           "text": "The k-th superset of x equals x with k deposited into its free bits."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Array End because its statement uses array and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

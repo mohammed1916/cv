@@ -21,6 +21,11 @@
           "text": "Treat null as a primitive so it simply overrides."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Deep Merge of Two Objects because its statement uses object and recursion.",
+      "subpatterns": []
     }
   ],
   "mastery": [

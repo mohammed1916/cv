@@ -21,6 +21,11 @@
           "text": "Alternatively grow a mask bit by bit and check with a hash set whether some pair of prefixes can produce the candidate answer."
         }
       ]
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Maximum XOR of Two Numbers in Array because its statement uses trie and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

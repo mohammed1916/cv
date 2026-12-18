@@ -16,6 +16,11 @@
       "name": "Operation classification",
       "text": "Distinguish parent, stay-in-place and child operations by their string form before updating the state.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Crawler Log Folder because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

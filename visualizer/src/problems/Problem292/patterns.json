@@ -21,6 +21,11 @@
           "text": "A pile wins if some legal move reaches a losing pile."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Nim Game because its statement uses gametheory and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

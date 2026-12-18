@@ -11,6 +11,16 @@
           "text": "A new visit overwrites forward history."
         }
       ]
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Design Browser History because its statement uses design and linked list.",
+      "subpatterns": []
+    },
+    {
+      "name": "Monotonic or plain stack for pending items",
+      "text": "Monotonic or plain stack for pending items is a reusable approach that fits Design Browser History because its statement uses design and linked list.",
+      "subpatterns": []
     }
   ],
   "mastery": [

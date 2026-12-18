@@ -16,6 +16,11 @@
       "name": "Inorder simulation",
       "text": "Build the tree in inorder while advancing a list pointer, avoiding repeated scans.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Convert Sorted List to Binary Search Tree because its statement uses tree and linked list.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -11,6 +11,11 @@
       "name": "Two-pointer counting",
       "text": "After sorting, a sliding left pointer counts qualifying pairs in linear time.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find K-th Smallest Pair Distance because its statement uses array and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

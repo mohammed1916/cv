@@ -16,6 +16,11 @@
       "name": "Greedy intuition and its limits",
       "text": "Greedy assignment by size is tempting but fails on edge cases, which is why the exhaustive budget DP is used.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Array Sum because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

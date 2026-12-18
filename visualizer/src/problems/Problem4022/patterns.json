@@ -20,7 +20,7 @@
     },
     {
       "name": "Binary search",
-      "text": "Find the block.",
+      "text": "Find the block. Typical for K-th Digit in Infinite String where the input involves math, binary search.",
       "subpatterns": []
     }
   ],

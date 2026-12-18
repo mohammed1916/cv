@@ -19,6 +19,11 @@
           "text": "Try assigning 0 up to limit robots to the current factory."
         }
       ]
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Minimum Total Distance Traveled because its statement uses dynamic programming and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

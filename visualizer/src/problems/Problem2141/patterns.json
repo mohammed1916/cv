@@ -4,13 +4,23 @@
   "patterns": [
     {
       "name": "Binary search on answer",
-      "text": "Guess a running time and test it.",
+      "text": "Guess a running time and test it. Typical for Maximum Running Time of N Computers where the input involves this kind of input.",
       "subpatterns": [
         {
           "name": "Capped contribution",
           "text": "Each battery contributes at most the guessed time."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Maximum Running Time of N Computers because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Maximum Running Time of N Computers because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

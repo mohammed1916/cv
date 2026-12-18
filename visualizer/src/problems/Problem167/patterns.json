@@ -20,6 +20,11 @@
       "name": "Sorted order invariant",
       "text": "Because the array is sorted, raising the left pointer only increases the sum and lowering the right pointer only decreases it, which justifies every move.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Two Sum II - Input Array Is Sorted because its statement uses array and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -4,7 +4,7 @@
   "patterns": [
     {
       "name": "Partition DP",
-      "text": "dp[i] best trips for first i boxes.",
+      "text": "dp[i] best trips for first i boxes. Typical for Delivering Boxes from Storage to Ports where the input involves bit manipulation.",
       "subpatterns": [
         {
           "name": "Monotonic deque",
@@ -14,7 +14,12 @@
     },
     {
       "name": "Two pointers on limits",
-      "text": "Window bounded by count and weight."
+      "text": "Window bounded by count and weight. Typical for Delivering Boxes from Storage to Ports where the input involves bit manipulation."
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Delivering Boxes from Storage to Ports because its statement uses bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [
@@ -25,10 +30,6 @@
     {
       "name": "Apply partition dp",
       "text": "dp[i] best trips for first i boxes."
-    },
-    {
-      "name": "Refine with monotonic deque",
-      "text": "Keep best window start."
     }
   ]
 }

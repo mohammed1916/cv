@@ -4,11 +4,16 @@
   "patterns": [
     {
       "name": "Top neighbours",
-      "text": "Keep 3 best neighbours per node."
+      "text": "Keep 3 best neighbours per node. Typical for Maximum Score of a Node Sequence where the input involves this kind of input."
     },
     {
       "name": "Edge as middle",
-      "text": "Pick each edge as the center pair."
+      "text": "Pick each edge as the center pair. Typical for Maximum Score of a Node Sequence where the input involves this kind of input."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Maximum Score of a Node Sequence because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

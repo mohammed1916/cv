@@ -5,6 +5,16 @@
     {
       "name": "Contribution technique",
       "text": "A vowel at i appears in (i+1)*(n-i) substrings."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Vowels of All Substrings because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Vowels of All Substrings because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

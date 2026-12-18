@@ -4,23 +4,29 @@
   "patterns": [
     {
       "name": "Bitmask DP",
-      "text": "dp over used elements.",
+      "text": "dp over used elements. Typical for Minimum Incompatibility where the input involves bit manipulation, dynamic programming, bitmask.",
       "subpatterns": [
         {
           "name": "Valid group precompute",
           "text": "Score each mask of group size with distinct values."
         }
       ]
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Minimum Incompatibility because its statement uses bit manipulation and dynamic programming.",
+      "subpatterns": []
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Minimum Incompatibility because its statement uses bit manipulation and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
       "text": "Try each candidate directly without using bitmask dp; this is the baseline to beat."
-    },
-    {
-      "name": "Apply bitmask dp",
-      "text": "dp over used elements."
     },
     {
       "name": "Refine with valid group precompute",

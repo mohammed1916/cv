@@ -21,6 +21,11 @@
           "text": "Holding comes from holding yesterday or buying today, and free comes from free yesterday or selling today."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Best Time to Buy and Sell Stock II because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,6 +15,11 @@
     {
       "name": "Ceiling division",
       "text": "Days for a pair are the job size divided by worker capacity rounded up, computed with integer arithmetic."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find Minimum Time to Finish All Jobs II because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

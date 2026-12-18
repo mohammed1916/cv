@@ -21,6 +21,11 @@
           "text": "Intervals that only touch the arrow position at their start are still burst, so use a non-strict comparison."
         }
       ]
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Minimum Number of Arrows to Burst Balloons because its statement uses greedy and interval.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -11,6 +11,16 @@
           "text": "Count(high+1)-Count(low)."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Count Pairs With XOR in a Range because its statement uses array and bit manipulation.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prefix sums or prefix state over indices",
+      "text": "Prefix sums or prefix state over indices is a reusable approach that fits Count Pairs With XOR in a Range because its statement uses array and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [
@@ -21,10 +31,6 @@
     {
       "name": "Apply binary trie",
       "text": "Count earlier values with XOR below a bound."
-    },
-    {
-      "name": "Refine with count below bound",
-      "text": "Count(high+1)-Count(low)."
     }
   ]
 }

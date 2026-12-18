@@ -15,12 +15,12 @@
     },
     {
       "name": "Sieve",
-      "text": "Precompute primes for quick tests.",
+      "text": "Precompute primes for quick tests. Typical for Complete Prime Number where the input involves math.",
       "subpatterns": []
     },
     {
       "name": "Digit extraction",
-      "text": "Build prefixes by digit operations.",
+      "text": "Build prefixes by digit operations. Typical for Complete Prime Number where the input involves math.",
       "subpatterns": []
     }
   ],

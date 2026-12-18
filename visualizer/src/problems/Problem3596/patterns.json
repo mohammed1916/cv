@@ -20,7 +20,7 @@
     },
     {
       "name": "Boundary checks",
-      "text": "Skip moves that leave the grid.",
+      "text": "Skip moves that leave the grid. Typical for Minimum Cost Path with Alternating Directions I where the input involves array, matrix, shortest path.",
       "subpatterns": []
     }
   ],

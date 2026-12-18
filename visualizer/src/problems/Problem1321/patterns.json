@@ -9,7 +9,12 @@
     },
     {
       "name": "Daily aggregation",
-      "text": "First sum per day, then window.",
+      "text": "First sum per day, then window. Typical for Restaurant Growth where the input involves database, window functions.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Restaurant Growth because its statement uses database and window functions.",
       "subpatterns": []
     }
   ],

@@ -20,7 +20,7 @@
     },
     {
       "name": "String output",
-      "text": "Return the constructed digits as a string.",
+      "text": "Return the constructed digits as a string. Typical for Largest Integer With Given Digit Sum where the input involves greedy, math, string.",
       "subpatterns": []
     }
   ],

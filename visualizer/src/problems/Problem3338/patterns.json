@@ -16,6 +16,11 @@
       "name": "Filter and order output",
       "text": "Keep rows with rank two and sort by employee id to produce the required list.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Second Highest Salary II because its statement uses database and window functions.",
+      "subpatterns": []
     }
   ],
   "mastery": [

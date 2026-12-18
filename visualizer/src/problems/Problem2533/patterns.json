@@ -9,6 +9,11 @@
     {
       "name": "Range sum",
       "text": "Add counts for every length within the allowed range."
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Number of Good Binary Strings because its statement uses string and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

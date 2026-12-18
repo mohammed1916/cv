@@ -19,6 +19,11 @@
     {
       "name": "Per-position summation",
       "text": "Sum the precomputed distance for each differing position, returning failure as soon as any required conversion is unreachable."
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Minimum Cost to Convert String I because its statement uses string and graph.",
+      "subpatterns": []
     }
   ],
   "mastery": [

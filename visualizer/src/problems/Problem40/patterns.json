@@ -16,6 +16,11 @@
       "name": "Single use per candidate",
       "text": "Recursing with index plus one, rather than the same index, ensures each element is used at most once in a combination.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Combination Sum II because its statement uses backtracking.",
+      "subpatterns": []
     }
   ],
   "mastery": [

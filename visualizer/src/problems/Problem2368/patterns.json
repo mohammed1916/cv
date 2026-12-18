@@ -15,6 +15,11 @@
     {
       "name": "Union-find alternative",
       "text": "Union only edges whose endpoints are both unrestricted and read the size of node 0's set."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Reachable Nodes With Restrictions because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,6 +15,11 @@
     {
       "name": "Per-index window accumulation",
       "text": "The answer is the sum over all indices of their own variable window, so a single pass accumulates everything."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Sum of Variable Length Subarrays because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

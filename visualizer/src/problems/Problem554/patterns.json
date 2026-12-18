@@ -16,6 +16,11 @@
           "text": "If no inner edge exists, the line must cut every row, which the subtraction handles naturally."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Brick Wall because its statement uses hash map and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

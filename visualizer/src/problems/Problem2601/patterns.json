@@ -4,7 +4,7 @@
   "patterns": [
     {
       "name": "Sieve of primes",
-      "text": "Precompute primes up to the maximum value.",
+      "text": "Precompute primes up to the maximum value. Typical for Prime Subtraction Operation where the input involves array, math, greedy.",
       "subpatterns": []
     },
     {
@@ -16,6 +16,11 @@
           "text": "Find the largest valid prime by searching the sorted prime list."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Prime Subtraction Operation because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

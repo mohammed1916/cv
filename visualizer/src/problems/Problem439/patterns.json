@@ -16,6 +16,11 @@
       "name": "Recursive descent",
       "text": "The expression can also be parsed recursively by reading a condition, then the true branch up to its matching colon, then the false branch, because ternaries group to the right.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Ternary Expression Parser because its statement uses string and stack.",
+      "subpatterns": []
     }
   ],
   "mastery": [

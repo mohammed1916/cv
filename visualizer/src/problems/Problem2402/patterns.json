@@ -20,6 +20,11 @@
       "name": "Tie-breaking and counting",
       "text": "Break end-time ties by the smaller room index and count bookings per room, returning the lowest index among the maximum counts.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Meeting Rooms III because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

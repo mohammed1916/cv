@@ -16,6 +16,11 @@
       "name": "Ordered pair counting",
       "text": "Only count pairs with the earlier index as the candidate border.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Count Prefix and Suffix Pairs I because its statement uses array and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

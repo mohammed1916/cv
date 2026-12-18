@@ -15,7 +15,7 @@
     },
     {
       "name": "Scan from both ends",
-      "text": "Check endpoint candidates instead of all pairs.",
+      "text": "Check endpoint candidates instead of all pairs. Typical for Maximum Distance Between Unequal Words in Array I where the input involves array, string.",
       "subpatterns": []
     },
     {

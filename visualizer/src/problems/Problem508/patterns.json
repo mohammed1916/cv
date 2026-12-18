@@ -16,6 +16,11 @@
       "name": "Frequency map with max",
       "text": "Count each sum in a hash map and track the highest frequency, then return every sum tied at that frequency.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Most Frequent Subtree Sum because its statement uses tree and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

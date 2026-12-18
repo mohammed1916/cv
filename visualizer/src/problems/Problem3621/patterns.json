@@ -32,10 +32,6 @@
     {
       "name": "Apply popcount depth counting",
       "text": "The depth of a number is the steps to reach a fixed point under popcount, so values are grouped by depth."
-    },
-    {
-      "name": "Refine with depth table",
-      "text": "Precompute depth for small popcounts."
     }
   ]
 }

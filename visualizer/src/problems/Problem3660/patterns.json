@@ -15,12 +15,12 @@
     },
     {
       "name": "Breadth-first search",
-      "text": "Explore reachable indices level by level.",
+      "text": "Explore reachable indices level by level. Typical for Jump Game IX where the input involves array, graph, breadth-first search.",
       "subpatterns": []
     },
     {
       "name": "Visited set",
-      "text": "Avoid revisiting indices.",
+      "text": "Avoid revisiting indices. Typical for Jump Game IX where the input involves array, graph, breadth-first search.",
       "subpatterns": []
     }
   ],

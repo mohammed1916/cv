@@ -16,6 +16,11 @@
       "name": "Neighbour merge",
       "text": "A new value may extend the left interval, the right one, or bridge both into one.",
       "subpatterns": []
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Data Stream as Disjoint Intervals because its statement uses design and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

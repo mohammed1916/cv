@@ -16,6 +16,11 @@
       "name": "Head overflow",
       "text": "If the first digit is at least five, a new head node with value one must be added.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Double a Number Represented as a Linked List because its statement uses linked list and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

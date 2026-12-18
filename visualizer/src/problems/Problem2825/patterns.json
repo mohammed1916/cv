@@ -16,6 +16,11 @@
       "name": "Cyclic character arithmetic",
       "text": "Incrementing z wraps to a, so compute the next letter with modulo twenty-six.",
       "subpatterns": []
+    },
+    {
+      "name": "Two pointers moving inward or in one direction",
+      "text": "Two pointers moving inward or in one direction is a reusable approach that fits Make String a Subsequence Using Cyclic Increments because its statement uses two pointers and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

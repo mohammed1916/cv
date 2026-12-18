@@ -20,7 +20,7 @@
     },
     {
       "name": "Distinct output",
-      "text": "Report each student once.",
+      "text": "Report each student once. Typical for Find Students with Study Spiral Pattern where the input involves database, sql, window functions.",
       "subpatterns": []
     }
   ],

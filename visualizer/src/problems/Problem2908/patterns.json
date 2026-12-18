@@ -16,6 +16,11 @@
       "name": "Strictness and absence",
       "text": "Both side minima must be strictly below the peak, otherwise the peak is skipped, and minus one is returned when nothing works.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Sum of Mountain Triplets I because its statement uses array and enumeration.",
+      "subpatterns": []
     }
   ],
   "mastery": [

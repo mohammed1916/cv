@@ -15,12 +15,12 @@
     },
     {
       "name": "Accumulation",
-      "text": "Add the cost of each step.",
+      "text": "Add the cost of each step. Typical for Minimum Total Cost to Process All Elements where the input involves array, simulation, math.",
       "subpatterns": []
     },
     {
       "name": "Math check",
-      "text": "Use arithmetic to confirm totals.",
+      "text": "Use arithmetic to confirm totals. Typical for Minimum Total Cost to Process All Elements where the input involves array, simulation, math.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply minimum cost by greedy ordering",
       "text": "Processing elements with costs is greedy by a sorted key."
-    },
-    {
-      "name": "Refine with sort by cost",
-      "text": "Process cheaper items first."
     }
   ]
 }

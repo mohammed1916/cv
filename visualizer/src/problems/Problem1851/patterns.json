@@ -21,6 +21,11 @@
           "text": "Pop stale intervals only when they reach the heap top."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Minimum Interval to Include Each Query because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -11,6 +11,11 @@
       "name": "Windowed queue",
       "text": "Alternatively keep recent messages in a queue and evict entries older than the window.",
       "subpatterns": []
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Logger Rate Limiter because its statement uses hash table and design.",
+      "subpatterns": []
     }
   ],
   "mastery": [

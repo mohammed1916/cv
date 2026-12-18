@@ -20,7 +20,7 @@
     },
     {
       "name": "Parity",
-      "text": "The total degree must be even.",
+      "text": "The total degree must be even. Typical for Determine if a Simple Graph Exists where the input involves array, graph, sorting.",
       "subpatterns": []
     }
   ],

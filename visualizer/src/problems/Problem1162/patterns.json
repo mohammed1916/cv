@@ -16,6 +16,11 @@
       "name": "Grid distance layers",
       "text": "Each BFS layer increases the Manhattan-style distance by one.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits As Far from Land as Possible because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

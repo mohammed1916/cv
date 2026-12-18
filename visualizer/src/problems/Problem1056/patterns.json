@@ -16,6 +16,11 @@
       "name": "Reverse build",
       "text": "Build the rotated number by reading digits in reverse and compare with the original.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Confusing Number because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -21,6 +21,11 @@
           "text": "An alternative checks which last-level positions exist by binary search with root-to-leaf walks."
         }
       ]
+    },
+    {
+      "name": "Binary search on the answer or a sorted range",
+      "text": "Binary search on the answer or a sorted range is a reusable approach that fits Count Complete Tree Nodes because its statement uses binary search and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

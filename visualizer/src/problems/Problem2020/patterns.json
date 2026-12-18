@@ -4,18 +4,28 @@
   "patterns": [
     {
       "name": "Join on date range",
-      "text": "Find active subscriptions without streams.",
+      "text": "Find active subscriptions without streams. Typical for Number of Accounts That Did Not Stream where the input involves database.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Number of Accounts That Did Not Stream because its statement uses database.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Number of Accounts That Did Not Stream because its statement uses database.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using join on date range; this is the baseline to beat."
+      "text": "Try each candidate directly without join on date range; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply join on date range",
-      "text": "Find active subscriptions without streams."
+      "text": "Find active subscriptions without streams. Typical for Number of Accounts That Did Not Stream where the input involves database."
     }
   ]
 }

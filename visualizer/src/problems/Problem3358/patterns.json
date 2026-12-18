@@ -16,6 +16,11 @@
       "name": "Ordered projection",
       "text": "Select only the required columns and order by the key column so the output is deterministic.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Books with NULL Ratings because its statement uses database and null handling.",
+      "subpatterns": []
     }
   ],
   "mastery": [

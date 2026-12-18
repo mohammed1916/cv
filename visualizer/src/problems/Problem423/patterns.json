@@ -21,6 +21,11 @@
           "text": "For example h counts three only after eight's h has been subtracted."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Reconstruct Original Digits from English because its statement uses string and hash map.",
+      "subpatterns": []
     }
   ],
   "mastery": [

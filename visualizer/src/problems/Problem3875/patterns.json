@@ -15,12 +15,12 @@
     },
     {
       "name": "Counting parity",
-      "text": "Count how many values have each parity.",
+      "text": "Count how many values have each parity. Typical for Construct Uniform Parity Array I where the input involves array, math, parity.",
       "subpatterns": []
     },
     {
       "name": "Feasibility check",
-      "text": "Test whether the counts allow the construction.",
+      "text": "Test whether the counts allow the construction. Typical for Construct Uniform Parity Array I where the input involves array, math, parity.",
       "subpatterns": []
     }
   ],

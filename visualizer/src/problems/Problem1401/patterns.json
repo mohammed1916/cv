@@ -8,7 +8,12 @@
     },
     {
       "name": "Distance compare",
-      "text": "Compare squared distance to squared radius."
+      "text": "Compare squared distance to squared radius. Typical for Circle and Rectangle Overlapping where the input involves this kind of input."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Circle and Rectangle Overlapping because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

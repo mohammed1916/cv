@@ -19,6 +19,11 @@
     {
       "name": "Prefix distances for path length",
       "text": "Store cumulative edge weights along the path so any window's length is a subtraction."
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Longest Special Path II because its statement uses tree and depth-first search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

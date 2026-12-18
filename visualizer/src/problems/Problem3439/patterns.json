@@ -15,6 +15,11 @@
     {
       "name": "Sliding window",
       "text": "A window of k+1 consecutive gaps is slid across the array, tracking the maximum sum."
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Reschedule Meetings for Maximum Free Time I because its statement uses greedy and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

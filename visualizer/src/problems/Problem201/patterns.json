@@ -22,6 +22,11 @@
           "subpatterns": []
         }
       ]
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Bitwise AND of Numbers Range because its statement uses bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

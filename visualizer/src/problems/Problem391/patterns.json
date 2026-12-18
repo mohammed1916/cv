@@ -16,6 +16,11 @@
           "text": "Exactly four corner points must appear an odd number of times."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Perfect Rectangles because its statement uses array and geometry.",
+      "subpatterns": []
     }
   ],
   "mastery": [

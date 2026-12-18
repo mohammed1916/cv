@@ -15,12 +15,12 @@
     },
     {
       "name": "Greedy factor choice",
-      "text": "Take the smallest feasible factor each time.",
+      "text": "Take the smallest feasible factor each time. Typical for Balanced K-Factor Decomposition where the input involves math, backtracking, enumeration.",
       "subpatterns": []
     },
     {
       "name": "Product constraint",
-      "text": "Factors must multiply back to n.",
+      "text": "Factors must multiply back to n. Typical for Balanced K-Factor Decomposition where the input involves math, backtracking, enumeration.",
       "subpatterns": []
     }
   ],

@@ -19,6 +19,11 @@
     {
       "name": "Tail snapshot",
       "text": "Return up to the last ten characters of the left stack after each move."
+    },
+    {
+      "name": "Monotonic or plain stack for pending items",
+      "text": "Monotonic or plain stack for pending items is a reusable approach that fits Design a Text Editor because its statement uses stack and design.",
+      "subpatterns": []
     }
   ],
   "mastery": [

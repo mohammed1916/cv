@@ -21,6 +21,11 @@
           "text": "Combining prefix[i-1] and suffix[i+1] gives the OR of all other elements."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximum OR because its statement uses array and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

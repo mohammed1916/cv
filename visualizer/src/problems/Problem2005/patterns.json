@@ -6,6 +6,16 @@
       "name": "Sprague-Grundy",
       "text": "Grundy values of Fibonacci trees follow a pattern.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Subtree Removal Game with Fibonacci Tree because its statement uses tree and math.",
+      "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Subtree Removal Game with Fibonacci Tree because its statement uses tree and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

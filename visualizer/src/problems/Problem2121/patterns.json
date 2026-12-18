@@ -4,21 +4,26 @@
   "patterns": [
     {
       "name": "Group indices",
-      "text": "Collect positions per value."
+      "text": "Collect positions per value. Typical for Intervals Between Identical Elements where the input involves this kind of input."
     },
     {
       "name": "Prefix sums",
       "text": "Sum distances using counts and sums before and after."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Intervals Between Identical Elements because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using group indices; this is the baseline to beat."
+      "text": "Try each candidate directly without group indices; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply group indices",
-      "text": "Collect positions per value."
+      "text": "Collect positions per value. Typical for Intervals Between Identical Elements where the input involves this kind of input."
     }
   ]
 }

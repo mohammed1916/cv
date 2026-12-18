@@ -16,6 +16,11 @@
       "name": "DAG no visited set",
       "text": "Because the graph has no cycles, a path can never revisit a node, so no visited bookkeeping is needed.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits All Paths From Source to Target because its statement uses graph.",
+      "subpatterns": []
     }
   ],
   "mastery": [

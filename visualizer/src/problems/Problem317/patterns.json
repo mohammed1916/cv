@@ -25,6 +25,11 @@
           "text": "A cell is a candidate only when its reach count equals the number of buildings."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Shortest Distance from All Buildings because its statement uses bfs and grid.",
+      "subpatterns": []
     }
   ],
   "mastery": [

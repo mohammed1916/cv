@@ -5,6 +5,16 @@
     {
       "name": "Trim and count",
       "text": "Strip left-moving prefix and right-moving suffix; others collide."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Count Collisions on a Road because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Count Collisions on a Road because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Pair condition check",
       "text": "A jump is allowed only when the value difference lies within the target in absolute value.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Maximum Number of Jumps to Reach the Last Index because its statement uses greedy and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

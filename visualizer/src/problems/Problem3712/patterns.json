@@ -15,12 +15,12 @@
     },
     {
       "name": "Divisibility test",
-      "text": "Check each count with modulo.",
+      "text": "Check each count with modulo. Typical for Sum of Elements With Frequency Divisible by K where the input involves array, hash table.",
       "subpatterns": []
     },
     {
       "name": "Weighted sum",
-      "text": "Add value times count for valid values.",
+      "text": "Add value times count for valid values. Typical for Sum of Elements With Frequency Divisible by K where the input involves array, hash table.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply sum of elements by frequency divisibility",
       "text": "Counting frequencies of each value, the values whose count is divisible by k are summed."
-    },
-    {
-      "name": "Refine with frequency map",
-      "text": "Count each value once."
     }
   ]
 }

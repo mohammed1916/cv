@@ -20,6 +20,11 @@
       "name": "Prefix sums with binary search for queries",
       "text": "A prefix sum over the pair counts by gcd turns each query index into a binary search for the gcd at that sorted position.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Sorted GCD Pair Queries because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

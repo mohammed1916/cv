@@ -15,12 +15,12 @@
     },
     {
       "name": "Sorting",
-      "text": "Sort the prefix gcds.",
+      "text": "Sort the prefix gcds. Typical for Sum of GCD of Formed Pairs where the input involves array, math, sorting.",
       "subpatterns": []
     },
     {
       "name": "Pair sums",
-      "text": "Add gcds of paired entries.",
+      "text": "Add gcds of paired entries. Typical for Sum of GCD of Formed Pairs where the input involves array, math, sorting.",
       "subpatterns": []
     }
   ],

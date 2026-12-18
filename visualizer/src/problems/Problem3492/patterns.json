@@ -15,6 +15,11 @@
     {
       "name": "Closed-form arithmetic",
       "text": "No simulation is needed because every container is identical."
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Maximum Containers on a Ship because its statement uses greedy and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

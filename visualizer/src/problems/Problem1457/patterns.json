@@ -16,6 +16,11 @@
           "text": "mask AND (mask-1) equals zero means at most one bit set."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Pseudo-Palindromic Paths in a Binary Tree because its statement uses tree and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -20,7 +20,7 @@
     },
     {
       "name": "Score accumulation",
-      "text": "Add rule points in a single pass.",
+      "text": "Add rule points in a single pass. Typical for Password Strength where the input involves hash table, string.",
       "subpatterns": []
     }
   ],

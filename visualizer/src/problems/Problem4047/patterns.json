@@ -15,12 +15,12 @@
     },
     {
       "name": "Minimum operations",
-      "text": "Choose operations that flip the most bits.",
+      "text": "Choose operations that flip the most bits. Typical for Minimum Operations to Make XOR of All Elements Zero where the input involves array, bit manipulation, breadth-first search.",
       "subpatterns": []
     },
     {
       "name": "Search",
-      "text": "Breadth-first search over small states.",
+      "text": "Breadth-first search over small states. Typical for Minimum Operations to Make XOR of All Elements Zero where the input involves array, bit manipulation, breadth-first search.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply xor zero with operations",
       "text": "Making the XOR of all elements zero needs bit-level reasoning about each position."
-    },
-    {
-      "name": "Refine with bit counts",
-      "text": "Count set bits per position."
     }
   ]
 }

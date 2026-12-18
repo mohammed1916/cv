@@ -15,6 +15,11 @@
     {
       "name": "Operation simplification",
       "text": "Rewriting the allowed operation as an arbitrary bit-clearing step reveals the problem is far simpler than it looks."
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Maximum XOR After Operations because its statement uses greedy and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

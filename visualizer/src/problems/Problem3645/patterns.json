@@ -15,12 +15,12 @@
     },
     {
       "name": "Feasibility",
-      "text": "Each activation must respect its limit.",
+      "text": "Each activation must respect its limit. Typical for Maximum Total from Optimal Activation Order where the input involves dynamic programming, bit manipulation, memoization.",
       "subpatterns": []
     },
     {
       "name": "Greedy total",
-      "text": "Accumulate the chosen values.",
+      "text": "Accumulate the chosen values. Typical for Maximum Total from Optimal Activation Order where the input involves dynamic programming, bit manipulation, memoization.",
       "subpatterns": []
     }
   ],

@@ -21,6 +21,11 @@
           "text": "Final colours are reused so each node is resolved once."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find Eventual Safe States because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

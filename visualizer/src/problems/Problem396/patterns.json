@@ -11,6 +11,11 @@
       "name": "Single pass",
       "text": "Compute the first value directly, then derive the rest in constant time each.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Rotate Function because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

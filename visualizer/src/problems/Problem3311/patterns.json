@@ -20,6 +20,11 @@
       "name": "Row-by-row construction",
       "text": "After building the first row along border nodes, each next row is filled by taking the unused neighbour of the cell directly above.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Construct 2D Grid Matching Graph Layout because its statement uses graph and matrix.",
+      "subpatterns": []
     }
   ],
   "mastery": [

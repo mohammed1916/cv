@@ -15,12 +15,12 @@
     },
     {
       "name": "Prefix sums",
-      "text": "Window sums come from prefixes.",
+      "text": "Window sums come from prefixes. Typical for Count Good Cyclic Rotations where the input involves array, prefix sum, sliding window.",
       "subpatterns": []
     },
     {
       "name": "Count",
-      "text": "Count valid windows.",
+      "text": "Count valid windows. Typical for Count Good Cyclic Rotations where the input involves array, prefix sum, sliding window.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply good cyclic rotations by window",
       "text": "Rotations that satisfy a rule are counted with a sliding window over the doubled array."
-    },
-    {
-      "name": "Refine with doubled array",
-      "text": "Handle the cycle by doubling."
     }
   ]
 }

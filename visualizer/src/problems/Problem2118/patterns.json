@@ -15,6 +15,11 @@
           "text": "Powers zero and one print differently."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Build the Equation because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

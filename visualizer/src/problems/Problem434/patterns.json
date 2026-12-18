@@ -16,6 +16,11 @@
       "name": "Single pass",
       "text": "Scanning once with this rule handles leading, trailing and repeated spaces as well as an empty string without building any split array.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Number of Segments in a String because its statement uses string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

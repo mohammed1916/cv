@@ -15,7 +15,7 @@
     },
     {
       "name": "Depth-first traversal",
-      "text": "Compute sizes in one traversal.",
+      "text": "Compute sizes in one traversal. Typical for Total Sum of Interaction Cost in Tree Groups where the input involves graph, tree, array.",
       "subpatterns": []
     },
     {
@@ -32,10 +32,6 @@
     {
       "name": "Apply tree interaction cost by edge contributions",
       "text": "Each edge's contribution depends on subtree sizes, so the total sums edge costs over the tree."
-    },
-    {
-      "name": "Refine with subtree sizes",
-      "text": "Count nodes below each edge."
     }
   ]
 }

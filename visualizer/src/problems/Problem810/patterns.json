@@ -16,6 +16,11 @@
       "name": "Parity argument",
       "text": "With an even count and nonzero XOR, some element differs from the total XOR, so the mover can always remove a number without making the XOR zero.",
       "subpatterns": []
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Chalkboard XOR Game because its statement uses bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

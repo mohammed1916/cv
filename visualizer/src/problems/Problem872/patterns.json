@@ -21,6 +21,11 @@
           "text": "Generators can stream leaves from both trees and stop at the first difference."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Leaf-Similar Trees because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

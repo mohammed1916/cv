@@ -4,7 +4,7 @@
   "patterns": [
     {
       "name": "Group by year",
-      "text": "Aggregate each customer's purchases per year."
+      "text": "Aggregate each customer's purchases per year. Typical for Customers With Strictly Increasing Purchases where the input involves database, sql, window functions."
     },
     {
       "name": "Self-join or window comparison",
@@ -15,6 +15,11 @@
           "text": "Missing years count as zero, which breaks the increase."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Customers With Strictly Increasing Purchases because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

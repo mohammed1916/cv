@@ -15,12 +15,12 @@
     },
     {
       "name": "Component sizes",
-      "text": "Track sizes to pick the best addition.",
+      "text": "Track sizes to pick the best addition. Typical for Maximum Points Activated with One Addition where the input involves array, hash table, union find.",
       "subpatterns": []
     },
     {
       "name": "Maximum",
-      "text": "Keep the largest total.",
+      "text": "Keep the largest total. Typical for Maximum Points Activated with One Addition where the input involves array, hash table, union find.",
       "subpatterns": []
     }
   ],

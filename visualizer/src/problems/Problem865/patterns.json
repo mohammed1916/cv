@@ -21,6 +21,11 @@
           "text": "This merge rule is an LCA computation restricted to the deepest leaves."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Smallest Subtree with all the Deepest Nodes because its statement uses graph and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

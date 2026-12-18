@@ -16,6 +16,11 @@
       "name": "toString override",
       "text": "Defining toString gives the bracketed comma-separated representation when converted to a string.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Array Wrapper because its statement uses javascript and class.",
+      "subpatterns": []
     }
   ],
   "mastery": [

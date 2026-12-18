@@ -16,6 +16,11 @@
       "name": "Equal case",
       "text": "Identical strings share every subsequence, so no uncommon subsequence exists and the answer is minus one.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Longest Uncommon Subsequence I because its statement uses string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

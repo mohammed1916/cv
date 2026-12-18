@@ -16,6 +16,11 @@
       "name": "Single pass in place",
       "text": "The one-pass Dutch national flag approach needs constant extra space and only one scan of the array.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Sort Colors because its statement uses array and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Simulation by rounds",
       "text": "Repeatedly removing each row's maximum and adding the largest removed value is simulated column by column.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Sum in a Matrix because its statement uses array and sorting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -21,6 +21,11 @@
           "text": "Add each new quality to the sum and subtract any evicted one so the cost is computed in constant time."
         }
       ]
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Minimum Cost to Hire K Workers because its statement uses greedy and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

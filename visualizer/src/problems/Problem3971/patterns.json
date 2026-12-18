@@ -15,12 +15,12 @@
     },
     {
       "name": "Capacity limit",
-      "text": "Fill up to a limit.",
+      "text": "Fill up to a limit. Typical for Maximum Total Value where the input involves greedy.",
       "subpatterns": []
     },
     {
       "name": "Fractional choices",
-      "text": "Partial items may be allowed.",
+      "text": "Partial items may be allowed. Typical for Maximum Total Value where the input involves greedy.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply greedy maximum value",
       "text": "Maximum total value is built by choosing items with the best ratio greedily."
-    },
-    {
-      "name": "Refine with ratio ordering",
-      "text": "Sort by value per unit."
     }
   ]
 }

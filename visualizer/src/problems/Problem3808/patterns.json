@@ -15,12 +15,12 @@
     },
     {
       "name": "Aggregate then filter",
-      "text": "Keep users whose checks pass.",
+      "text": "Keep users whose checks pass. Typical for Find Emotionally Consistent Users where the input involves database, aggregation.",
       "subpatterns": []
     },
     {
       "name": "Join output",
-      "text": "Attach user details last.",
+      "text": "Attach user details last. Typical for Find Emotionally Consistent Users where the input involves database, aggregation.",
       "subpatterns": []
     }
   ],

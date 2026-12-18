@@ -16,6 +16,11 @@
       "name": "Bit-level arithmetic with sign care",
       "text": "Work with absolute values in a wider range, track the sign separately, and handle the single overflow boundary explicitly.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Divide Two Integers because its statement uses math and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

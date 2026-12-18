@@ -16,6 +16,11 @@
       "name": "Reachability as equivalence",
       "text": "Any permutation within a class is reachable through adjacent same-parity swaps, so equal counts suffice.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Check if Strings Can be Made Equal With Operations II because its statement uses string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

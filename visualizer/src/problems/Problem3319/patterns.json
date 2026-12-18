@@ -20,6 +20,11 @@
       "name": "Select the k-th largest size",
       "text": "Collecting all perfect sizes and sorting in descending order, or using a heap, gives the k-th largest or minus one if too few exist.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits K-th Largest Perfect Subtree Size in Binary Tree because its statement uses graph and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

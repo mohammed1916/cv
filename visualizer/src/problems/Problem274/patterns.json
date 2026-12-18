@@ -25,6 +25,11 @@
           "text": "At zero-based index i the paper supports h = i + 1 if its citations are at least i + 1."
         }
       ]
+    },
+    {
+      "name": "Sort then scan for adjacent relations",
+      "text": "Sort then scan for adjacent relations is a reusable approach that fits H-Index because its statement uses sorting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

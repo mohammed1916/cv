@@ -15,6 +15,11 @@
     {
       "name": "Combinatorial counting",
       "text": "Count triplets with even total parity: all three even, or exactly two odd, multiplying counts."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Count Triplets with Even XOR Set Bits I because its statement uses array and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

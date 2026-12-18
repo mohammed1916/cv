@@ -15,12 +15,12 @@
     },
     {
       "name": "Set of visited points",
-      "text": "Count distinct positions reached.",
+      "text": "Count distinct positions reached. Typical for Distinct Points Reachable After Substring Removal where the input involves tree, string.",
       "subpatterns": []
     },
     {
       "name": "Move arithmetic",
-      "text": "Each move shifts coordinates by one.",
+      "text": "Each move shifts coordinates by one. Typical for Distinct Points Reachable After Substring Removal where the input involves tree, string.",
       "subpatterns": []
     }
   ],

@@ -11,6 +11,11 @@
       "name": "Filter and sort",
       "text": "Pending tasks are filtered by tag and ordered by due date when listed.",
       "subpatterns": []
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Design a Todo List because its statement uses design and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

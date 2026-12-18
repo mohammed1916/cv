@@ -16,6 +16,11 @@
       "name": "Threshold filter",
       "text": "Only windows with at least m distinct values may update the answer, which stays zero if none qualify.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximum Sum of Almost Unique Subarray because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

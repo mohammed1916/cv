@@ -15,6 +15,11 @@
     {
       "name": "Early termination",
       "text": "Stop once the previous bound already exceeds income because later brackets contribute nothing."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Calculate Amount Paid in Taxes because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

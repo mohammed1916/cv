@@ -16,6 +16,11 @@
       "name": "String building",
       "text": "Accumulate output pieces in a list or builder and join at the end to avoid repeated string copying.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits String Compression III because its statement uses string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

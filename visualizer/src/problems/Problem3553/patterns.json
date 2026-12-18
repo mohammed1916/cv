@@ -20,7 +20,7 @@
     },
     {
       "name": "Offline queries",
-      "text": "Queries are answered after preprocessing the tree.",
+      "text": "Queries are answered after preprocessing the tree. Typical for Minimum Weighted Subgraph With the Required Paths II where the input involves graph, tree, greedy.",
       "subpatterns": []
     }
   ],

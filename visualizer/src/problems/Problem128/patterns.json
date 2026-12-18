@@ -21,6 +21,11 @@
           "text": "Inserting each distinct value once prevents duplicates from inflating component sizes."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Longest Consecutive Sequence because its statement uses array and union find.",
+      "subpatterns": []
     }
   ],
   "mastery": [

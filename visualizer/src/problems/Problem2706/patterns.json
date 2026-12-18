@@ -21,6 +21,11 @@
           "text": "Only a leftover that is zero or more counts as a valid purchase."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Buy Two Chocolates because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

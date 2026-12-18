@@ -11,6 +11,11 @@
       "name": "Feasibility check",
       "text": "If the total element counts differ, return the original matrix unchanged, because no reshape can preserve every value.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Reshape the Matrix because its statement uses array and matrix.",
+      "subpatterns": []
     }
   ],
   "mastery": [

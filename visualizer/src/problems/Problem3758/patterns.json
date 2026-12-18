@@ -15,12 +15,12 @@
     },
     {
       "name": "Left-to-right scan",
-      "text": "The string is scanned once, replacing matches.",
+      "text": "The string is scanned once, replacing matches. Typical for Convert Number Words to Digits where the input involves string.",
       "subpatterns": []
     },
     {
       "name": "Edge cases",
-      "text": "Mixed text should keep non-number characters.",
+      "text": "Mixed text should keep non-number characters. Typical for Convert Number Words to Digits where the input involves string.",
       "subpatterns": []
     }
   ],

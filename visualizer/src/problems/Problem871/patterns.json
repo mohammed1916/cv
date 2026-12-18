@@ -21,6 +21,11 @@
           "text": "An alternative tracks the farthest reach for each number of stops."
         }
       ]
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Minimum Number of Refueling Stops because its statement uses greedy and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

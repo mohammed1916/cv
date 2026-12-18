@@ -9,6 +9,11 @@
     {
       "name": "Two-sided condition",
       "text": "An index qualifies when both sides contain at least k smaller values."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Count the Number of K-Big Indices because its statement uses array and binary indexed tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

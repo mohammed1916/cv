@@ -15,12 +15,12 @@
     },
     {
       "name": "Monotone check",
-      "text": "Larger strength always passes if smaller does.",
+      "text": "Larger strength always passes if smaller does. Typical for Minimum Initial Strength to Defeat All Monsters where the input involves binary search, simulation.",
       "subpatterns": []
     },
     {
       "name": "Sorting monsters",
-      "text": "Fight the weakest first.",
+      "text": "Fight the weakest first. Typical for Minimum Initial Strength to Defeat All Monsters where the input involves binary search, simulation.",
       "subpatterns": []
     }
   ],

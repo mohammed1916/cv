@@ -21,6 +21,11 @@
           "text": "If yesterday has no row, the join produces no match and the day is not reported."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Rising Temperature because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

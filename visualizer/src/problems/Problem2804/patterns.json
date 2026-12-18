@@ -16,6 +16,11 @@
       "name": "Callback iteration contract",
       "text": "The callback receives the element, its index and the whole array, and the method itself returns nothing.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Array Prototype ForEach because its statement uses array and callback.",
+      "subpatterns": []
     }
   ],
   "mastery": [

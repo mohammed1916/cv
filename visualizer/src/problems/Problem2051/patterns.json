@@ -15,6 +15,11 @@
     {
       "name": "CASE bucketing",
       "text": "Map a computed ratio to a label with an ordered CASE expression."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits The Category of Each Member in the Store because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

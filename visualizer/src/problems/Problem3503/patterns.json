@@ -15,6 +15,11 @@
     {
       "name": "Empty-side cases",
       "text": "Allowing either chosen substring to be empty means the answer is at least the longest palindrome found inside a single string."
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Longest Palindrome After Substring Concatenation I because its statement uses string and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

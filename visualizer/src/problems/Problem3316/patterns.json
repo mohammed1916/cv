@@ -20,6 +20,11 @@
       "name": "Target index marking",
       "text": "A boolean array marks which source positions are allowed to be removed so the DP can add them in constant time.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Find Maximum Removals From Source String because its statement uses string and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,12 +15,12 @@
     },
     {
       "name": "Sum of slices",
-      "text": "Add the chosen slices.",
+      "text": "Add the chosen slices. Typical for Absolute Difference Between Maximum and Minimum K Elements where the input involves greedy, bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Absolute value",
-      "text": "Report the absolute difference.",
+      "text": "Report the absolute difference. Typical for Absolute Difference Between Maximum and Minimum K Elements where the input involves greedy, bit manipulation.",
       "subpatterns": []
     }
   ],

@@ -15,6 +15,11 @@
     {
       "name": "Monotonic stack view",
       "text": "Merging smaller elements into larger left neighbours behaves like a stack holding non-decreasing maxima."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Make Array Non-decreasing because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

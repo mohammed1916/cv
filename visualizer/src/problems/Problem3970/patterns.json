@@ -15,12 +15,12 @@
     },
     {
       "name": "Weighted search",
-      "text": "Costs are minimised with Dijkstra.",
+      "text": "Costs are minimised with Dijkstra. Typical for Shortest Path With At Most K Consecutive Identical Characters where the input involves graph, shortest path, dynamic programming.",
       "subpatterns": []
     },
     {
       "name": "Transitions",
-      "text": "Each move extends or resets the run.",
+      "text": "Each move extends or resets the run. Typical for Shortest Path With At Most K Consecutive Identical Characters where the input involves graph, shortest path, dynamic programming.",
       "subpatterns": []
     }
   ],

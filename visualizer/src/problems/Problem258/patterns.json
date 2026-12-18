@@ -25,6 +25,11 @@
           "text": "Use modulo ten and integer division to peel off digits."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Add Digits because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

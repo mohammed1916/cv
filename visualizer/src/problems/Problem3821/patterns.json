@@ -15,12 +15,12 @@
     },
     {
       "name": "Combinatorics",
-      "text": "Choose positions for ones.",
+      "text": "Choose positions for ones. Typical for Find Nth Smallest Integer With K One Bits where the input involves math, bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Binary search or greedy",
-      "text": "Locate the target by counts.",
+      "text": "Locate the target by counts. Typical for Find Nth Smallest Integer With K One Bits where the input involves math, bit manipulation.",
       "subpatterns": []
     }
   ],

@@ -16,6 +16,11 @@
       "name": "Monotone gcd",
       "text": "Adding elements can only keep or shrink a gcd, so cutting as late as possible never hurts later segments.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Split Into Subarrays With GCD Greater Than One because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

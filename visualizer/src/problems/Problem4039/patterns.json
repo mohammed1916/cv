@@ -15,12 +15,12 @@
     },
     {
       "name": "Digit decoding",
-      "text": "Each character maps to a number.",
+      "text": "Each character maps to a number. Typical for Sum of Decoded Numbers where the input involves math, string, modular exponentiation.",
       "subpatterns": []
     },
     {
       "name": "Modular sum",
-      "text": "Add results modulo the requirement.",
+      "text": "Add results modulo the requirement. Typical for Sum of Decoded Numbers where the input involves math, string, modular exponentiation.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply modular exponentiation sums",
       "text": "Sum of decoded values uses modular powers computed by fast exponentiation."
-    },
-    {
-      "name": "Refine with fast power",
-      "text": "Square-and-multiply for large exponents."
     }
   ]
 }

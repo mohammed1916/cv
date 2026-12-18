@@ -15,12 +15,12 @@
     },
     {
       "name": "Frequency counting",
-      "text": "Count characters first.",
+      "text": "Count characters first. Typical for Mirror Frequency Distance where the input involves string, hash table, counting.",
       "subpatterns": []
     },
     {
       "name": "Distance",
-      "text": "Compare counts of mirrored characters.",
+      "text": "Compare counts of mirrored characters. Typical for Mirror Frequency Distance where the input involves string, hash table, counting.",
       "subpatterns": []
     }
   ],

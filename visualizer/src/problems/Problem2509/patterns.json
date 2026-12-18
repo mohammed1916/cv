@@ -9,6 +9,11 @@
     {
       "name": "Climb to the LCA",
       "text": "Repeatedly move the larger label up, counting steps until both meet."
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Cycle Length Queries in a Tree because its statement uses tree and binary tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -11,6 +11,16 @@
           "text": "Old parent becomes left child after moving existing left to right."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Change the Root of a Binary Tree because its statement uses tree and binary tree.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Change the Root of a Binary Tree because its statement uses tree and binary tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

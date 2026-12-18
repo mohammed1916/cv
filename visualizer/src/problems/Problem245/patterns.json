@@ -21,6 +21,11 @@
           "text": "Measure the distance before updating the slot so an index is never paired with itself."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Shortest Word Distance III because its statement uses array and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

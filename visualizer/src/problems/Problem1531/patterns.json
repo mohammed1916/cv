@@ -4,23 +4,29 @@
   "patterns": [
     {
       "name": "DP with deletions",
-      "text": "State (index, deletions left).",
+      "text": "State (index, deletions left). Typical for String Compression II where the input involves string.",
       "subpatterns": [
         {
           "name": "Group extension",
           "text": "Extend a run of one char deleting others."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits String Compression II because its statement uses string.",
+      "subpatterns": []
+    },
+    {
+      "name": "Compare substrings through a sliding or two-pointer window",
+      "text": "Compare substrings through a sliding or two-pointer window is a reusable approach that fits String Compression II because its statement uses string.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
       "text": "Try each candidate directly without using dp with deletions; this is the baseline to beat."
-    },
-    {
-      "name": "Apply dp with deletions",
-      "text": "State (index, deletions left)."
     },
     {
       "name": "Refine with group extension",

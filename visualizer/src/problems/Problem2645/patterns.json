@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Greedy pattern matching",
-      "text": "Walk expecting a, b, c cyclically.",
+      "text": "Walk expecting a, b, c cyclically. Typical for Minimum Additions to Make Valid String where the input involves string, greedy.",
       "subpatterns": []
     },
     {
       "name": "Block counting",
-      "text": "Count increasing runs.",
+      "text": "Count increasing runs. Typical for Minimum Additions to Make Valid String where the input involves string, greedy.",
+      "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Minimum Additions to Make Valid String because its statement uses string and greedy.",
       "subpatterns": []
     }
   ],

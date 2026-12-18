@@ -21,6 +21,11 @@
           "text": "Negative low values are impossible states and must be discarded."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Valid Parenthesis String because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

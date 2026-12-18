@@ -11,6 +11,11 @@
       "name": "Attach at leaf",
       "text": "A new key can always be placed as a fresh leaf, so no rebalancing is needed.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Insert into a Binary Search Tree because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

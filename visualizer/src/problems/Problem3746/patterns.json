@@ -15,12 +15,12 @@
     },
     {
       "name": "Length counting",
-      "text": "The final length is the stack size.",
+      "text": "The final length is the stack size. Typical for Minimum String Length After Balanced Removals where the input involves string, counting.",
       "subpatterns": []
     },
     {
       "name": "Left-to-right scan",
-      "text": "One pass suffices.",
+      "text": "One pass suffices. Typical for Minimum String Length After Balanced Removals where the input involves string, counting.",
       "subpatterns": []
     }
   ],

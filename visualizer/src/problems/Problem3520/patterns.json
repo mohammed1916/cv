@@ -15,6 +15,11 @@
     {
       "name": "Pair counting with sorted structure",
       "text": "For a fixed threshold, scan left to right and count earlier larger values within the threshold using a sorted list or Fenwick tree."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Threshold for Inversion Pairs Count because its statement uses array and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

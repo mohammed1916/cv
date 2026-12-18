@@ -20,7 +20,7 @@
     },
     {
       "name": "Strict inequality",
-      "text": "Equal neighbours break the pattern.",
+      "text": "Equal neighbours break the pattern. Typical for Trionic Array I where the input involves array.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply trionic shape by segments",
       "text": "A trionic array is increasing, then decreasing, then increasing, so the array is cut into three monotone parts."
-    },
-    {
-      "name": "Refine with monotone run detection",
-      "text": "Find where the direction changes."
     }
   ]
 }

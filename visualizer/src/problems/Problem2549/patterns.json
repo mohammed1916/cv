@@ -9,6 +9,11 @@
     {
       "name": "Closure",
       "text": "Repeating the argument adds every number down to 2."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Count Distinct Numbers on Board because its statement uses math and simulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

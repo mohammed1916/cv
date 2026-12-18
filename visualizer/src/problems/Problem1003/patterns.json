@@ -21,6 +21,11 @@
           "text": "Insertions nest like brackets, so removing innermost triples first is always safe."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Check If Word Is Valid After Substitutions because its statement uses string and stack.",
+      "subpatterns": []
     }
   ],
   "mastery": [

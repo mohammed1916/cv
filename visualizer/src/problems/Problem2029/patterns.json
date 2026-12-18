@@ -4,18 +4,28 @@
   "patterns": [
     {
       "name": "Modulo counting",
-      "text": "Only residues mod 3 matter.",
+      "text": "Only residues mod 3 matter. Typical for Stone Game IX where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Stone Game IX because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Stone Game IX because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using modulo counting; this is the baseline to beat."
+      "text": "Try each candidate directly without modulo counting; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply modulo counting",
-      "text": "Only residues mod 3 matter."
+      "text": "Only residues mod 3 matter. Typical for Stone Game IX where the input involves this kind of input."
     }
   ]
 }

@@ -15,6 +15,11 @@
     {
       "name": "Greedy chunking",
       "text": "Once the count is fixed, fill each part with as many characters as allowed."
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Split Message Based on Limit because its statement uses string and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

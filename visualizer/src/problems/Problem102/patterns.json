@@ -16,6 +16,11 @@
       "name": "DFS with depth",
       "text": "Recurse carrying depth and append into the list at that index.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Binary Tree Level Order Traversal because its statement uses tree and bfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

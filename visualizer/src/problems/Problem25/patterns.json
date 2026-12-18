@@ -16,6 +16,11 @@
       "name": "Group-by-group relinking",
       "text": "Each group is handled independently and joined to the last settled tail, so the work is linear in the list length.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Reverse Nodes in k-Group because its statement uses linked list and recursion.",
+      "subpatterns": []
     }
   ],
   "mastery": [

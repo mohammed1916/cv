@@ -16,6 +16,11 @@
       "name": "Design trade-offs",
       "text": "A boolean array is fastest when the id range is known, while a hash set works for sparse ids.",
       "subpatterns": []
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Longest Uploaded Prefix because its statement uses design and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

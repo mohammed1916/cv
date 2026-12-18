@@ -11,6 +11,11 @@
       "name": "Leap year rule",
       "text": "Divisible by 4, except centuries not divisible by 400.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Day of the Year because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

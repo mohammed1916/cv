@@ -11,6 +11,16 @@
           "text": "A mutable buffer acts as the stack with efficient appends and pops."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Removing Stars From a String because its statement uses string and stack.",
+      "subpatterns": []
+    },
+    {
+      "name": "Compare substrings through a sliding or two-pointer window",
+      "text": "Compare substrings through a sliding or two-pointer window is a reusable approach that fits Removing Stars From a String because its statement uses string and stack.",
+      "subpatterns": []
     }
   ],
   "mastery": [

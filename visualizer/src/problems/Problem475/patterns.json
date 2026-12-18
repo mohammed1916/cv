@@ -20,6 +20,11 @@
       "name": "Max of mins",
       "text": "Every house needs its nearest heater within range, so the required radius is the maximum over houses of that nearest distance.",
       "subpatterns": []
+    },
+    {
+      "name": "Binary search on the answer or a sorted range",
+      "text": "Binary search on the answer or a sorted range is a reusable approach that fits Heaters because its statement uses binary search and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -20,6 +20,11 @@
       "name": "Single pass with constant state",
       "text": "Only the previous value and the current run length are needed, so the scan uses constant extra memory.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Count Alternating Subarrays because its statement uses array and sliding window.",
+      "subpatterns": []
     }
   ],
   "mastery": [

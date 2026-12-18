@@ -9,7 +9,12 @@
     },
     {
       "name": "Key building",
-      "text": "Join primitive arguments into a string key.",
+      "text": "Join primitive arguments into a string key. Typical for Memoize where the input involves javascript, hash table, caching.",
+      "subpatterns": []
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Memoize because its statement uses javascript and hash table.",
       "subpatterns": []
     }
   ],

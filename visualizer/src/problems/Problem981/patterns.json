@@ -21,6 +21,11 @@
           "text": "Return an empty string when the key is missing or every stored timestamp is later than the query."
         }
       ]
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Time Based Key-Value Store because its statement uses hash table and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

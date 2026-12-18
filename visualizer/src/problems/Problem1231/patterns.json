@@ -11,6 +11,11 @@
       "name": "Greedy feasibility",
       "text": "Cut whenever a running sum reaches the guess and count pieces.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Divide Chocolate because its statement uses array and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

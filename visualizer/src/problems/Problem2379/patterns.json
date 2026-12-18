@@ -9,6 +9,11 @@
     {
       "name": "Minimum over windows",
       "text": "The recolour count of a window equals its number of white blocks; take the minimum."
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Minimum Recolors to Get K Consecutive Black Blocks because its statement uses greedy and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

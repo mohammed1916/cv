@@ -16,6 +16,11 @@
       "name": "Polygon inequality",
       "text": "A set of at least three sides forms a polygon exactly when the longest side is shorter than the sum of the rest.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find Polygon With the Largest Perimeter because its statement uses array and sorting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

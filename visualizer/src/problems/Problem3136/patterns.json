@@ -25,6 +25,11 @@
           "text": "Reject strings shorter than three characters before scanning."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Valid Word because its statement uses string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

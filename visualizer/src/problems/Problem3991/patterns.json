@@ -15,12 +15,12 @@
     },
     {
       "name": "Pancake structure",
-      "text": "Each reversal fixes one element.",
+      "text": "Each reversal fixes one element. Typical for Sort Array Using Prefix Reversals where the input involves array, breadth-first search, permutation.",
       "subpatterns": []
     },
     {
       "name": "Count of flips",
-      "text": "Report the number of reversals.",
+      "text": "Report the number of reversals. Typical for Sort Array Using Prefix Reversals where the input involves array, breadth-first search, permutation.",
       "subpatterns": []
     }
   ],

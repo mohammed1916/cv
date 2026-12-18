@@ -20,6 +20,11 @@
       "name": "Edge scan marking",
       "text": "One pass over the edges marks every destination, and unmarked nodes form the answer.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Minimum Number of Vertices to Reach All Nodes because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

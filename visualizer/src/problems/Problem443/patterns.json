@@ -16,6 +16,11 @@
           "text": "Convert the run length to a string and copy each digit separately."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits String Compression because its statement uses string and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

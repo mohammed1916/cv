@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Reverse simulation",
-      "text": "Build deck backward.",
+      "text": "Build deck backward. Typical for Reveal Cards In Increasing Order where the input involves this kind of input.",
       "subpatterns": []
     },
     {
       "name": "Index queue",
       "text": "Simulate positions with a queue and place sorted values.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Reveal Cards In Increasing Order because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using reverse simulation; this is the baseline to beat."
+      "text": "Try each candidate directly without reverse simulation; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply reverse simulation",
-      "text": "Build deck backward."
+      "text": "Build deck backward. Typical for Reveal Cards In Increasing Order where the input involves this kind of input."
     }
   ]
 }

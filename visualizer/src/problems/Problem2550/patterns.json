@@ -9,6 +9,11 @@
     {
       "name": "Fast power",
       "text": "Compute two to the n modulo a prime by repeated squaring."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Count Collisions of Monkeys on a Polygon because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

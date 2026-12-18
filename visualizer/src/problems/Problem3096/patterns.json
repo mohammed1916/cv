@@ -16,6 +16,11 @@
       "name": "Minimum split",
       "text": "Scan split points from left to right and return the first where the prefix beats the suffix, with each side getting at least one level.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Minimum Levels to Gain More Points because its statement uses greedy and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

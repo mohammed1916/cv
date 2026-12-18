@@ -16,6 +16,11 @@
       "name": "Cancel by stored id",
       "text": "Store the latest timer id in a shared registry so a later cancel call can clear exactly the pending timer.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct simulation of the stated process",
+      "text": "Direct simulation of the stated process is a reusable approach that fits Custom Interval because its statement uses timer and simulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

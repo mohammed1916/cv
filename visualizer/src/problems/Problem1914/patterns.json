@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Layer extraction",
-      "text": "Read each ring into a list.",
+      "text": "Read each ring into a list. Typical for Cyclically Rotating a Grid where the input involves this kind of input.",
       "subpatterns": []
     },
     {
       "name": "Rotate by k mod length",
-      "text": "Shift each ring and write back.",
+      "text": "Shift each ring and write back. Typical for Cyclically Rotating a Grid where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Cyclically Rotating a Grid because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

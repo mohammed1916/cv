@@ -15,7 +15,7 @@
     },
     {
       "name": "Sort then output",
-      "text": "Sort once, then read the order.",
+      "text": "Sort once, then read the order. Typical for Sort Threats by Severity and Exploitability where the input involves array, sorting, simulation.",
       "subpatterns": []
     },
     {

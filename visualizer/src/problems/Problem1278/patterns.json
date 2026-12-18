@@ -16,6 +16,11 @@
       "name": "Partition DP",
       "text": "dp[i][k] is best cost splitting the prefix into k parts.",
       "subpatterns": []
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Palindrome Partitioning III because its statement uses dynamic programming and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

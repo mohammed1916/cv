@@ -16,6 +16,11 @@
       "name": "Final query sweep",
       "text": "After the removals, finish by matching remaining single elements to queries.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximum Number of Removal Queries That Can Be Processed I because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

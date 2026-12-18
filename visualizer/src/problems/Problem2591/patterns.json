@@ -11,6 +11,11 @@
       "name": "Edge case handling",
       "text": "Leftover money and the forbidden four-dollar case adjust the count.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Distribute Money to Maximum Children because its statement uses greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Half the surplus",
       "text": "Each operation adds two to one element and subtracts two from another, so the answer is total positive difference divided by four.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Minimum Number of Operations to Make Arrays Similar because its statement uses greedy and sorting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

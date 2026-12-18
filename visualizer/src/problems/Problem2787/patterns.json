@@ -20,6 +20,11 @@
       "name": "Bounded candidate generation",
       "text": "Only bases whose power does not exceed the target need to be considered.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Ways to Express an Integer as Sum of Powers because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

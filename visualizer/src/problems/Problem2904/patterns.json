@@ -20,6 +20,11 @@
       "name": "Tie-break by lexicographic order",
       "text": "Among equal-length windows keep the lexicographically smallest substring, and return an empty string if no window qualifies.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Shortest and Lexicographically Smallest Beautiful String because its statement uses string and sliding window.",
+      "subpatterns": []
     }
   ],
   "mastery": [

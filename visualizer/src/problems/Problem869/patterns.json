@@ -21,6 +21,11 @@
           "text": "Store signatures of all powers of two once and test membership."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Reordered Power of 2 because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

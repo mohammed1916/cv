@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Anti-join",
-      "text": "NOT EXISTS / LEFT JOIN IS NULL.",
+      "text": "NOT EXISTS / LEFT JOIN IS NULL. Typical for Students With Invalid Departments where the input involves database, anti-join.",
       "subpatterns": []
     },
     {
       "name": "Filter invalid",
       "text": "Keep students whose department id has no matching department row.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Students With Invalid Departments because its statement uses database and anti-join.",
       "subpatterns": []
     }
   ],

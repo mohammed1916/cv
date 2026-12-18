@@ -15,12 +15,12 @@
     },
     {
       "name": "Bit masks",
-      "text": "AND of chain members must be non-zero.",
+      "text": "AND of chain members must be non-zero. Typical for Longest Strictly Increasing Subsequence With Non-Zero Bitwise AND where the input involves dynamic programming, math, bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Dynamic programming",
-      "text": "Store best length per end value.",
+      "text": "Store best length per end value. Typical for Longest Strictly Increasing Subsequence With Non-Zero Bitwise AND where the input involves dynamic programming, math, bit manipulation.",
       "subpatterns": []
     }
   ],

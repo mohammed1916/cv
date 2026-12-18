@@ -15,12 +15,12 @@
     },
     {
       "name": "Distance check",
-      "text": "Compare the gap to k.",
+      "text": "Compare the gap to k. Typical for Merge Close Characters where the input involves string, simulation.",
       "subpatterns": []
     },
     {
       "name": "Rebuild string",
-      "text": "Output the merged result.",
+      "text": "Output the merged result. Typical for Merge Close Characters where the input involves string, simulation.",
       "subpatterns": []
     }
   ],

@@ -14,7 +14,7 @@
     },
     {
       "name": "Top-three set",
-      "text": "Keep only three distinct largest sums.",
+      "text": "Keep only three distinct largest sums. Typical for Get Biggest Three Rhombus Sums in a Grid where the input involves array.",
       "subpatterns": []
     }
   ],

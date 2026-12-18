@@ -4,11 +4,16 @@
   "patterns": [
     {
       "name": "Build children lists",
-      "text": "Convert manager array into an adjacency list."
+      "text": "Convert manager array into an adjacency list. Typical for Time Needed to Inform All Employees where the input involves bit manipulation."
     },
     {
       "name": "Max weighted depth",
       "text": "DFS accumulating inform times; answer is the largest root-to-leaf total."
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Time Needed to Inform All Employees because its statement uses bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

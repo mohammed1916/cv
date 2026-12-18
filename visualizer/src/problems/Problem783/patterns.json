@@ -16,6 +16,11 @@
       "name": "Adjacent differences",
       "text": "In a sorted sequence the smallest gap must occur between two consecutive values, so only neighbours need comparing.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Minimum Distance Between BST Nodes because its statement uses tree and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

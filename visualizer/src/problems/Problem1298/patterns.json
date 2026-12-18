@@ -9,7 +9,12 @@
     },
     {
       "name": "Unlock propagation",
-      "text": "Found keys may make waiting boxes processable.",
+      "text": "Found keys may make waiting boxes processable. Typical for Maximum Candies You Can Get from Boxes where the input involves array, breadth-first search, graph.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximum Candies You Can Get from Boxes because its statement uses array and breadth-first search.",
       "subpatterns": []
     }
   ],

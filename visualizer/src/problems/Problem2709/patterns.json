@@ -25,6 +25,11 @@
           "text": "A value of 1 has no prime factor and cannot connect, so any 1 in a multi-element array breaks connectivity."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Greatest Common Divisor Traversal because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

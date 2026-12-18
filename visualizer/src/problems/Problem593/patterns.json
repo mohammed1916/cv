@@ -20,6 +20,11 @@
       "name": "Squared distances",
       "text": "Use squared lengths so that all comparisons stay in integers and avoid floating point rounding errors.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Valid Square because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

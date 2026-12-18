@@ -25,6 +25,11 @@
           "text": "Precompute the nonzero pairs of every right-matrix row once and reuse them for each left row."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Sparse Matrix Multiplication because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

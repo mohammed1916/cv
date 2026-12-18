@@ -20,6 +20,11 @@
       "name": "Offline-free query answering",
       "text": "Because the array never changes, all preprocessing happens once and every query is just a subtraction or comparison.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Special Array II because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -11,6 +11,11 @@
       "name": "1D DP iteration",
       "text": "Iterating target downward per type avoids reuse errors.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Number of Ways to Earn Points because its statement uses math and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

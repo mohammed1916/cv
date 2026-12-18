@@ -16,6 +16,11 @@
       "name": "Empty result default",
       "text": "Return an empty string when no triple exists.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Largest 3-Same-Digit Number in String because its statement uses string and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

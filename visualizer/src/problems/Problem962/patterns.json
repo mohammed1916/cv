@@ -21,6 +21,11 @@
           "text": "A popped left end has already met the farthest possible right end, so no later, closer right end can improve it."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Maximum Width Ramp because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

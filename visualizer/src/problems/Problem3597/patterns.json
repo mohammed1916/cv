@@ -15,12 +15,12 @@
     },
     {
       "name": "Left-to-right scan",
-      "text": "One pass forms the partition.",
+      "text": "One pass forms the partition. Typical for Partition String where the input involves dynamic programming, string.",
       "subpatterns": []
     },
     {
       "name": "Output the segments",
-      "text": "Return the segments in order.",
+      "text": "Return the segments in order. Typical for Partition String where the input involves dynamic programming, string.",
       "subpatterns": []
     }
   ],

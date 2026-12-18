@@ -16,6 +16,11 @@
       "name": "Reduce subsets to a bit",
       "text": "Instead of enumerating combinations, pick the bit first and take every number containing it.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Largest Combination With Bitwise AND Greater Than Zero because its statement uses array and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

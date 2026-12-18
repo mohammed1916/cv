@@ -16,6 +16,11 @@
       "name": "Window lag/lead",
       "text": "Compare each row's free flag with the previous and next rows using LAG and LEAD.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Consecutive Available Seats because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

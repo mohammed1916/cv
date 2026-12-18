@@ -15,12 +15,12 @@
     },
     {
       "name": "Bottom-up combination",
-      "text": "Children are combined before the parent.",
+      "text": "Children are combined before the parent. Typical for Maximum Profit from Trading Stocks with Discounts where the input involves greedy.",
       "subpatterns": []
     },
     {
       "name": "Maximum profit",
-      "text": "Keep the best profit per state.",
+      "text": "Keep the best profit per state. Typical for Maximum Profit from Trading Stocks with Discounts where the input involves greedy.",
       "subpatterns": []
     }
   ],

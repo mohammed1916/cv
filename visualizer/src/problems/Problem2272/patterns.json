@@ -20,6 +20,11 @@
       "name": "Restrict to present letters",
       "text": "Only pairs of letters that occur in the string need processing, bounding work by 26 squared times length.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Substring With Largest Variance because its statement uses tree and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

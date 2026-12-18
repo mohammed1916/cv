@@ -21,6 +21,11 @@
           "text": "Adding the left value into each slot turns the old row into the new row in place."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Unique Paths because its statement uses dp and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

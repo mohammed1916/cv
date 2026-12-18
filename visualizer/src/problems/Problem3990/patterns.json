@@ -15,12 +15,12 @@
     },
     {
       "name": "Binary decomposition",
-      "text": "k splits into powers of two.",
+      "text": "k splits into powers of two. Typical for Create Grid With Exactly K Paths II where the input involves graph.",
       "subpatterns": []
     },
     {
       "name": "Construction",
-      "text": "Place obstacles to control counts.",
+      "text": "Place obstacles to control counts. Typical for Create Grid With Exactly K Paths II where the input involves graph.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply grid paths with exact count, variant",
       "text": "Constructing exactly k paths follows the earlier version with a different limit."
-    },
-    {
-      "name": "Refine with path counting",
-      "text": "Count paths per cell."
     }
   ]
 }

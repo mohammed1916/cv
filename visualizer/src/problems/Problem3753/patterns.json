@@ -20,7 +20,7 @@
     },
     {
       "name": "Digit sums",
-      "text": "Sum waviness over the range.",
+      "text": "Sum waviness over the range. Typical for Total Waviness of Numbers in Range II where the input involves math, digit dp.",
       "subpatterns": []
     }
   ],

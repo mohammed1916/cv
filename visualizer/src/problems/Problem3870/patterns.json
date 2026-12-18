@@ -20,7 +20,7 @@
     },
     {
       "name": "Bounds",
-      "text": "Limit the top band by n.",
+      "text": "Limit the top band by n. Typical for Count Commas in Range where the input involves math, counting.",
       "subpatterns": []
     }
   ],

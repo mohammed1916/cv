@@ -20,6 +20,11 @@
       "name": "Range sum of counts",
       "text": "Once all sums are counted, add the ways for every total inside the requested bounds, taking the result modulo the large prime.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Count of Sub-Multisets With Bounded Sum because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

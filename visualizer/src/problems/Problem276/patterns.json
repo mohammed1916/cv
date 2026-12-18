@@ -21,6 +21,11 @@
           "text": "One post has k ways and two posts have k squared ways."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Paint Fence because its statement uses dp.",
+      "subpatterns": []
     }
   ],
   "mastery": [

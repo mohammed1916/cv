@@ -4,18 +4,28 @@
   "patterns": [
     {
       "name": "Two-pass constraint propagation",
-      "text": "Tighten limits from both directions.",
+      "text": "Tighten limits from both directions. Typical for Maximum Building Height where the input involves greedy, array.",
+      "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Maximum Building Height because its statement uses greedy and array.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximum Building Height because its statement uses greedy and array.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using two-pass constraint propagation; this is the baseline to beat."
+      "text": "Try each candidate directly without two-pass constraint propagation; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply two-pass constraint propagation",
-      "text": "Tighten limits from both directions."
+      "text": "Tighten limits from both directions. Typical for Maximum Building Height where the input involves greedy, array."
     }
   ]
 }

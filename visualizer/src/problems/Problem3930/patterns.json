@@ -20,7 +20,7 @@
     },
     {
       "name": "Simulation",
-      "text": "Apply the updates in the stated order.",
+      "text": "Apply the updates in the stated order. Typical for Power Update After K-th Largest Insertion II where the input involves array, sorting, math.",
       "subpatterns": []
     }
   ],

@@ -15,6 +15,11 @@
           "text": "Update the smallest gap between consecutive critical points."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find the Minimum and Maximum Number of Nodes Between Critical Points because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

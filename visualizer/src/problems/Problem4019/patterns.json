@@ -15,12 +15,12 @@
     },
     {
       "name": "Simulation",
-      "text": "Apply merges in order.",
+      "text": "Apply merges in order. Typical for Merge Close Characters II where the input involves string, simulation.",
       "subpatterns": []
     },
     {
       "name": "Output",
-      "text": "Build the result string.",
+      "text": "Build the result string. Typical for Merge Close Characters II where the input involves string, simulation.",
       "subpatterns": []
     }
   ],

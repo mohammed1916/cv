@@ -21,6 +21,11 @@
           "text": "An integer part may start with zero only when it is exactly the single digit zero."
         }
       ]
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Ambiguous Coordinates because its statement uses bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

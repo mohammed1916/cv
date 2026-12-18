@@ -15,6 +15,11 @@
           "text": "The points for a query equal the number of cells released so far."
         }
       ]
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Maximum Number of Points From Grid Queries because its statement uses greedy and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Flood fill first island",
-      "text": "Mark one island with DFS.",
+      "text": "Mark one island with DFS. Typical for Shortest Bridge where the input involves bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Multi-source BFS",
       "text": "Expand from all its cells until the other island is reached.",
       "subpatterns": []
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Shortest Bridge because its statement uses bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using flood fill first island; this is the baseline to beat."
+      "text": "Try each candidate directly without flood fill first island; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply flood fill first island",
-      "text": "Mark one island with DFS."
+      "text": "Mark one island with DFS. Typical for Shortest Bridge where the input involves bit manipulation."
     }
   ]
 }

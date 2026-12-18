@@ -16,6 +16,11 @@
       "name": "Subtractive pairs",
       "text": "Special two-character forms such as a smaller value before a larger one can be included in the table as their own entries.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Integer to Roman because its statement uses string and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

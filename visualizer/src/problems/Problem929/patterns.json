@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Normalize local part",
-      "text": "Drop dots and cut at plus.",
+      "text": "Drop dots and cut at plus. Typical for Unique Email Addresses where the input involves this kind of input.",
       "subpatterns": []
     },
     {
       "name": "Set of addresses",
-      "text": "Count distinct normalized addresses.",
+      "text": "Count distinct normalized addresses. Typical for Unique Email Addresses where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Unique Email Addresses because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

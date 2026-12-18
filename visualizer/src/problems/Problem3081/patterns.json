@@ -16,6 +16,11 @@
       "name": "Sort chosen letters",
       "text": "The total cost depends only on the multiset of chosen letters, so sorting them and placing them left to right gives the smallest string.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Replace Question Marks in String to Minimize Its Value because its statement uses string and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

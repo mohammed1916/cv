@@ -11,6 +11,11 @@
       "name": "Validation",
       "text": "Reject if any digit outside the allowed letter set appears.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Hexspeak because its statement uses math and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

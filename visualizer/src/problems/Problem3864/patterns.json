@@ -15,7 +15,7 @@
     },
     {
       "name": "Divide and conquer",
-      "text": "Split halves to share work.",
+      "text": "Split halves to share work. Typical for Minimum Cost to Partition a Binary String where the input involves string, dynamic programming, divide and conquer.",
       "subpatterns": []
     },
     {

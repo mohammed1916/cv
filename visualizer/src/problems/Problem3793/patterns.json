@@ -15,12 +15,12 @@
     },
     {
       "name": "Join names",
-      "text": "Attach user details after the threshold.",
+      "text": "Attach user details after the threshold. Typical for Find Users with High Token Usage where the input involves database.",
       "subpatterns": []
     },
     {
       "name": "Ordering",
-      "text": "Sort by usage with ties broken explicitly.",
+      "text": "Sort by usage with ties broken explicitly. Typical for Find Users with High Token Usage where the input involves database.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply threshold over a grouped total",
       "text": "Users have high usage when their total exceeds a threshold, found with a grouped sum."
-    },
-    {
-      "name": "Refine with conditional sum",
-      "text": "Sum only matching token records."
     }
   ]
 }

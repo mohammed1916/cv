@@ -15,12 +15,12 @@
     },
     {
       "name": "Counting unfinished",
-      "text": "Count tasks left after each shift.",
+      "text": "Count tasks left after each shift. Typical for Count of Unfinished Tasks After Each Shift where the input involves array, simulation, queue.",
       "subpatterns": []
     },
     {
       "name": "Order of events",
-      "text": "Process events in the stated order.",
+      "text": "Process events in the stated order. Typical for Count of Unfinished Tasks After Each Shift where the input involves array, simulation, queue.",
       "subpatterns": []
     }
   ],

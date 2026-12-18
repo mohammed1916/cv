@@ -25,6 +25,11 @@
           "text": "Precomputing a one-dimensional array of jump targets removes mapping from the BFS loop."
         }
       ]
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Snakes and Ladders because its statement uses bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

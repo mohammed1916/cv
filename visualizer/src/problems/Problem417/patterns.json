@@ -21,6 +21,11 @@
       "name": "Intersect reachability",
       "text": "Mark cells reached from each ocean in separate grids, and report cells marked in both.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Pacific Atlantic Water Flow because its statement uses array and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

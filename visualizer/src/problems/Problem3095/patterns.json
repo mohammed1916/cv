@@ -16,6 +16,11 @@
       "name": "Monotonic OR",
       "text": "Bitwise OR never decreases as a subarray grows, which justifies stopping early and enables the sliding window in the larger version.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Shortest Subarray With OR at Least K I because its statement uses array and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Min with cap",
       "text": "She may eat only half of the candies, so the answer is the smaller of the distinct kind count and half the total, covering both many-duplicate and all-distinct cases.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Distribute Candies because its statement uses array and hash map.",
+      "subpatterns": []
     }
   ],
   "mastery": [

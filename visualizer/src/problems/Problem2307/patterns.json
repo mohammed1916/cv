@@ -19,6 +19,11 @@
     {
       "name": "Floating tolerance check",
       "text": "Compare an implied ratio against a given one using a small epsilon instead of exact equality."
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Check for Contradictions in Equations because its statement uses union find and graph.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,6 +15,11 @@
     {
       "name": "Matrix transposition",
       "text": "Columns can be read by indexing grid[i][j] with i varying, which is the transpose of the row view."
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Equal Row and Column Pairs because its statement uses bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -20,6 +20,11 @@
           "text": "Characters with equal counts may appear in any order, so a bucket needs no internal sorting."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Sort Characters By Frequency because its statement uses string and hash map.",
+      "subpatterns": []
     }
   ],
   "mastery": [

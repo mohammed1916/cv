@@ -4,18 +4,28 @@
   "patterns": [
     {
       "name": "Post-order counts",
-      "text": "Return label counts from children.",
+      "text": "Return label counts from children. Typical for Number of Nodes in the Sub-Tree With the Same Label where the input involves graph, tree, math.",
+      "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Number of Nodes in the Sub-Tree With the Same Label because its statement uses graph and tree.",
+      "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Number of Nodes in the Sub-Tree With the Same Label because its statement uses graph and tree.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using post-order counts; this is the baseline to beat."
+      "text": "Try each candidate directly without post-order counts; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply post-order counts",
-      "text": "Return label counts from children."
+      "text": "Return label counts from children. Typical for Number of Nodes in the Sub-Tree With the Same Label where the input involves graph, tree, math."
     }
   ]
 }

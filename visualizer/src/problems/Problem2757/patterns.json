@@ -21,6 +21,11 @@
           "text": "Adding the length before the second modulo keeps the index non-negative."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Generate Circular Array Values because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Constant extra space",
       "text": "The first row and column can serve as the flags for the rest of the grid, avoiding separate boolean arrays.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Set Matrix Zeroes because its statement uses array and matrix.",
+      "subpatterns": []
     }
   ],
   "mastery": [

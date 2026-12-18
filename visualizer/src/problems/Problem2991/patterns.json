@@ -15,6 +15,11 @@
     {
       "name": "Pivot top three with fallbacks",
       "text": "Turn ranks one to three into columns, substituting placeholder text when a country has fewer wineries."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Top Three Wineries because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

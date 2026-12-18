@@ -11,6 +11,11 @@
       "name": "Number concatenation",
       "text": "Joining two numbers means shifting the first by the digit count of the second.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find the Array Concatenation Value because its statement uses array and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

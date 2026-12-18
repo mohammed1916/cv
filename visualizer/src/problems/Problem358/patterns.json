@@ -11,6 +11,11 @@
       "name": "Cooldown queue",
       "text": "Park used characters in a queue until k positions have passed, then return them to the heap.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Rearrange String k Distance Apart because its statement uses algorithm.",
+      "subpatterns": []
     }
   ],
   "mastery": [

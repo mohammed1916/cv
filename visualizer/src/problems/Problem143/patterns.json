@@ -29,6 +29,11 @@
           "text": "Take one node from each half in turn until the back half runs out."
         }
       ]
+    },
+    {
+      "name": "Two pointers moving inward or in one direction",
+      "text": "Two pointers moving inward or in one direction is a reusable approach that fits Reorder List because its statement uses linked list and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

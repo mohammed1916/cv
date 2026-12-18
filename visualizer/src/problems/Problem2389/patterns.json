@@ -9,6 +9,11 @@
     {
       "name": "Prefix sums with binary search",
       "text": "Sort, build prefix sums and binary search each query's limit."
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Longest Subsequence With Limited Sum because its statement uses dynamic programming and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

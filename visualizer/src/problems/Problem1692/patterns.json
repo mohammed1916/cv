@@ -5,6 +5,16 @@
     {
       "name": "Stirling recurrence",
       "text": "Place candy i in a new bag or an existing one."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Count Ways to Distribute Candies because its statement uses math and dynamic programming.",
+      "subpatterns": []
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Count Ways to Distribute Candies because its statement uses math and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

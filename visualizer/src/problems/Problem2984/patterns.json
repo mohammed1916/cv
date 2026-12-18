@@ -15,6 +15,11 @@
     {
       "name": "Ties with window ranking",
       "text": "Rank hours within each city by count using RANK so every tied peak hour is kept, then order the output."
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Find Peak Calling Hours for Each City because its statement uses bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

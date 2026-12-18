@@ -16,6 +16,11 @@
       "name": "Consume from either source",
       "text": "The next target character must come from the first source or the second. A cell is reachable if either of those moves leads to a reachable neighbour.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Interleaving String because its statement uses string and dp.",
+      "subpatterns": []
     }
   ],
   "mastery": [

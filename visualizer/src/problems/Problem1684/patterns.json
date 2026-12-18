@@ -4,13 +4,23 @@
   "patterns": [
     {
       "name": "Allowed set",
-      "text": "Store allowed chars, check each word.",
+      "text": "Store allowed chars, check each word. Typical for Count the Number of Consistent Strings where the input involves this kind of input.",
       "subpatterns": [
         {
           "name": "Bitmask set",
           "text": "26-bit mask for speed."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Count the Number of Consistent Strings because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Count the Number of Consistent Strings because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [
@@ -21,10 +31,6 @@
     {
       "name": "Apply allowed set",
       "text": "Store allowed chars, check each word."
-    },
-    {
-      "name": "Refine with bitmask set",
-      "text": "26-bit mask for speed."
     }
   ]
 }

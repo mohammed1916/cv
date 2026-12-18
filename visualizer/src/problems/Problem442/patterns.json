@@ -21,6 +21,11 @@
           "text": "Alternatively swap each value into its home index and report values that cannot be placed."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find All Duplicates in Array because its statement uses array and hash map.",
+      "subpatterns": []
     }
   ],
   "mastery": [

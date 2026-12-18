@@ -9,7 +9,12 @@
     },
     {
       "name": "Join to group counts",
-      "text": "Alternatively join to an aggregated team table.",
+      "text": "Alternatively join to an aggregated team table. Typical for Find the Team Size where the input involves database, window function.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find the Team Size because its statement uses database and window function.",
       "subpatterns": []
     }
   ],

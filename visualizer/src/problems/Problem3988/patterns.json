@@ -20,7 +20,7 @@
     },
     {
       "name": "Construction",
-      "text": "Place obstacles to tune counts.",
+      "text": "Place obstacles to tune counts. Typical for Create Grid With Exactly K Paths I where the input involves graph.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply grid paths with exact count",
       "text": "Creating a grid with exactly k paths is a constructive problem over path counts."
-    },
-    {
-      "name": "Refine with path counting",
-      "text": "Count paths through each cell."
     }
   ]
 }

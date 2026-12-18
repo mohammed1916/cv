@@ -20,6 +20,11 @@
       "name": "Small value alphabet",
       "text": "Because only three labels exist, each state transition just takes a maximum over the labels not larger than the current one.",
       "subpatterns": []
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Sorting Three Groups because its statement uses bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

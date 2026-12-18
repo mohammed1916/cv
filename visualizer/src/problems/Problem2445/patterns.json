@@ -21,6 +21,11 @@
           "text": "A node's value is the XOR of flips on itself and all its ancestors."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Number of Nodes With Value One because its statement uses tree and binary tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

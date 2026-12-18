@@ -15,12 +15,12 @@
     },
     {
       "name": "Bit representation",
-      "text": "Bit tricks can encode shifts.",
+      "text": "Bit tricks can encode shifts. Typical for Cyclically Shift Rows and Columns where the input involves bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Apply in order",
-      "text": "Apply the shifts sequentially.",
+      "text": "Apply the shifts sequentially. Typical for Cyclically Shift Rows and Columns where the input involves bit manipulation.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply cyclic shifts of rows and columns",
       "text": "Shifting rows and columns cyclically is index arithmetic on the grid."
-    },
-    {
-      "name": "Refine with modular indices",
-      "text": "Map positions with modulo."
     }
   ]
 }

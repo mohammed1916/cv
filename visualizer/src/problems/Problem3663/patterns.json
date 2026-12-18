@@ -15,12 +15,12 @@
     },
     {
       "name": "Tie breaking",
-      "text": "Among equal counts, the smallest digit wins.",
+      "text": "Among equal counts, the smallest digit wins. Typical for Find The Least Frequent Digit where the input involves general.",
       "subpatterns": []
     },
     {
       "name": "Single pass",
-      "text": "One scan gives all counts.",
+      "text": "One scan gives all counts. Typical for Find The Least Frequent Digit where the input involves general.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply least frequent digit",
       "text": "Count the digits of the number and pick the smallest count, breaking ties by value."
-    },
-    {
-      "name": "Refine with digit counting",
-      "text": "Read digits and count occurrences."
     }
   ]
 }

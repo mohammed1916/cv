@@ -11,6 +11,11 @@
       "name": "Hash set lookup",
       "text": "Store recovered values in a set to answer find queries in O(1).",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Find Elements in a Contaminated Binary Tree because its statement uses graph and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

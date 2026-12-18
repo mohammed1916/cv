@@ -15,6 +15,11 @@
     {
       "name": "Carried comparison",
       "text": "Carry the CEO salary through the recursion so each row can report its salary difference, then order by level and id."
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits CEO Subordinate Hierarchy because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

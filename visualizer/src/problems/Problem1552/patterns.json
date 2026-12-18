@@ -21,6 +21,11 @@
           "text": "Positions are sorted first so one left-to-right pass decides feasibility."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Magnetic Force Between Two Balls because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -20,7 +20,7 @@
     },
     {
       "name": "Bit operations",
-      "text": "XOR combines bits.",
+      "text": "XOR combines bits. Typical for Kth Smallest Path XOR Sum where the input involves graph, array, heap.",
       "subpatterns": []
     }
   ],

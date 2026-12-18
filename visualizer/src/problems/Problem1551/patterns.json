@@ -21,6 +21,11 @@
           "text": "Both parities reduce to floor(n*n/4) once the series is summed."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Minimum Operations to Make Array Equal because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

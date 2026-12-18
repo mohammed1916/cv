@@ -15,12 +15,12 @@
     },
     {
       "name": "Cost structure",
-      "text": "Moving costs depend on the index pair.",
+      "text": "Moving costs depend on the index pair. Typical for Minimum Cost to Move Between Indices where the input involves array, graph, shortest path.",
       "subpatterns": []
     },
     {
       "name": "Reachability",
-      "text": "Unreachable targets need a sentinel.",
+      "text": "Unreachable targets need a sentinel. Typical for Minimum Cost to Move Between Indices where the input involves array, graph, shortest path.",
       "subpatterns": []
     }
   ],

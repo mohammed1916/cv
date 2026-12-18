@@ -19,6 +19,11 @@
     {
       "name": "Group and count",
       "text": "Group by the extracted domain and count addresses, ordering domains alphabetically for stable output."
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Find All Unique Email Domains because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

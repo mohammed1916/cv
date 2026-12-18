@@ -16,6 +16,11 @@
       "name": "Set of shapes",
       "text": "Insert each signature into a hash set and report the set's size as the number of distinct islands.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Number of Distinct Islands because its statement uses dfs and graph.",
+      "subpatterns": []
     }
   ],
   "mastery": [

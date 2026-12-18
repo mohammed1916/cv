@@ -16,6 +16,11 @@
       "name": "Dynamic property names",
       "text": "The property key received by the trap is used as the method's output, so no names are defined in advance.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Infinite Method Object because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

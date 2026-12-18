@@ -15,6 +15,11 @@
           "text": "Stop scanning as soon as a second even number is found."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Check if Bitwise OR Has Trailing Zeros because its statement uses array and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

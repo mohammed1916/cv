@@ -20,6 +20,11 @@
       "name": "Enumerate valid times",
       "text": "Alternatively scan times from 11:59 downward and return the first that matches the pattern.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Latest Time You Can Obtain After Replacing Characters because its statement uses string and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

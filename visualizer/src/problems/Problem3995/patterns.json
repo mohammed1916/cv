@@ -15,12 +15,12 @@
     },
     {
       "name": "Shortest path between letters",
-      "text": "Conversions form a graph of letters.",
+      "text": "Conversions form a graph of letters. Typical for Minimum Cost to Convert String III where the input involves string, dynamic programming.",
       "subpatterns": []
     },
     {
       "name": "Accumulation",
-      "text": "Sum costs over positions.",
+      "text": "Sum costs over positions. Typical for Minimum Cost to Convert String III where the input involves string, dynamic programming.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply string conversion by dp",
       "text": "Minimum cost to convert a string is DP over positions and operations."
-    },
-    {
-      "name": "Refine with edit cost",
-      "text": "Cost depends on character pairs."
     }
   ]
 }

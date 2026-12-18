@@ -11,6 +11,11 @@
       "name": "Interval DP",
       "text": "Alternatively compute the minimum clips covering each time prefix.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Video Stitching because its statement uses greedy and interval.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -21,6 +21,11 @@
           "text": "Counting the length first and walking half of it also works with two passes."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Middle of the Linked List because its statement uses linked list.",
+      "subpatterns": []
     }
   ],
   "mastery": [

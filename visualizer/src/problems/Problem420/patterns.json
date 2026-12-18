@@ -21,6 +21,11 @@
           "text": "A run of length L needs L divided by three replacements to break it up."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Strong Password Checker because its statement uses string and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

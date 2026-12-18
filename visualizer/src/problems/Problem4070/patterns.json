@@ -15,12 +15,12 @@
     },
     {
       "name": "Digit by digit",
-      "text": "Each digit transition is independent.",
+      "text": "Each digit transition is independent. Typical for Minimum Rotations to Dial a Number I where the input involves math, string, simulation.",
       "subpatterns": []
     },
     {
       "name": "Sum",
-      "text": "Add the per-digit costs.",
+      "text": "Add the per-digit costs. Typical for Minimum Rotations to Dial a Number I where the input involves math, string, simulation.",
       "subpatterns": []
     }
   ],

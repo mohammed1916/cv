@@ -21,6 +21,11 @@
           "text": "Insert the new booking, sweep, and undo the change if the maximum depth exceeds two."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits My Calendar II because its statement uses array and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

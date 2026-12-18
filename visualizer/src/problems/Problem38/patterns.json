@@ -16,6 +16,11 @@
       "name": "Iterate a deterministic transform",
       "text": "When each term is a pure function of the previous one, repeat the transform for the required number of steps instead of searching for a formula.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Count and Say because its statement uses string and simulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

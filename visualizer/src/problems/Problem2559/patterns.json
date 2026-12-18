@@ -11,6 +11,11 @@
       "name": "Predicate marking",
       "text": "Each word is first mapped to 1 or 0 by checking its first and last characters.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Count Vowel Strings in Ranges because its statement uses string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

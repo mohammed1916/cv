@@ -19,6 +19,11 @@
     {
       "name": "Tree DP on downward paths",
       "text": "The first pass is a post-order DFS that records the maximum weighted path length into each subtree."
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Time Taken to Mark All Nodes because its statement uses tree and depth-first search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

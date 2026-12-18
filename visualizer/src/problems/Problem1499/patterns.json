@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Rewrite the expression",
-      "text": "yi+yj+|xi-xj| becomes (yj-xj)+(yi+xi).",
+      "text": "yi+yj+|xi-xj| becomes (yj-xj)+(yi+xi). Typical for Max Value of Equation where the input involves greedy.",
       "subpatterns": []
     },
     {
       "name": "Monotonic deque",
       "text": "Keep max of yj-xj within the x window.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Max Value of Equation because its statement uses greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using rewrite the expression; this is the baseline to beat."
+      "text": "Try each candidate directly without rewrite the expression; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply rewrite the expression",
-      "text": "yi+yj+|xi-xj| becomes (yj-xj)+(yi+xi)."
+      "text": "yi+yj+|xi-xj| becomes (yj-xj)+(yi+xi). Typical for Max Value of Equation where the input involves greedy."
     }
   ]
 }

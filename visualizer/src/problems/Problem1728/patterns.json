@@ -4,13 +4,23 @@
   "patterns": [
     {
       "name": "Game DP",
-      "text": "Win/lose states by turn and positions.",
+      "text": "Win/lose states by turn and positions. Typical for Cat and Mouse II where the input involves array, dynamic programming, graph.",
       "subpatterns": [
         {
           "name": "Move limit",
           "text": "Bound turns to break cycles."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Cat and Mouse II because its statement uses array and dynamic programming.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prefix sums or prefix state over indices",
+      "text": "Prefix sums or prefix state over indices is a reusable approach that fits Cat and Mouse II because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [
@@ -21,10 +31,6 @@
     {
       "name": "Apply game dp",
       "text": "Win/lose states by turn and positions."
-    },
-    {
-      "name": "Refine with move limit",
-      "text": "Bound turns to break cycles."
     }
   ]
 }

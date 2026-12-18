@@ -16,6 +16,11 @@
       "name": "Consume across runs",
       "text": "Each request subtracts from runs, advancing past exhausted ones until the request fits. Return the value of the run where the request ends, or minus one if the encoding runs out.",
       "subpatterns": []
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits RLE Iterator because its statement uses design and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

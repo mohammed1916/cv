@@ -15,12 +15,12 @@
     },
     {
       "name": "Recurrence",
-      "text": "Counts follow the zigzag recurrence.",
+      "text": "Counts follow the zigzag recurrence. Typical for Number of ZigZag Arrays II where the input involves dynamic programming, math.",
       "subpatterns": []
     },
     {
       "name": "Modular counting",
-      "text": "Reduce modulo the prime.",
+      "text": "Reduce modulo the prime. Typical for Number of ZigZag Arrays II where the input involves dynamic programming, math.",
       "subpatterns": []
     }
   ],

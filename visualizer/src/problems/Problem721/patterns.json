@@ -11,6 +11,11 @@
       "name": "Group by root",
       "text": "Collect emails per root, sort them, and attach the owner's name.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Accounts Merge because its statement uses union-find and graph.",
+      "subpatterns": []
     }
   ],
   "mastery": [

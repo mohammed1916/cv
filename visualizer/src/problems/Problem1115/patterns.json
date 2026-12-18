@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Ping-pong semaphores",
-      "text": "Two semaphores alternate permission between threads.",
+      "text": "Two semaphores alternate permission between threads. Typical for Print FooBar Alternately where the input involves concurrency, multithreading, semaphore.",
       "subpatterns": []
     },
     {
       "name": "Loop under guard",
       "text": "Each iteration waits for its turn then hands off.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Print FooBar Alternately because its statement uses concurrency and multithreading.",
       "subpatterns": []
     }
   ],

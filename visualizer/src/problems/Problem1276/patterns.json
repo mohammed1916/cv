@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Linear equations",
-      "text": "Solve two equations in two unknowns directly.",
+      "text": "Solve two equations in two unknowns directly. Typical for Number of Burgers with No Waste of Ingredients where the input involves this kind of input.",
       "subpatterns": []
     },
     {
       "name": "Integrality check",
-      "text": "Accept only nonnegative integer solutions.",
+      "text": "Accept only nonnegative integer solutions. Typical for Number of Burgers with No Waste of Ingredients where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Number of Burgers with No Waste of Ingredients because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

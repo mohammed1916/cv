@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Membership filter",
-      "text": "Keep characters not in the vowel set.",
+      "text": "Keep characters not in the vowel set. Typical for Remove Vowels from a String where the input involves this kind of input.",
       "subpatterns": []
     },
     {
       "name": "Single pass build",
-      "text": "Append survivors to a builder.",
+      "text": "Append survivors to a builder. Typical for Remove Vowels from a String where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Remove Vowels from a String because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

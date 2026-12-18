@@ -16,6 +16,11 @@
       "name": "Answer the larger minimum",
       "text": "When both sides can grow, the answer is the larger of the two minimum sums, and otherwise it is minus one unless the fixed side is large enough.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Equal Sum of Two Arrays After Replacing Zeros because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

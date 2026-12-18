@@ -8,7 +8,12 @@
     },
     {
       "name": "Bit contribution",
-      "text": "Analysing each bit independently confirms the reduction."
+      "text": "Analysing each bit independently confirms the reduction. Typical for Find Xor-Beauty of Array where the input involves array, bit manipulation."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find Xor-Beauty of Array because its statement uses array and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

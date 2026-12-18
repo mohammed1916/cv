@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Post-order delete",
-      "text": "Process children first, then check the node.",
+      "text": "Process children first, then check the node. Typical for Delete Leaves With a Given Value where the input involves general.",
       "subpatterns": []
     },
     {
       "name": "Return null",
-      "text": "Return null to remove a leaf.",
+      "text": "Return null to remove a leaf. Typical for Delete Leaves With a Given Value where the input involves general.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Delete Leaves With a Given Value because its statement uses general.",
       "subpatterns": []
     }
   ],

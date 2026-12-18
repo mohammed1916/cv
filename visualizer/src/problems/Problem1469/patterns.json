@@ -4,13 +4,23 @@
   "patterns": [
     {
       "name": "Tree traversal",
-      "text": "Visit each node and inspect its children.",
+      "text": "Visit each node and inspect its children. Typical for Find All The Lonely Nodes where the input involves tree, binary tree, depth-first search.",
       "subpatterns": [
         {
           "name": "Single-child detection",
           "text": "Record the child when exactly one exists."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Find All The Lonely Nodes because its statement uses tree and binary tree.",
+      "subpatterns": []
+    },
+    {
+      "name": "Depth-first traversal with an explicit or recursive stack",
+      "text": "Depth-first traversal with an explicit or recursive stack is a reusable approach that fits Find All The Lonely Nodes because its statement uses tree and binary tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

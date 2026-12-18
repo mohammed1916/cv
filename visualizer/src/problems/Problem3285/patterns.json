@@ -15,6 +15,11 @@
     {
       "name": "Collect indices",
       "text": "Append qualifying positions in order so the result is already sorted."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find Indices of Stable Mountains because its statement uses array and simulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

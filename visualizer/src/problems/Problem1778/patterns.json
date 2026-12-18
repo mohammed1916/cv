@@ -9,7 +9,12 @@
     },
     {
       "name": "BFS shortest path",
-      "text": "Run BFS on the discovered map.",
+      "text": "Run BFS on the discovered map. Typical for Shortest Path in a Hidden Grid where the input involves depth-first search, breadth-first search, interactive.",
+      "subpatterns": []
+    },
+    {
+      "name": "Depth-first traversal with an explicit or recursive stack",
+      "text": "Depth-first traversal with an explicit or recursive stack is a reusable approach that fits Shortest Path in a Hidden Grid because its statement uses depth-first search and breadth-first search.",
       "subpatterns": []
     }
   ],

@@ -9,6 +9,11 @@
     {
       "name": "Greedy placement",
       "text": "Place needed stations as far right as their range allows, tracked with a difference array."
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Maximize the Minimum Powered City because its statement uses greedy and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

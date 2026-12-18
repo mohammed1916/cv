@@ -15,12 +15,12 @@
     },
     {
       "name": "Extremes per coordinate",
-      "text": "The best triangles use extreme coordinates.",
+      "text": "The best triangles use extreme coordinates. Typical for Find Maximum Area of a Triangle where the input involves greedy.",
       "subpatterns": []
     },
     {
       "name": "Sorting",
-      "text": "Sort points by coordinate to find candidates.",
+      "text": "Sort points by coordinate to find candidates. Typical for Find Maximum Area of a Triangle where the input involves greedy.",
       "subpatterns": []
     }
   ],

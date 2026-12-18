@@ -16,6 +16,11 @@
       "name": "Bucket by distance",
       "text": "Small Manhattan distances allow bucket ordering instead of comparison sort.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Campus Bikes because its statement uses array and sorting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

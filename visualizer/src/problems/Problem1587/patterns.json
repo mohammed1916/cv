@@ -16,6 +16,11 @@
       "name": "Post-aggregate filter",
       "text": "Use HAVING to keep only balances above the threshold, since WHERE cannot filter on an aggregate.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Bank Account Summary II because its statement uses database and aggregation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

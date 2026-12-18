@@ -11,6 +11,11 @@
       "name": "Same-color guard",
       "text": "Return early if the new color equals the old one to avoid looping.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Flood Fill because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

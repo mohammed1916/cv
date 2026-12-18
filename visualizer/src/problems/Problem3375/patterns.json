@@ -16,6 +16,11 @@
       "name": "Impossibility check",
       "text": "If any value is below k the array can never reach k, so return minus one immediately.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Operations to Make Array Values Equal to K because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

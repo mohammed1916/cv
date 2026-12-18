@@ -15,6 +15,11 @@
     {
       "name": "Modular DP",
       "text": "Update class counts per row modulo a prime."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Number of Ways to Paint N × 3 Grid because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

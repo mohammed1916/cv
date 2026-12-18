@@ -15,12 +15,12 @@
     },
     {
       "name": "String rebuild",
-      "text": "Join the reversed prefix with the rest.",
+      "text": "Join the reversed prefix with the rest. Typical for Reverse String Prefix where the input involves string, array.",
       "subpatterns": []
     },
     {
       "name": "Bounds",
-      "text": "Handle k larger than the string.",
+      "text": "Handle k larger than the string. Typical for Reverse String Prefix where the input involves string, array.",
       "subpatterns": []
     }
   ],

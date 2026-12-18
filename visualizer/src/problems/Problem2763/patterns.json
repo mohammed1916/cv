@@ -20,6 +20,11 @@
       "name": "Presence set over a small domain",
       "text": "Use a boolean array indexed by value, since values are bounded, to test neighbours in constant time.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Sum of Imbalance Numbers of All Subarrays because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

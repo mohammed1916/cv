@@ -4,13 +4,23 @@
   "patterns": [
     {
       "name": "Binary search on sum",
-      "text": "Count subarrays with sum at most x.",
+      "text": "Count subarrays with sum at most x. Typical for Kth Smallest Subarray Sum where the input involves array, binary search, sliding window.",
       "subpatterns": [
         {
           "name": "Sliding window counting",
           "text": "Positive values make the window monotone."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Kth Smallest Subarray Sum because its statement uses array and binary search.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prefix sums or prefix state over indices",
+      "text": "Prefix sums or prefix state over indices is a reusable approach that fits Kth Smallest Subarray Sum because its statement uses array and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

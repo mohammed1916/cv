@@ -16,6 +16,11 @@
       "name": "Implicit sorted matrix",
       "text": "Pair sums form rows that are sorted, so the task is a k-way merge.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find K Pairs with Smallest Sums because its statement uses array and heap.",
+      "subpatterns": []
     }
   ],
   "mastery": [

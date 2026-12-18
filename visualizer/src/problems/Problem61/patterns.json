@@ -21,6 +21,11 @@
           "text": "The new tail sits length minus effective shift minus one steps from the head."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Rotate List because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Feasibility check",
       "text": "Possible iff maxFreq times k fits in the length.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Divide Array Into Increasing Sequences because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

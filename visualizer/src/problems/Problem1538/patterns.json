@@ -4,7 +4,17 @@
   "patterns": [
     {
       "name": "Group comparison",
-      "text": "Compare query outcomes with a reference.",
+      "text": "Compare query outcomes with a reference. Typical for Guess the Majority in a Hidden Array where the input involves array, interactive.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Guess the Majority in a Hidden Array because its statement uses array and interactive.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prefix sums or prefix state over indices",
+      "text": "Prefix sums or prefix state over indices is a reusable approach that fits Guess the Majority in a Hidden Array because its statement uses array and interactive.",
       "subpatterns": []
     }
   ],

@@ -25,6 +25,11 @@
           "text": "One reverse(lo, hi) helper serves both the whole-array pass and every word pass."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Reverse Words in a String II because its statement uses string and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,12 +15,12 @@
     },
     {
       "name": "Peak conditions",
-      "text": "A peak exceeds both neighbours.",
+      "text": "A peak exceeds both neighbours. Typical for Minimum Operations to Achieve At Least K Peaks where the input involves array, circular, dynamic programming.",
       "subpatterns": []
     },
     {
       "name": "Minimum cost",
-      "text": "Track the least operations.",
+      "text": "Track the least operations. Typical for Minimum Operations to Achieve At Least K Peaks where the input involves array, circular, dynamic programming.",
       "subpatterns": []
     }
   ],

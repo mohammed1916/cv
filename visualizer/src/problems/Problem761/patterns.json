@@ -21,6 +21,11 @@
           "text": "Larger pieces first give the lexicographically largest result because swaps only reorder adjacent pieces."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Special Binary String because its statement uses string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

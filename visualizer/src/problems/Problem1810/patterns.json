@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "DFS exploration",
-      "text": "Map hidden grid costs.",
+      "text": "Map hidden grid costs. Typical for Minimum Path Cost in a Hidden Grid where the input involves depth-first search, shortest path, interactive.",
       "subpatterns": []
     },
     {
       "name": "Dijkstra",
-      "text": "Weighted shortest path.",
+      "text": "Weighted shortest path. Typical for Minimum Path Cost in a Hidden Grid where the input involves depth-first search, shortest path, interactive.",
+      "subpatterns": []
+    },
+    {
+      "name": "Depth-first traversal with an explicit or recursive stack",
+      "text": "Depth-first traversal with an explicit or recursive stack is a reusable approach that fits Minimum Path Cost in a Hidden Grid because its statement uses depth-first search and shortest path.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using dfs exploration; this is the baseline to beat."
+      "text": "Try each candidate directly without dfs exploration; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply dfs exploration",
-      "text": "Map hidden grid costs."
+      "text": "Map hidden grid costs. Typical for Minimum Path Cost in a Hidden Grid where the input involves depth-first search, shortest path, interactive."
     }
   ]
 }

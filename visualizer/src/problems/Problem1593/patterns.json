@@ -16,6 +16,11 @@
       "name": "Pruning by upper bound",
       "text": "Stop a branch when the current count plus the remaining characters cannot beat the best answer found.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Split a String Into the Max Number of Unique Substrings because its statement uses tree and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

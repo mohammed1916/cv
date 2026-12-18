@@ -15,12 +15,12 @@
     },
     {
       "name": "Counting mismatches",
-      "text": "Each mismatched pair needs one flip.",
+      "text": "Each mismatched pair needs one flip. Typical for Minimum Number of Flips to Reverse Binary String where the input involves bit manipulation, two pointers, string.",
       "subpatterns": []
     },
     {
       "name": "Binary representation",
-      "text": "Work on the bits without leading zeros.",
+      "text": "Work on the bits without leading zeros. Typical for Minimum Number of Flips to Reverse Binary String where the input involves bit manipulation, two pointers, string.",
       "subpatterns": []
     }
   ],

@@ -9,7 +9,12 @@
     },
     {
       "name": "Ordered output",
-      "text": "Sort by group then day.",
+      "text": "Sort by group then day. Typical for Running Total for Different Genders where the input involves database, window function, running total.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Running Total for Different Genders because its statement uses database and window function.",
       "subpatterns": []
     }
   ],

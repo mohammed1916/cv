@@ -11,6 +11,11 @@
       "name": "Arithmetic clamping",
       "text": "Min operations compute how many of each are used.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits K Items With the Maximum Sum because its statement uses math and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

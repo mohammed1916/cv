@@ -16,6 +16,11 @@
           "text": "Adjacent values in a chain cannot both be taken."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits The Number of Beautiful Subsets because its statement uses backtracking and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

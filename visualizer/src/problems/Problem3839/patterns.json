@@ -15,12 +15,12 @@
     },
     {
       "name": "Hash grouping",
-      "text": "Map prefixes to a representative.",
+      "text": "Map prefixes to a representative. Typical for Number of Prefix Connected Groups where the input involves hash table, string, union find.",
       "subpatterns": []
     },
     {
       "name": "Component count",
-      "text": "Count distinct components.",
+      "text": "Count distinct components. Typical for Number of Prefix Connected Groups where the input involves hash table, string, union find.",
       "subpatterns": []
     }
   ],

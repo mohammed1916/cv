@@ -15,6 +15,11 @@
     {
       "name": "Point update then suffix query",
       "text": "Update one value and then query the suffix starting at the given index to count prefixes with the target remainder."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find X Value of Array II because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -9,6 +9,11 @@
     {
       "name": "Bitwise OR accumulation",
       "text": "OR together all single values and all prefix sums to capture every reachable bit."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Bitwise OR of All Subsequence Sums because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

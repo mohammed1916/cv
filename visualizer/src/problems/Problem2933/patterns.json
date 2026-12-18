@@ -21,6 +21,11 @@
           "text": "Accesses exactly sixty minutes apart do not count, so the comparison must be strict."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits High-Access Employees because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Suffix-operation reasoning",
       "text": "Thinking from the end shows that equal neighbours never need a separate operation, which is why only changes are counted.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Total Operations because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

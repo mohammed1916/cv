@@ -21,6 +21,11 @@
           "text": "Multipliers are at least one, so the global factor is never zero."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Fancy Sequence because its statement uses math and design.",
+      "subpatterns": []
     }
   ],
   "mastery": [

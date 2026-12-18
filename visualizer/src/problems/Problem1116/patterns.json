@@ -11,6 +11,11 @@
       "name": "Parity routing",
       "text": "Release odd or even semaphore based on the counter.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Print Zero Even Odd because its statement uses concurrency and multithreading.",
+      "subpatterns": []
     }
   ],
   "mastery": [

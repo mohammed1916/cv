@@ -11,6 +11,11 @@
       "name": "Greedy coverage check",
       "text": "Each hen, left to right, covers the leftmost uneaten grains as far as its time allows.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Time to Eat All Grains because its statement uses array and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -25,6 +25,11 @@
           "text": "Every upward step between consecutive days is captured as its own small trade."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Best Time to Buy and Sell Stock IV because its statement uses array and dp.",
+      "subpatterns": []
     }
   ],
   "mastery": [

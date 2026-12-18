@@ -15,12 +15,12 @@
     },
     {
       "name": "Scan towers",
-      "text": "Check each tower against the query.",
+      "text": "Check each tower against the query. Typical for Best Reachable Tower where the input involves array, math.",
       "subpatterns": []
     },
     {
       "name": "Tie handling",
-      "text": "Break ties by coordinates.",
+      "text": "Break ties by coordinates. Typical for Best Reachable Tower where the input involves array, math.",
       "subpatterns": []
     }
   ],

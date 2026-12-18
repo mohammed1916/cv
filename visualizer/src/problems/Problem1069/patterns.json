@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Group and sum",
-      "text": "Group rows by product and sum quantities.",
+      "text": "Group rows by product and sum quantities. Typical for Product Sales Analysis II where the input involves database.",
       "subpatterns": []
     },
     {
       "name": "Aggregate without join",
       "text": "When only ids are needed, skip the lookup table.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Product Sales Analysis II because its statement uses database.",
       "subpatterns": []
     }
   ],

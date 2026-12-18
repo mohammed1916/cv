@@ -9,6 +9,11 @@
     {
       "name": "Clamp negative results",
       "text": "If every triplet value is negative, the answer is zero."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximum Value of an Ordered Triplet I because its statement uses array and enumeration.",
+      "subpatterns": []
     }
   ],
   "mastery": [

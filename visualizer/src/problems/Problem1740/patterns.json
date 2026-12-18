@@ -5,6 +5,16 @@
     {
       "name": "LCA then depths",
       "text": "Distance = depth p + depth q from LCA."
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Find Distance in a Binary Tree because its statement uses tree and depth-first search.",
+      "subpatterns": []
+    },
+    {
+      "name": "Depth-first traversal with an explicit or recursive stack",
+      "text": "Depth-first traversal with an explicit or recursive stack is a reusable approach that fits Find Distance in a Binary Tree because its statement uses tree and depth-first search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

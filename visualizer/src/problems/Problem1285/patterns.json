@@ -11,6 +11,11 @@
       "name": "Group min/max",
       "text": "Group by that key and take min and max for each range.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find the Start and End Number of Continuous Ranges because its statement uses database and gaps and islands.",
+      "subpatterns": []
     }
   ],
   "mastery": [

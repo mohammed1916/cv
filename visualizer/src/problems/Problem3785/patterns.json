@@ -15,12 +15,12 @@
     },
     {
       "name": "Greedy matching",
-      "text": "Pair conflicts with free positions.",
+      "text": "Pair conflicts with free positions. Typical for Minimum Swaps to Avoid Forbidden Values where the input involves array, hash table, greedy.",
       "subpatterns": []
     },
     {
       "name": "Minimum swaps",
-      "text": "Count the needed swaps.",
+      "text": "Count the needed swaps. Typical for Minimum Swaps to Avoid Forbidden Values where the input involves array, hash table, greedy.",
       "subpatterns": []
     }
   ],

@@ -16,6 +16,11 @@
       "name": "Increment cost",
       "text": "Raising an element costs the gap to k when it is smaller, and zero when it already meets k.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Increment Operations to Make Array Beautiful because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -29,6 +29,11 @@
           "text": "Splitting must also reconnect the original list so the input is left unchanged."
         }
       ]
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Copy List with Random Pointer because its statement uses linked list and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

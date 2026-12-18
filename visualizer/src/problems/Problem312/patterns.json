@@ -25,6 +25,11 @@
           "text": "Once the last balloon is fixed, the left and right parts never touch each other."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Burst Balloons because its statement uses array and dp.",
+      "subpatterns": []
     }
   ],
   "mastery": [

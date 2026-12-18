@@ -21,6 +21,11 @@
           "text": "For a gap d along rows, count (m-d) row pairs times n squared column choices and add d times that."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Manhattan Distances of All Arrangements of Pieces because its statement uses math and combinatorics.",
+      "subpatterns": []
     }
   ],
   "mastery": [

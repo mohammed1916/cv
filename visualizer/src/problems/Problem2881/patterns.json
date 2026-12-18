@@ -16,6 +16,11 @@
       "name": "Data types of the result",
       "text": "Multiplying an integer column keeps integers, so no conversion is needed unless the source contains missing values.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Create a New Column because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

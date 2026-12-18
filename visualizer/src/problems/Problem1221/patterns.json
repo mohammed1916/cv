@@ -11,6 +11,11 @@
       "name": "Greedy earliest cut",
       "text": "Cutting at every zero-balance point maximises the number of pieces.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Split a String in Balanced Strings because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

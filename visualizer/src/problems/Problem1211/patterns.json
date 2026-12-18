@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Average of ratio",
-      "text": "Average rating over position per query name.",
+      "text": "Average rating over position per query name. Typical for Queries Quality and Percentage where the input involves database, aggregation.",
       "subpatterns": []
     },
     {
       "name": "Conditional percentage",
       "text": "Share of rows with low rating, rounded to two places.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Queries Quality and Percentage because its statement uses database and aggregation.",
       "subpatterns": []
     }
   ],

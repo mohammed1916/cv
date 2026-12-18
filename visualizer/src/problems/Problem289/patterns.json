@@ -25,6 +25,11 @@
           "text": "After the pass, shift every cell right by one to promote the next state."
         }
       ]
+    },
+    {
+      "name": "Direct simulation of the stated process",
+      "text": "Direct simulation of the stated process is a reusable approach that fits Game of Life because its statement uses simulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

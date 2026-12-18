@@ -4,11 +4,16 @@
   "patterns": [
     {
       "name": "Subtree sizes",
-      "text": "Post-order DFS counts representatives in each subtree."
+      "text": "Post-order DFS counts representatives in each subtree. Typical for Minimum Fuel Cost to Report to the Capital where the input involves greedy, bit manipulation."
     },
     {
       "name": "Per-edge cost",
       "text": "Each edge toward the root needs ceil(size / seats) cars."
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Minimum Fuel Cost to Report to the Capital because its statement uses greedy and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

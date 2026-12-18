@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Element mapping",
-      "text": "Apply fn to each element and index.",
+      "text": "Apply fn to each element and index. Typical for Apply Transform Over Each Element in Array where the input involves javascript, array, map.",
       "subpatterns": []
     },
     {
       "name": "Preallocation",
-      "text": "Build a new array of same length.",
+      "text": "Build a new array of same length. Typical for Apply Transform Over Each Element in Array where the input involves javascript, array, map.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Apply Transform Over Each Element in Array because its statement uses javascript and array.",
       "subpatterns": []
     }
   ],

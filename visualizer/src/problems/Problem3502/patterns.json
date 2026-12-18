@@ -15,6 +15,11 @@
     {
       "name": "Free backward moves",
       "text": "Recognising that moving toward the front costs nothing turns the reach problem into a simple prefix aggregation rather than a shortest path."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Cost to Reach Every Position because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

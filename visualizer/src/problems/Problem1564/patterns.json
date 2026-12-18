@@ -21,6 +21,11 @@
           "text": "Sorting boxes ascending makes the deep-room matching greedy."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Put Boxes Into the Warehouse I because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -21,6 +21,11 @@
           "text": "Multiplying before dividing needs a wide integer type to keep the intermediate product exact."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Pascal\\ because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

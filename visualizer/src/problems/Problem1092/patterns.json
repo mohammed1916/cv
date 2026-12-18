@@ -4,7 +4,7 @@
   "patterns": [
     {
       "name": "LCS table",
-      "text": "Compute longest common subsequence lengths.",
+      "text": "Compute longest common subsequence lengths. Typical for Shortest Common Supersequence where the input involves bit manipulation.",
       "subpatterns": [
         {
           "name": "LCS table",
@@ -16,16 +16,17 @@
       "name": "Backtrack merge",
       "text": "Walk the table backward, emitting shared chars once and others individually.",
       "subpatterns": []
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Shortest Common Supersequence because its statement uses bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
       "text": "Try each candidate directly without using lcs table; this is the baseline to beat."
-    },
-    {
-      "name": "Apply lcs table",
-      "text": "Compute longest common subsequence lengths."
     },
     {
       "name": "Refine with lcs table",

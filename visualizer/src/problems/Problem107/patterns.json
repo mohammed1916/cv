@@ -16,6 +16,11 @@
       "name": "Reverse at end",
       "text": "Build the levels top-down as usual, then reverse the outer list once to get bottom-up order.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Binary Tree Level Order Traversal II because its statement uses tree and bfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

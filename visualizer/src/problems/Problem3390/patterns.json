@@ -15,6 +15,11 @@
     {
       "name": "Classify passes by team",
       "text": "Joining both passer and receiver to their teams marks each pass as successful or broken before streaks are computed."
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Longest Team Pass Streak because its statement uses dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

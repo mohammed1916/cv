@@ -16,6 +16,11 @@
       "name": "Path compression",
       "text": "Compress paths during find and union by rank to keep each operation nearly constant.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Redundant Connection because its statement uses dfs and bfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

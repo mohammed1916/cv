@@ -4,18 +4,28 @@
   "patterns": [
     {
       "name": "Window max",
-      "text": "Max per day.",
+      "text": "Max per day. Typical for Maximum Transaction Each Day where the input involves database.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Maximum Transaction Each Day because its statement uses database.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Maximum Transaction Each Day because its statement uses database.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using window max; this is the baseline to beat."
+      "text": "Try each candidate directly without window max; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply window max",
-      "text": "Max per day."
+      "text": "Max per day. Typical for Maximum Transaction Each Day where the input involves database."
     }
   ]
 }

@@ -15,12 +15,12 @@
     },
     {
       "name": "Range counting",
-      "text": "Count compatible numbers in a range.",
+      "text": "Count compatible numbers in a range. Typical for Sum of Compatible Numbers in Range I where the input involves array, math.",
       "subpatterns": []
     },
     {
       "name": "Arithmetic over ranges",
-      "text": "Sums use arithmetic series formulas.",
+      "text": "Sums use arithmetic series formulas. Typical for Sum of Compatible Numbers in Range I where the input involves array, math.",
       "subpatterns": []
     }
   ],

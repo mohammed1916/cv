@@ -19,6 +19,11 @@
     {
       "name": "Distance array relaxation",
       "text": "Update a neighbour only when the new removal count is strictly smaller, preventing repeated processing."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Obstacle Removal to Reach Corner because its statement uses array and breadth-first search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

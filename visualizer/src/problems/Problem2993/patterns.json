@@ -9,6 +9,11 @@
     {
       "name": "Week of month numbering",
       "text": "Derive which week of the month each Friday is from its day number, and order the output by that week."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Friday Purchases I because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

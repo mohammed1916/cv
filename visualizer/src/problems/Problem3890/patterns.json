@@ -15,12 +15,12 @@
     },
     {
       "name": "Sorting results",
-      "text": "Sort the matching integers.",
+      "text": "Sort the matching integers. Typical for Integers With Multiple Sum of Two Cubes where the input involves math, hash table, counting.",
       "subpatterns": []
     },
     {
       "name": "Bound",
-      "text": "Limit the cubes by n.",
+      "text": "Limit the cubes by n. Typical for Integers With Multiple Sum of Two Cubes where the input involves math, hash table, counting.",
       "subpatterns": []
     }
   ],

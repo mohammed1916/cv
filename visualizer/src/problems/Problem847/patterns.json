@@ -25,6 +25,11 @@
           "text": "Mark node-mask pairs rather than nodes so revisiting a node with new information is allowed."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Shortest Path Visiting All Nodes because its statement uses graph and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

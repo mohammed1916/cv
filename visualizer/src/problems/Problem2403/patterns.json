@@ -20,6 +20,11 @@
       "name": "Ceiling division",
       "text": "The days to reach a power target at a fixed daily gain is the integer ceiling of power divided by gain.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Time to Kill All Monsters because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

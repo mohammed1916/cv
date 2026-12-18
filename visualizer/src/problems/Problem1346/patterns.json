@@ -11,6 +11,11 @@
       "name": "Single pass",
       "text": "Check before inserting so an element never pairs with itself.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Check If N and Its Double Exist because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -25,6 +25,11 @@
           "text": "The done state lets later searches skip finished subgraphs quickly."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Course Schedule because its statement uses graph and topological sort.",
+      "subpatterns": []
     }
   ],
   "mastery": [

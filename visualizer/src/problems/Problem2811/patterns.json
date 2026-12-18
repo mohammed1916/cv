@@ -16,6 +16,11 @@
       "name": "Interval DP fallback",
       "text": "A general interval DP over subarrays checks whether each piece can be split into two valid parts.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Check if it is Possible to Split Array because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,6 +15,11 @@
     {
       "name": "Global visited marks",
       "text": "Nodes finished by earlier walks are never walked again, which bounds total work."
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Longest Cycle in a Graph because its statement uses graph and depth-first search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

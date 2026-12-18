@@ -15,12 +15,12 @@
     },
     {
       "name": "Recurrence",
-      "text": "Counts follow a recurrence over length.",
+      "text": "Counts follow a recurrence over length. Typical for Count Valid Sequences where the input involves math, combinatorics.",
       "subpatterns": []
     },
     {
       "name": "Modular result",
-      "text": "Reduce counts modulo the requirement.",
+      "text": "Reduce counts modulo the requirement. Typical for Count Valid Sequences where the input involves math, combinatorics.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply counting sequences",
       "text": "Valid sequences are counted with combinatorics over choices."
-    },
-    {
-      "name": "Refine with binomial coefficients",
-      "text": "Choose positions among steps."
     }
   ]
 }

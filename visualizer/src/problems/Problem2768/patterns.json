@@ -21,6 +21,11 @@
           "text": "The grid is too large to scan, so only blocks near black cells are stored."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Number of Black Blocks because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

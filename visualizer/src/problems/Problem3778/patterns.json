@@ -15,7 +15,7 @@
     },
     {
       "name": "Priority search",
-      "text": "Weighted shortest paths use a heap.",
+      "text": "Weighted shortest paths use a heap. Typical for Minimum Distance Excluding One Maximum Weighted Edge where the input involves graph, shortest path, heap.",
       "subpatterns": []
     },
     {

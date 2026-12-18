@@ -19,6 +19,11 @@
     {
       "name": "Manhattan distance",
       "text": "Distance from the origin is the sum of absolute coordinates, computed once per query."
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits K-th Nearest Obstacle Queries because its statement uses tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

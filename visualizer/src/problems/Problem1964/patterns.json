@@ -11,6 +11,16 @@
           "text": "Non-decreasing needs the first tail greater than value."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find the Longest Valid Obstacle Course at Each Position because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Find the Longest Valid Obstacle Course at Each Position because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

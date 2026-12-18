@@ -15,12 +15,12 @@
     },
     {
       "name": "Merge intervals",
-      "text": "Overlapping intervals combine.",
+      "text": "Overlapping intervals combine. Typical for Filter Occupied Intervals where the input involves array.",
       "subpatterns": []
     },
     {
       "name": "Filter output",
-      "text": "Keep intervals meeting the rule.",
+      "text": "Keep intervals meeting the rule. Typical for Filter Occupied Intervals where the input involves array.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply interval filtering",
       "text": "Occupied intervals are filtered by overlap, which is a sorted sweep."
-    },
-    {
-      "name": "Refine with sorted intervals",
-      "text": "Sort by start before scanning."
     }
   ]
 }

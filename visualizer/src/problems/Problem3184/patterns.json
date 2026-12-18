@@ -15,6 +15,11 @@
     {
       "name": "Zero remainder edge case",
       "text": "Remainder zero pairs with itself, so the complement must be computed as (24 minus r) mod 24."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Count Pairs That Form a Complete Day I because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

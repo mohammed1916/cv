@@ -11,6 +11,11 @@
       "name": "Sliding window counts",
       "text": "Track distinct letters in the window and tally valid substrings.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Maximum Number of Occurrences of a Substring because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

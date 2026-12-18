@@ -21,6 +21,11 @@
           "text": "When the totals allow a circuit, the last reset candidate is the start."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Gas Station because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Triangular sums",
       "text": "Track the cumulative sum 1+2+...+k to find the first step count that reaches or passes the target.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Reach a Number because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

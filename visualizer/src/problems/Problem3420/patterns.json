@@ -15,6 +15,11 @@
     {
       "name": "Counting subarrays",
       "text": "Once the minimal valid left is known, every start from there to right is valid and is counted."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Count Non-Decreasing Subarrays After K Operations because its statement uses array and sliding window.",
+      "subpatterns": []
     }
   ],
   "mastery": [

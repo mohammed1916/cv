@@ -16,6 +16,11 @@
       "name": "Count the unchanged option",
       "text": "Add one for the case where nothing was over-pressed, so the answer is one plus the total of run lengths minus one.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Find the Original Typed String I because its statement uses string and counting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -5,6 +5,16 @@
     {
       "name": "Ancestor by degree",
       "text": "Highest-degree node must be root; parents have neighbour superset."
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Number Of Ways To Reconstruct A Tree because its statement uses graph and tree.",
+      "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Number Of Ways To Reconstruct A Tree because its statement uses graph and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

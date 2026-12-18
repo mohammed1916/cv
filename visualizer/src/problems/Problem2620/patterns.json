@@ -9,7 +9,12 @@
     },
     {
       "name": "Post-increment",
-      "text": "Return the current value then increase it.",
+      "text": "Return the current value then increase it. Typical for Counter where the input involves javascript, closure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Counter because its statement uses javascript and closure.",
       "subpatterns": []
     }
   ],

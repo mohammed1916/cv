@@ -21,6 +21,11 @@
           "text": "Letters missing from any word drop to zero and are skipped."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find Common Characters because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

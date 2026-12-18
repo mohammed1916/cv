@@ -15,12 +15,12 @@
     },
     {
       "name": "Linear scan",
-      "text": "One pass over the array.",
+      "text": "One pass over the array. Typical for Valid Subarrays With Matching Sum Digits II where the input involves array, prefix sum, math.",
       "subpatterns": []
     },
     {
       "name": "Digit sums",
-      "text": "Precompute digit sums once.",
+      "text": "Precompute digit sums once. Typical for Valid Subarrays With Matching Sum Digits II where the input involves array, prefix sum, math.",
       "subpatterns": []
     }
   ],

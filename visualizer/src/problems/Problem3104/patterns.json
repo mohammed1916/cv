@@ -21,6 +21,11 @@
           "text": "Repeatedly widen the window until no contained letter extends beyond it."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Find Longest Self-Contained Substring because its statement uses string and sliding window.",
+      "subpatterns": []
     }
   ],
   "mastery": [

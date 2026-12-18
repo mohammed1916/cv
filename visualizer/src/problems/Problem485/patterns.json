@@ -16,6 +16,11 @@
       "name": "Single pass",
       "text": "One linear scan with two integers solves the problem, with an all-zero array naturally giving zero.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Max Consecutive Ones because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

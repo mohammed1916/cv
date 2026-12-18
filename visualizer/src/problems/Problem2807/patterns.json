@@ -16,6 +16,11 @@
       "name": "Euclidean gcd",
       "text": "Compute the greatest common divisor of two values by repeatedly replacing the pair with the smaller value and the remainder.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Insert Greatest Common Divisors in Linked List because its statement uses linked list and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

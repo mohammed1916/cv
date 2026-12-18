@@ -20,6 +20,11 @@
       "name": "Exchange argument",
       "text": "Swapping any cheaper cut before a more expensive one can only increase total cost, which proves the greedy order.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Minimum Cost for Cutting Cake I because its statement uses greedy and sorting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

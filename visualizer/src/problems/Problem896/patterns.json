@@ -16,6 +16,11 @@
       "name": "Single scan",
       "text": "Compare each adjacent pair once while updating the flags. The scan can stop early as soon as both directions have appeared.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Monotonic Array because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

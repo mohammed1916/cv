@@ -16,6 +16,11 @@
       "name": "Largest common side",
       "text": "Compute pairwise vertical gaps and keep the largest that also appears in the horizontal set; square it under the modulus, or return -1 if none.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Maximum Square Area by Removing Fences From a Field because its statement uses greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

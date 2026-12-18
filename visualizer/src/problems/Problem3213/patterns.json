@@ -25,6 +25,11 @@
           "text": "Precomputed hashes compare a target slice with a word in constant time."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Construct String with Minimum Cost because its statement uses string and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

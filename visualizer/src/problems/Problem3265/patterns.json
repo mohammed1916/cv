@@ -19,6 +19,11 @@
     {
       "name": "Hash counting in sorted order",
       "text": "Sort by digit length and count earlier numbers matching any variant of the current one."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Count Almost Equal Pairs I because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -4,13 +4,23 @@
   "patterns": [
     {
       "name": "Remainder buckets",
-      "text": "Count remainders; r must match k-r.",
+      "text": "Count remainders; r must match k-r. Typical for Check If Array Pairs Are Divisible by k where the input involves this kind of input.",
       "subpatterns": [
         {
           "name": "Negative fix",
           "text": "Normalise remainders into 0..k-1."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Check If Array Pairs Are Divisible by k because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Check If Array Pairs Are Divisible by k because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [
@@ -21,10 +31,6 @@
     {
       "name": "Apply remainder buckets",
       "text": "Count remainders; r must match k-r."
-    },
-    {
-      "name": "Refine with negative fix",
-      "text": "Normalise remainders into 0..k-1."
     }
   ]
 }

@@ -11,6 +11,11 @@
       "name": "Parity of index",
       "text": "Count set bits into even or odd buckets by index.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Number of Even and Odd Bits because its statement uses math and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

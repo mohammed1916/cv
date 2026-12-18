@@ -4,7 +4,7 @@
   "patterns": [
     {
       "name": "Two-string DP",
-      "text": "dp[i][j] is LCS of prefixes.",
+      "text": "dp[i][j] is LCS of prefixes. Typical for Longest Common Subsequence where the input involves string, dp.",
       "subpatterns": [
         {
           "name": "Prefix-pair table",
@@ -15,6 +15,11 @@
     {
       "name": "Match or skip",
       "text": "Matching chars extend diagonal; otherwise take the better skip.",
+      "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Longest Common Subsequence because its statement uses string and dp.",
       "subpatterns": []
     }
   ],

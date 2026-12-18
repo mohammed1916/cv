@@ -16,6 +16,11 @@
       "name": "Point update on counts",
       "text": "An add operation decrements the old value count and increments the new one.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Finding Pairs With a Certain Sum because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

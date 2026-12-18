@@ -4,7 +4,17 @@
   "patterns": [
     {
       "name": "Running sum",
-      "text": "Cumulative salaries with window functions.",
+      "text": "Cumulative salaries with window functions. Typical for The Number of Seniors and Juniors to Join the Company II where the input involves math, bit manipulation.",
+      "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits The Number of Seniors and Juniors to Join the Company II because its statement uses math and bit manipulation.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits The Number of Seniors and Juniors to Join the Company II because its statement uses math and bit manipulation.",
       "subpatterns": []
     }
   ],

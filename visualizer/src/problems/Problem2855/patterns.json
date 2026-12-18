@@ -19,6 +19,11 @@
     {
       "name": "Rotation offset arithmetic",
       "text": "The number of right shifts equals the distance from the drop position to the end of the array."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Right Shifts to Sort the Array because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

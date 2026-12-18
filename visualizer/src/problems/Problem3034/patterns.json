@@ -16,6 +16,11 @@
       "name": "Window matching",
       "text": "Slide a window of the pattern length over the encoded sequence and count positions where all symbols agree.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Number of Subarrays That Match a Pattern I because its statement uses array and pattern matching.",
+      "subpatterns": []
     }
   ],
   "mastery": [

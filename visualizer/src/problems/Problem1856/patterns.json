@@ -16,6 +16,11 @@
       "name": "Prefix sums",
       "text": "Range sums over each span are read in constant time from prefix sums.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Maximum Subarray Min-Product because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

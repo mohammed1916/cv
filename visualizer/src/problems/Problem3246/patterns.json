@@ -15,6 +15,11 @@
     {
       "name": "Rank with ties",
       "text": "Use RANK over points descending so tied teams share a position, then order by points and team name."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Premier League Table Ranking because its statement uses database and window functions.",
+      "subpatterns": []
     }
   ],
   "mastery": [

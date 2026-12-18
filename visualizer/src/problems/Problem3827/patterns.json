@@ -15,12 +15,12 @@
     },
     {
       "name": "Range counting",
-      "text": "Count values up to n.",
+      "text": "Count values up to n. Typical for Count Monobit Integers where the input involves math, bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Closed form",
-      "text": "Count lengths directly.",
+      "text": "Count lengths directly. Typical for Count Monobit Integers where the input involves math, bit manipulation.",
       "subpatterns": []
     }
   ],

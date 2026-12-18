@@ -16,6 +16,11 @@
       "name": "Alternate direction",
       "text": "The output zigzags, so even-sum diagonals are read upward and odd-sum diagonals downward, which is the same as reversing every other diagonal.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Diagonal Traverse because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

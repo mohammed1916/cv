@@ -20,6 +20,11 @@
       "name": "Ordered pairs",
       "text": "A group of m points at the same distance yields m*(m-1) boomerangs, because the two outer points are ordered.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Number of Boomerangs because its statement uses hash map and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

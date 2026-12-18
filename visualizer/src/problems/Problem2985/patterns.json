@@ -9,6 +9,11 @@
     {
       "name": "Rounding and division",
       "text": "Cast to decimal before division so integer arithmetic does not truncate, then round to the requested precision."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Calculate Compressed Mean because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

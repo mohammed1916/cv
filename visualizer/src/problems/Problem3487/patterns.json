@@ -15,6 +15,11 @@
     {
       "name": "All non-positive fallback",
       "text": "When no positive value exists, the array cannot be empty, so the answer is the single largest element."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximum Unique Subarray Sum After Deletion because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

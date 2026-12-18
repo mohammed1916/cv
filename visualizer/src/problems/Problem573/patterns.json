@@ -20,6 +20,11 @@
           "text": "The best saving may be negative, so the maximum must be taken over all nuts rather than clamped at zero."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Squirrel Simulation because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

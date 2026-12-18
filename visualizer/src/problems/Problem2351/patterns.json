@@ -15,6 +15,11 @@
     {
       "name": "Fixed alphabet array",
       "text": "Because only lowercase letters occur, a 26-slot boolean array replaces a general hash set."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits First Letter to Appear Twice because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

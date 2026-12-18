@@ -20,6 +20,11 @@
       "name": "Build digits in reverse",
       "text": "Each step produces the least significant letter, so collect letters in order and reverse them at the end.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Excel Sheet Column Title because its statement uses math and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

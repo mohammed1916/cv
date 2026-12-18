@@ -4,11 +4,16 @@
   "patterns": [
     {
       "name": "Frequency arrays",
-      "text": "Count letters in both strings."
+      "text": "Count letters in both strings. Typical for Make Number of Distinct Characters Equal where the input involves math."
     },
     {
       "name": "Letter-pair swaps",
       "text": "Try every pair of letters to swap and check distinct counts."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Make Number of Distinct Characters Equal because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Range AND reasoning",
       "text": "A consecutive range ANDs to zero once it includes a number and its predecessor differing in the top bit.",
       "subpatterns": []
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Maximum Number That Makes Result of Bitwise AND Zero because its statement uses bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

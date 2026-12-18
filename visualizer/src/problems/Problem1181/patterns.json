@@ -11,6 +11,11 @@
       "name": "Dedupe and sort",
       "text": "Collect merged phrases in a set and return them sorted.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Before and After Puzzle because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

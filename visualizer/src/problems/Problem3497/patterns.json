@@ -15,6 +15,11 @@
     {
       "name": "Filter to converted users",
       "text": "Keep only users who have at least one paid row, via HAVING on the paid average being non-null or a join."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Analyze Subscription Conversion because its statement uses database and join.",
+      "subpatterns": []
     }
   ],
   "mastery": [

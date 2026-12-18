@@ -15,12 +15,12 @@
     },
     {
       "name": "Shifted indices",
-      "text": "Deleting earlier elements shifts later positions.",
+      "text": "Deleting earlier elements shifts later positions. Typical for Maximize Fixed Points After Deletions where the input involves array, dynamic programming.",
       "subpatterns": []
     },
     {
       "name": "Maximum count",
-      "text": "Track the best count of fixed points.",
+      "text": "Track the best count of fixed points. Typical for Maximize Fixed Points After Deletions where the input involves array, dynamic programming.",
       "subpatterns": []
     }
   ],

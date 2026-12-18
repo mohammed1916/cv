@@ -11,6 +11,11 @@
       "name": "Max then min tie-break",
       "text": "Alternatively join to per-student max grade and take min course.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Highest Grade For Each Student because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

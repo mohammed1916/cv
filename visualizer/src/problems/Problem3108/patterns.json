@@ -21,6 +21,11 @@
           "text": "Identical endpoints cost zero and disconnected endpoints answer minus one."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Minimum Cost Walk in Weighted Graph because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

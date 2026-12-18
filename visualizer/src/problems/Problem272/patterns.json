@@ -25,6 +25,11 @@
           "text": "Take whichever stack top is closer to the target until k values are collected."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Closest Binary Search Tree Value II because its statement uses bst and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

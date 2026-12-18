@@ -15,6 +15,11 @@
     {
       "name": "Single pass counting",
       "text": "Every character is visited once, so no splitting or extra storage is required."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Count Asterisks because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

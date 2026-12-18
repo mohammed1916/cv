@@ -15,6 +15,11 @@
     {
       "name": "In-place rewrite",
       "text": "After sorting, values are written back along the same diagonal order."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Sort Matrix by Diagonals because its statement uses array and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

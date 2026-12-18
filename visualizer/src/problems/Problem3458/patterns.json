@@ -20,6 +20,11 @@
       "name": "Interval scheduling",
       "text": "Sort candidate intervals by end and greedily pick disjoint ones, excluding the interval covering the whole string, to see if at least k exist.",
       "subpatterns": []
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Select K Disjoint Special Substrings because its statement uses hash table and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

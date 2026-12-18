@@ -21,6 +21,11 @@
           "text": "Peek triggers the same refill as pop so the front is always on top of the output stack."
         }
       ]
+    },
+    {
+      "name": "Monotonic or plain stack for pending items",
+      "text": "Monotonic or plain stack for pending items is a reusable approach that fits Implement Queue using Stacks because its statement uses stack and queue.",
+      "subpatterns": []
     }
   ],
   "mastery": [

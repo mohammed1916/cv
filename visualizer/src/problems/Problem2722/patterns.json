@@ -21,6 +21,11 @@
           "text": "Object spread combines two records with later keys winning."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Join Two Arrays by ID because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

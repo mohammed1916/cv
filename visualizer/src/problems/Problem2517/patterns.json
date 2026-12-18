@@ -9,6 +9,11 @@
     {
       "name": "Greedy placement check",
       "text": "After sorting, pick each price that is at least the gap past the previous pick."
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Maximum Tastiness of Candy Basket because its statement uses greedy and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

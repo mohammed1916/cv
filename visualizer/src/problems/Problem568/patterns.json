@@ -16,6 +16,11 @@
       "name": "Reverse iteration",
       "text": "Process weeks from the last to the first so each row depends on the next one, letting a single row array be reused.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Maximum Vacation Days because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

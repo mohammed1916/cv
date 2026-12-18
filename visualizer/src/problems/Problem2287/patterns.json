@@ -9,6 +9,11 @@
     {
       "name": "Bottleneck minimum",
       "text": "The answer is the minimum ratio across needed letters because the scarcest one limits the copies."
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Rearrange Characters to Make Target String because its statement uses hash table and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

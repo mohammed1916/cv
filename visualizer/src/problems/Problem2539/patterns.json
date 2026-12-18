@@ -4,21 +4,26 @@
   "patterns": [
     {
       "name": "Frequency counts",
-      "text": "Count each letter's occurrences."
+      "text": "Count each letter's occurrences. Typical for Count the Number of Good Subsequences where the input involves hash table, math, string."
     },
     {
       "name": "Combinatorics",
       "text": "For each shared frequency, multiply binomial choices per letter."
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Count the Number of Good Subsequences because its statement uses hash table and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using frequency counts; this is the baseline to beat."
+      "text": "Try each candidate directly without frequency counts; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply frequency counts",
-      "text": "Count each letter's occurrences."
+      "text": "Count each letter's occurrences. Typical for Count the Number of Good Subsequences where the input involves hash table, math, string."
     }
   ]
 }

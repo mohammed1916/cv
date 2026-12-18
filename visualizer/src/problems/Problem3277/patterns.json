@@ -19,6 +19,11 @@
     {
       "name": "Range maximum table",
       "text": "A second table stores the best score among all sub-segments inside each range so each query is an O(1) lookup."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximum XOR Score Subarray Queries because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

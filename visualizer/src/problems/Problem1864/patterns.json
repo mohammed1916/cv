@@ -11,6 +11,11 @@
       "name": "Mismatch against target",
       "text": "Compare to each valid alternating pattern; swaps needed are half the mismatches.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Minimum Number of Swaps to Make the Binary String Alternating because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

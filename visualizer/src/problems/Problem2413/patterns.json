@@ -16,6 +16,11 @@
       "name": "Edge reasoning",
       "text": "Since two is prime, the lcm only depends on whether n already contains a factor of two.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Smallest Even Multiple because its statement uses math and number theory.",
+      "subpatterns": []
     }
   ],
   "mastery": [

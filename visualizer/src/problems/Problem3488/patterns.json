@@ -15,6 +15,11 @@
     {
       "name": "Precompute then answer queries",
       "text": "Compute the nearest distance for every index once, so each query is a constant-time lookup."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Closest Equal Element Queries because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

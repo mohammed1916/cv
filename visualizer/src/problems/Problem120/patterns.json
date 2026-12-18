@@ -21,6 +21,11 @@
           "text": "Moving upward, position j reads j and j+1 before j is overwritten, so a forward loop is safe."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Triangle because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

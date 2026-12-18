@@ -15,6 +15,11 @@
     {
       "name": "In-place reuse",
       "text": "Write the new values into the front of the same array to avoid extra allocations."
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Min Max Game because its statement uses greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,12 +15,12 @@
     },
     {
       "name": "Sorted positions",
-      "text": "Sorting positions drives the scan.",
+      "text": "Sorting positions drives the scan. Typical for Minimum Lights to Illuminate a Road where the input involves greedy.",
       "subpatterns": []
     },
     {
       "name": "Count output",
-      "text": "Report the number of lights.",
+      "text": "Report the number of lights. Typical for Minimum Lights to Illuminate a Road where the input involves greedy.",
       "subpatterns": []
     }
   ],

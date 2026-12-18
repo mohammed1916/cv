@@ -19,6 +19,11 @@
     {
       "name": "Popcount of the difference",
       "text": "Once containment holds, every differing bit costs one clear, so the answer is the popcount of n XOR k."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Number of Bit Changes to Make Two Integers Equal because its statement uses math and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

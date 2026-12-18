@@ -16,6 +16,11 @@
       "name": "Limited operations cap",
       "text": "The frequency at a target is the existing count plus the minimum of the operation limit and the other covering elements.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Maximum Frequency of an Element After Performing Operations I because its statement uses greedy and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

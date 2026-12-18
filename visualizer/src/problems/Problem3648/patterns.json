@@ -15,12 +15,12 @@
     },
     {
       "name": "Boundary cells",
-      "text": "Edges need sensors shifted inward.",
+      "text": "Edges need sensors shifted inward. Typical for Minimum Sensors to Cover Grid where the input involves math, greedy, grid.",
       "subpatterns": []
     },
     {
       "name": "Counting",
-      "text": "Count the squares needed.",
+      "text": "Count the squares needed. Typical for Minimum Sensors to Cover Grid where the input involves math, greedy, grid.",
       "subpatterns": []
     }
   ],

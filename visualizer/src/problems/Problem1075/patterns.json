@@ -11,6 +11,11 @@
       "name": "Rounding",
       "text": "Round the aggregate to two decimals in the projection.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Project Employees I because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

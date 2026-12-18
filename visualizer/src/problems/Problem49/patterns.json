@@ -21,6 +21,11 @@
           "text": "A tuple of twenty-six letter counts identifies an anagram class without sorting."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Group Anagrams because its statement uses string and hash map.",
+      "subpatterns": []
     }
   ],
   "mastery": [

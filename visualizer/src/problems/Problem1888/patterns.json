@@ -11,6 +11,11 @@
       "name": "Sliding mismatch count",
       "text": "Track mismatches against both alternating targets while sliding.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Minimum Number of Flips to Make the Binary String Alternating because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Failure-table skipping",
       "text": "A precomputed table of the longest proper border for each pattern prefix lets the search resume without moving back in the text.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Find First Occurrence because its statement uses string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

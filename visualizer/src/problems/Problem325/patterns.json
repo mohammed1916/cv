@@ -25,6 +25,11 @@
           "text": "Checking before inserting keeps the logic correct when k is zero."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximum Size Subarray Sum Equals k because its statement uses array and hash map.",
+      "subpatterns": []
     }
   ],
   "mastery": [

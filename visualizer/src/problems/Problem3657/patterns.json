@@ -15,12 +15,12 @@
     },
     {
       "name": "Grouped threshold",
-      "text": "Keep customers whose count meets the threshold.",
+      "text": "Keep customers whose count meets the threshold. Typical for Find Loyal Customers where the input involves database, aggregation, filtering.",
       "subpatterns": []
     },
     {
       "name": "Join for output",
-      "text": "Attach customer details at the end.",
+      "text": "Attach customer details at the end. Typical for Find Loyal Customers where the input involves database, aggregation, filtering.",
       "subpatterns": []
     }
   ],

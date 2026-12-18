@@ -14,7 +14,12 @@
     },
     {
       "name": "Hash count",
-      "text": "The largest key frequency is the answer.",
+      "text": "The largest key frequency is the answer. Typical for Flip Columns For Maximum Number of Equal Rows where the input involves array, hash table, matrix.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Flip Columns For Maximum Number of Equal Rows because its statement uses array and hash table.",
       "subpatterns": []
     }
   ],

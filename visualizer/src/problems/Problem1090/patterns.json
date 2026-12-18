@@ -4,7 +4,7 @@
   "patterns": [
     {
       "name": "Sort by value",
-      "text": "Consider items from highest value down.",
+      "text": "Consider items from highest value down. Typical for Largest Values From Labels where the input involves greedy, sorting.",
       "subpatterns": [
         {
           "name": "Label quotas",
@@ -15,6 +15,11 @@
     {
       "name": "Per-label quota",
       "text": "Skip items whose label has hit its use limit until count is reached.",
+      "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Largest Values From Labels because its statement uses greedy and sorting.",
       "subpatterns": []
     }
   ],

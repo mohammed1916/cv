@@ -16,6 +16,11 @@
       "name": "Weighted union-find",
       "text": "Store ratio to parent and compress paths while multiplying weights.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Evaluate Division because its statement uses graph and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

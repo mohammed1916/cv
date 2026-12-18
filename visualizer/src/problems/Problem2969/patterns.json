@@ -16,6 +16,11 @@
       "name": "Monotonic deque range minimum",
       "text": "Maintain a deque of indices with increasing dp values so each window minimum is available in amortised constant time.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Number of Coins for Fruits II because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

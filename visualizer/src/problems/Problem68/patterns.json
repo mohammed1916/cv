@@ -16,6 +16,11 @@
       "name": "Distribute spare space",
       "text": "Divide the leftover spaces among the gaps of a line, giving the extra spaces to the leftmost gaps.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Text Justification because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

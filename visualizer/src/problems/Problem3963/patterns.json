@@ -15,12 +15,12 @@
     },
     {
       "name": "Constructive setup",
-      "text": "Build the grid to force one path.",
+      "text": "Build the grid to force one path. Typical for Create Grid With Exactly One Path where the input involves array, matrix, dynamic programming.",
       "subpatterns": []
     },
     {
       "name": "Modular arithmetic",
-      "text": "Large counts reduced modulo.",
+      "text": "Large counts reduced modulo. Typical for Create Grid With Exactly One Path where the input involves array, matrix, dynamic programming.",
       "subpatterns": []
     }
   ],

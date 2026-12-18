@@ -21,6 +21,11 @@
           "text": "Treating the input as text avoids overflow for very long numbers."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Remove Trailing Zeros From a String because its statement uses string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

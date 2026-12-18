@@ -15,12 +15,12 @@
     },
     {
       "name": "Distance levels",
-      "text": "Each level is one more step.",
+      "text": "Each level is one more step. Typical for Multi Source Flood Fill where the input involves array, matrix, breadth-first search.",
       "subpatterns": []
     },
     {
       "name": "Grid output",
-      "text": "Return the distance grid.",
+      "text": "Return the distance grid. Typical for Multi Source Flood Fill where the input involves array, matrix, breadth-first search.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply multi-source flood fill on a grid",
       "text": "Several sources spread at once, so breadth-first search starts from all of them together."
-    },
-    {
-      "name": "Refine with multi-source queue",
-      "text": "Enqueue every source before expanding."
     }
   ]
 }

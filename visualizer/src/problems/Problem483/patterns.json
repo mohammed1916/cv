@@ -29,6 +29,11 @@
           "text": "The base is close to the m-th root of the number, which can replace the search with a direct check."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Smallest Good Base because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

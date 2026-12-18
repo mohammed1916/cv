@@ -16,6 +16,11 @@
       "name": "Duplicate skipping at each level",
       "text": "Skipping equal neighbours at every fixed level keeps the output free of repeated quadruplets.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits 4Sum because its statement uses array and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -11,6 +11,11 @@
       "name": "Zero edge case",
       "text": "Zero has one bit, so its complement is one.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Complement of Base 10 Integer because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

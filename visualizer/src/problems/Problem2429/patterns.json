@@ -20,6 +20,11 @@
       "name": "Popcount comparison",
       "text": "Counting set bits in num2 fixes the target, and the cases where num1 has more, fewer or equal set bits are all handled by the same two passes.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Minimize XOR because its statement uses greedy and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

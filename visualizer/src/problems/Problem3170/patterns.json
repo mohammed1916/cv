@@ -16,6 +16,11 @@
       "name": "Deferred reconstruction",
       "text": "Mark deleted positions and build the answer at the end from surviving letters in their original order.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Lexicographically Minimum String After Removing Stars because its statement uses graph and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

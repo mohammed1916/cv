@@ -14,7 +14,12 @@
     },
     {
       "name": "Precomputed coprime lists",
-      "text": "List coprime values per value once.",
+      "text": "List coprime values per value once. Typical for Tree of Coprimes where the input involves graph, tree, math.",
+      "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Tree of Coprimes because its statement uses graph and tree.",
       "subpatterns": []
     }
   ],

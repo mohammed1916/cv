@@ -11,6 +11,11 @@
       "name": "Compare with favourite",
       "text": "Join the item brand and compare with the seller's favourite brand, defaulting to no.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Market Analysis II because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

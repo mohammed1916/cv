@@ -16,6 +16,11 @@
       "name": "Running sum of squares",
       "text": "Each qualifying value is squared and added to an accumulator, which starts at zero for safety.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Sum of Squares of Special Elements because its statement uses array and enumeration.",
+      "subpatterns": []
     }
   ],
   "mastery": [

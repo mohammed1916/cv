@@ -9,7 +9,12 @@
     },
     {
       "name": "Fast modular power",
-      "text": "Compute the huge power by squaring.",
+      "text": "Compute the huge power by squaring. Typical for Minimum Non-Zero Product of the Array Elements where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Minimum Non-Zero Product of the Array Elements because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

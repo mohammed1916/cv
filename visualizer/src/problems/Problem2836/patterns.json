@@ -20,6 +20,11 @@
       "name": "Functional graph walk",
       "text": "Each player has exactly one receiver, so the passes follow a functional graph that eventually cycles.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Maximize Value of Function in a Ball Passing Game because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

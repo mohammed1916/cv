@@ -16,6 +16,11 @@
       "name": "Sorted output",
       "text": "Return the final occupied positions in increasing order.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Relocate Marbles because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -21,6 +21,11 @@
           "text": "Subtracting the average turns divisibility into equal prefix sums counted in a hash map."
         }
       ]
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Number of Divisible Substrings because its statement uses hash table and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

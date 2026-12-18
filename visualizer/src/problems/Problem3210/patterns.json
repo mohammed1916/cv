@@ -16,6 +16,11 @@
       "name": "Slice and concatenate",
       "text": "Building s[k:] + s[:k] produces the same result using string slicing.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Find the Encrypted String because its statement uses string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

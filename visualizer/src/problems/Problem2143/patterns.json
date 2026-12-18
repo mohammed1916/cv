@@ -11,6 +11,16 @@
           "text": "Carry counts for each balance, starting new ranges at each index."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Choose Numbers From Two Arrays in Range because its statement uses array and dynamic programming.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prefix sums or prefix state over indices",
+      "text": "Prefix sums or prefix state over indices is a reusable approach that fits Choose Numbers From Two Arrays in Range because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

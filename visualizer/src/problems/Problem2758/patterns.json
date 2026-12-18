@@ -25,6 +25,11 @@
           "text": "Pad month and day to two digits when building the output string."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Next Day because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

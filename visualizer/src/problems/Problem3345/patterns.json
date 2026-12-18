@@ -16,6 +16,11 @@
       "name": "Digit product check",
       "text": "Multiply the digits of each candidate and test divisibility by t.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Smallest Divisible Digit Product I because its statement uses math and enumeration.",
+      "subpatterns": []
     }
   ],
   "mastery": [

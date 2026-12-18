@@ -16,6 +16,11 @@
       "name": "Modular step DP",
       "text": "Iterate the four-state transition for exactly k moves, reducing modulo the large prime after each step.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Number of Ways to Reach Destination in the Grid because its statement uses math and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

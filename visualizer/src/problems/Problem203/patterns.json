@@ -21,6 +21,11 @@
           "text": "After removing a node, stay put so consecutive matches are also removed."
         }
       ]
+    },
+    {
+      "name": "Two pointers moving inward or in one direction",
+      "text": "Two pointers moving inward or in one direction is a reusable approach that fits Remove Linked List Elements because its statement uses linked list and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

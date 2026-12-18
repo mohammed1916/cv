@@ -11,6 +11,11 @@
       "name": "Canonical shape",
       "text": "Apply all 8 rotations/reflections, normalize, and keep the smallest form as the key.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Number of Distinct Islands II because its statement uses dfs and graph.",
+      "subpatterns": []
     }
   ],
   "mastery": [

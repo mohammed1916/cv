@@ -15,12 +15,12 @@
     },
     {
       "name": "Two pointers",
-      "text": "Compare ends moving inward.",
+      "text": "Compare ends moving inward. Typical for Longest Almost-Palindromic Substring where the input involves string, two pointers, palindrome.",
       "subpatterns": []
     },
     {
       "name": "Maximum length",
-      "text": "Keep the longest span.",
+      "text": "Keep the longest span. Typical for Longest Almost-Palindromic Substring where the input involves string, two pointers, palindrome.",
       "subpatterns": []
     }
   ],

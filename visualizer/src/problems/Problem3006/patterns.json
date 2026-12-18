@@ -21,6 +21,11 @@
           "text": "Since both lists are sorted, a moving pointer finds the closest candidate without rescanning."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Find Beautiful Indices in the Given Array I because its statement uses string and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -5,6 +5,16 @@
     {
       "name": "Frequency combinatorics",
       "text": "A letter seen c times gives c*(c+1)/2 substrings."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Substrings That Begin and End With the Same Letter because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Substrings That Begin and End With the Same Letter because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

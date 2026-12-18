@@ -15,6 +15,11 @@
           "text": "Shrink the query to its inner candles before counting."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Plates Between Candles because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

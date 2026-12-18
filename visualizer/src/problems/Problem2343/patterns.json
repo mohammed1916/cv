@@ -21,6 +21,11 @@
           "text": "Sorting by digits right to left builds each trim length incrementally for all queries."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Query Kth Smallest Trimmed Number because its statement uses array and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

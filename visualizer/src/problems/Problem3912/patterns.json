@@ -15,12 +15,12 @@
     },
     {
       "name": "Boundary elements",
-      "text": "The ends use only one neighbour.",
+      "text": "The ends use only one neighbour. Typical for Valid Elements in an Array where the input involves array.",
       "subpatterns": []
     },
     {
       "name": "Output in order",
-      "text": "Keep the original order.",
+      "text": "Keep the original order. Typical for Valid Elements in an Array where the input involves array.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply valid elements by a neighbour rule",
       "text": "An element is valid when it exceeds neighbours or meets a condition, checked by a single scan."
-    },
-    {
-      "name": "Refine with neighbour comparison",
-      "text": "Compare with the adjacent values."
     }
   ]
 }

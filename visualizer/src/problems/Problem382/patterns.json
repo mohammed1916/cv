@@ -11,6 +11,11 @@
       "name": "Single pass",
       "text": "No length is needed in advance, so the list is traversed once per query.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Linked List Random Node because its statement uses linkedlist and random.",
+      "subpatterns": []
     }
   ],
   "mastery": [

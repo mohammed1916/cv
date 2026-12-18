@@ -21,6 +21,11 @@
           "text": "Each iteration moves the pair forward by one step by computing their sum."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Climbing Stairs because its statement uses dp and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

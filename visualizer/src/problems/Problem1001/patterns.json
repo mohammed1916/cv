@@ -25,6 +25,11 @@
           "text": "The query result is decided before neighbouring lamps are switched off."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Grid Illumination because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -11,6 +11,11 @@
       "name": "Left join teams",
       "text": "Keep teams with no matches at zero and sort by points then id.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Team Scores in Football Tournament because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

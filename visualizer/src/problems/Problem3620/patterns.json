@@ -15,12 +15,12 @@
     },
     {
       "name": "Bitwise cost pruning",
-      "text": "Costs can be pruned by bits.",
+      "text": "Costs can be pruned by bits. Typical for Network Recovery Pathways where the input involves graph, bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Minimum path cost",
-      "text": "Keep the cheapest path per node.",
+      "text": "Keep the cheapest path per node. Typical for Network Recovery Pathways where the input involves graph, bit manipulation.",
       "subpatterns": []
     }
   ],

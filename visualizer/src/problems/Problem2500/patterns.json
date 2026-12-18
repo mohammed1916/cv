@@ -9,6 +9,11 @@
     {
       "name": "Column maxima",
       "text": "Each round's added value is the largest entry in the matching column of the sorted grid."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Delete Greatest Value in Each Row because its statement uses array and sorting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

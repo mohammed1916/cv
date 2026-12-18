@@ -9,7 +9,12 @@
     },
     {
       "name": "Greedy by end",
-      "text": "Choose smallest-ending valid intervals.",
+      "text": "Choose smallest-ending valid intervals. Typical for Maximum Number of Non-Overlapping Substrings where the input involves greedy, string.",
+      "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Maximum Number of Non-Overlapping Substrings because its statement uses greedy and string.",
       "subpatterns": []
     }
   ],

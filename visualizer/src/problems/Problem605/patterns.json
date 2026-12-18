@@ -25,6 +25,11 @@
           "text": "Check index bounds inline instead of copying the array with padding."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Can Place Flowers because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

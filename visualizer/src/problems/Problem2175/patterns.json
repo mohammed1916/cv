@@ -4,11 +4,16 @@
   "patterns": [
     {
       "name": "Window ranks",
-      "text": "Rank before and after update with RANK()."
+      "text": "Rank before and after update with RANK(). Typical for The Change in Global Rankings where the input involves database, window function."
     },
     {
       "name": "Join and diff",
-      "text": "Subtract the ranks per team."
+      "text": "Subtract the ranks per team. Typical for The Change in Global Rankings where the input involves database, window function."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits The Change in Global Rankings because its statement uses database and window function.",
+      "subpatterns": []
     }
   ],
   "mastery": [

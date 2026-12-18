@@ -16,6 +16,11 @@
           "text": "Add a number only if its mask does not overlap the current one."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Count the Number of Square-Free Subsets because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

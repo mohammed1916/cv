@@ -25,6 +25,11 @@
           "text": "Using separate if statements instead of else-if advances every pointer that produced the tie."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Ugly Number II because its statement uses dp and heap.",
+      "subpatterns": []
     }
   ],
   "mastery": [

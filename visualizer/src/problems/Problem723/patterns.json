@@ -11,6 +11,11 @@
       "name": "Gravity compaction",
       "text": "Drop surviving candies down each column with a write pointer.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Candy Crush because its statement uses array and simulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

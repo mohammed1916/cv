@@ -15,12 +15,12 @@
     },
     {
       "name": "Greedy changes",
-      "text": "Minimal changes at mismatches.",
+      "text": "Minimal changes at mismatches. Typical for Minimum Operations to Make a Rotated Palindrome II where the input involves string, greedy, enumeration.",
       "subpatterns": []
     },
     {
       "name": "Count",
-      "text": "Report the smallest count.",
+      "text": "Report the smallest count. Typical for Minimum Operations to Make a Rotated Palindrome II where the input involves string, greedy, enumeration.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply rotated palindrome with enumeration",
       "text": "Small input allows enumerating rotations and checking palindrome changes."
-    },
-    {
-      "name": "Refine with rotation enumeration",
-      "text": "Try each shift."
     }
   ]
 }

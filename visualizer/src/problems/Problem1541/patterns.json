@@ -4,18 +4,28 @@
   "patterns": [
     {
       "name": "Balance counter",
-      "text": "Each '(' needs two ')'.",
+      "text": "Each '(' needs two ')'. Typical for Minimum Insertions to Balance a Parentheses String where the input involves string, stack, greedy.",
+      "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Minimum Insertions to Balance a Parentheses String because its statement uses string and stack.",
+      "subpatterns": []
+    },
+    {
+      "name": "Compare substrings through a sliding or two-pointer window",
+      "text": "Compare substrings through a sliding or two-pointer window is a reusable approach that fits Minimum Insertions to Balance a Parentheses String because its statement uses string and stack.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using balance counter; this is the baseline to beat."
+      "text": "Try each candidate directly without balance counter; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply balance counter",
-      "text": "Each '(' needs two ')'."
+      "text": "Each '(' needs two ')'. Typical for Minimum Insertions to Balance a Parentheses String where the input involves string, stack, greedy."
     }
   ]
 }

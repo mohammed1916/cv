@@ -15,12 +15,12 @@
     },
     {
       "name": "Count per prefix",
-      "text": "Each prefix contributes one count when valid.",
+      "text": "Each prefix contributes one count when valid. Typical for Count Valid Prefixes where the input involves string, counting, prefix sum.",
       "subpatterns": []
     },
     {
       "name": "Frequency",
-      "text": "Track character frequencies.",
+      "text": "Track character frequencies. Typical for Count Valid Prefixes where the input involves string, counting, prefix sum.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply counting valid prefixes",
       "text": "Prefixes that satisfy a rule are counted by scanning with running counts."
-    },
-    {
-      "name": "Refine with prefix sums",
-      "text": "Store running totals of counts."
     }
   ]
 }

@@ -16,6 +16,11 @@
       "name": "Clear groups",
       "text": "After using a value's index list once, clear it so equal-value jumps are not rescanned.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Jump Game IV because its statement uses array and bfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [
@@ -26,10 +31,6 @@
     {
       "name": "Apply bfs",
       "text": "Breadth-first search over indices gives the fewest jumps to the last index."
-    },
-    {
-      "name": "Refine with value groups",
-      "text": "Equal values link indices."
     }
   ]
 }

@@ -16,6 +16,11 @@
       "name": "Greedy cuts",
       "text": "Cut as early as possible, since every valid cut point is independent and taking all of them maximises the count.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Max Chunks To Make Sorted because its statement uses greedy and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

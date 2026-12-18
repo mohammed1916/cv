@@ -21,6 +21,11 @@
           "text": "Using an explicit stack avoids recursion depth issues on long chains of cities."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Number of Provinces because its statement uses union-find and graph.",
+      "subpatterns": []
     }
   ],
   "mastery": [

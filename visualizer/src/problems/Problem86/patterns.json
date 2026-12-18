@@ -16,6 +16,11 @@
       "name": "Single pass partition",
       "text": "Nodes keep their relative order, and the work is one pass with constant extra space. Only next pointers change.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Partition List because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

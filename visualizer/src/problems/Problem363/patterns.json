@@ -16,6 +16,11 @@
           "text": "Find the smallest earlier prefix at least current minus k."
         }
       ]
+    },
+    {
+      "name": "Binary search on the answer or a sorted range",
+      "text": "Binary search on the answer or a sorted range is a reusable approach that fits Max Sum of Rectangle No Larger Than K because its statement uses dp and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -11,6 +11,11 @@
       "name": "Hash aggregation",
       "text": "Alternatively, a map from id to summed value followed by sorting keys works.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Merge Two 2D Arrays by Summing Values because its statement uses array and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

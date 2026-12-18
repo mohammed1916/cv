@@ -16,6 +16,11 @@
       "name": "Count matching windows",
       "text": "Each length-three window whose middle differs from both sides counts once, giving the total directly.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Alternating Groups I because its statement uses array and sliding window.",
+      "subpatterns": []
     }
   ],
   "mastery": [

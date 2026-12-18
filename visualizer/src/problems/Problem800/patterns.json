@@ -16,6 +16,11 @@
       "name": "Hex formatting",
       "text": "Convert each chosen digit back into a repeated two-character hex pair and join them after the hash.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Similar RGB Color because its statement uses math and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -21,6 +21,11 @@
           "text": "Only children that exist are appended to the tail, which handles irregular tree shapes."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Populating Next Right Pointers in Each Node II because its statement uses tree and level order.",
+      "subpatterns": []
     }
   ],
   "mastery": [

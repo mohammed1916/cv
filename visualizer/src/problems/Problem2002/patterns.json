@@ -4,27 +4,33 @@
   "patterns": [
     {
       "name": "Bitmask enumeration",
-      "text": "Enumerate subsets that are palindromes.",
+      "text": "Enumerate subsets that are palindromes. Typical for Maximum Product of the Length of Two Palindromic Subsequences where the input involves this kind of input.",
       "subpatterns": [
         {
           "name": "Disjoint masks",
           "text": "Pair masks with no overlap."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Maximum Product of the Length of Two Palindromic Subsequences because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Maximum Product of the Length of Two Palindromic Subsequences because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using bitmask enumeration; this is the baseline to beat."
+      "text": "Try each candidate directly without bitmask enumeration; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply bitmask enumeration",
-      "text": "Enumerate subsets that are palindromes."
-    },
-    {
-      "name": "Refine with disjoint masks",
-      "text": "Pair masks with no overlap."
+      "text": "Enumerate subsets that are palindromes. Typical for Maximum Product of the Length of Two Palindromic Subsequences where the input involves this kind of input."
     }
   ]
 }

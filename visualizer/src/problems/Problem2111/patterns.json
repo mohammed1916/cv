@@ -4,17 +4,22 @@
   "patterns": [
     {
       "name": "Split by residue",
-      "text": "Each index class mod k is independent."
+      "text": "Each index class mod k is independent. Typical for Minimum Operations to Make the Array K-Increasing where the input involves this kind of input."
     },
     {
       "name": "Longest non-decreasing subsequence",
-      "text": "Keep the longest, change the rest.",
+      "text": "Keep the longest, change the rest. Typical for Minimum Operations to Make the Array K-Increasing where the input involves this kind of input.",
       "subpatterns": [
         {
           "name": "Upper bound binary search",
           "text": "Use upper bound for non-decreasing."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Minimum Operations to Make the Array K-Increasing because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

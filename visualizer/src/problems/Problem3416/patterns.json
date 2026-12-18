@@ -15,6 +15,11 @@
     {
       "name": "Aggregate cross sums",
       "text": "Maintain sums of products of frequencies so bad cases can be subtracted without iterating over other values."
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Subsequences with a Unique Middle Mode II because its statement uses dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

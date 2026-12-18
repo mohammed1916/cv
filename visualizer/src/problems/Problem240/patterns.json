@@ -25,6 +25,11 @@
           "text": "A too-large corner value means everything below it in that column is also too large."
         }
       ]
+    },
+    {
+      "name": "Grid traversal with direction vectors",
+      "text": "Grid traversal with direction vectors is a reusable approach that fits Search a 2D Matrix II because its statement uses matrix and search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

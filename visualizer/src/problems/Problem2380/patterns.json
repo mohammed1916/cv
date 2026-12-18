@@ -9,6 +9,11 @@
     {
       "name": "DP on ones",
       "text": "A one needs max(previous answer + 1, zeros seen so far) seconds, because it waits for zeros and for blocked ones."
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Time Needed to Rearrange a Binary String because its statement uses string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

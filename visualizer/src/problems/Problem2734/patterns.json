@@ -20,6 +20,11 @@
       "name": "Forced operation edge case",
       "text": "Exactly one non-empty operation is required, so a string of only a's must change its last character to z as the least harmful choice.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Lexicographically Smallest String After Substring Operation because its statement uses greedy and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

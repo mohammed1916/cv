@@ -15,12 +15,12 @@
     },
     {
       "name": "Hash map",
-      "text": "Store prefix frequencies.",
+      "text": "Store prefix frequencies. Typical for Number of Centered Subarrays where the input involves array, math.",
       "subpatterns": []
     },
     {
       "name": "Counting",
-      "text": "Add matches for each end.",
+      "text": "Add matches for each end. Typical for Number of Centered Subarrays where the input involves array, math.",
       "subpatterns": []
     }
   ],

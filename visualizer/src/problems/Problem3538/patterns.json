@@ -16,6 +16,11 @@
       "name": "Choose merges greedily or by interval DP",
       "text": "Merging the cheapest boundaries first is optimal when the cost is additive over the merged stretch.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Merge Operations for Minimum Travel Time because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

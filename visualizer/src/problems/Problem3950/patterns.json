@@ -15,12 +15,12 @@
     },
     {
       "name": "Counting pairs",
-      "text": "Count valid positions along the bit string.",
+      "text": "Count valid positions along the bit string. Typical for Exactly One Consecutive Set Bits Pair where the input involves bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Range counting",
-      "text": "Use bit DP for ranges.",
+      "text": "Use bit DP for ranges. Typical for Exactly One Consecutive Set Bits Pair where the input involves bit manipulation.",
       "subpatterns": []
     }
   ],

@@ -16,6 +16,11 @@
       "name": "Duplicate occurrences",
       "text": "Repeated letters do not change the count since only presence matters.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Count the Number of Special Characters I because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

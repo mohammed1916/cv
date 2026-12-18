@@ -25,6 +25,11 @@
           "text": "Combine only candidate triples whose columns are pairwise distinct."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximum Value Sum by Placing Three Rooks II because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

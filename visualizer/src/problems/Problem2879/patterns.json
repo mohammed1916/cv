@@ -16,6 +16,11 @@
       "name": "Fewer rows than requested",
       "text": "When the table has fewer than three rows the slice simply returns all of them without an error.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Display the First Three Rows because its statement uses pandas and dataframe.",
+      "subpatterns": []
     }
   ],
   "mastery": [

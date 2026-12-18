@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "First half change",
-      "text": "Change first non-'a' in first half.",
+      "text": "Change first non-'a' in first half. Typical for Break a Palindrome where the input involves this kind of input.",
       "subpatterns": []
     },
     {
       "name": "Fallback",
-      "text": "Otherwise set last char to 'b'.",
+      "text": "Otherwise set last char to 'b'. Typical for Break a Palindrome where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Break a Palindrome because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

@@ -16,6 +16,11 @@
       "name": "Run-length counting",
       "text": "Count the length of each run of equal values, replacing the mode list when a longer run appears and appending on a tie with the best length.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Find Mode in Binary Search Tree because its statement uses binary search tree and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

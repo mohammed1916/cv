@@ -16,6 +16,11 @@
       "name": "Bounds filter",
       "text": "The walk is allowed to leave the grid, but only positions inside the grid are recorded. The loop ends once every cell has been collected.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Spiral Matrix III because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

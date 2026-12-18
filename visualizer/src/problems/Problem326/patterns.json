@@ -21,6 +21,11 @@
           "text": "This works because three is prime, so its powers have no other divisors."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Power of Three because its statement uses math and recursion.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Quickselect",
       "text": "Find the median in expected linear time by partitioning around a pivot instead of fully sorting.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Minimum Moves to Equal Array Elements II because its statement uses math and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

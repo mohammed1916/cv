@@ -20,7 +20,7 @@
     },
     {
       "name": "Maximum score",
-      "text": "Keep the best score per mask.",
+      "text": "Keep the best score per mask. Typical for Maximum Good Subtree Score where the input involves graph, tree, greedy.",
       "subpatterns": []
     }
   ],

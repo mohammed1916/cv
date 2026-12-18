@@ -4,18 +4,28 @@
   "patterns": [
     {
       "name": "Path DP",
-      "text": "State (position, node).",
+      "text": "State (position, node). Typical for The Most Similar Path in a Graph where the input involves graph, dynamic programming.",
+      "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits The Most Similar Path in a Graph because its statement uses graph and dynamic programming.",
+      "subpatterns": []
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits The Most Similar Path in a Graph because its statement uses graph and dynamic programming.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using path dp; this is the baseline to beat."
+      "text": "Try each candidate directly without path dp; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply path dp",
-      "text": "State (position, node)."
+      "text": "State (position, node). Typical for The Most Similar Path in a Graph where the input involves graph, dynamic programming."
     }
   ]
 }

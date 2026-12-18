@@ -20,6 +20,11 @@
       "name": "Small fixed grid",
       "text": "The three by three grid bounds the search so exhaustive enumeration is the intended approach.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Moves to Spread Stones Over Grid because its statement uses array and matrix.",
+      "subpatterns": []
     }
   ],
   "mastery": [

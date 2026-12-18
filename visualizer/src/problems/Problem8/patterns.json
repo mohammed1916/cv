@@ -16,6 +16,11 @@
       "name": "Clamp on overflow",
       "text": "Before each digit is appended, compare against the limit and clamp the result instead of letting the value overflow.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits String to Integer (atoi) because its statement uses string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

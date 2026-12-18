@@ -15,6 +15,11 @@
     {
       "name": "Dedup values first",
       "text": "Duplicate inputs add nothing new, so working with distinct values shrinks the loops."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Number of Unique XOR Triplets II because its statement uses math and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,12 +15,12 @@
     },
     {
       "name": "Greedy pairing",
-      "text": "Pair values to keep large gcds.",
+      "text": "Pair values to keep large gcds. Typical for Maximize Pair Strength Using GCD where the input involves greedy, math.",
       "subpatterns": []
     },
     {
       "name": "Sorted order",
-      "text": "Sorting helps greedy choices.",
+      "text": "Sorting helps greedy choices. Typical for Maximize Pair Strength Using GCD where the input involves greedy, math.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply pairs maximising gcd strength",
       "text": "The pair strength depends on gcd, so pairs are grouped by divisors."
-    },
-    {
-      "name": "Refine with divisor grouping",
-      "text": "Count values by divisor."
     }
   ]
 }

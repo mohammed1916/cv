@@ -20,6 +20,11 @@
       "name": "Maximise value under limits",
       "text": "The table holds the best tastiness for each pair of remaining money and coupons, and the final answer reads the full-budget cell.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximize Total Tastiness of Purchased Fruits because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

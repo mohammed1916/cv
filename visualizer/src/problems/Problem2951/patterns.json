@@ -20,6 +20,11 @@
       "name": "Index collection",
       "text": "Append qualifying positions to a result list in increasing order so the output needs no later sorting.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find the Peaks because its statement uses array and enumeration.",
+      "subpatterns": []
     }
   ],
   "mastery": [

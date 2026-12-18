@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Binary trie with counts",
-      "text": "Insert and remove along a DFS path.",
+      "text": "Insert and remove along a DFS path. Typical for Maximum Genetic Difference Query where the input involves this kind of input.",
       "subpatterns": []
     },
     {
       "name": "Offline queries on tree",
-      "text": "Answer queries at nodes during DFS.",
+      "text": "Answer queries at nodes during DFS. Typical for Maximum Genetic Difference Query where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Maximum Genetic Difference Query because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

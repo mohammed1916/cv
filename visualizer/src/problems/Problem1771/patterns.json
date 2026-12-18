@@ -4,13 +4,23 @@
   "patterns": [
     {
       "name": "Interval DP",
-      "text": "Run longest palindromic subsequence on the concatenation.",
+      "text": "Run longest palindromic subsequence on the concatenation. Typical for Maximize Palindrome Length From Subsequences where the input involves dynamic programming, string, greedy.",
       "subpatterns": [
         {
           "name": "Cross-boundary constraint",
           "text": "Count only when the outer pair spans both words."
         }
       ]
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Maximize Palindrome Length From Subsequences because its statement uses dynamic programming and string.",
+      "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Maximize Palindrome Length From Subsequences because its statement uses dynamic programming and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

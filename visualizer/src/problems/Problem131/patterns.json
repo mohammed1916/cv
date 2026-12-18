@@ -21,6 +21,11 @@
           "text": "A substring is a palindrome when its ends match and its inner part is a palindrome."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Palindrome Partitioning because its statement uses string and dp.",
+      "subpatterns": []
     }
   ],
   "mastery": [

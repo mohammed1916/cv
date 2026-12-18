@@ -11,6 +11,11 @@
       "name": "Greedy by suffix comparison",
       "text": "Take from the string whose remaining suffix is larger, which breaks ties correctly.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Largest Merge Of Two Strings because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

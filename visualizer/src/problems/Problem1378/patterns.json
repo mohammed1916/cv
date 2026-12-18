@@ -8,7 +8,12 @@
     },
     {
       "name": "Null for missing",
-      "text": "Unmatched rows naturally produce NULL."
+      "text": "Unmatched rows naturally produce NULL. Typical for Replace Employee ID With The Unique Identifier where the input involves database, left join."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Replace Employee ID With The Unique Identifier because its statement uses database and left join.",
+      "subpatterns": []
     }
   ],
   "mastery": [

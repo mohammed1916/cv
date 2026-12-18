@@ -15,12 +15,12 @@
     },
     {
       "name": "Counting ones and zeros",
-      "text": "Only counts matter.",
+      "text": "Only counts matter. Typical for Maximum Bitwise XOR After Rearrangement where the input involves string, greedy, bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Binary result",
-      "text": "Return the XOR string.",
+      "text": "Return the XOR string. Typical for Maximum Bitwise XOR After Rearrangement where the input involves string, greedy, bit manipulation.",
       "subpatterns": []
     }
   ],

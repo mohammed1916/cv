@@ -21,6 +21,11 @@
           "text": "Reset the previous value to minus or plus infinity at each level start."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Even Odd Tree because its statement uses graph and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

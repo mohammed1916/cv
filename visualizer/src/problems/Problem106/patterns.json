@@ -16,6 +16,11 @@
       "name": "Range recursion",
       "text": "Pass inorder bounds so each call builds exactly one subtree.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Construct Binary Tree from Inorder and Postorder Traversal because its statement uses tree and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

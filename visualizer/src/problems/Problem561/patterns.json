@@ -16,6 +16,11 @@
       "name": "Counting sort",
       "text": "When values lie in a small bounded range, bucket counts replace comparison sorting and give linear time.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Array Partition I because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

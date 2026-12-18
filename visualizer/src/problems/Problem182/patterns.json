@@ -16,6 +16,11 @@
       "name": "HAVING filter",
       "text": "Use HAVING rather than WHERE to keep only groups whose count exceeds one, since the condition depends on an aggregate.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Duplicate Emails because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

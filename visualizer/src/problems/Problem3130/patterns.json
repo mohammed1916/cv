@@ -25,6 +25,11 @@
           "text": "Add the modulus before taking the remainder to keep values non-negative."
         }
       ]
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Find All Possible Stable Binary Arrays II because its statement uses dynamic programming and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

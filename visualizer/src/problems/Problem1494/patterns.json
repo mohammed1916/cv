@@ -4,13 +4,23 @@
   "patterns": [
     {
       "name": "Bitmask DP",
-      "text": "State is the set of taken courses.",
+      "text": "State is the set of taken courses. Typical for Parallel Courses II where the input involves dynamic programming, bit manipulation, graph.",
       "subpatterns": [
         {
           "name": "Submask enumeration",
           "text": "Choose up to k available courses each term."
         }
       ]
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Parallel Courses II because its statement uses dynamic programming and bit manipulation.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Parallel Courses II because its statement uses dynamic programming and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

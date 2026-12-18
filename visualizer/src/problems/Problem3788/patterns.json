@@ -15,12 +15,12 @@
     },
     {
       "name": "Maximum score",
-      "text": "Take the best split point.",
+      "text": "Take the best split point. Typical for Maximum Score of a Split where the input involves array, prefix sum.",
       "subpatterns": []
     },
     {
       "name": "Single scan",
-      "text": "Compute both sides then compare.",
+      "text": "Compute both sides then compare. Typical for Maximum Score of a Split where the input involves array, prefix sum.",
       "subpatterns": []
     }
   ],

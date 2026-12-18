@@ -21,6 +21,11 @@
           "text": "Every inward move loses width, so only a taller limiting wall can make the area larger."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Container With Most Water because its statement uses array and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

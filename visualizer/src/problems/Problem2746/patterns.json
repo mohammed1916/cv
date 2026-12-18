@@ -16,6 +16,11 @@
       "name": "Join with overlap",
       "text": "Joining saves one character when the touching ends match, and both join directions are tried.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Decremental String Concatenation because its statement uses string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

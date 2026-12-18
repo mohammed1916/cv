@@ -15,6 +15,11 @@
     {
       "name": "Fenwick range add, point query",
       "text": "Changing an edge weight adds the difference over the child's subtree range, and a node's distance is a point query."
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Shortest Path in a Weighted Tree because its statement uses graph and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

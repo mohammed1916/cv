@@ -20,7 +20,7 @@
     },
     {
       "name": "Minimum length constraint",
-      "text": "Substrings shorter than the limit are excluded.",
+      "text": "Substrings shorter than the limit are excluded. Typical for Find Maximum Number of Non Intersecting Substrings where the input involves tree, string, greedy.",
       "subpatterns": []
     }
   ],

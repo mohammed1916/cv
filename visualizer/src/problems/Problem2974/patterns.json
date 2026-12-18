@@ -16,6 +16,11 @@
       "name": "Min-heap simulation",
       "text": "A priority queue can simulate the rounds directly by popping two minimums per round and appending them in the opposite order.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Number Game because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

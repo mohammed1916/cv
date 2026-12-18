@@ -15,12 +15,12 @@
     },
     {
       "name": "Count",
-      "text": "Count dominant indices.",
+      "text": "Count dominant indices. Typical for Count Dominant Indices where the input involves array, suffix sum, math.",
       "subpatterns": []
     },
     {
       "name": "Integer comparison",
-      "text": "Avoid division by comparing products.",
+      "text": "Avoid division by comparing products. Typical for Count Dominant Indices where the input involves array, suffix sum, math.",
       "subpatterns": []
     }
   ],

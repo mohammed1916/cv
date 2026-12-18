@@ -16,6 +16,11 @@
       "name": "XOR algebra",
       "text": "XOR is associative and commutative, so the pair XORs can be regrouped by element.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Bitwise XOR of All Pairings because its statement uses math and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

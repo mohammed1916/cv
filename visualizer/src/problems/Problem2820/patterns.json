@@ -16,6 +16,11 @@
       "name": "Rank with ties",
       "text": "Keep every candidate whose total equals the maximum, which a rank or max subquery handles, and order them by name.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Election Results because its statement uses database and aggregation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -4,18 +4,28 @@
   "patterns": [
     {
       "name": "Dijkstra for max product",
-      "text": "Use max-heap on probability.",
+      "text": "Use max-heap on probability. Typical for Path with Maximum Probability where the input involves graph, greedy.",
+      "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Path with Maximum Probability because its statement uses graph and greedy.",
+      "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Path with Maximum Probability because its statement uses graph and greedy.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using dijkstra for max product; this is the baseline to beat."
+      "text": "Try each candidate directly without dijkstra for max product; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply dijkstra for max product",
-      "text": "Use max-heap on probability."
+      "text": "Use max-heap on probability. Typical for Path with Maximum Probability where the input involves graph, greedy."
     }
   ]
 }

@@ -15,12 +15,12 @@
     },
     {
       "name": "Design operations",
-      "text": "Requests and availability update the state.",
+      "text": "Requests and availability update the state. Typical for Design Ride Sharing System where the input involves queue, design, simulation.",
       "subpatterns": []
     },
     {
       "name": "Tie handling",
-      "text": "Ties follow the stated rule.",
+      "text": "Ties follow the stated rule. Typical for Design Ride Sharing System where the input involves queue, design, simulation.",
       "subpatterns": []
     }
   ],

@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Candidate enumeration",
-      "text": "Only frequent letters can appear.",
+      "text": "Only frequent letters can appear. Typical for Longest Subsequence Repeated k Times where the input involves this kind of input.",
       "subpatterns": []
     },
     {
       "name": "BFS by length",
-      "text": "Extend valid candidates.",
+      "text": "Extend valid candidates. Typical for Longest Subsequence Repeated k Times where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Longest Subsequence Repeated k Times because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using candidate enumeration; this is the baseline to beat."
+      "text": "Try each candidate directly without candidate enumeration; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply candidate enumeration",
-      "text": "Only frequent letters can appear."
+      "text": "Only frequent letters can appear. Typical for Longest Subsequence Repeated k Times where the input involves this kind of input."
     }
   ]
 }

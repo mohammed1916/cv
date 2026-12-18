@@ -4,27 +4,33 @@
   "patterns": [
     {
       "name": "Letter counts",
-      "text": "Only counts per letter matter.",
+      "text": "Only counts per letter matter. Typical for Change Minimum Characters to Satisfy One of Three Conditions where the input involves greedy.",
       "subpatterns": [
         {
           "name": "Boundary letter loop",
           "text": "Try each threshold letter."
         }
       ]
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Change Minimum Characters to Satisfy One of Three Conditions because its statement uses greedy.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Change Minimum Characters to Satisfy One of Three Conditions because its statement uses greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using letter counts; this is the baseline to beat."
+      "text": "Try each candidate directly without letter counts; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply letter counts",
-      "text": "Only counts per letter matter."
-    },
-    {
-      "name": "Refine with boundary letter loop",
-      "text": "Try each threshold letter."
+      "text": "Only counts per letter matter. Typical for Change Minimum Characters to Satisfy One of Three Conditions where the input involves greedy."
     }
   ]
 }

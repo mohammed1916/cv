@@ -16,6 +16,11 @@
       "name": "Distinct counting with a set",
       "text": "Insert both every original value and its reversal into a set; its size is the answer, with palindromes counted once.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Count Number of Distinct Integers After Reverse Operations because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

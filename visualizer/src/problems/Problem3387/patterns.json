@@ -19,6 +19,11 @@
     {
       "name": "Combine two days",
       "text": "Day one amounts are converted back on day two by dividing by the day-two rate from the start currency, and the maximum over currencies is the answer."
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Maximize Amount After Two Days of Conversions because its statement uses graph and shortest path.",
+      "subpatterns": []
     }
   ],
   "mastery": [

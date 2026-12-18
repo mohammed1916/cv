@@ -6,6 +6,16 @@
       "name": "Value cancellation",
       "text": "Sum of all values minus sum of children values leaves the root.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Find Root of N-Ary Tree because its statement uses tree and bit manipulation.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Find Root of N-Ary Tree because its statement uses tree and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

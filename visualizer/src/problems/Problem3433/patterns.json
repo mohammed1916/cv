@@ -21,6 +21,11 @@
           "text": "Each user stores the time they return online, so HERE checks compare against it."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Count Mentions Per User because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,12 +15,12 @@
     },
     {
       "name": "Breadth-first search",
-      "text": "Small cases can be searched with BFS.",
+      "text": "Small cases can be searched with BFS. Typical for Minimum Operations to Sort a Permutation where the input involves array, breadth-first search, math.",
       "subpatterns": []
     },
     {
       "name": "Minimum moves",
-      "text": "Count moves per cycle.",
+      "text": "Count moves per cycle. Typical for Minimum Operations to Sort a Permutation where the input involves array, breadth-first search, math.",
       "subpatterns": []
     }
   ],

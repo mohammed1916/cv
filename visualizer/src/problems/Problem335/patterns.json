@@ -25,6 +25,11 @@
           "text": "Only moves i minus one through i minus five are ever compared."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Self Crossing because its statement uses array and geometry.",
+      "subpatterns": []
     }
   ],
   "mastery": [

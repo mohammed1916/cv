@@ -9,6 +9,11 @@
     {
       "name": "Price lookup map",
       "text": "Map product ids to prices for constant-time bill computation."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Apply Discount Every n Orders because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

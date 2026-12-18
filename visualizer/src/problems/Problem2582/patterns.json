@@ -11,6 +11,11 @@
       "name": "Modular position",
       "text": "Reducing time modulo the period and checking direction gives the holder.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Pass the Pillow because its statement uses math and simulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

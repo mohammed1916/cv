@@ -9,6 +9,11 @@
     {
       "name": "Exclusion",
       "text": "Keep students who took exams but were never flagged."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find the Quiet Students in All Exams because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -20,7 +20,7 @@
     },
     {
       "name": "Boundary breaks",
-      "text": "A descent starts a new run.",
+      "text": "A descent starts a new run. Typical for Count Stable Subarrays where the input involves array, prefix sum, simulation.",
       "subpatterns": []
     }
   ],

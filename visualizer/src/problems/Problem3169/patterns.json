@@ -16,6 +16,11 @@
       "name": "Complement counting",
       "text": "Free days equal total days minus the number of distinct covered days, avoiding a per-day array.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Count Days Without Meetings because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

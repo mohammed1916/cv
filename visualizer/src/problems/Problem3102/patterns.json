@@ -25,6 +25,11 @@
           "text": "A multiset of sums and differences lets each removal be evaluated in logarithmic time."
         }
       ]
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Minimize Manhattan Distances because its statement uses greedy and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

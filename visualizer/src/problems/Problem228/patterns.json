@@ -25,6 +25,11 @@
           "text": "An empty array produces an empty list of ranges."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Summary Ranges because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

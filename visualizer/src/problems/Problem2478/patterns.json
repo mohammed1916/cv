@@ -15,6 +15,11 @@
     {
       "name": "Prefix sum optimisation",
       "text": "Keep running sums so the minimum length rule does not need an inner loop."
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Number of Beautiful Partitions because its statement uses dynamic programming and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

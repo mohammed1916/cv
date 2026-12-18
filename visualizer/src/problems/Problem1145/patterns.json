@@ -16,6 +16,11 @@
       "name": "Majority test",
       "text": "Win if any region exceeds half the nodes.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Binary Tree Coloring Game because its statement uses graph and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Modular exponentiation",
       "text": "Raise two to that count under the given modulus using repeated squaring or a simple loop.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Number of Distinct Binary Strings After Applying Operations because its statement uses string and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

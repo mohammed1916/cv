@@ -16,6 +16,11 @@
       "name": "Building with OR",
       "text": "Assemble the answer by shifting one into each qualifying position and combining with bitwise OR.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find the K-or of an Array because its statement uses array and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

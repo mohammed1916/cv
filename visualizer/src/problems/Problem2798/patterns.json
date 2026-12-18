@@ -16,6 +16,11 @@
       "name": "Empty and boundary handling",
       "text": "A zero target makes everyone qualify, which the same comparison already handles.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Number of Employees Who Met the Target because its statement uses array and counting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

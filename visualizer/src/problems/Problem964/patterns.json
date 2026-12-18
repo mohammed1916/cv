@@ -21,6 +21,11 @@
           "text": "Subtract one at the end because the leading term needs no preceding operator."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Least Operators to Express Number because its statement uses math and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -11,6 +11,11 @@
       "name": "Memoised game search",
       "text": "Small inputs also allow brute force over states.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Game of Nim because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

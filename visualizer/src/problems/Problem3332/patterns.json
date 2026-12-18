@@ -16,6 +16,11 @@
       "name": "Rolling arrays",
       "text": "Only two layers of city scores are needed at once, so memory stays linear in the number of cities.",
       "subpatterns": []
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Maximum Points Tourist Can Earn because its statement uses dynamic programming and graph.",
+      "subpatterns": []
     }
   ],
   "mastery": [

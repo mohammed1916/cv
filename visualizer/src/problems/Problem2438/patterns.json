@@ -21,6 +21,11 @@
           "text": "Fill products for every left and right index so queries become lookups."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Range Product Queries of Powers because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

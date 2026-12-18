@@ -15,6 +15,11 @@
     {
       "name": "Max selection with ties",
       "text": "Find the highest total and return every creator reaching it."
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Most Popular Video Creator because its statement uses bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

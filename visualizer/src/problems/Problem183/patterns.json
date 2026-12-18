@@ -16,6 +16,11 @@
       "name": "Null-safe membership",
       "text": "NOT IN returns no rows if the subquery contains a null, so NOT EXISTS or a left-join null check is the safer form.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Customers Who Never Order because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Inorder to sorted",
-      "text": "Inorder traversal of a BST is sorted.",
+      "text": "Inorder traversal of a BST is sorted. Typical for All Elements in Two Binary Search Trees where the input involves graph, tree, binary search.",
       "subpatterns": []
     },
     {
       "name": "Two-pointer merge",
-      "text": "Merge two sorted lists.",
+      "text": "Merge two sorted lists. Typical for All Elements in Two Binary Search Trees where the input involves graph, tree, binary search.",
+      "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits All Elements in Two Binary Search Trees because its statement uses graph and tree.",
       "subpatterns": []
     }
   ],

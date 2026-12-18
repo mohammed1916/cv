@@ -16,6 +16,11 @@
       "name": "Window per distinct count",
       "text": "Fix the number of distinct letters and slide a window, checking that all reach k.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Longest Substring with At Least K Repeating Characters because its statement uses string and sliding window.",
+      "subpatterns": []
     }
   ],
   "mastery": [

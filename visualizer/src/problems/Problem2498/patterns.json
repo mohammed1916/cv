@@ -9,6 +9,11 @@
     {
       "name": "Max gap of two",
       "text": "The answer is the largest gap between stones two indices apart."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Frog Jump II because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

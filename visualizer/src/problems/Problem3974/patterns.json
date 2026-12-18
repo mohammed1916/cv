@@ -15,12 +15,12 @@
     },
     {
       "name": "Selection constraints",
-      "text": "Constraints restrict which elements can be chosen.",
+      "text": "Constraints restrict which elements can be chosen. Typical for Maximum Total Sum of K Selected Elements where the input involves array, greedy.",
       "subpatterns": []
     },
     {
       "name": "Accumulation",
-      "text": "Sum the chosen values.",
+      "text": "Sum the chosen values. Typical for Maximum Total Sum of K Selected Elements where the input involves array, greedy.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply greedy top-k sum",
       "text": "Choosing k elements for maximum sum is greedy by sorted value."
-    },
-    {
-      "name": "Refine with sort descending",
-      "text": "Take the largest values first."
     }
   ]
 }

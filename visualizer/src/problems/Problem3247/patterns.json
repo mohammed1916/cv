@@ -15,6 +15,11 @@
     {
       "name": "Combinatorial formula",
       "text": "With at least one odd number exactly half of all subsets have odd sum, giving two to the power n minus one modulo the prime."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Number of Subsequences with Odd Sum because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

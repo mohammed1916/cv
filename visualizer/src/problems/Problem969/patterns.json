@@ -21,6 +21,11 @@
           "text": "Locate the maximum of a prefix of a permutation by searching for value equal to its length."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Pancake Sorting because its statement uses array and sorting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

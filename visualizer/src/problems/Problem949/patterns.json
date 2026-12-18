@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Enumerate permutations",
-      "text": "Try all digit orders.",
+      "text": "Try all digit orders. Typical for Largest Time for Given Digits where the input involves bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Validate time",
-      "text": "Keep valid hour and minute maxima.",
+      "text": "Keep valid hour and minute maxima. Typical for Largest Time for Given Digits where the input involves bit manipulation.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Largest Time for Given Digits because its statement uses bit manipulation.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using enumerate permutations; this is the baseline to beat."
+      "text": "Try each candidate directly without enumerate permutations; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply enumerate permutations",
-      "text": "Try all digit orders."
+      "text": "Try all digit orders. Typical for Largest Time for Given Digits where the input involves bit manipulation."
     }
   ]
 }

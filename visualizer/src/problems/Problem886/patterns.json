@@ -16,6 +16,11 @@
       "name": "Union find",
       "text": "All people disliked by one person must land in the same group, so union them together. If any person ends up in the same set as someone they dislike, the split is impossible.",
       "subpatterns": []
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Possible Bipartition because its statement uses dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

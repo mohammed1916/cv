@@ -15,6 +15,11 @@
     {
       "name": "Tie-break on smaller index",
       "text": "When durations are equal, the smaller button index wins, so comparisons must check both fields."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Button with Longest Push Time because its statement uses array and simulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

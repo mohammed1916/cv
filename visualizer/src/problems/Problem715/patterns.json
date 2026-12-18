@@ -11,6 +11,11 @@
       "name": "Ordered lookup",
       "text": "Find affected intervals by binary search on their starts.",
       "subpatterns": []
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Range Module because its statement uses design and segment tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

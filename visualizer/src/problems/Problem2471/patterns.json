@@ -15,6 +15,11 @@
           "text": "Map each value to its target position after sorting."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Minimum Number of Operations to Sort a Binary Tree by Level because its statement uses graph and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

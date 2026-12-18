@@ -9,6 +9,11 @@
     {
       "name": "Floating-point output",
       "text": "Return both results as decimals in a pair."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Convert the Temperature because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

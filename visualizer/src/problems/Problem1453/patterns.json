@@ -16,6 +16,11 @@
       "name": "Counting with tolerance",
       "text": "Count points within radius using a small epsilon.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Maximum Number of Darts Inside of a Circular Dartboard because its statement uses geometry and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

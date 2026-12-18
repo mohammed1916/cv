@@ -11,6 +11,11 @@
       "name": "Separate chaining",
       "text": "Collisions are handled by scanning a short list inside the bucket.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Design HashSet because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

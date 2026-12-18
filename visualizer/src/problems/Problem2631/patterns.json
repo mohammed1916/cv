@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Hash grouping",
-      "text": "Map each element to its key list.",
+      "text": "Map each element to its key list. Typical for Group By where the input involves javascript, array, hash table.",
       "subpatterns": []
     },
     {
       "name": "Prototype method",
-      "text": "Attach groupBy to arrays.",
+      "text": "Attach groupBy to arrays. Typical for Group By where the input involves javascript, array, hash table.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Group By because its statement uses javascript and array.",
       "subpatterns": []
     }
   ],

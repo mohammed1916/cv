@@ -15,6 +15,11 @@
     {
       "name": "Consistency check",
       "text": "Only statements made by assumed-good people must agree with the mask."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Maximum Good People Based on Statements because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

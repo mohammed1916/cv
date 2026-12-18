@@ -16,6 +16,11 @@
       "name": "Counter with ban set",
       "text": "Store banned words in a set, count the remaining words in a map, and return the word with the highest count.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Most Common Word because its statement uses string and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

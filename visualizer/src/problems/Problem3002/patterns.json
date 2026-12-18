@@ -20,6 +20,11 @@
       "name": "Set algebra",
       "text": "Splitting distinct values into only-in-A, only-in-B and common groups makes the greedy counts explicit.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Maximum Size of a Set After Removals because its statement uses greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

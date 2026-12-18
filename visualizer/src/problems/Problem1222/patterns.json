@@ -11,6 +11,11 @@
       "name": "Occupancy set",
       "text": "Store queen coordinates in a set for constant-time lookup while scanning.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Queens That Can Attack the King because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

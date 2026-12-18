@@ -20,7 +20,7 @@
     },
     {
       "name": "Maximum total",
-      "text": "Keep the best total seen.",
+      "text": "Keep the best total seen. Typical for Best Time to Buy and Sell Stock using Strategy where the input involves array, prefix sum, sliding window.",
       "subpatterns": []
     }
   ],

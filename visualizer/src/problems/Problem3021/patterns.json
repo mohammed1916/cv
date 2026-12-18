@@ -16,6 +16,11 @@
       "name": "Combinatorial counting",
       "text": "Multiply odd and even counts from each range instead of enumerating pairs.",
       "subpatterns": []
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Alice and Bob Playing Flower Game because its statement uses bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

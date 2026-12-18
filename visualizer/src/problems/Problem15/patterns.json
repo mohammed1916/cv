@@ -16,6 +16,11 @@
       "name": "Skip duplicates after each match",
       "text": "Advance past equal neighbours after a result is recorded so that each distinct triple is produced once.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits 3Sum because its statement uses array and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

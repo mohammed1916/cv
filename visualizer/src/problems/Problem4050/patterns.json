@@ -15,12 +15,12 @@
     },
     {
       "name": "Unbounded choices",
-      "text": "Each day gives a fixed point option.",
+      "text": "Each day gives a fixed point option. Typical for Minimum Days to Score Exactly N Points where the input involves dynamic programming, math.",
       "subpatterns": []
     },
     {
       "name": "Minimum count",
-      "text": "Track the least days.",
+      "text": "Track the least days. Typical for Minimum Days to Score Exactly N Points where the input involves dynamic programming, math.",
       "subpatterns": []
     }
   ],

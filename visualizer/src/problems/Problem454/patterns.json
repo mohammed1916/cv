@@ -21,6 +21,11 @@
           "text": "Store how many pairs give each sum so duplicate combinations are all counted."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits 4Sum II because its statement uses hash map and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

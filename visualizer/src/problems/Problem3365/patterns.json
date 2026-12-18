@@ -16,6 +16,11 @@
       "name": "Chunk length validation",
       "text": "The chunk size is the length divided by k, and equal-length strings guarantee the division is exact.",
       "subpatterns": []
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Rearrange K Substrings to Form Target String because its statement uses hash table and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

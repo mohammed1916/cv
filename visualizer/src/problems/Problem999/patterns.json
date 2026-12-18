@@ -21,6 +21,11 @@
           "text": "Use a list of row and column offsets to share one loop across all four rays."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Available Captures for Rook because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

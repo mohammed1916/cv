@@ -9,7 +9,12 @@
     },
     {
       "name": "Custom sort",
-      "text": "Sort by count descending and original index.",
+      "text": "Sort by count descending and original index. Typical for Sort Features By Popularity where the input involves array, hash table, string.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Sort Features By Popularity because its statement uses array and hash table.",
       "subpatterns": []
     }
   ],

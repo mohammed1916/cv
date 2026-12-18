@@ -21,6 +21,11 @@
           "text": "Count start and empty cells before the search so the target length is known."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Unique Paths III because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

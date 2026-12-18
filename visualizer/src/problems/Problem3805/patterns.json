@@ -15,12 +15,12 @@
     },
     {
       "name": "Hash grouping",
-      "text": "Count pairs with equal keys.",
+      "text": "Count pairs with equal keys. Typical for Count Caesar Cipher Pairs where the input involves array, hash table, string.",
       "subpatterns": []
     },
     {
       "name": "Pair counting",
-      "text": "Each group of size c gives combinations.",
+      "text": "Each group of size c gives combinations. Typical for Count Caesar Cipher Pairs where the input involves array, hash table, string.",
       "subpatterns": []
     }
   ],

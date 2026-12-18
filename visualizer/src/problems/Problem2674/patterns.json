@@ -21,6 +21,11 @@
           "text": "The first half takes the extra node when the length is odd."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Split a Circular Linked List because its statement uses linked list.",
+      "subpatterns": []
     }
   ],
   "mastery": [

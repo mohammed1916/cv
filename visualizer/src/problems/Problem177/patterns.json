@@ -21,6 +21,11 @@
           "text": "Returning the maximum of the filtered salaries produces null when there is no Nth value."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Nth Highest Salary because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

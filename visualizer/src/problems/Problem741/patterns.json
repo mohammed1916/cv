@@ -11,6 +11,11 @@
       "name": "Shared-step DP",
       "text": "Index by step and both rows; count a shared cell only once.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Cherry Pickup because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

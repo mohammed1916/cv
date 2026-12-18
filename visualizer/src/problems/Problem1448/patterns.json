@@ -9,6 +9,11 @@
     {
       "name": "Count on visit",
       "text": "A node is good when it is at least that maximum."
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Count Good Nodes in Binary Tree because its statement uses tree and depth-first search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

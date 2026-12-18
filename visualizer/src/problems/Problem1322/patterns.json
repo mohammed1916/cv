@@ -9,7 +9,12 @@
     },
     {
       "name": "Zero handling",
-      "text": "Use 0 when denominator is 0; round.",
+      "text": "Use 0 when denominator is 0; round. Typical for Ads Performance where the input involves database, aggregation.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Ads Performance because its statement uses database and aggregation.",
       "subpatterns": []
     }
   ],

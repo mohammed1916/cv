@@ -20,7 +20,7 @@
     },
     {
       "name": "Count of toggles",
-      "text": "Sum the required toggles.",
+      "text": "Sum the required toggles. Typical for Minimum Edge Toggles on a Tree where the input involves tree, depth-first search, greedy.",
       "subpatterns": []
     }
   ],

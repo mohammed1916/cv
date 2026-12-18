@@ -16,6 +16,11 @@
       "name": "Two pointers",
       "text": "Advance a job pointer only forward as worker ability increases, so the total scan is linear after sorting.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Most Profit Assigning Work because its statement uses greedy and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

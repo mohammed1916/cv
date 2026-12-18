@@ -20,6 +20,11 @@
       "name": "Stack parsing",
       "text": "Push each new node and attach it to the node on top of the stack, popping when a closing parenthesis ends a subtree.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Construct Binary Tree from String because its statement uses tree and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

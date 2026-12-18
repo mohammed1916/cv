@@ -16,6 +16,11 @@
       "name": "Prefix maximum scan",
       "text": "Sweep the prefix sums and remember the earliest point with the largest count.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Maximum Population Year because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

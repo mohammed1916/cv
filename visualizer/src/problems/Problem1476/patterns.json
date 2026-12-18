@@ -11,6 +11,11 @@
       "name": "Direct overwrite",
       "text": "Write values into the grid for each update.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Subrectangle Queries because its statement uses array and design.",
+      "subpatterns": []
     }
   ],
   "mastery": [

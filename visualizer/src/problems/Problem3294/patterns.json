@@ -15,6 +15,11 @@
     {
       "name": "Forward collection",
       "text": "Then traverse next pointers, appending each value to the output list."
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Convert Doubly Linked List to Array II because its statement uses linked list and design.",
+      "subpatterns": []
     }
   ],
   "mastery": [

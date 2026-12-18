@@ -21,6 +21,11 @@
           "text": "Do not query the candidate against themselves during verification."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Find the Celebrity because its statement uses graph.",
+      "subpatterns": []
     }
   ],
   "mastery": [

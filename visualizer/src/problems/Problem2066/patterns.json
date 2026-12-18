@@ -8,7 +8,12 @@
     },
     {
       "name": "CASE sign",
-      "text": "Turn deposit and withdraw into signed amounts."
+      "text": "Turn deposit and withdraw into signed amounts. Typical for Account Balance where the input involves database."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Account Balance because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

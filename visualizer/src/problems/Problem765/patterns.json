@@ -11,6 +11,11 @@
       "name": "Cycle counting",
       "text": "Answer equals pairs minus number of cycles in the couple graph.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Couples Holding Hands because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -20,6 +20,11 @@
       "name": "Avoid quadratic DP",
       "text": "The large input rules out pairwise transitions, so the greedy structure must be exploited.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximum Array Hopping Score II because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

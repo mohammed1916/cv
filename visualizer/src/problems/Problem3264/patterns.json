@@ -15,6 +15,11 @@
     {
       "name": "Direct scan alternative",
       "text": "For tiny inputs, scanning for the first minimum each step is equally clear."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Final Array State After K Multiplication Operations I because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

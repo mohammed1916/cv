@@ -21,6 +21,11 @@
           "text": "Build an array of powers of two modulo the prime before summing contributions."
         }
       ]
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Sum of Subsequence Widths because its statement uses dynamic programming and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

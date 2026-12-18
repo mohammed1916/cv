@@ -19,6 +19,11 @@
     {
       "name": "Offline answers by original index",
       "text": "Store each computed sum at the element's original position so sorting does not scramble the output."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Choose K Elements With Maximum Sum because its statement uses array and sorting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

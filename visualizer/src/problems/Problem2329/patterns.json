@@ -15,6 +15,11 @@
     {
       "name": "Ordered result with ties",
       "text": "Sort by spending descending and break ties by user identifier ascending so the output order is deterministic."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Product Sales Analysis V because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

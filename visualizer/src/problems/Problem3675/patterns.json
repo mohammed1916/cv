@@ -15,12 +15,12 @@
     },
     {
       "name": "Greedy per character",
-      "text": "Each character is set independently.",
+      "text": "Each character is set independently. Typical for Minimum Operations to Transform String where the input involves string, greedy.",
       "subpatterns": []
     },
     {
       "name": "Counting operations",
-      "text": "Sum the costs.",
+      "text": "Sum the costs. Typical for Minimum Operations to Transform String where the input involves string, greedy.",
       "subpatterns": []
     }
   ],

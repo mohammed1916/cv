@@ -16,6 +16,11 @@
       "name": "Shrink while valid",
       "text": "Once the OR reaches k, record the length and move the left edge as long as the condition still holds.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Shortest Subarray With OR at Least K II because its statement uses array and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

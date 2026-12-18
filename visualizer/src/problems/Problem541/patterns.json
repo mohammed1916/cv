@@ -16,6 +16,11 @@
       "name": "Two-pointer reversal",
       "text": "Reverse the first k characters of each block in place with two pointers, clipping the right pointer to the string end.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Reverse String II because its statement uses string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

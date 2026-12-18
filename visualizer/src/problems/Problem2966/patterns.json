@@ -16,6 +16,11 @@
       "name": "Early failure",
       "text": "Return an empty result as soon as one triple exceeds k, since no rearrangement can do better than adjacent sorted grouping.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Divide Array Into Arrays With Max Difference because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,6 +15,11 @@
     {
       "name": "Independence of sides",
       "text": "The two street sides do not interact, so the answer is the one-side count squared modulo the prime."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Count Number of Ways to Place Houses because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

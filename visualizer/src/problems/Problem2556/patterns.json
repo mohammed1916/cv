@@ -16,6 +16,11 @@
           "text": "Mark the first path's interior cells as blocked before searching again."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Disconnect Path in a Binary Matrix by at Most One Flip because its statement uses graph and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

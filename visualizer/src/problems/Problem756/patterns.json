@@ -21,6 +21,11 @@
           "text": "Use the row string itself as the memo key since rows are short."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Pyramid Transition Matrix because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

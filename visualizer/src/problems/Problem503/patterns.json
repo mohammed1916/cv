@@ -16,6 +16,11 @@
       "name": "Circular by doubling",
       "text": "Iterate the indices twice using modulo so elements near the end can find a greater value that wraps to the front, pushing only during the first pass.",
       "subpatterns": []
+    },
+    {
+      "name": "Monotonic or plain stack for pending items",
+      "text": "Monotonic or plain stack for pending items is a reusable approach that fits Next Greater Element II because its statement uses stack and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

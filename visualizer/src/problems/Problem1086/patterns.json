@@ -4,7 +4,7 @@
   "patterns": [
     {
       "name": "Group by id",
-      "text": "Collect scores per student in a map.",
+      "text": "Collect scores per student in a map. Typical for High Five where the input involves array, sorting, heap (priority queue).",
       "subpatterns": [
         {
           "name": "Top-five keep",
@@ -15,6 +15,11 @@
     {
       "name": "Top-k heap",
       "text": "Keep a size-5 min-heap per student and average it.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits High Five because its statement uses array and sorting.",
       "subpatterns": []
     }
   ],

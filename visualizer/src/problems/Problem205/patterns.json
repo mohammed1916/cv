@@ -21,6 +21,11 @@
           "text": "Two arrays storing the last position of each character can be compared at every step."
         }
       ]
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Isomorphic Strings because its statement uses hash table and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

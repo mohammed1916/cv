@@ -9,6 +9,11 @@
     {
       "name": "Offset",
       "text": "Start value is one minus that minimum, at least 1."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Minimum Value to Get Positive Step by Step Sum because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

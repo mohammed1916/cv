@@ -15,12 +15,12 @@
     },
     {
       "name": "Bitwise scoring",
-      "text": "Scores combine bit operations.",
+      "text": "Scores combine bit operations. Typical for Maximum Score with Co-Prime Element where the input involves greedy, math, bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Greedy choice",
-      "text": "Take the largest feasible element.",
+      "text": "Take the largest feasible element. Typical for Maximum Score with Co-Prime Element where the input involves greedy, math, bit manipulation.",
       "subpatterns": []
     }
   ],

@@ -21,6 +21,11 @@
           "text": "A is a subset of B when A AND B equals A."
         }
       ]
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits People Whose List of Favorite Companies Is Not a Subset of Another List because its statement uses backtracking and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

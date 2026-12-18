@@ -25,6 +25,11 @@
           "text": "Bitmasks of 26 letters keep the state small enough to cache."
         }
       ]
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Maximize the Number of Partitions After Operations because its statement uses dynamic programming and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Greedy exchange argument",
       "text": "Matching the weakest player with the weakest sufficient trainer never reduces the number of possible future matches.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Maximum Matching of Players With Trainers because its statement uses greedy and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

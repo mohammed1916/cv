@@ -16,6 +16,11 @@
       "name": "Position-preserving rewrite",
       "text": "Consonants stay fixed, so only indices holding vowels are overwritten during the second pass.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Sort Vowels in a String because its statement uses string and sorting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

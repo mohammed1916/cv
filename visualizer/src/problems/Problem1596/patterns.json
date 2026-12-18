@@ -21,6 +21,11 @@
           "text": "RANK or a comparison with the per-customer maximum keeps every tied top product."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits The Most Frequently Ordered Products for Each Customer because its statement uses database and aggregation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

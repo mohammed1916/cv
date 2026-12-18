@@ -21,6 +21,11 @@
           "text": "No updates means the prefix table never needs rebuilding."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Range Sum Query - Immutable because its statement uses array and design.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -25,6 +25,11 @@
           "text": "If every digit is matched, the limit itself counts as one more number."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Numbers At Most N Given Digit Set because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

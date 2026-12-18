@@ -21,6 +21,11 @@
           "text": "Return every maximal run sorted by its first seat."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Consecutive Available Seats II because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

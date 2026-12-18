@@ -21,6 +21,11 @@
           "text": "When no fresh oranges exist the answer is zero minutes."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Rotting Oranges because its statement uses array and bfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

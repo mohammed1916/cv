@@ -25,6 +25,11 @@
           "text": "Key the cache by start and end positions or by the substring itself."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Different Ways to Add Parentheses because its statement uses recursion and dp.",
+      "subpatterns": []
     }
   ],
   "mastery": [

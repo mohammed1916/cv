@@ -20,6 +20,11 @@
       "name": "Take the best of a few cases",
       "text": "Compute the candidate length for each of the three shapes and return the maximum, which covers every possible valid subsequence.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find the Maximum Length of Valid Subsequence I because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

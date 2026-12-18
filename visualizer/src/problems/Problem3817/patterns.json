@@ -15,12 +15,12 @@
     },
     {
       "name": "Precomputed conditions",
-      "text": "Precompute which positions satisfy each side.",
+      "text": "Precompute which positions satisfy each side. Typical for Good Indices in a Digit String where the input involves string, simulation.",
       "subpatterns": []
     },
     {
       "name": "Index output",
-      "text": "Return positions in increasing order.",
+      "text": "Return positions in increasing order. Typical for Good Indices in a Digit String where the input involves string, simulation.",
       "subpatterns": []
     }
   ],

@@ -15,12 +15,12 @@
     },
     {
       "name": "Rooted traversal",
-      "text": "Children first.",
+      "text": "Children first. Typical for Count Dominant Nodes in a Binary Tree where the input involves tree, binary tree, dynamic programming.",
       "subpatterns": []
     },
     {
       "name": "Count result",
-      "text": "Count nodes meeting the rule.",
+      "text": "Count nodes meeting the rule. Typical for Count Dominant Nodes in a Binary Tree where the input involves tree, binary tree, dynamic programming.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply dominant nodes in a tree",
       "text": "A node is dominant when a condition on its subtree holds, checked by tree DP."
-    },
-    {
-      "name": "Refine with subtree values",
-      "text": "Compute subtree summaries."
     }
   ]
 }

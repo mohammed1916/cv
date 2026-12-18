@@ -15,12 +15,12 @@
     },
     {
       "name": "Minimum cost",
-      "text": "Choose the cheapest order.",
+      "text": "Choose the cheapest order. Typical for Elevator Requests III where the input involves bit manipulation, dynamic programming, bitmask.",
       "subpatterns": []
     },
     {
       "name": "Bit operations",
-      "text": "Use masks for requests.",
+      "text": "Use masks for requests. Typical for Elevator Requests III where the input involves bit manipulation, dynamic programming, bitmask.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply elevator bit dp",
       "text": "Requests as bitmasks are served through DP over subsets."
-    },
-    {
-      "name": "Refine with subset states",
-      "text": "Store cost per subset."
     }
   ]
 }

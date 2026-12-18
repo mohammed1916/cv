@@ -15,12 +15,12 @@
     },
     {
       "name": "Design operations",
-      "text": "Each method updates or reads state.",
+      "text": "Each method updates or reads state. Typical for Design Auction System where the input involves hash table, design, heap.",
       "subpatterns": []
     },
     {
       "name": "Tie handling",
-      "text": "Earlier bids win ties.",
+      "text": "Earlier bids win ties. Typical for Design Auction System where the input involves hash table, design, heap.",
       "subpatterns": []
     }
   ],

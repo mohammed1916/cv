@@ -11,6 +11,11 @@
       "name": "Early exit",
       "text": "Return false the moment absences or consecutive lates cross their limits, which avoids scanning the rest of the record unnecessarily.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Student Attendance Record I because its statement uses string and validation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

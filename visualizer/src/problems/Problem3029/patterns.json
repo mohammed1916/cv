@@ -20,6 +20,11 @@
       "name": "Direct string comparison",
       "text": "With small lengths, comparing each candidate suffix to the prefix directly is fast enough.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Minimum Time to Revert Word to Initial State I because its statement uses string and simulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

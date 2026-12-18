@@ -25,6 +25,11 @@
           "text": "Comparing the hash of a slice with the hash of its reverse detects palindromes with tiny error probability."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Check if DFS Strings Are Palindromes because its statement uses tree and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

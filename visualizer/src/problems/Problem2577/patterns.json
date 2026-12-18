@@ -16,6 +16,11 @@
           "text": "If the wait is odd, add one extra second."
         }
       ]
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Minimum Time to Visit a Cell In a Grid because its statement uses greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

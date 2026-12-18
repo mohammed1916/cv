@@ -25,6 +25,11 @@
           "text": "Calling hasNext repeatedly must not move past any element."
         }
       ]
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Flatten 2D Vector because its statement uses design and iterator.",
+      "subpatterns": []
     }
   ],
   "mastery": [

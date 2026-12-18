@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Ending-letter counts",
-      "text": "Track subsequences ending in each letter.",
+      "text": "Track subsequences ending in each letter. Typical for Distinct Subsequences II where the input involves this kind of input.",
       "subpatterns": []
     },
     {
       "name": "Overwrite to dedup",
-      "text": "Replace that letter's count rather than add.",
+      "text": "Replace that letter's count rather than add. Typical for Distinct Subsequences II where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Distinct Subsequences II because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

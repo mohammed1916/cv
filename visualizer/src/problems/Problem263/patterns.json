@@ -21,6 +21,11 @@
           "text": "Without the guard, dividing zero by two loops forever because zero stays divisible."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Ugly Number because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

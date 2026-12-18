@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Simulate stack",
-      "text": "Push and pop greedily when top matches.",
+      "text": "Push and pop greedily when top matches. Typical for Validate Stack Sequences where the input involves this kind of input.",
       "subpatterns": []
     },
     {
       "name": "Empty at end",
-      "text": "Valid if all popped.",
+      "text": "Valid if all popped. Typical for Validate Stack Sequences where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Validate Stack Sequences because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

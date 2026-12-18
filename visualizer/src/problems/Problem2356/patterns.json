@@ -11,6 +11,16 @@
           "text": "Distinct counting ignores the same subject taught in several departments."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Number of Unique Subjects Taught by Each Teacher because its statement uses database and aggregation.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Number of Unique Subjects Taught by Each Teacher because its statement uses database and aggregation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

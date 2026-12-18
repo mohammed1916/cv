@@ -14,7 +14,12 @@
     },
     {
       "name": "Median by cumulative count",
-      "text": "Walk cumulative counts to the middle rank(s).",
+      "text": "Walk cumulative counts to the middle rank(s). Typical for Statistics from a Large Sample where the input involves general.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Statistics from a Large Sample because its statement uses general.",
       "subpatterns": []
     }
   ],

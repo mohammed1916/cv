@@ -21,6 +21,11 @@
           "text": "Equal start and end form a single-point intersection that must still be reported."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Interval List Intersections because its statement uses array and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

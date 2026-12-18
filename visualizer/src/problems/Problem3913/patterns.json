@@ -15,12 +15,12 @@
     },
     {
       "name": "Position preservation",
-      "text": "Only vowel slots change.",
+      "text": "Only vowel slots change. Typical for Sort Vowels by Frequency where the input involves string, counting, sorting.",
       "subpatterns": []
     },
     {
       "name": "Stable tie order",
-      "text": "Ties follow the rule.",
+      "text": "Ties follow the rule. Typical for Sort Vowels by Frequency where the input involves string, counting, sorting.",
       "subpatterns": []
     }
   ],

@@ -21,6 +21,11 @@
           "text": "Track how many timestamps have been forwarded so removals from the front are constant time."
         }
       ]
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Implement Router because its statement uses design and queue.",
+      "subpatterns": []
     }
   ],
   "mastery": [

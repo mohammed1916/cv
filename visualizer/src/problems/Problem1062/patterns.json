@@ -16,6 +16,11 @@
       "name": "Suffix DP",
       "text": "dp[i][j] extends matching runs ending at two different positions.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Longest Repeating Substring because its statement uses string and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

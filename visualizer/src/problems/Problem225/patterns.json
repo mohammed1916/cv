@@ -21,6 +21,11 @@
           "text": "After transferring, exchange the two queue references so the main queue stays full."
         }
       ]
+    },
+    {
+      "name": "Monotonic or plain stack for pending items",
+      "text": "Monotonic or plain stack for pending items is a reusable approach that fits Implement Stack using Queues because its statement uses stack and queue.",
+      "subpatterns": []
     }
   ],
   "mastery": [

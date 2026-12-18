@@ -16,6 +16,11 @@
       "name": "Classify by equal sides",
       "text": "Count distinct lengths to label the triangle as having all, two or no equal sides.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Type of Triangle because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

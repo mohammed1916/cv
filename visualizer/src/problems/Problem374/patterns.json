@@ -16,6 +16,11 @@
       "name": "Overflow-safe midpoint",
       "text": "Compute the midpoint as low plus half the gap instead of averaging the bounds, so the sum cannot overflow when both bounds are near the integer limit.",
       "subpatterns": []
+    },
+    {
+      "name": "Binary search on the answer or a sorted range",
+      "text": "Binary search on the answer or a sorted range is a reusable approach that fits Guess Number Higher or Lower because its statement uses binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

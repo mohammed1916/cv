@@ -16,6 +16,11 @@
       "name": "Offline two-pointer",
       "text": "Alternatively sort heroes too and sweep a pointer through monsters to reuse work across heroes.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximum Coins Heroes Can Collect because its statement uses array and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

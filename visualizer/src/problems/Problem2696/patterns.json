@@ -16,6 +16,11 @@
       "name": "Repeated replacement",
       "text": "Repeatedly deleting target substrings until none remain also works but rescans the string.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Minimum String Length After Removing Substrings because its statement uses string and stack.",
+      "subpatterns": []
     }
   ],
   "mastery": [

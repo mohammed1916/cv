@@ -15,6 +15,11 @@
     {
       "name": "Sweep over days",
       "text": "Add events as their start day arrives and drop those already expired."
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Maximum Number of Events That Can Be Attended because its statement uses greedy and heap.",
+      "subpatterns": []
     }
   ],
   "mastery": [

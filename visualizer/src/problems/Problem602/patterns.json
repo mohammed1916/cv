@@ -16,6 +16,11 @@
       "name": "Top by count",
       "text": "Group the combined ids, order counts descending and take the first row.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Friend Requests II: Who Has the Most Friends because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

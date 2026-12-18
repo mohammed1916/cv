@@ -21,6 +21,11 @@
           "text": "Add the current count times the sum of previous counts for each new branch."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Count Pairs of Connectable Servers in a Weighted Tree Network because its statement uses tree and depth-first search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

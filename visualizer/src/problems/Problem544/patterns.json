@@ -16,6 +16,11 @@
       "name": "String building",
       "text": "Wrap each pair in parentheses with a comma so the nesting records which round each match belongs to.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Output Contest Matches because its statement uses recursion and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -4,7 +4,17 @@
   "patterns": [
     {
       "name": "Post-order depth lists",
-      "text": "Return counts of leaves at each depth.",
+      "text": "Return counts of leaves at each depth. Typical for Number of Good Leaf Nodes Pairs where the input involves math.",
+      "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Number of Good Leaf Nodes Pairs because its statement uses math.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Number of Good Leaf Nodes Pairs because its statement uses math.",
       "subpatterns": []
     }
   ],

@@ -19,6 +19,11 @@
     {
       "name": "Amortised deletion",
       "text": "Each node is deleted at most once, so total work is near linear across all queries."
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Shortest Distance After Road Addition Queries II because its statement uses graph and bfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

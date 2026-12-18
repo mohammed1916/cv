@@ -15,12 +15,12 @@
     },
     {
       "name": "Scan in order",
-      "text": "Walk the array from the start.",
+      "text": "Walk the array from the start. Typical for First Element with Unique Frequency where the input involves array, hash table, counting.",
       "subpatterns": []
     },
     {
       "name": "Return first match",
-      "text": "Stop at the first qualifying element.",
+      "text": "Stop at the first qualifying element. Typical for First Element with Unique Frequency where the input involves array, hash table, counting.",
       "subpatterns": []
     }
   ],

@@ -29,6 +29,11 @@
           "text": "An error from a batch rejects every promise waiting on that batch."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Query Batching because its statement uses practice and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

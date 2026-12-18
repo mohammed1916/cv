@@ -16,6 +16,11 @@
       "name": "First occurrence wins",
       "text": "If a key repeats, skip later assignments so the earliest value is kept.",
       "subpatterns": []
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Create Object from Two Arrays because its statement uses hash table and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

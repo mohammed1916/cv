@@ -4,13 +4,23 @@
   "patterns": [
     {
       "name": "Binary search on a real value",
-      "text": "Guess the final level and test it.",
+      "text": "Guess the final level and test it. Typical for Pour Water Between Buckets to Make Water Levels Equal where the input involves this kind of input.",
       "subpatterns": [
         {
           "name": "Loss-aware check",
           "text": "Water given away must cover deficits after the percentage loss."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Pour Water Between Buckets to Make Water Levels Equal because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Pour Water Between Buckets to Make Water Levels Equal because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

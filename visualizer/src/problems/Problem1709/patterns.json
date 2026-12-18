@@ -5,6 +5,16 @@
     {
       "name": "LEAD window",
       "text": "Next visit per user, default a fixed end date."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Biggest Window Between Visits because its statement uses database.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Biggest Window Between Visits because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

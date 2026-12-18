@@ -16,6 +16,11 @@
       "name": "Distinct count as map size",
       "text": "The number of distinct colours is exactly the number of keys in the count map, so each query answer is read in constant time.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Find the Number of Distinct Colors Among the Balls because its statement uses math and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

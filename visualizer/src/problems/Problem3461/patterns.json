@@ -16,6 +16,11 @@
       "name": "Modular arithmetic",
       "text": "Only the last digit matters, so every sum is reduced modulo ten immediately.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Check If Digits Are Equal in String After Operations I because its statement uses string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

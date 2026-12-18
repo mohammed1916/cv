@@ -16,6 +16,11 @@
       "name": "Trivial-size handling",
       "text": "A single element has no neighbours, so the check must return true without entering the loop.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Special Array I because its statement uses array and simulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

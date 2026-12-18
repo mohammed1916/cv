@@ -15,7 +15,7 @@
     },
     {
       "name": "Priority search by time",
-      "text": "A heap processes nodes in time order.",
+      "text": "A heap processes nodes in time order. Typical for Minimum Time to Reach Destination in Directed Graph where the input involves graph, greedy.",
       "subpatterns": []
     },
     {

@@ -15,12 +15,12 @@
     },
     {
       "name": "Prefix sums",
-      "text": "Subarray sums come from prefix sums.",
+      "text": "Subarray sums come from prefix sums. Typical for Maximum Sum of M Non-Overlapping Subarrays I where the input involves array, greedy.",
       "subpatterns": []
     },
     {
       "name": "Greedy choice",
-      "text": "The best subarrays are chosen in order.",
+      "text": "The best subarrays are chosen in order. Typical for Maximum Sum of M Non-Overlapping Subarrays I where the input involves array, greedy.",
       "subpatterns": []
     }
   ],

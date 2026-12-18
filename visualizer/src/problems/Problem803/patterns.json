@@ -11,6 +11,11 @@
       "name": "Union-find with roof",
       "text": "Count how many bricks join the roof component per addition.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Bricks Falling When Hit because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

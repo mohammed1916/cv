@@ -15,6 +15,11 @@
     {
       "name": "Monotone validity",
       "text": "Shrinking a valid substring keeps it valid, which is why a two-pointer window works."
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Count Substrings That Satisfy K-Constraint I because its statement uses tree and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,12 +15,12 @@
     },
     {
       "name": "Bridging",
-      "text": "Replace the middle to join.",
+      "text": "Replace the middle to join. Typical for Longest Arithmetic Sequence After Changing At Most One Element where the input involves array, dynamic programming, arithmetic.",
       "subpatterns": []
     },
     {
       "name": "Maximum",
-      "text": "Keep the best length.",
+      "text": "Keep the best length. Typical for Longest Arithmetic Sequence After Changing At Most One Element where the input involves array, dynamic programming, arithmetic.",
       "subpatterns": []
     }
   ],

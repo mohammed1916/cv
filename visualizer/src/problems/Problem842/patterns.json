@@ -29,6 +29,11 @@
           "text": "Break out of the length loop once the piece exceeds the signed 32-bit maximum."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Split Array into Fibonacci Sequence because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

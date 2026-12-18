@@ -11,6 +11,11 @@
       "name": "Boundary fixing",
       "text": "Back up or skip spaces so words are not split.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct simulation of the stated process",
+      "text": "Direct simulation of the stated process is a reusable approach that fits Sentence Screen Fitting because its statement uses simulation and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

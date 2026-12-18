@@ -20,6 +20,11 @@
       "name": "Precomputed reduction depth",
       "text": "Since popcounts are small, precompute how many popcount steps each small value needs to reach one and accept those within k.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Count K-Reducible Numbers Less Than N because its statement uses math and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

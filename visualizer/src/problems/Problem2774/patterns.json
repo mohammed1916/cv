@@ -20,6 +20,11 @@
       "name": "Prototype method",
       "text": "Attach the search to the array prototype so this is the array being searched.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Array Upper Bound because its statement uses array and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

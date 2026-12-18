@@ -15,12 +15,12 @@
     },
     {
       "name": "Sum over chosen values",
-      "text": "Sum the chosen integers.",
+      "text": "Sum the chosen integers. Typical for Sum of Integers with Maximum Digit Range where the input involves array, greedy, math.",
       "subpatterns": []
     },
     {
       "name": "Math formulas",
-      "text": "Use arithmetic series for sums.",
+      "text": "Use arithmetic series for sums. Typical for Sum of Integers with Maximum Digit Range where the input involves array, greedy, math.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply greedy digit range",
       "text": "Maximum digit range is chosen greedily over integers in the range."
-    },
-    {
-      "name": "Refine with digit maxima",
-      "text": "Track largest and smallest digits."
     }
   ]
 }

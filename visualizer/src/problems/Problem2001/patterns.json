@@ -6,6 +6,16 @@
       "name": "Reduced ratio key",
       "text": "Reduce each ratio by gcd and count groups.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Number of Pairs of Interchangeable Rectangles because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Number of Pairs of Interchangeable Rectangles because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

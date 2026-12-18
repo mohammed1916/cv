@@ -20,6 +20,11 @@
       "name": "Amortised constant time",
       "text": "Each node is pushed and popped exactly once over the whole traversal, so next takes constant time on average with stack space equal to the tree height.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Binary Search Tree Iterator because its statement uses tree and stack.",
+      "subpatterns": []
     }
   ],
   "mastery": [

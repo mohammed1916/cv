@@ -25,6 +25,11 @@
           "text": "Compare only when the neighbour index is inside the grid."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Check if Grid Satisfies Conditions because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -20,7 +20,7 @@
     },
     {
       "name": "Greedy assignment",
-      "text": "Assign values to groups round by round.",
+      "text": "Assign values to groups round by round. Typical for Partition Array Into K-Distinct Groups where the input involves array, hash table, counting.",
       "subpatterns": []
     }
   ],

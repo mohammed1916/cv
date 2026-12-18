@@ -19,6 +19,11 @@
     {
       "name": "Operator dispatch",
       "text": "Map the node value to either OR or AND so the combine step is a single lookup."
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Evaluate Boolean Binary Tree because its statement uses graph and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

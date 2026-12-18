@@ -16,6 +16,11 @@
       "name": "Hash set membership",
       "text": "A set records which values have already been seen so each new value is counted once.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find the Distinct Difference Array because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,6 +15,11 @@
     {
       "name": "Compare with earlier rows",
       "text": "Use window aggregates or LAG to require the third amount to exceed both previous amounts, then filter."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find Third Transaction because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

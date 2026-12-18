@@ -11,6 +11,11 @@
       "name": "Cycle length formula",
       "text": "A cross edge u-v closes a cycle of length dist[u]+dist[v]+1.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Shortest Cycle in a Graph because its statement uses graph and bfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

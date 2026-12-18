@@ -16,6 +16,11 @@
       "name": "Length ordering",
       "text": "Fill ranges by increasing length so subranges are ready.",
       "subpatterns": []
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Guess Number Higher or Lower II because its statement uses dynamic programming and game theory.",
+      "subpatterns": []
     }
   ],
   "mastery": [

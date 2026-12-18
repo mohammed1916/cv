@@ -21,6 +21,11 @@
           "text": "Each right index contributes right minus left plus one valid subarrays."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Subarrays with K Different Integers because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

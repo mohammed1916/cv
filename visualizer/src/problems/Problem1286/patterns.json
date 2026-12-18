@@ -11,6 +11,11 @@
       "name": "Bitmask enumeration",
       "text": "Alternatively iterate masks with the right popcount in order.",
       "subpatterns": []
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Iterator for Combination because its statement uses design and backtracking.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Validity check",
       "text": "A peak only counts when both neighbouring minima are smaller than it; otherwise it is skipped and minus one is returned if none qualify.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Sum of Mountain Triplets II because its statement uses array and prefix sum.",
+      "subpatterns": []
     }
   ],
   "mastery": [

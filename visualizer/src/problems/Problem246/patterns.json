@@ -25,6 +25,11 @@
           "text": "For odd lengths the centre digit must map to itself."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Strobogrammatic Number because its statement uses string and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

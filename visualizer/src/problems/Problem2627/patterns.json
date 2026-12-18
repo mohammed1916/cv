@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Timer reset",
-      "text": "Clear the previous timeout on each call.",
+      "text": "Clear the previous timeout on each call. Typical for Debounce where the input involves javascript, timers, closure.",
       "subpatterns": []
     },
     {
       "name": "Closure state",
-      "text": "Keep the timer id in a closure.",
+      "text": "Keep the timer id in a closure. Typical for Debounce where the input involves javascript, timers, closure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Debounce because its statement uses javascript and timers.",
       "subpatterns": []
     }
   ],

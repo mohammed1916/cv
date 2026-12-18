@@ -16,6 +16,11 @@
       "name": "Order and duplicates",
       "text": "Indices are returned in increasing order, and an empty list is valid when no word has the character.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find Words Containing Character because its statement uses array and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

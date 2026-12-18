@@ -20,6 +20,11 @@
       "name": "Feasibility by total",
       "text": "If the total of all numbers is below the target the answer is impossible, otherwise a greedy always succeeds.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Operations to Form Subsequence With Target Sum because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

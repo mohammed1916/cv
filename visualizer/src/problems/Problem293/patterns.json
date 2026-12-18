@@ -21,6 +21,11 @@
           "text": "Build each result from a fresh copy so earlier moves do not leak into later ones."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Flip Game because its statement uses backtracking.",
+      "subpatterns": []
     }
   ],
   "mastery": [

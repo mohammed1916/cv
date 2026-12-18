@@ -21,6 +21,11 @@
           "text": "Skip the identifier column when listing columns so only value columns are unpivoted."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Dynamic Unpivoting of a Table because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

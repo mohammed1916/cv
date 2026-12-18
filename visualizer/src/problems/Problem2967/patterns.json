@@ -21,6 +21,11 @@
           "text": "Mirror the first half of the median and adjust the half by plus or minus one to produce candidate palindromes."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Cost to Make Array Equalindromic because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

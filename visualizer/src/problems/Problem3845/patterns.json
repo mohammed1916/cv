@@ -15,12 +15,12 @@
     },
     {
       "name": "Sliding window",
-      "text": "Move the window with a deque.",
+      "text": "Move the window with a deque. Typical for Maximum Subarray XOR with Bounded Range where the input involves array, sliding window, bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Bit trie",
-      "text": "Find the largest XOR with stored prefixes.",
+      "text": "Find the largest XOR with stored prefixes. Typical for Maximum Subarray XOR with Bounded Range where the input involves array, sliding window, bit manipulation.",
       "subpatterns": []
     }
   ],

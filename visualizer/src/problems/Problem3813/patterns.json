@@ -15,12 +15,12 @@
     },
     {
       "name": "Single scan",
-      "text": "Count both classes in one pass.",
+      "text": "Count both classes in one pass. Typical for Vowel-Consonant Score where the input involves string, counting.",
       "subpatterns": []
     },
     {
       "name": "Ignore other characters",
-      "text": "Spaces and digits do not count.",
+      "text": "Spaces and digits do not count. Typical for Vowel-Consonant Score where the input involves string, counting.",
       "subpatterns": []
     }
   ],

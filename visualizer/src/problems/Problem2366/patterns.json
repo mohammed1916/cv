@@ -15,6 +15,11 @@
     {
       "name": "Ceiling arithmetic",
       "text": "The new limit is value // parts, and operations add parts - 1."
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Minimum Replacements to Sort the Array because its statement uses greedy and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

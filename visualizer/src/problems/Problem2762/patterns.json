@@ -25,6 +25,11 @@
           "text": "A sorted multiset of window values gives the same extremes in logarithmic time."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Continuous Subarrays because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

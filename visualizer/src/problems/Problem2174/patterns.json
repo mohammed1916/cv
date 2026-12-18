@@ -9,6 +9,11 @@
     {
       "name": "Backtracking",
       "text": "Clear one cell's row and column and recurse."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Remove All Ones With Row and Column Flips II because its statement uses array and breadth-first search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

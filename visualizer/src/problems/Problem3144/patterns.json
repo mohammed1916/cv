@@ -25,6 +25,11 @@
           "text": "A segment is balanced when distinct letters times the maximum count equals its length."
         }
       ]
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Minimum Substring Partition of Equal Character Frequency because its statement uses hash table and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

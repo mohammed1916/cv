@@ -9,6 +9,11 @@
     {
       "name": "Single pass",
       "text": "Two linear scans suffice. One finds the maximum and the other tests each child against it."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Kids With the Greatest Number of Candies because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

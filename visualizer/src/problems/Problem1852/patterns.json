@@ -11,6 +11,16 @@
           "text": "Increment distinct on a count going 0 to 1 and decrement on 1 to 0."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Distinct Numbers in Each Subarray because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Distinct Numbers in Each Subarray because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

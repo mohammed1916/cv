@@ -15,6 +15,11 @@
     {
       "name": "Building an output list",
       "text": "Create a new linked list whose nodes hold the collected counts, using a dummy head to simplify appends."
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Linked List Frequency because its statement uses linked list and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

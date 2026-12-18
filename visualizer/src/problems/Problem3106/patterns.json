@@ -20,6 +20,11 @@
       "name": "Budget accounting",
       "text": "Subtract each change's cost from the remaining budget so later positions only use what is left.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Lexicographically Smallest String After Operations With Constraint because its statement uses string and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -21,6 +21,11 @@
           "text": "When a count is splittable, the number of groups it needs is the ceiling of count over k plus one."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Number of Groups to Create a Valid Assignment because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

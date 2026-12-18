@@ -15,6 +15,11 @@
     {
       "name": "No-pair handling",
       "text": "Return -1 when no bucket ever holds two values."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Max Sum of a Pair With Equal Sum of Digits because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

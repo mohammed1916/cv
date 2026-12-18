@@ -20,7 +20,7 @@
     },
     {
       "name": "Blocked cells",
-      "text": "Walls are never entered.",
+      "text": "Walls are never entered. Typical for Grid Teleportation Traversal where the input involves bit manipulation.",
       "subpatterns": []
     }
   ],

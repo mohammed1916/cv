@@ -16,6 +16,11 @@
       "name": "Closure over arguments",
       "text": "The callback captures the original arguments so every repeated call uses the same inputs.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Interval Cancellation because its statement uses timer.",
+      "subpatterns": []
     }
   ],
   "mastery": [

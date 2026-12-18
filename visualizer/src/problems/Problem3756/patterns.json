@@ -20,7 +20,7 @@
     },
     {
       "name": "Zero digit handling",
-      "text": "Zeros are skipped in the concatenation.",
+      "text": "Zeros are skipped in the concatenation. Typical for Concatenate Non-Zero Digits and Multiply by Sum II where the input involves string, prefix sum, math.",
       "subpatterns": []
     }
   ],

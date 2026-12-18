@@ -8,7 +8,12 @@
     },
     {
       "name": "CASE evaluation",
-      "text": "Compute comparison results with CASE."
+      "text": "Compute comparison results with CASE. Typical for Evaluate Boolean Expression where the input involves database."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Evaluate Boolean Expression because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

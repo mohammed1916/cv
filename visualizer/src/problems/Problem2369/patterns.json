@@ -15,6 +15,11 @@
     {
       "name": "Rolling window",
       "text": "Only the last three dp values matter, so constant space suffices."
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Check if There is a Valid Partition For The Array because its statement uses dynamic programming and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Greedy repair of false windows",
       "text": "Fill remaining cells with the smallest letter, then for any false window that still equals the pattern, change its last free cell to the next letter.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Lexicographically Smallest Generated String because its statement uses string and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

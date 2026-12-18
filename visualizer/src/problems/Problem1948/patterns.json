@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Trie of folders",
-      "text": "Build tree from paths.",
+      "text": "Build tree from paths. Typical for Delete Duplicate Folders in System where the input involves this kind of input.",
       "subpatterns": []
     },
     {
       "name": "Subtree serialisation",
-      "text": "Hash child structure to detect duplicates.",
+      "text": "Hash child structure to detect duplicates. Typical for Delete Duplicate Folders in System where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Delete Duplicate Folders in System because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using trie of folders; this is the baseline to beat."
+      "text": "Try each candidate directly without trie of folders; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply trie of folders",
-      "text": "Build tree from paths."
+      "text": "Build tree from paths. Typical for Delete Duplicate Folders in System where the input involves this kind of input."
     }
   ]
 }

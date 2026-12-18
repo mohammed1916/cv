@@ -25,6 +25,11 @@
           "text": "odd[i] depends on even at its odd target, and even[i] on odd at its even target."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Odd Even Jump because its statement uses array and dp.",
+      "subpatterns": []
     }
   ],
   "mastery": [

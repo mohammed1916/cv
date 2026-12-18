@@ -16,6 +16,11 @@
       "name": "Rolling state",
       "text": "Only the last two counts are needed, so the table can be replaced by two variables. Zero-valued choices such as a leading zero contribute nothing.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Decode Ways because its statement uses dp and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

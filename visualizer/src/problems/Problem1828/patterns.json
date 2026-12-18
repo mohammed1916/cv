@@ -4,18 +4,28 @@
   "patterns": [
     {
       "name": "Distance check",
-      "text": "Squared distance per point.",
+      "text": "Squared distance per point. Typical for Queries on Number of Points Inside a Circle where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Queries on Number of Points Inside a Circle because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Queries on Number of Points Inside a Circle because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using distance check; this is the baseline to beat."
+      "text": "Try each candidate directly without distance check; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply distance check",
-      "text": "Squared distance per point."
+      "text": "Squared distance per point. Typical for Queries on Number of Points Inside a Circle where the input involves this kind of input."
     }
   ]
 }

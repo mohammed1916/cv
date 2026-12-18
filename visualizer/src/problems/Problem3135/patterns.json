@@ -25,6 +25,11 @@
           "text": "Each kept character avoids one deletion in each string."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Equalize Strings by Adding or Removing Characters at Ends because its statement uses string and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

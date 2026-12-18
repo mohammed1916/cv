@@ -25,6 +25,11 @@
           "text": "If a number can neither extend a run nor start one, the split is impossible."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Split Array into Consecutive Subsequences because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

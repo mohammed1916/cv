@@ -15,6 +15,11 @@
           "text": "Track the largest value seen from the right."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Remove Nodes From Linked List because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

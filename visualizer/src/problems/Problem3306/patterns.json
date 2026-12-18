@@ -20,6 +20,11 @@
       "name": "Sliding window with vowel frequency map",
       "text": "A frequency map of vowels and a consonant counter let the left pointer shrink while the window remains valid.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Count of Substrings Containing Every Vowel and K Consonants II because its statement uses tree and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

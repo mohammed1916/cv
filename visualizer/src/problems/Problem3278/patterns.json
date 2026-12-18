@@ -21,6 +21,11 @@
           "text": "ROW_NUMBER partitioned by project orders by score descending and id ascending."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find Candidates for Data Scientist Position II because its statement uses database and join.",
+      "subpatterns": []
     }
   ],
   "mastery": [

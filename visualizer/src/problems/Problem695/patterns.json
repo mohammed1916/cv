@@ -16,6 +16,11 @@
       "name": "Mark visited",
       "text": "Sink visited land in place or keep a visited grid so every cell is counted exactly once.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Max Area of Island because its statement uses graph and bfs/dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

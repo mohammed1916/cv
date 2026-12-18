@@ -9,6 +9,11 @@
     {
       "name": "Incremental power updates",
       "text": "Adjust the score by removing old power terms and adding new ones under the modulus."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximum Frequency Score of a Subarray because its statement uses array and sliding window.",
+      "subpatterns": []
     }
   ],
   "mastery": [

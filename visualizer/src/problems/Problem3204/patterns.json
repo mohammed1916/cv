@@ -20,6 +20,11 @@
       "name": "Single-row summary output",
       "text": "Aggregating without GROUP BY collapses the whole table into one result row with both computed columns named as required.",
       "subpatterns": []
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Bitwise User Permissions Analysis because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,12 +15,12 @@
     },
     {
       "name": "Lexicographic minimum",
-      "text": "Build the smallest array among valid options.",
+      "text": "Build the smallest array among valid options. Typical for Lexicographically Smallest Negated Permutation that Sums to Target where the input involves greedy, math, subset sum.",
       "subpatterns": []
     },
     {
       "name": "Feasibility",
-      "text": "Check whether the target is reachable.",
+      "text": "Check whether the target is reachable. Typical for Lexicographically Smallest Negated Permutation that Sums to Target where the input involves greedy, math, subset sum.",
       "subpatterns": []
     }
   ],

@@ -15,6 +15,11 @@
     {
       "name": "Strict inequality check",
       "text": "Alice wins when either group sum differs from the other, since she can pick the larger group; only equal sums lose."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find if Digit Game Can Be Won because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

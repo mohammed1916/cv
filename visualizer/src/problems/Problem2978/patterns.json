@@ -15,6 +15,11 @@
     {
       "name": "Canonical ordering and dedup",
       "text": "Keep only pairs with x not greater than y, remove duplicates with DISTINCT, and sort the output by x then y."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Symmetric Coordinates because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Modular arithmetic",
       "text": "All matrix products are reduced modulo the prime to keep entries bounded.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Total Characters in String After Transformations II because its statement uses string and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

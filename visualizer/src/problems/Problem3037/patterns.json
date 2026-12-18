@@ -16,6 +16,11 @@
       "name": "Return start index",
       "text": "When the matched length reaches the pattern length, report the current position minus the pattern length plus one.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find Pattern in Infinite Stream II because its statement uses stream and string matching.",
+      "subpatterns": []
     }
   ],
   "mastery": [

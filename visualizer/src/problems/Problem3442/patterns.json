@@ -15,6 +15,11 @@
     {
       "name": "Ignore absent letters",
       "text": "Letters with zero count must not be treated as even frequencies."
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Maximum Difference Between Even and Odd Frequency I because its statement uses hash table and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

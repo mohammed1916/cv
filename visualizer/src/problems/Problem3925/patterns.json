@@ -15,7 +15,7 @@
     },
     {
       "name": "Construct directly",
-      "text": "Build the array without extra passes.",
+      "text": "Build the array without extra passes. Typical for Concatenate Array With Reverse where the input involves array.",
       "subpatterns": []
     },
     {

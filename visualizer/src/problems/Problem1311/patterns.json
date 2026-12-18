@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "BFS to level",
-      "text": "Find friends at exact distance.",
+      "text": "Find friends at exact distance. Typical for Get Watched Videos by Your Friends where the input involves general.",
       "subpatterns": []
     },
     {
       "name": "Frequency sort",
-      "text": "Count videos, sort by freq then name.",
+      "text": "Count videos, sort by freq then name. Typical for Get Watched Videos by Your Friends where the input involves general.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Get Watched Videos by Your Friends because its statement uses general.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using bfs to level; this is the baseline to beat."
+      "text": "Try each candidate directly without bfs to level; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply bfs to level",
-      "text": "Find friends at exact distance."
+      "text": "Find friends at exact distance. Typical for Get Watched Videos by Your Friends where the input involves general."
     }
   ]
 }

@@ -21,6 +21,11 @@
           "text": "Carry any amount above the cap into the previous element and fail if the first element exceeds the cap."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimize Maximum of Array because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

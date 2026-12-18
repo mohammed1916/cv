@@ -15,12 +15,12 @@
     },
     {
       "name": "Greedy grouping",
-      "text": "Batch changes that share a value.",
+      "text": "Batch changes that share a value. Typical for Minimum Operations to Reach Target Array where the input involves array, greedy, hash table.",
       "subpatterns": []
     },
     {
       "name": "Total",
-      "text": "Sum the operations.",
+      "text": "Sum the operations. Typical for Minimum Operations to Reach Target Array where the input involves array, greedy, hash table.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply minimum operations to reach a target array",
       "text": "Each operation changes values toward the target, so the count is the sum of required changes with grouping."
-    },
-    {
-      "name": "Refine with differences to target",
-      "text": "Count positions where values differ."
     }
   ]
 }

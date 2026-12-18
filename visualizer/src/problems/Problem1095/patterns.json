@@ -16,6 +16,11 @@
       "name": "Two monotone searches",
       "text": "Search ascending side first, then descending side with reversed comparison.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find in Mountain Array because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

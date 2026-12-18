@@ -21,6 +21,11 @@
           "text": "Skip leading zero slots at the end, but keep a single zero when the product is zero."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Multiply Strings because its statement uses math and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -21,6 +21,11 @@
           "text": "Update the best squared distance after every completed move."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Walking Robot Simulation because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

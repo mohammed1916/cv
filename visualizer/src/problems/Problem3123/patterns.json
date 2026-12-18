@@ -16,6 +16,11 @@
       "name": "Unreachable target",
       "text": "If the target is unreachable every edge answers false.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Find Edges in Shortest Paths because its statement uses graph.",
+      "subpatterns": []
     }
   ],
   "mastery": [

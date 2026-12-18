@@ -16,6 +16,11 @@
       "name": "Divide and conquer merging",
       "text": "Merging lists in pairs in rounds gives the same total work with a balanced tree of merges.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Merge K Sorted Lists because its statement uses linked list and divide and conquer.",
+      "subpatterns": []
     }
   ],
   "mastery": [

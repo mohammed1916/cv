@@ -16,6 +16,11 @@
       "name": "Diagonal dynamic programming",
       "text": "Tables of equal-run lengths ending and starting at each index pair let counts be combined in constant time.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Count Substrings That Differ by One Character because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

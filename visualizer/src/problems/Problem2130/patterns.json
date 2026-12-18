@@ -4,11 +4,16 @@
   "patterns": [
     {
       "name": "Fast and slow pointers",
-      "text": "Find the middle in one pass."
+      "text": "Find the middle in one pass. Typical for Maximum Twin Sum of a Linked List where the input involves this kind of input."
     },
     {
       "name": "In-place reversal",
       "text": "Reverse the back half and pair nodes from both ends."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Maximum Twin Sum of a Linked List because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

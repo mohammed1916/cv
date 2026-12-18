@@ -25,6 +25,11 @@
           "text": "Each stack depth has a fixed minimum that does not change until that entry is popped."
         }
       ]
+    },
+    {
+      "name": "Monotonic or plain stack for pending items",
+      "text": "Monotonic or plain stack for pending items is a reusable approach that fits Min Stack because its statement uses stack and design.",
+      "subpatterns": []
     }
   ],
   "mastery": [

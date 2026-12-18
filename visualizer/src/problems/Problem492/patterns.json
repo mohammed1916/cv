@@ -16,6 +16,11 @@
       "name": "Divisor pairing",
       "text": "Every divisor at or below the square root pairs with one at or above it, so scanning one side is enough.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Construct the Rectangle because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

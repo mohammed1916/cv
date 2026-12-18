@@ -15,12 +15,12 @@
     },
     {
       "name": "Enumeration",
-      "text": "Check numbers in a range.",
+      "text": "Check numbers in a range. Typical for Check Digitorial Permutation where the input involves math, enumeration, recursion.",
       "subpatterns": []
     },
     {
       "name": "Recursion",
-      "text": "Build candidates by recursion.",
+      "text": "Build candidates by recursion. Typical for Check Digitorial Permutation where the input involves math, enumeration, recursion.",
       "subpatterns": []
     }
   ],

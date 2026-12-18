@@ -21,6 +21,11 @@
           "text": "next first replays from the buffer and only consults the stack when the pointer reaches the end."
         }
       ]
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Binary Search Tree Iterator II because its statement uses design and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -11,6 +11,16 @@
           "text": "Patience method for O(n log n)."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Number of Removals to Make Mountain Array because its statement uses array and greedy.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prefix sums or prefix state over indices",
+      "text": "Prefix sums or prefix state over indices is a reusable approach that fits Minimum Number of Removals to Make Mountain Array because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

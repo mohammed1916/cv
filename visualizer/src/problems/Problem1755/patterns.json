@@ -16,6 +16,11 @@
       "name": "Two pointers",
       "text": "Sorted halves can also be scanned from opposite ends.",
       "subpatterns": []
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Closest Subsequence Sum because its statement uses dynamic programming and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

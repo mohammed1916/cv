@@ -16,6 +16,11 @@
           "text": "Two extra nodes simplify connection checks."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Last Day Where You Can Still Cross because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

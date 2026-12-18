@@ -9,6 +9,11 @@
     {
       "name": "Multi-key sorting",
       "text": "Order by distance, price, row and column, then take k."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits K Highest Ranked Items Within a Price Range because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

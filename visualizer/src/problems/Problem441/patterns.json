@@ -16,6 +16,11 @@
           "text": "Compute the formula with an exact integer square root to avoid floating-point error."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Arranging Coins because its statement uses math and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -20,7 +20,7 @@
     },
     {
       "name": "Constraint on input size",
-      "text": "The larger input allows only linear scans.",
+      "text": "The larger input allows only linear scans. Typical for Maximum Distance Between Unequal Words in Array II where the input involves array, string.",
       "subpatterns": []
     }
   ],

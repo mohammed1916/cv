@@ -16,6 +16,11 @@
       "name": "Skip duplicates",
       "text": "Ignore any value equal to one already tracked, because the ranking is over distinct values; if fewer than three exist, return the maximum.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Third Maximum Number because its statement uses array and sorting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

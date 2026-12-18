@@ -16,6 +16,11 @@
       "name": "Lower and upper bound",
       "text": "Bounds defined as the first index with value at least the target, and the first index with value greater than it, give the run directly.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find First and Last Position because its statement uses array and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

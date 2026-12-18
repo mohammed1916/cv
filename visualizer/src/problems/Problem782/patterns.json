@@ -25,6 +25,11 @@
           "text": "For even sizes pick the cheaper of the two alignments; for odd sizes only the alignment with even mismatches is valid."
         }
       ]
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Transform to Chessboard because its statement uses bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

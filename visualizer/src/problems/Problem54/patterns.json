@@ -16,6 +16,11 @@
       "name": "Direction cycling",
       "text": "Rotate through a fixed list of directions and turn when the next cell is outside the bounds or already visited.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Spiral Matrix because its statement uses array and matrix.",
+      "subpatterns": []
     }
   ],
   "mastery": [

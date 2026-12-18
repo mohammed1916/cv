@@ -21,6 +21,11 @@
           "text": "No position lists need to be stored, only two integers and the running minimum."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Shortest Word Distance because its statement uses array and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

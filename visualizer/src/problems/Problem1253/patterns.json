@@ -11,6 +11,11 @@
       "name": "Feasibility check",
       "text": "Verify that totals match and no row goes negative before returning.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Reconstruct a 2-Row Binary Matrix because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

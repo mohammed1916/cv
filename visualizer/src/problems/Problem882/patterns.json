@@ -16,6 +16,11 @@
       "name": "Edge coverage",
       "text": "For each edge, new nodes reachable equal the minimum of the edge's node count and the leftover moves from both endpoints combined. This counts inner nodes once even when both ends reach into the edge.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Reachable Nodes In Subdivided Graph because its statement uses graph.",
+      "subpatterns": []
     }
   ],
   "mastery": [

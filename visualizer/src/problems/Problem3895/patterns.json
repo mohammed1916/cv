@@ -15,12 +15,12 @@
     },
     {
       "name": "Accumulate",
-      "text": "Add counts over the array.",
+      "text": "Add counts over the array. Typical for Count Digit Appearances where the input involves array, math.",
       "subpatterns": []
     },
     {
       "name": "String option",
-      "text": "Strings make digit checks easy.",
+      "text": "Strings make digit checks easy. Typical for Count Digit Appearances where the input involves array, math.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply count digit appearances in numbers",
       "text": "Each number's digits are scanned and occurrences of the target digit are summed."
-    },
-    {
-      "name": "Refine with digit scan",
-      "text": "Read digits by modulo."
     }
   ]
 }

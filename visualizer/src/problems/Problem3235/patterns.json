@@ -25,6 +25,11 @@
           "text": "If a circle covers either corner, the answer is false immediately."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Check if the Rectangle Corner Is Reachable because its statement uses geometry and graph.",
+      "subpatterns": []
     }
   ],
   "mastery": [

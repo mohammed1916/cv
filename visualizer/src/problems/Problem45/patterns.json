@@ -16,6 +16,11 @@
       "name": "Minimum steps as range layers",
       "text": "Counting how many range boundaries are crossed gives the minimum number of jumps without a full shortest-path search.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Jump Game II because its statement uses greedy and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

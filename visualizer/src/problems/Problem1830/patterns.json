@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Permutation rank",
-      "text": "Count smaller characters to the right.",
+      "text": "Count smaller characters to the right. Typical for Minimum Number of Operations to Make String Sorted where the input involves string, greedy, math.",
       "subpatterns": []
     },
     {
       "name": "Modular factorials",
-      "text": "Inverse factorials.",
+      "text": "Inverse factorials. Typical for Minimum Number of Operations to Make String Sorted where the input involves string, greedy, math.",
+      "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Minimum Number of Operations to Make String Sorted because its statement uses string and greedy.",
       "subpatterns": []
     }
   ],

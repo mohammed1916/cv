@@ -16,6 +16,11 @@
       "name": "Prune when the remainder goes negative",
       "text": "Sorting the candidates lets the search stop a branch as soon as the remaining target becomes negative.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Combination Sum because its statement uses array and backtracking.",
+      "subpatterns": []
     }
   ],
   "mastery": [

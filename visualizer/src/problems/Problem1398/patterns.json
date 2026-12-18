@@ -9,6 +9,11 @@
     {
       "name": "Join to names",
       "text": "Join back for customer names and order output."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Customers Who Bought Products A and B but Not C because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

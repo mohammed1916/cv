@@ -16,6 +16,11 @@
       "name": "Linear scan with maximum tracking",
       "text": "A single pass updating counters and a global maximum handles the whole array in linear time.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Longest Strictly Increasing or Strictly Decreasing Subarray because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

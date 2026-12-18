@@ -15,6 +15,11 @@
           "text": "Maintain the running cost sum alongside the deque."
         }
       ]
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Maximum Number of Robots Within Budget because its statement uses greedy and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

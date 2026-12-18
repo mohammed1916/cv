@@ -16,6 +16,11 @@
       "name": "Higher-order function mapping",
       "text": "Map the input array of functions to an array of wrapped functions without invoking them.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Delay the Resolution of Each Promise because its statement uses promise and timer.",
+      "subpatterns": []
     }
   ],
   "mastery": [

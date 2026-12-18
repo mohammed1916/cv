@@ -20,6 +20,11 @@
       "name": "Reverse iteration",
       "text": "Iterate members and profit downward when updating a single shared table. This ensures each crime contributes at most once per scheme, exactly like the classic 0/1 knapsack.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Profitable Schemes because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

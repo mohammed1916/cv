@@ -11,6 +11,11 @@
       "name": "Contain then spread",
       "text": "Wall the most threatening region, then let the others expand one step.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Contain Virus because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,12 +15,12 @@
     },
     {
       "name": "Law of cosines",
-      "text": "Angles come from side ratios.",
+      "text": "Angles come from side ratios. Typical for Angles of a Triangle where the input involves math, geometry.",
       "subpatterns": []
     },
     {
       "name": "Output format",
-      "text": "Return the angles in order.",
+      "text": "Return the angles in order. Typical for Angles of a Triangle where the input involves math, geometry.",
       "subpatterns": []
     }
   ],

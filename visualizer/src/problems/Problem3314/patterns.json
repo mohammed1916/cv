@@ -16,6 +16,11 @@
       "name": "Impossible even case",
       "text": "The value two is the only even prime, and since x OR x plus one is always odd, it has no answer.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Construct the Minimum Bitwise Array I because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

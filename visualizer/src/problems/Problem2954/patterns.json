@@ -16,6 +16,11 @@
       "name": "Per-gap ordering count",
       "text": "An interior gap of length g can spread from either end, giving 2^(g-1) orders, while edge gaps can only spread one way and contribute a single order.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Count the Number of Infection Sequences because its statement uses math and combinatorics.",
+      "subpatterns": []
     }
   ],
   "mastery": [

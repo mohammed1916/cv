@@ -11,6 +11,11 @@
       "name": "Length bound",
       "text": "Only the upper half needs checking since halving gives the lower half.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Binary String With Substrings Representing 1 To N because its statement uses string and binary.",
+      "subpatterns": []
     }
   ],
   "mastery": [

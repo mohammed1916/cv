@@ -11,6 +11,11 @@
       "name": "Prefix max vs suffix min",
       "text": "Cut where the prefix maximum is at most the suffix minimum.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Max Chunks To Make Sorted II because its statement uses greedy and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -20,7 +20,7 @@
     },
     {
       "name": "Output",
-      "text": "Return the final built string.",
+      "text": "Return the final built string. Typical for Process String with Special Operations I where the input involves string.",
       "subpatterns": []
     }
   ],

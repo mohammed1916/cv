@@ -16,6 +16,11 @@
       "name": "Empty prefix rejection",
       "text": "If the first characters differ no nonempty common string exists, so the answer is -1 rather than deleting everything.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Make Three Strings Equal because its statement uses string and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

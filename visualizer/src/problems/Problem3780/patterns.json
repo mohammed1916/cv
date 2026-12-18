@@ -20,7 +20,7 @@
     },
     {
       "name": "Combination check",
-      "text": "Test residue combinations.",
+      "text": "Test residue combinations. Typical for Maximum Sum of Three Numbers Divisible by Three where the input involves array, greedy, math.",
       "subpatterns": []
     }
   ],

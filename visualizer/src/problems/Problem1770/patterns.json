@@ -15,6 +15,16 @@
           "text": "Avoids recursion depth."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Maximum Score from Performing Multiplication Operations because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Maximum Score from Performing Multiplication Operations because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [
@@ -25,10 +35,6 @@
     {
       "name": "Apply interval dp",
       "text": "State is operations done and how many taken from the left."
-    },
-    {
-      "name": "Refine with memoised recursion",
-      "text": "Natural top-down form."
     }
   ]
 }

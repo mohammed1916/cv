@@ -15,6 +15,11 @@
     {
       "name": "Prefix sums",
       "text": "Each transition sums a contiguous prefix of the previous row, so prefix sums make each step linear in the value range."
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Find the Count of Monotonic Pairs I because its statement uses dynamic programming and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

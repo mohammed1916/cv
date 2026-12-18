@@ -4,21 +4,26 @@
   "patterns": [
     {
       "name": "Union both directions",
-      "text": "Combine departure and arrival counts."
+      "text": "Combine departure and arrival counts. Typical for The Airport With the Most Traffic where the input involves database."
     },
     {
       "name": "Max via rank",
-      "text": "Keep all airports tied with the maximum."
+      "text": "Keep all airports tied with the maximum. Typical for The Airport With the Most Traffic where the input involves database."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits The Airport With the Most Traffic because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using union both directions; this is the baseline to beat."
+      "text": "Try each candidate directly without union both directions; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply union both directions",
-      "text": "Combine departure and arrival counts."
+      "text": "Combine departure and arrival counts. Typical for The Airport With the Most Traffic where the input involves database."
     }
   ]
 }

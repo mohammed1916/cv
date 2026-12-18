@@ -11,6 +11,11 @@
       "name": "Overlap length",
       "text": "Overlap is min end minus max start; accept when it covers the duration.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Meeting Scheduler because its statement uses array and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

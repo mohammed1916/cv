@@ -15,12 +15,12 @@
     },
     {
       "name": "Sorting",
-      "text": "Order by frequency or value.",
+      "text": "Order by frequency or value. Typical for Rearrange Array by Removing Distinct Values where the input involves array, hash table, simulation.",
       "subpatterns": []
     },
     {
       "name": "Output",
-      "text": "Return the arranged array.",
+      "text": "Return the arranged array. Typical for Rearrange Array by Removing Distinct Values where the input involves array, hash table, simulation.",
       "subpatterns": []
     }
   ],

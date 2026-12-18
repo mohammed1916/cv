@@ -21,6 +21,11 @@
           "text": "Use an upper-bound style search so equal values extend non-increasing sequences."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Number of Increasing Subsequence to Be Removed because its statement uses array and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

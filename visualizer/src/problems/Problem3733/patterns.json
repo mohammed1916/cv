@@ -15,12 +15,12 @@
     },
     {
       "name": "Rate sums",
-      "text": "Combined rates add up.",
+      "text": "Combined rates add up. Typical for Minimum Time to Complete All Deliveries where the input involves math, number theory, binary search.",
       "subpatterns": []
     },
     {
       "name": "Ceiling division",
-      "text": "Round up partial deliveries.",
+      "text": "Round up partial deliveries. Typical for Minimum Time to Complete All Deliveries where the input involves math, number theory, binary search.",
       "subpatterns": []
     }
   ],

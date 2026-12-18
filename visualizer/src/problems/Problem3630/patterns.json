@@ -32,10 +32,6 @@
     {
       "name": "Apply partition for maximum xor and and",
       "text": "Each element is placed in one of three groups, and the objective combines XOR and AND of the groups."
-    },
-    {
-      "name": "Refine with bit-by-bit reasoning",
-      "text": "Decide the high bits first."
     }
   ]
 }

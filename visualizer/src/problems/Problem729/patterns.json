@@ -21,6 +21,11 @@
           "text": "Find the nearest booking starting at or before and after the new start with a balanced tree query."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits My Calendar I because its statement uses array and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

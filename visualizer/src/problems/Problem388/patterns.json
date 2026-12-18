@@ -25,6 +25,11 @@
           "text": "Only names containing a dot are files, and only they are allowed to update the maximum length."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Longest Absolute File Path because its statement uses string and stack.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -11,6 +11,11 @@
       "name": "Conditional average",
       "text": "Compute the share of those first orders that are immediate.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Immediate Food Delivery II because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

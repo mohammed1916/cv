@@ -15,6 +15,11 @@
     {
       "name": "Seen set merge",
       "text": "Append the never-queried windows in their original order after the reversed unique queries using a seen set."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Alt and Tab Simulation because its statement uses array and simulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

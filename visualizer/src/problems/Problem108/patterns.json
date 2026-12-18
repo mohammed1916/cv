@@ -21,6 +21,11 @@
           "text": "Pass low and high indices so each call reads the shared array without copying subarrays."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Convert Sorted Array to Binary Search Tree because its statement uses tree and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

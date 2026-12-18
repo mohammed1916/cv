@@ -4,7 +4,7 @@
   "patterns": [
     {
       "name": "Backtracking with pruning",
-      "text": "Assign jobs, cut when above best.",
+      "text": "Assign jobs, cut when above best. Typical for Find Minimum Time to Finish All Jobs where the input involves greedy.",
       "subpatterns": [
         {
           "name": "Skip equal workers",
@@ -14,7 +14,12 @@
     },
     {
       "name": "Bitmask DP",
-      "text": "Subset sums with submask transitions."
+      "text": "Subset sums with submask transitions. Typical for Find Minimum Time to Finish All Jobs where the input involves greedy."
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Find Minimum Time to Finish All Jobs because its statement uses greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [
@@ -25,10 +30,6 @@
     {
       "name": "Apply backtracking with pruning",
       "text": "Assign jobs, cut when above best."
-    },
-    {
-      "name": "Refine with skip equal workers",
-      "text": "Avoid symmetric assignments."
     }
   ]
 }

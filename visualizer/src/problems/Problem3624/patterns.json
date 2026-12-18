@@ -15,12 +15,12 @@
     },
     {
       "name": "Counting with binomial sums",
-      "text": "Count numbers reaching a target depth.",
+      "text": "Count numbers reaching a target depth. Typical for Number of Integers With Popcount-Depth Equal to K II where the input involves math.",
       "subpatterns": []
     },
     {
       "name": "Range queries",
-      "text": "Answer queries over ranges.",
+      "text": "Answer queries over ranges. Typical for Number of Integers With Popcount-Depth Equal to K II where the input involves math.",
       "subpatterns": []
     }
   ],

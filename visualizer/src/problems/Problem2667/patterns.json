@@ -16,6 +16,11 @@
       "name": "Constant return",
       "text": "The inner function always produces the same string no matter how it is called.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Create Hello World Function because its statement uses function.",
+      "subpatterns": []
     }
   ],
   "mastery": [

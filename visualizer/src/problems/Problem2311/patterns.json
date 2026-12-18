@@ -15,6 +15,11 @@
     {
       "name": "Bit-length guard",
       "text": "Positions beyond the bit length of the limit can never hold a one, which also prevents overflow."
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Longest Binary Subsequence Less Than or Equal to K because its statement uses dynamic programming and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,12 +15,12 @@
     },
     {
       "name": "Counting",
-      "text": "Count parities.",
+      "text": "Count parities. Typical for Construct Uniform Parity Array II where the input involves array, math, parity.",
       "subpatterns": []
     },
     {
       "name": "Construction",
-      "text": "Build the array from counts.",
+      "text": "Build the array from counts. Typical for Construct Uniform Parity Array II where the input involves array, math, parity.",
       "subpatterns": []
     }
   ],

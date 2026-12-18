@@ -20,6 +20,11 @@
       "name": "Stride over multiples of k",
       "text": "Only positions k, 2k, ... are reachable, and the first matching one gives the minimum step count, else the ceiling of n over k.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Minimum Time to Revert Word to Initial State II because its statement uses string and string matching.",
+      "subpatterns": []
     }
   ],
   "mastery": [

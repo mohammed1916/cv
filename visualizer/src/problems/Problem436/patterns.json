@@ -21,6 +21,11 @@
           "text": "Sorting ends too lets a single sweep match ends to starts without separate searches."
         }
       ]
+    },
+    {
+      "name": "Binary search on the answer or a sorted range",
+      "text": "Binary search on the answer or a sorted range is a reusable approach that fits Find Right Interval because its statement uses binary search and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

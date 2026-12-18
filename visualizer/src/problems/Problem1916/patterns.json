@@ -9,7 +9,12 @@
     },
     {
       "name": "Modular combinatorics",
-      "text": "Factorials and inverses under a prime modulus.",
+      "text": "Factorials and inverses under a prime modulus. Typical for Count Ways to Build Rooms in an Ant Colony where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Count Ways to Build Rooms in an Ant Colony because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

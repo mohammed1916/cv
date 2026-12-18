@@ -14,7 +14,12 @@
     },
     {
       "name": "Both directions",
-      "text": "Add increasing and decreasing contributions."
+      "text": "Add increasing and decreasing contributions. Typical for Count Number of Teams where the input involves array, dynamic programming, counting."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Count Number of Teams because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

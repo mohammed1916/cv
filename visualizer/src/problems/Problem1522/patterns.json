@@ -4,7 +4,17 @@
   "patterns": [
     {
       "name": "Top-two heights",
-      "text": "Sum two deepest children at each node.",
+      "text": "Sum two deepest children at each node. Typical for Diameter of N-Ary Tree where the input involves tree, depth-first search.",
+      "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Diameter of N-Ary Tree because its statement uses tree and depth-first search.",
+      "subpatterns": []
+    },
+    {
+      "name": "Depth-first traversal with an explicit or recursive stack",
+      "text": "Depth-first traversal with an explicit or recursive stack is a reusable approach that fits Diameter of N-Ary Tree because its statement uses tree and depth-first search.",
       "subpatterns": []
     }
   ],

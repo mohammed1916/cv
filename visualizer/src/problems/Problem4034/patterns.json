@@ -15,12 +15,12 @@
     },
     {
       "name": "Level search",
-      "text": "Each level is one more move.",
+      "text": "Each level is one more move. Typical for Minimum Bishop Moves to Reach Target where the input involves breadth-first search, matrix, graph.",
       "subpatterns": []
     },
     {
       "name": "Target check",
-      "text": "Stop when the target is reached.",
+      "text": "Stop when the target is reached. Typical for Minimum Bishop Moves to Reach Target where the input involves breadth-first search, matrix, graph.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply bishop moves on a matrix",
       "text": "Bishops move diagonally, so the shortest path is a breadth-first search over cells."
-    },
-    {
-      "name": "Refine with diagonal moves",
-      "text": "Expand along the four diagonals."
     }
   ]
 }

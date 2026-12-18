@@ -20,7 +20,7 @@
     },
     {
       "name": "Shortest paths between houses",
-      "text": "Precompute distances between houses before searching orders.",
+      "text": "Precompute distances between houses before searching orders. Typical for Minimum Time to Visit All Houses where the input involves graph, shortest path, dynamic programming.",
       "subpatterns": []
     }
   ],

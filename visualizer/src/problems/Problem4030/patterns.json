@@ -15,12 +15,12 @@
     },
     {
       "name": "Case handling",
-      "text": "Case may matter.",
+      "text": "Case may matter. Typical for Check ASCII Palindromic where the input involves general.",
       "subpatterns": []
     },
     {
       "name": "Early exit",
-      "text": "Stop at the first mismatch.",
+      "text": "Stop at the first mismatch. Typical for Check ASCII Palindromic where the input involves general.",
       "subpatterns": []
     }
   ],

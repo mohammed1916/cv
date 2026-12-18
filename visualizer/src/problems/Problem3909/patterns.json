@@ -20,7 +20,7 @@
     },
     {
       "name": "Comparison",
-      "text": "Report which part is larger.",
+      "text": "Report which part is larger. Typical for Compare Sums of Bitonic Parts where the input involves array.",
       "subpatterns": []
     }
   ],

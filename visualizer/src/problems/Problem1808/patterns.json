@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Split into threes",
-      "text": "Product is maximised by threes.",
+      "text": "Product is maximised by threes. Typical for Maximize Number of Nice Divisors where the input involves greedy, math, bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Fast modular power",
-      "text": "Exponent is huge.",
+      "text": "Exponent is huge. Typical for Maximize Number of Nice Divisors where the input involves greedy, math, bit manipulation.",
+      "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Maximize Number of Nice Divisors because its statement uses greedy and math.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using split into threes; this is the baseline to beat."
+      "text": "Try each candidate directly without split into threes; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply split into threes",
-      "text": "Product is maximised by threes."
+      "text": "Product is maximised by threes. Typical for Maximize Number of Nice Divisors where the input involves greedy, math, bit manipulation."
     }
   ]
 }

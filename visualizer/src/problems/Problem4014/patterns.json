@@ -15,12 +15,12 @@
     },
     {
       "name": "Budget use",
-      "text": "Limits restrict how many discounts apply.",
+      "text": "Limits restrict how many discounts apply. Typical for Minimum Total Price After Applying Discounts where the input involves greedy.",
       "subpatterns": []
     },
     {
       "name": "Total",
-      "text": "Sum the final prices.",
+      "text": "Sum the final prices. Typical for Minimum Total Price After Applying Discounts where the input involves greedy.",
       "subpatterns": []
     }
   ],

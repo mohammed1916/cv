@@ -21,6 +21,11 @@
           "text": "Indices whose left bound is below the query start contribute a simple arithmetic series."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Count Substrings That Satisfy K-Constraint II because its statement uses tree and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

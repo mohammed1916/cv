@@ -15,12 +15,12 @@
     },
     {
       "name": "Counting",
-      "text": "Track counts of characters.",
+      "text": "Track counts of characters. Typical for Rearrange String to Avoid Character Pair where the input involves string.",
       "subpatterns": []
     },
     {
       "name": "Validity check",
-      "text": "Check the forbidden pair at the end.",
+      "text": "Check the forbidden pair at the end. Typical for Rearrange String to Avoid Character Pair where the input involves string.",
       "subpatterns": []
     }
   ],

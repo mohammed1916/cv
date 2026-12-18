@@ -15,12 +15,12 @@
     },
     {
       "name": "Prime test",
-      "text": "Test candidates for primality.",
+      "text": "Test candidates for primality. Typical for Largest Prime from Consecutive Prime Sum where the input involves array, math.",
       "subpatterns": []
     },
     {
       "name": "Maximum",
-      "text": "Track the largest valid sum.",
+      "text": "Track the largest valid sum. Typical for Largest Prime from Consecutive Prime Sum where the input involves array, math.",
       "subpatterns": []
     }
   ],

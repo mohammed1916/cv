@@ -16,6 +16,11 @@
       "name": "Fixed alphabet counting",
       "text": "Add each count into an array of 26 totals, then output letters in alphabetical order with their summed counts.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Better Compression of String because its statement uses string and counting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

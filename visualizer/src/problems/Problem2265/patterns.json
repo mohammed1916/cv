@@ -16,6 +16,11 @@
       "name": "Counter through recursion",
       "text": "Accumulate matching nodes in a shared counter or as a third returned value.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Count Nodes Equal to Average of Subtree because its statement uses graph and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

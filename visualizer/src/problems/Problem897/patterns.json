@@ -16,6 +16,11 @@
       "name": "Dummy head",
       "text": "Begin with a sentinel node so the first real node is linked the same way as all others. Return the sentinel's right child at the end.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Increasing Order Search Tree because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

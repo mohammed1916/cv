@@ -15,12 +15,12 @@
     },
     {
       "name": "Dijkstra",
-      "text": "A heap orders nodes by cost.",
+      "text": "A heap orders nodes by cost. Typical for Minimum Cost Path with Edge Reversals where the input involves graph, greedy.",
       "subpatterns": []
     },
     {
       "name": "Reachability",
-      "text": "Unreachable targets need a sentinel.",
+      "text": "Unreachable targets need a sentinel. Typical for Minimum Cost Path with Edge Reversals where the input involves graph, greedy.",
       "subpatterns": []
     }
   ],

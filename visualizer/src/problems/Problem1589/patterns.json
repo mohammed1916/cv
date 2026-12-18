@@ -21,6 +21,11 @@
           "text": "Multiply sorted counts and sorted values index by index and sum modulo the given prime."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximum Sum Obtained of Any Permutation because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

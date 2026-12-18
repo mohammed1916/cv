@@ -25,6 +25,11 @@
           "text": "Keeping logs sorted would allow binary search for the range ends."
         }
       ]
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Design Log Storage System because its statement uses design and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

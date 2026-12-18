@@ -15,12 +15,12 @@
     },
     {
       "name": "Divisibility",
-      "text": "Use modular facts.",
+      "text": "Use modular facts. Typical for Transform Array Using Pair Operations where the input involves array, math, constructive.",
       "subpatterns": []
     },
     {
       "name": "Construction",
-      "text": "Build the target step by step.",
+      "text": "Build the target step by step. Typical for Transform Array Using Pair Operations where the input involves array, math, constructive.",
       "subpatterns": []
     }
   ],

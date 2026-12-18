@@ -16,6 +16,11 @@
       "name": "Hash map frequency tracking",
       "text": "Keep counts of values inside the window in a dictionary so additions and removals update in constant time.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Length of Longest Subarray With at Most K Frequency because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Tie-breaking by id",
       "text": "When two tasks have the same longest duration, choose the smaller employee id, so comparisons must update on equal length too.",
       "subpatterns": []
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits The Employee That Worked on the Longest Task because its statement uses dynamic programming and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

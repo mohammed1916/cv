@@ -16,6 +16,11 @@
       "name": "Boundary value checking",
       "text": "The result must stay in the range 0 to 23, so the case where the sum lands exactly on 24 must map to zero.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Calculate Delayed Arrival Time because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

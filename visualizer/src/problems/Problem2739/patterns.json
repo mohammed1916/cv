@@ -21,6 +21,11 @@
           "text": "Each litre gives ten kilometres, so the final answer multiplies total litres by ten."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Total Distance Traveled because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

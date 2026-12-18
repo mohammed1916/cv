@@ -11,6 +11,11 @@
       "name": "Lexicographic tie break",
       "text": "Among equal distances choose the smallest index pair.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Beautiful Pairs because its statement uses array and geometry.",
+      "subpatterns": []
     }
   ],
   "mastery": [

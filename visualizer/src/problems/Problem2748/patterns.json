@@ -16,6 +16,11 @@
       "name": "GCD coprimality test",
       "text": "Two digits are coprime exactly when their greatest common divisor is one.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Number of Beautiful Pairs because its statement uses math and counting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

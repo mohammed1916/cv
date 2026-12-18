@@ -21,6 +21,11 @@
           "text": "Iterating multiples of each divisor costs about n log n in total."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Graph Connectivity With Threshold because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

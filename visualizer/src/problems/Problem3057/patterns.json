@@ -19,6 +19,11 @@
     {
       "name": "Strict comparison and ordering",
       "text": "Keep only employees whose workload is strictly above the average and sort by the required columns."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Employees Project Allocation because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

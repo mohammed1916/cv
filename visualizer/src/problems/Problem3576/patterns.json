@@ -15,12 +15,12 @@
     },
     {
       "name": "Greedy left-to-right fix",
-      "text": "Fix the first mismatch and move on.",
+      "text": "Fix the first mismatch and move on. Typical for Transform Array to All Equal Elements where the input involves array, bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Budget check",
-      "text": "Compare the forced flips with the limit.",
+      "text": "Compare the forced flips with the limit. Typical for Transform Array to All Equal Elements where the input involves array, bit manipulation.",
       "subpatterns": []
     }
   ],

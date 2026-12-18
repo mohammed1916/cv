@@ -11,6 +11,11 @@
       "name": "Two-pass depth",
       "text": "Find maximum depth first, then weight each value by max depth minus its depth plus one.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Nested List Weight Sum II because its statement uses dfs and recursion.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -21,6 +21,11 @@
           "text": "Multiply the state count step by step instead of using floating logarithms to avoid rounding errors."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Poor Pigs because its statement uses math and logic.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,6 +15,11 @@
     {
       "name": "Run reset on non-zero",
       "text": "Reset the streak whenever a non-zero value appears and use a 64-bit total."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Number of Zero-Filled Subarrays because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

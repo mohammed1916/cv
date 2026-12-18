@@ -15,12 +15,12 @@
     },
     {
       "name": "Greedy",
-      "text": "Choose the best split.",
+      "text": "Choose the best split. Typical for Maximum Gap Between Stations where the input involves string, greedy, two pointers.",
       "subpatterns": []
     },
     {
       "name": "String positions",
-      "text": "Positions are read from the string.",
+      "text": "Positions are read from the string. Typical for Maximum Gap Between Stations where the input involves string, greedy, two pointers.",
       "subpatterns": []
     }
   ],

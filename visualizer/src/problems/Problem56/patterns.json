@@ -21,6 +21,11 @@
           "text": "Decide explicitly that an interval starting exactly at the current end still merges."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Merge Intervals because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

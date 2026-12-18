@@ -11,6 +11,16 @@
           "text": "Defer the unpaired letter."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Minimum Number of Moves to Make Palindrome because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Minimum Number of Moves to Make Palindrome because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [
@@ -21,10 +31,6 @@
     {
       "name": "Apply greedy two pointers",
       "text": "Match the outer char with its partner and count swaps."
-    },
-    {
-      "name": "Refine with middle odd char",
-      "text": "Defer the unpaired letter."
     }
   ]
 }

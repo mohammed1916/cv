@@ -11,6 +11,11 @@
       "name": "Index walk",
       "text": "Reach position i by stepping from the head while tracking the size.",
       "subpatterns": []
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Design Linked List because its statement uses linked list and design.",
+      "subpatterns": []
     }
   ],
   "mastery": [

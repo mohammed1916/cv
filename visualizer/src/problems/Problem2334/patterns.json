@@ -15,6 +15,11 @@
     {
       "name": "Alternative union-find growth",
       "text": "Process values from largest to smallest and merge neighbouring segments, checking each merged segment as it forms."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Subarray With Elements Greater Than Varying Threshold because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

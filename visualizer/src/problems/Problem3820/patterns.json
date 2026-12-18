@@ -15,12 +15,12 @@
     },
     {
       "name": "Depth-first traversal",
-      "text": "Walk the tree once.",
+      "text": "Walk the tree once. Typical for Pythagorean Distance Nodes in a Tree where the input involves tree, breadth-first search, math.",
       "subpatterns": []
     },
     {
       "name": "Condition check",
-      "text": "Test the Pythagorean relation per node.",
+      "text": "Test the Pythagorean relation per node. Typical for Pythagorean Distance Nodes in a Tree where the input involves tree, breadth-first search, math.",
       "subpatterns": []
     }
   ],

@@ -16,6 +16,11 @@
       "name": "Palindrome edge case",
       "text": "A two-letter palindrome would match itself, but distinctness prevents double counting.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Find Maximum Number of String Pairs because its statement uses string and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

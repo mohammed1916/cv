@@ -16,6 +16,11 @@
       "name": "Strip leading zeros",
       "text": "Trim high-order zeros after addition but keep a single zero.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Adding Two Negabinary Numbers because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

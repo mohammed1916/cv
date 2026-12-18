@@ -19,6 +19,11 @@
     {
       "name": "Isolated large values",
       "text": "Values greater than the threshold cannot pair with anything, so each counts as its own component without entering the structure."
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Count Connected Components in LCM Graph because its statement uses graph.",
+      "subpatterns": []
     }
   ],
   "mastery": [

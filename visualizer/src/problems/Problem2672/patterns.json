@@ -16,6 +16,11 @@
       "name": "Uncoloured cells handling",
       "text": "Cells with colour zero never form a pair, so equality checks must require a nonzero colour.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Number of Adjacent Elements With the Same Color because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

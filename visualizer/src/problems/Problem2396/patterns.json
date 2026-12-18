@@ -9,6 +9,11 @@
     {
       "name": "Mathematical proof",
       "text": "Because one base always fails, the answer is always false."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Strictly Palindromic Number because its statement uses math and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

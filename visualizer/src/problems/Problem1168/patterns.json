@@ -16,6 +16,11 @@
       "name": "Kruskal with union-find",
       "text": "Sort edges by cost and add those joining separate components.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Optimize Water Distribution in a Village because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

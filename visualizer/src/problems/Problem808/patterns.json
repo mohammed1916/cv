@@ -20,6 +20,11 @@
       "name": "Scale and cap",
       "text": "Divide amounts by 25 rounding up to shrink the state space, and return one directly once n is large because the probability converges to one.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Soup Servings because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

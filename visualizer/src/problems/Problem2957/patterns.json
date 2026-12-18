@@ -16,6 +16,11 @@
       "name": "Run-length reasoning",
       "text": "Within a maximal run of consecutive conflicting pairs of length L characters, exactly floor(L/2) changes are needed, which the skip greedy computes implicitly.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Remove Adjacent Almost-Equal Characters because its statement uses string and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

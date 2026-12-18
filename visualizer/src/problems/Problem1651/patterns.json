@@ -14,13 +14,18 @@
     },
     {
       "name": "Window aggregate",
-      "text": "A rolling sum over neighbouring months.",
+      "text": "A rolling sum over neighbouring months. Typical for Hopper Company Queries III where the input involves database.",
       "subpatterns": [
         {
           "name": "Three-row frame",
           "text": "ROWS between current and two following."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Hopper Company Queries III because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

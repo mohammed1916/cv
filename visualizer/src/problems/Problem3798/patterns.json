@@ -20,7 +20,7 @@
     },
     {
       "name": "Counting",
-      "text": "Count the digits kept.",
+      "text": "Count the digits kept. Typical for Largest Even Number where the input involves string, greedy.",
       "subpatterns": []
     }
   ],

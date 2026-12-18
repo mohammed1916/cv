@@ -19,6 +19,11 @@
     {
       "name": "Modular counting",
       "text": "Totals grow fast, so every addition is reduced modulo the prime."
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Number of Distinct Roll Sequences because its statement uses dynamic programming and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

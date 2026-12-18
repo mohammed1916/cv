@@ -21,6 +21,11 @@
           "text": "If no larger character exists to swap in, no valid arrangement exists."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Make String Anti-palindrome because its statement uses string and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

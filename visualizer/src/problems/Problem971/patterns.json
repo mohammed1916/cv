@@ -21,6 +21,11 @@
           "text": "Comparing just the left child decides the order, since the right must then match or the walk will fail."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Flip Binary Tree To Match Preorder Traversal because its statement uses tree and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

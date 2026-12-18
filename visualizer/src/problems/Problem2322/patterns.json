@@ -19,6 +19,11 @@
     {
       "name": "Pair enumeration of edges",
       "text": "Try every pair of removed edges and score max minus min, keeping the smallest."
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Minimum Score After Removals on a Tree because its statement uses graph and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -11,6 +11,11 @@
       "name": "Monotonic stack build",
       "text": "Attach each value to the last stack node smaller than it.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Construct Binary Search Tree from Preorder Traversal because its statement uses array and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Merge sorted intervals",
       "text": "Sorting by start and merging overlaps gives the union length for larger coordinates.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Points That Intersect With Cars because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

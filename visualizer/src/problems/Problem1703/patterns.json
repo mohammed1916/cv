@@ -4,17 +4,22 @@
   "patterns": [
     {
       "name": "Positions of ones",
-      "text": "Work on indices, not the array."
+      "text": "Work on indices, not the array. Typical for Minimum Adjacent Swaps for K Consecutive Ones where the input involves greedy, bit manipulation."
     },
     {
       "name": "Median in window",
-      "text": "Prefix sums give gather cost.",
+      "text": "Prefix sums give gather cost. Typical for Minimum Adjacent Swaps for K Consecutive Ones where the input involves greedy, bit manipulation.",
       "subpatterns": [
         {
           "name": "Shifted positions",
           "text": "Subtract i to turn consecutive into equal."
         }
       ]
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Minimum Adjacent Swaps for K Consecutive Ones because its statement uses greedy and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

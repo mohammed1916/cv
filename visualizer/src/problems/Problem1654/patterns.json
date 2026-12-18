@@ -4,7 +4,7 @@
   "patterns": [
     {
       "name": "BFS on states",
-      "text": "Shortest jump count is BFS layers.",
+      "text": "Shortest jump count is BFS layers. Typical for Minimum Jumps to Reach Home where the input involves array, bfs, greedy.",
       "subpatterns": [
         {
           "name": "Position plus last-move flag",
@@ -14,7 +14,12 @@
     },
     {
       "name": "Bounded search space",
-      "text": "Cap the forward range so BFS terminates."
+      "text": "Cap the forward range so BFS terminates. Typical for Minimum Jumps to Reach Home where the input involves array, bfs, greedy."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Jumps to Reach Home because its statement uses array and bfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

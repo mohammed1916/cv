@@ -20,6 +20,11 @@
       "name": "Hamming distance check",
       "text": "Compare two equal-length strings character by character and stop early once a second mismatch appears.",
       "subpatterns": []
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Longest Unequal Adjacent Groups Subsequence II because its statement uses dynamic programming and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

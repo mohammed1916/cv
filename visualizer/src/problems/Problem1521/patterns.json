@@ -6,6 +6,16 @@
       "name": "Few distinct AND values",
       "text": "ANDs ending at i take at most log values.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find a Value of a Mysterious Function Closest to Target because its statement uses array and bit manipulation.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prefix sums or prefix state over indices",
+      "text": "Prefix sums or prefix state over indices is a reusable approach that fits Find a Value of a Mysterious Function Closest to Target because its statement uses array and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

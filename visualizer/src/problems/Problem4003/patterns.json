@@ -15,12 +15,12 @@
     },
     {
       "name": "Priority search",
-      "text": "Explore cheapest states first.",
+      "text": "Explore cheapest states first. Typical for Minimum Cost Path with Alternating Directions III where the input involves graph, greedy.",
       "subpatterns": []
     },
     {
       "name": "Boundaries",
-      "text": "Stay inside the grid.",
+      "text": "Stay inside the grid. Typical for Minimum Cost Path with Alternating Directions III where the input involves graph, greedy.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply alternating grid path with greedy choice",
       "text": "Costs on alternating directions follow the shortest-path pattern with a greedy choice of direction."
-    },
-    {
-      "name": "Refine with direction state",
-      "text": "Track the next required direction."
     }
   ]
 }

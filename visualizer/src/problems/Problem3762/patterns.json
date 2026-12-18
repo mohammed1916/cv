@@ -15,7 +15,7 @@
     },
     {
       "name": "Sliding window",
-      "text": "Move a window of size k.",
+      "text": "Move a window of size k. Typical for Minimum Operations to Equalize Subarrays where the input involves array, math, sorting.",
       "subpatterns": []
     },
     {
@@ -32,10 +32,6 @@
     {
       "name": "Apply equalising subarrays by a fixed step",
       "text": "Each subarray needs changes to a common target, so medians and absolute gaps decide the cost."
-    },
-    {
-      "name": "Refine with median target per window",
-      "text": "The median minimises total change."
     }
   ]
 }

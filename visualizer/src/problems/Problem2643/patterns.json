@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Row counting",
-      "text": "Count ones per row.",
+      "text": "Count ones per row. Typical for Row With Maximum Ones where the input involves array, matrix.",
       "subpatterns": []
     },
     {
       "name": "Tie break",
-      "text": "Keep the first row with max.",
+      "text": "Keep the first row with max. Typical for Row With Maximum Ones where the input involves array, matrix.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Row With Maximum Ones because its statement uses array and matrix.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using row counting; this is the baseline to beat."
+      "text": "Try each candidate directly without row counting; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply row counting",
-      "text": "Count ones per row."
+      "text": "Count ones per row. Typical for Row With Maximum Ones where the input involves array, matrix."
     }
   ]
 }

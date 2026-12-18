@@ -16,6 +16,11 @@
       "name": "Interval intersection",
       "text": "The shared days are the overlap of two closed intervals, which is max(0, min of ends minus max of starts plus one).",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Count Days Spent Together because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

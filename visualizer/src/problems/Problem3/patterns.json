@@ -16,6 +16,11 @@
       "name": "Monotone expanding right edge",
       "text": "The right edge only moves forward while the left edge catches up when a constraint breaks, giving linear time.",
       "subpatterns": []
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Longest Substring Without Repeating Characters because its statement uses hash table and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

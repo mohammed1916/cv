@@ -16,6 +16,11 @@
       "name": "Array as object",
       "text": "Arrays are treated like objects whose keys are index strings, so the same loop handles both.",
       "subpatterns": []
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Inversion of Object because its statement uses hash table and object.",
+      "subpatterns": []
     }
   ],
   "mastery": [

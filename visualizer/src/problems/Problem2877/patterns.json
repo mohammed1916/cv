@@ -16,6 +16,11 @@
       "name": "Row shape consistency",
       "text": "Every inner list must have the same length as the column list, otherwise construction fails, so check the input shape first.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Create a DataFrame from List because its statement uses pandas and dataframe.",
+      "subpatterns": []
     }
   ],
   "mastery": [

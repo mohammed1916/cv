@@ -16,6 +16,11 @@
       "name": "Output sizing",
       "text": "An input of length n yields exactly n minus one results, and the procedure must handle the smallest allowed length.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Bitwise OR of Adjacent Elements because its statement uses array and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -20,6 +20,11 @@
       "name": "Greedy by dominance",
       "text": "Shorter people inserted later never change the counts of taller people already placed, so each insertion position is final when it is made.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Queue Reconstruction by Height because its statement uses greedy and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,7 +15,7 @@
     },
     {
       "name": "Single pass",
-      "text": "One scan produces all counts.",
+      "text": "One scan produces all counts. Typical for Count Indices With Opposite Parity where the input involves array, math.",
       "subpatterns": []
     },
     {

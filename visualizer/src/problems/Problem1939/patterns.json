@@ -4,7 +4,17 @@
   "patterns": [
     {
       "name": "Self join on time window",
-      "text": "Pair a user's requests within 24 hours.",
+      "text": "Pair a user's requests within 24 hours. Typical for Users That Actively Request Confirmation Messages where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Users That Actively Request Confirmation Messages because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Users That Actively Request Confirmation Messages because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

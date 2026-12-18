@@ -25,6 +25,11 @@
           "text": "When the count equals k, the tracked largest fraction is the answer."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits K-th Smallest Prime Fraction because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

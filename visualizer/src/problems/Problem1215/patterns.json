@@ -11,6 +11,11 @@
       "name": "Range pruning",
       "text": "Stop extending once the value exceeds the upper bound.",
       "subpatterns": []
+    },
+    {
+      "name": "Breadth-first search level by level",
+      "text": "Breadth-first search level by level is a reusable approach that fits Stepping Numbers because its statement uses breadth-first search and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -4,11 +4,16 @@
   "patterns": [
     {
       "name": "Left join and sum",
-      "text": "Keep every product and sum invoice fields."
+      "text": "Keep every product and sum invoice fields. Typical for Product's Worth Over Invoices where the input involves database, join."
     },
     {
       "name": "Null handling",
-      "text": "Coalesce empty sums to zero."
+      "text": "Coalesce empty sums to zero. Typical for Product's Worth Over Invoices where the input involves database, join."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Product's Worth Over Invoices because its statement uses database and join.",
+      "subpatterns": []
     }
   ],
   "mastery": [

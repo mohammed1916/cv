@@ -16,6 +16,11 @@
       "name": "Catalan numbers",
       "text": "Non-crossing pairings of 2k points are counted by the k-th Catalan number.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Handshakes That Don't Cross because its statement uses math and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

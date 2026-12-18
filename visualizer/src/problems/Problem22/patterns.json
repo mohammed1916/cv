@@ -16,6 +16,11 @@
       "name": "Counter state instead of a stack",
       "text": "Two counters capture the balance state, so the recursion carries only the current string and the two numbers.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Generate Parentheses because its statement uses string and backtracking.",
+      "subpatterns": []
     }
   ],
   "mastery": [

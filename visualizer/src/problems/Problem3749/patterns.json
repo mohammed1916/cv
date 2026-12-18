@@ -15,12 +15,12 @@
     },
     {
       "name": "Recursive descent",
-      "text": "Nested parentheses form a recursive structure.",
+      "text": "Nested parentheses form a recursive structure. Typical for Evaluate Valid Expressions where the input involves string, stack, recursion.",
       "subpatterns": []
     },
     {
       "name": "Validity checks",
-      "text": "Reject malformed tokens before evaluation.",
+      "text": "Reject malformed tokens before evaluation. Typical for Evaluate Valid Expressions where the input involves string, stack, recursion.",
       "subpatterns": []
     }
   ],

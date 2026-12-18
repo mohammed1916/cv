@@ -16,6 +16,11 @@
       "name": "Limit 1",
       "text": "Taking only the first row after sorting isolates the single customer with the most orders, which suffices when the top count is unique.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Customer Placing the Largest Number of Orders because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

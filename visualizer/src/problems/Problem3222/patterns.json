@@ -16,6 +16,11 @@
       "name": "Parity decides the winner",
       "text": "Alice wins when the number of possible turns is odd, otherwise Bob wins.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Find the Winning Player in Coin Game because its statement uses math and simulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

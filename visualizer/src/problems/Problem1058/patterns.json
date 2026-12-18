@@ -16,6 +16,11 @@
       "name": "Greedy by fractional part",
       "text": "Round up the values with the largest fractional parts to minimize added error.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimize Rounding Error to Meet Target because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -11,6 +11,11 @@
       "name": "Deferred updates",
       "text": "Record cheap boundary marks and resolve all updates in a single pass.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Range Addition because its statement uses array and difference array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

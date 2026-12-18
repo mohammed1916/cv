@@ -11,6 +11,11 @@
       "name": "Greedy covering",
       "text": "Repeatedly take the biggest block that fits in the remaining range.",
       "subpatterns": []
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits IP to CIDR because its statement uses bit manipulation and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

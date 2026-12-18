@@ -11,6 +11,11 @@
       "name": "Last within limit",
       "text": "Pick the final person whose running total stays within capacity.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Last Person to Fit in the Bus because its statement uses database and window function.",
+      "subpatterns": []
     }
   ],
   "mastery": [

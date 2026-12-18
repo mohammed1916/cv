@@ -15,12 +15,12 @@
     },
     {
       "name": "Circular wrap",
-      "text": "Handle the wrap-around explicitly.",
+      "text": "Handle the wrap-around explicitly. Typical for Minimum Moves to Balance Circular Array II where the input involves array, greedy.",
       "subpatterns": []
     },
     {
       "name": "Minimum moves",
-      "text": "Sum the absolute balances.",
+      "text": "Sum the absolute balances. Typical for Minimum Moves to Balance Circular Array II where the input involves array, greedy.",
       "subpatterns": []
     }
   ],

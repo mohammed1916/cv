@@ -15,6 +15,11 @@
     {
       "name": "Avoid division pitfalls",
       "text": "Multiplying instead of dividing by two keeps the comparison exact for odd middle values."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Count Subarrays of Length Three With a Condition because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

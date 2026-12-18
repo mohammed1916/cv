@@ -16,6 +16,11 @@
       "name": "Candidate elimination",
       "text": "Keep a candidate and replace it whenever another team beats it, giving a linear pass.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find Champion I because its statement uses array and matrix.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -25,6 +25,11 @@
           "text": "Replacing a larger tail keeps future options open without changing the current best length."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Longest Increasing Subsequence because its statement uses array and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

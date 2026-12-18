@@ -15,12 +15,12 @@
     },
     {
       "name": "Pair counting",
-      "text": "Each pair is counted once per position.",
+      "text": "Each pair is counted once per position. Typical for Count Shadow Pairs I where the input involves array, stack, monotonic stack.",
       "subpatterns": []
     },
     {
       "name": "Stack pop",
-      "text": "Pop when a larger value arrives.",
+      "text": "Pop when a larger value arrives. Typical for Count Shadow Pairs I where the input involves array, stack, monotonic stack.",
       "subpatterns": []
     }
   ],

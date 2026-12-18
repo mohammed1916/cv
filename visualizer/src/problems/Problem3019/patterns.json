@@ -16,6 +16,11 @@
       "name": "Empty and single input",
       "text": "A one-character string has no transitions, so the count starts at zero.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Number of Changing Keys because its statement uses string and counting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

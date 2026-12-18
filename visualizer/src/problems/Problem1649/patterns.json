@@ -16,6 +16,11 @@
       "name": "Choose the cheaper side",
       "text": "Each insertion costs the minimum of the smaller count and the larger count.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Create Sorted Array through Instructions because its statement uses array and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

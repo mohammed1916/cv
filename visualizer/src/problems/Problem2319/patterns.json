@@ -15,6 +15,11 @@
     {
       "name": "Early exit on failure",
       "text": "Return false at the first violating cell to avoid scanning further."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Check if Matrix Is X-Matrix because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

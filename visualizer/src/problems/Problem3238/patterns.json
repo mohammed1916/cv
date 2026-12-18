@@ -15,6 +15,11 @@
     {
       "name": "Count each winner once",
       "text": "Mark a player as a winner once and avoid double counting even if several colours qualify."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Find the Number of Winning Players because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

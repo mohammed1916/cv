@@ -16,6 +16,11 @@
       "name": "Sort within component",
       "text": "Place each component's characters in sorted order into its sorted indices.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Smallest String With Swaps because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

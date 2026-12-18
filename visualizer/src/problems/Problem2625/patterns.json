@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Recursive flattening",
-      "text": "Recurse into subarrays up to a depth.",
+      "text": "Recurse into subarrays up to a depth. Typical for Flatten Deeply Nested Array where the input involves array.",
       "subpatterns": []
     },
     {
       "name": "Explicit stack",
-      "text": "Use a stack to avoid deep recursion.",
+      "text": "Use a stack to avoid deep recursion. Typical for Flatten Deeply Nested Array where the input involves array.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Flatten Deeply Nested Array because its statement uses array.",
       "subpatterns": []
     }
   ],

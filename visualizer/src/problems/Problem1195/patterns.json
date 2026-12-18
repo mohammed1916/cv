@@ -11,6 +11,11 @@
       "name": "Shared counter",
       "text": "A single counter decides which thread acts for each number.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Fizz Buzz Multithreaded because its statement uses concurrency and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

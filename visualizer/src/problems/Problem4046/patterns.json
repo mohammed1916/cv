@@ -15,12 +15,12 @@
     },
     {
       "name": "Priority search",
-      "text": "Heap orders states by cost.",
+      "text": "Heap orders states by cost. Typical for Minimum Cost Path With At Most K Turns where the input involves graph, matrix, shortest path.",
       "subpatterns": []
     },
     {
       "name": "Boundaries",
-      "text": "Stay in the grid.",
+      "text": "Stay in the grid. Typical for Minimum Cost Path With At Most K Turns where the input involves graph, matrix, shortest path.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply shortest path with turn limit",
       "text": "Turns add a dimension to the search state, so Dijkstra tracks turns used."
-    },
-    {
-      "name": "Refine with state with turns",
-      "text": "Track turns per cell."
     }
   ]
 }

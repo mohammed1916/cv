@@ -19,6 +19,11 @@
     {
       "name": "Answer over all end states",
       "text": "The final answer is the largest length found across every ending index and every allowed change count, since the subsequence may end anywhere."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find the Maximum Length of a Good Subsequence I because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

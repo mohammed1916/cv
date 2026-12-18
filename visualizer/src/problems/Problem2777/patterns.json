@@ -21,6 +21,11 @@
           "text": "The loop continues while the cursor is not past the end date, so the end is yielded when it lands exactly."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Date Range Generator because its statement uses generator and date.",
+      "subpatterns": []
     }
   ],
   "mastery": [

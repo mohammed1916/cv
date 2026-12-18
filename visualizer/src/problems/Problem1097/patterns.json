@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "First-login cohort",
-      "text": "Find each player's install date with MIN.",
+      "text": "Find each player's install date with MIN. Typical for Game Play Analysis V where the input involves database.",
       "subpatterns": []
     },
     {
       "name": "Left join next day",
       "text": "Check activity on install+1 and compute the retention ratio per date.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Game Play Analysis V because its statement uses database.",
       "subpatterns": []
     }
   ],

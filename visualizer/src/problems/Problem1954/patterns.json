@@ -11,6 +11,11 @@
       "name": "Binary search on answer",
       "text": "The apple count grows with k, so search the smallest k reaching the target.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Minimum Garden Perimeter to Collect Enough Apples because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

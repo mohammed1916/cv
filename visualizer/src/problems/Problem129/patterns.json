@@ -21,6 +21,11 @@
           "text": "Each call returns the total of its subtree's leaf numbers so the parent just adds two results."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Sum Root to Leaf Numbers because its statement uses tree and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

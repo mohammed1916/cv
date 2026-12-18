@@ -15,6 +15,11 @@
     {
       "name": "Comparison of parities",
       "text": "Two squares share a colour exactly when their parity sums match."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Check if Two Chessboard Squares Have the Same Color because its statement uses math and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

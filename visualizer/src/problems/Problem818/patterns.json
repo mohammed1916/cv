@@ -25,6 +25,11 @@
           "text": "Stop at 2^(n-1)-1, reverse, move back m steps, reverse again, and solve the rest."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Race Car because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

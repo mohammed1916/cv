@@ -15,12 +15,12 @@
     },
     {
       "name": "Math condition",
-      "text": "Group membership uses divisibility or sums.",
+      "text": "Group membership uses divisibility or sums. Typical for Count Robot Groups where the input involves array, simulation, math.",
       "subpatterns": []
     },
     {
       "name": "Count groups",
-      "text": "Report the number of groups.",
+      "text": "Report the number of groups. Typical for Count Robot Groups where the input involves array, simulation, math.",
       "subpatterns": []
     }
   ],

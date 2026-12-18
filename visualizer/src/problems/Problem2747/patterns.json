@@ -20,6 +20,11 @@
       "name": "Restoring query order",
       "text": "Queries are processed sorted, and answers are written back to their original indices.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Count Zero Request Servers because its statement uses array and sorting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

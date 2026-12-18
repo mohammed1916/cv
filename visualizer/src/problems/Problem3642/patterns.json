@@ -15,12 +15,12 @@
     },
     {
       "name": "Join to titles",
-      "text": "Attach book details after the grouping.",
+      "text": "Attach book details after the grouping. Typical for Find Books with Polarized Opinions where the input involves database, sql, aggregation.",
       "subpatterns": []
     },
     {
       "name": "Threshold",
-      "text": "Keep books that meet both counts.",
+      "text": "Keep books that meet both counts. Typical for Find Books with Polarized Opinions where the input involves database, sql, aggregation.",
       "subpatterns": []
     }
   ],

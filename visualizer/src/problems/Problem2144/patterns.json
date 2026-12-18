@@ -5,6 +5,16 @@
     {
       "name": "Sort and greedy",
       "text": "Buy the two priciest left and get the third free, repeating."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Minimum Cost of Buying Candies With Discount because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Minimum Cost of Buying Candies With Discount because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

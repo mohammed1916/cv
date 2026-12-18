@@ -4,7 +4,17 @@
   "patterns": [
     {
       "name": "Balance argument",
-      "text": "Compare half sums and counts of unknowns.",
+      "text": "Compare half sums and counts of unknowns. Typical for Sum Game where the input involves array.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Sum Game because its statement uses array.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prefix sums or prefix state over indices",
+      "text": "Prefix sums or prefix state over indices is a reusable approach that fits Sum Game because its statement uses array.",
       "subpatterns": []
     }
   ],

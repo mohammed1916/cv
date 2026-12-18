@@ -21,6 +21,11 @@
           "text": "Employees without a manager drop out of the inner join, which is the desired behaviour."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Employees Earning More Than Their Managers because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

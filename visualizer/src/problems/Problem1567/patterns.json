@@ -20,6 +20,11 @@
       "name": "Segment parity",
       "text": "Within a zero-free segment the answer depends on the count of negatives and the first and last negative positions.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Maximum Length of Subarray With Positive Product because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

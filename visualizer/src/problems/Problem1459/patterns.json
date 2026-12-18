@@ -16,6 +16,11 @@
       "name": "Area expression",
       "text": "Compute width times height and drop zero areas.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Rectangles Area because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

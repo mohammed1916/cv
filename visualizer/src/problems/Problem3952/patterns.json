@@ -15,12 +15,12 @@
     },
     {
       "name": "Prefix states",
-      "text": "Keep the best value so far.",
+      "text": "Keep the best value so far. Typical for Maximum Total Value of Covered Indices where the input involves array, string, dynamic programming.",
       "subpatterns": []
     },
     {
       "name": "Maximum total",
-      "text": "The answer is the best total.",
+      "text": "The answer is the best total. Typical for Maximum Total Value of Covered Indices where the input involves array, string, dynamic programming.",
       "subpatterns": []
     }
   ],

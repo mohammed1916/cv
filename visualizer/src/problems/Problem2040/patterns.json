@@ -4,27 +4,33 @@
   "patterns": [
     {
       "name": "Binary search on value",
-      "text": "Count products at most mid.",
+      "text": "Count products at most mid. Typical for Kth Smallest Product of Two Sorted Arrays where the input involves this kind of input.",
       "subpatterns": [
         {
           "name": "Sign cases",
           "text": "Handle negatives with separate counting."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Kth Smallest Product of Two Sorted Arrays because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Kth Smallest Product of Two Sorted Arrays because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using binary search on value; this is the baseline to beat."
+      "text": "Try each candidate directly without binary search on value; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply binary search on value",
-      "text": "Count products at most mid."
-    },
-    {
-      "name": "Refine with sign cases",
-      "text": "Handle negatives with separate counting."
+      "text": "Count products at most mid. Typical for Kth Smallest Product of Two Sorted Arrays where the input involves this kind of input."
     }
   ]
 }

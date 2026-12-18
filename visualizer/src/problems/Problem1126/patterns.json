@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Per-event average",
-      "text": "Compute average occurrences per event type.",
+      "text": "Compute average occurrences per event type. Typical for Active Businesses where the input involves database, sql, aggregation.",
       "subpatterns": []
     },
     {
       "name": "Count above average",
       "text": "Keep businesses exceeding average on more than one event.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Active Businesses because its statement uses database and sql.",
       "subpatterns": []
     }
   ],

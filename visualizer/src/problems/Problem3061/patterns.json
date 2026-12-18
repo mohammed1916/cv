@@ -19,6 +19,11 @@
     {
       "name": "Sum per-position water",
       "text": "Add the water held at every position to get the total trapped volume."
+    },
+    {
+      "name": "Two pointers moving inward or in one direction",
+      "text": "Two pointers moving inward or in one direction is a reusable approach that fits Calculate Trapping Rain Water because its statement uses two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

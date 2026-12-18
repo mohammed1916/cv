@@ -4,7 +4,7 @@
   "patterns": [
     {
       "name": "Kruskal with union-find",
-      "text": "Build MST weight.",
+      "text": "Build MST weight. Typical for Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree where the input involves graph, union find, minimum spanning tree.",
       "subpatterns": [
         {
           "name": "Exclude edge test",
@@ -15,16 +15,22 @@
           "text": "If forcing it keeps weight, it is pseudo-critical."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree because its statement uses graph and union find.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree because its statement uses graph and union find.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
       "text": "Try each candidate directly without using kruskal with union-find; this is the baseline to beat."
-    },
-    {
-      "name": "Apply kruskal with union-find",
-      "text": "Build MST weight."
     },
     {
       "name": "Refine with exclude edge test",

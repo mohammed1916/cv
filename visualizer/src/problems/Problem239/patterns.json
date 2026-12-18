@@ -25,6 +25,11 @@
           "text": "Compare the front index with the window start to decide whether it has expired."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Sliding Window Maximum because its statement uses array and queue.",
+      "subpatterns": []
     }
   ],
   "mastery": [

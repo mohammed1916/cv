@@ -16,6 +16,11 @@
       "name": "Collinearity tests",
       "text": "Same row, same column or equal coordinate sum or difference identifies a shared line on a board.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Minimum Moves to Capture The Queen because its statement uses greedy and geometry.",
+      "subpatterns": []
     }
   ],
   "mastery": [

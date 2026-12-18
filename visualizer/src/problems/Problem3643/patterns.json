@@ -15,12 +15,12 @@
     },
     {
       "name": "In-place swaps",
-      "text": "Swap pairs of rows within the block.",
+      "text": "Swap pairs of rows within the block. Typical for Flip Square Submatrix Vertically where the input involves array.",
       "subpatterns": []
     },
     {
       "name": "Bounds",
-      "text": "Keep the block inside the grid.",
+      "text": "Keep the block inside the grid. Typical for Flip Square Submatrix Vertically where the input involves array.",
       "subpatterns": []
     }
   ],

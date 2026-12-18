@@ -16,6 +16,11 @@
       "name": "Three-valued logic",
       "text": "In SQL a comparison against null yields unknown rather than true, and WHERE discards unknown rows, which is why the naive filter silently loses customers.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find Customer Referee because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

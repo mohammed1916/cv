@@ -16,6 +16,11 @@
       "name": "Greedy assignment",
       "text": "Assigning the largest values to the nodes that create the largest products minimises the sum greedily.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Maximum Sum of Edge Values in a Graph because its statement uses graph and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

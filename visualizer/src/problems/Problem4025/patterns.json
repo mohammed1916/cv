@@ -15,12 +15,12 @@
     },
     {
       "name": "Monotone feasibility",
-      "text": "Larger limits pass more easily.",
+      "text": "Larger limits pass more easily. Typical for Minimize the Maximum Waiting Time at Synchronized Traffic Lights where the input involves math, greedy.",
       "subpatterns": []
     },
     {
       "name": "Math",
-      "text": "Use integer arithmetic on times.",
+      "text": "Use integer arithmetic on times. Typical for Minimize the Maximum Waiting Time at Synchronized Traffic Lights where the input involves math, greedy.",
       "subpatterns": []
     }
   ],

@@ -15,6 +15,16 @@
           "text": "Pass ancestor sets along a topological order."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Course Schedule IV because its statement uses graph and topological sort.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Course Schedule IV because its statement uses graph and topological sort.",
+      "subpatterns": []
     }
   ],
   "mastery": [
@@ -25,10 +35,6 @@
     {
       "name": "Apply transitive closure",
       "text": "Precompute reachability for every pair to answer queries fast."
-    },
-    {
-      "name": "Refine with floyd-warshall boolean",
-      "text": "reach[i][j] |= reach[i][k] and reach[k][j]."
     }
   ]
 }

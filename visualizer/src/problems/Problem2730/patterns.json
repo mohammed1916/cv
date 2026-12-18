@@ -20,6 +20,11 @@
       "name": "Brute-force verification",
       "text": "For small inputs every substring can be checked directly, which is a useful baseline for the window answer.",
       "subpatterns": []
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Find the Longest Semi-Repetitive Substring because its statement uses dynamic programming and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

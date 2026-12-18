@@ -11,6 +11,11 @@
       "name": "Hierholzer DFS",
       "text": "Post-order DFS over unused edges yields an Euler circuit.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Cracking the Safe because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

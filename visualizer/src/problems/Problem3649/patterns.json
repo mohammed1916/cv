@@ -15,12 +15,12 @@
     },
     {
       "name": "Two pointers",
-      "text": "Count valid pairs in one sweep.",
+      "text": "Count valid pairs in one sweep. Typical for Number of Perfect Pairs where the input involves array, math, two pointers.",
       "subpatterns": []
     },
     {
       "name": "Pair count",
-      "text": "Each valid pair adds one.",
+      "text": "Each valid pair adds one. Typical for Number of Perfect Pairs where the input involves array, math, two pointers.",
       "subpatterns": []
     }
   ],

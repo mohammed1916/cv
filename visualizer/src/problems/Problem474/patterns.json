@@ -21,6 +21,11 @@
           "text": "Iterating upward would let one string be reused, turning the problem into an unbounded knapsack."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Ones and Zeroes because its statement uses dp.",
+      "subpatterns": []
     }
   ],
   "mastery": [

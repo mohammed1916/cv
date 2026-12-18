@@ -21,6 +21,11 @@
           "text": "Take the best total over all leaves."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Most Profitable Path in a Tree because its statement uses tree and graph.",
+      "subpatterns": []
     }
   ],
   "mastery": [

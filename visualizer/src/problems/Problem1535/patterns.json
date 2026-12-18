@@ -4,7 +4,17 @@
   "patterns": [
     {
       "name": "Champion streak",
-      "text": "Track current winner and win count.",
+      "text": "Track current winner and win count. Typical for Find the Winner of an Array Game where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find the Winner of an Array Game because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Find the Winner of an Array Game because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

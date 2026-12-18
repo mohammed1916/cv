@@ -21,6 +21,11 @@
           "text": "The tail continues in whichever direction the zigzag ended so it stays adjacent."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Beautiful Arrangement II because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

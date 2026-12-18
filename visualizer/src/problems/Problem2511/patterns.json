@@ -4,11 +4,16 @@
   "patterns": [
     {
       "name": "Run scanning",
-      "text": "Count empty cells between consecutive non-empty positions."
+      "text": "Count empty cells between consecutive non-empty positions. Typical for Maximum Enemy Forts That Can Be Captured where the input involves array, two pointers."
     },
     {
       "name": "Opposite endpoints",
       "text": "A run counts only when it lies between one of your forts and an enemy fort."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximum Enemy Forts That Can Be Captured because its statement uses array and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Shrink duplicate edges",
       "text": "When the ends and midpoint are equal, the sorted side cannot be identified, so move both ends inward by one. This is the only step that can cost linear time.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Search Rotated Array II because its statement uses array and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

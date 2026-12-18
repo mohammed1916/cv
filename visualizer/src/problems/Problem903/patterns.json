@@ -20,6 +20,11 @@
       "name": "Prefix sum speedup",
       "text": "Each transition sums a contiguous range of the previous row. Prefix sums compute those ranges in constant time, giving a quadratic solution.",
       "subpatterns": []
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Valid Permutations for DI Sequence because its statement uses backtracking and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

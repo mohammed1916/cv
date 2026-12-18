@@ -9,6 +9,11 @@
     {
       "name": "Index arithmetic",
       "text": "Decide from the phase whether the queried index is still present and which element it holds."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Elements in Array After Removing and Replacing Elements because its statement uses array and simulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

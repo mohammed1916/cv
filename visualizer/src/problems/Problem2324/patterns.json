@@ -15,6 +15,11 @@
     {
       "name": "Top per user with ties",
       "text": "Rank products within each user by spending with RANK so all tied top products are kept."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Product Sales Analysis IV because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

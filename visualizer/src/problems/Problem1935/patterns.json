@@ -4,18 +4,28 @@
   "patterns": [
     {
       "name": "Broken letter set",
-      "text": "Count words without broken letters.",
+      "text": "Count words without broken letters. Typical for Maximum Number of Words You Can Type where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Maximum Number of Words You Can Type because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Maximum Number of Words You Can Type because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using broken letter set; this is the baseline to beat."
+      "text": "Try each candidate directly without broken letter set; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply broken letter set",
-      "text": "Count words without broken letters."
+      "text": "Count words without broken letters. Typical for Maximum Number of Words You Can Type where the input involves this kind of input."
     }
   ]
 }

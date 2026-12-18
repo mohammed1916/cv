@@ -4,23 +4,29 @@
   "patterns": [
     {
       "name": "XOR accumulation",
-      "text": "XOR each generated term.",
+      "text": "XOR each generated term. Typical for XOR Operation in an Array where the input involves this kind of input.",
       "subpatterns": [
         {
           "name": "Closed form",
           "text": "Use XOR prefix patterns for O(1)."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits XOR Operation in an Array because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits XOR Operation in an Array because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
       "text": "Try each candidate directly without using xor accumulation; this is the baseline to beat."
-    },
-    {
-      "name": "Apply xor accumulation",
-      "text": "XOR each generated term."
     },
     {
       "name": "Refine with closed form",

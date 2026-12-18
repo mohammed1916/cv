@@ -11,6 +11,11 @@
       "name": "Edge sufficiency",
       "text": "A network of n computers needs at least n-1 cables, so fewer cables makes it impossible.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Number of Operations to Make Network Connected because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

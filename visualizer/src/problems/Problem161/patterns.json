@@ -25,6 +25,11 @@
           "text": "Ordering the inputs so the first is never longer removes the symmetric insert and delete cases."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits One Edit Distance because its statement uses string and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

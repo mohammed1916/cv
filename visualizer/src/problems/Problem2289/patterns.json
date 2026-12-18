@@ -15,6 +15,11 @@
     {
       "name": "Survivors get zero",
       "text": "An element with no larger value before it is never removed, so its round is zero."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Steps to Make Array Non-decreasing because its statement uses array and stack.",
+      "subpatterns": []
     }
   ],
   "mastery": [

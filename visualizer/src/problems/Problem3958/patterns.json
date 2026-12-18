@@ -15,12 +15,12 @@
     },
     {
       "name": "Math structure",
-      "text": "Costs depend on the value's factorisation.",
+      "text": "Costs depend on the value's factorisation. Typical for Minimum Cost to Split into Ones II where the input involves math, dynamic programming.",
       "subpatterns": []
     },
     {
       "name": "Table fill",
-      "text": "Fill from small values upward.",
+      "text": "Fill from small values upward. Typical for Minimum Cost to Split into Ones II where the input involves math, dynamic programming.",
       "subpatterns": []
     }
   ],

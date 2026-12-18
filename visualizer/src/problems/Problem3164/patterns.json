@@ -21,6 +21,11 @@
           "text": "Summing max over v across distinct values is bounded by a harmonic series, giving near-linear total work."
         }
       ]
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Find the Number of Good Pairs II because its statement uses hash table and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

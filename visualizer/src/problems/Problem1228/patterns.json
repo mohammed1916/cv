@@ -11,6 +11,11 @@
       "name": "Binary search",
       "text": "Find the first index whose value differs from the expected term.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Missing Number In Arithmetic Progression because its statement uses array and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

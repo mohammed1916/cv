@@ -16,6 +16,11 @@
       "name": "Normalized signature",
       "text": "Encode each string by replacing each letter with the index of its first occurrence. Two strings match exactly when their signatures are equal.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find and Replace Pattern because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

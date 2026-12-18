@@ -15,6 +15,11 @@
     {
       "name": "Independent dimensions",
       "text": "Row placement and column placement are separate, so two sorts suffice."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Build a Matrix With Conditions because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

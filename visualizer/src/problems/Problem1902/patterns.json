@@ -6,6 +6,16 @@
       "name": "Ordered map of neighbours",
       "text": "A new key's parent is its predecessor or successor; depth is one more than the deeper.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Depth of BST Given Insertion Order because its statement uses tree and binary search tree.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Depth of BST Given Insertion Order because its statement uses tree and binary search tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

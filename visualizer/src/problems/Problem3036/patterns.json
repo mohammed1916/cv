@@ -20,6 +20,11 @@
       "name": "Overlapping occurrence counting",
       "text": "Count every occurrence including overlapping ones by continuing from the failure link after each full match.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Number of Subarrays That Match a Pattern II because its statement uses array and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

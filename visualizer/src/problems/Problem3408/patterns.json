@@ -16,6 +16,11 @@
     {
       "name": "Hash map of current state",
       "text": "Store each task's user and priority so edits and removals become constant-time updates."
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Design Task Manager because its statement uses design.",
+      "subpatterns": []
     }
   ],
   "mastery": [

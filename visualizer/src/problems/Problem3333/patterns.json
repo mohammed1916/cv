@@ -25,6 +25,11 @@
           "text": "If there are at least k runs no original can be too short, so the product is already the answer."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Find the Original Typed String II because its statement uses string and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

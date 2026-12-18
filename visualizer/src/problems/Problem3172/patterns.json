@@ -16,6 +16,11 @@
       "name": "Deduplication and ordering",
       "text": "Return each qualifying user once and sort the output by user id.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Second Day Verification because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

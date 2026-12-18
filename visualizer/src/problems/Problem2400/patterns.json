@@ -15,6 +15,11 @@
     {
       "name": "DP alternative",
       "text": "Counting ways by step and offset also works for moderate k."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Number of Ways to Reach a Position After Exactly k Steps because its statement uses math and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

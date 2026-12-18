@@ -25,6 +25,11 @@
           "text": "Collapsing completed leaves mimics finishing subtrees bottom up."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Verify Preorder Serialization of a Binary Tree because its statement uses tree and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

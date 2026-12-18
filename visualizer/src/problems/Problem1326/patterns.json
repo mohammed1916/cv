@@ -16,6 +16,11 @@
       "name": "Greedy cover",
       "text": "Walk across the garden, always opening the tap that extends coverage furthest within reach.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Minimum Number of Taps to Open to Water a Garden because its statement uses greedy and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

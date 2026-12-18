@@ -6,6 +6,16 @@
       "name": "Breadth enumeration",
       "text": "Generate numbers of two digits in increasing length.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Smallest Greater Multiple Made of Two Digits because its statement uses math and breadth-first search.",
+      "subpatterns": []
+    },
+    {
+      "name": "Breadth-first search level by level",
+      "text": "Breadth-first search level by level is a reusable approach that fits Smallest Greater Multiple Made of Two Digits because its statement uses math and breadth-first search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

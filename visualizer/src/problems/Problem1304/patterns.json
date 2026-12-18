@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Symmetric pairs",
-      "text": "Add pairs +i and -i.",
+      "text": "Add pairs +i and -i. Typical for Find N Unique Integers Sum up to Zero where the input involves this kind of input.",
       "subpatterns": []
     },
     {
       "name": "Odd fix",
-      "text": "Add a zero when n is odd.",
+      "text": "Add a zero when n is odd. Typical for Find N Unique Integers Sum up to Zero where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find N Unique Integers Sum up to Zero because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using symmetric pairs; this is the baseline to beat."
+      "text": "Try each candidate directly without symmetric pairs; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply symmetric pairs",
-      "text": "Add pairs +i and -i."
+      "text": "Add pairs +i and -i. Typical for Find N Unique Integers Sum up to Zero where the input involves this kind of input."
     }
   ]
 }

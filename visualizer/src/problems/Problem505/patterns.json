@@ -21,6 +21,11 @@
           "text": "Skip heap entries whose distance is larger than the best recorded for that cell."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits The Maze II because its statement uses graph and shortest path.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -19,6 +19,11 @@
     {
       "name": "Value to rows index",
       "text": "Build a map from each value to the set of rows containing it, which turns the grid into a bipartite value-row choice."
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Select Cells in Grid With Maximum Score because its statement uses dynamic programming and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

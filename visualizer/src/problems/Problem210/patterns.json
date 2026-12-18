@@ -25,6 +25,11 @@
           "text": "Meeting a node still on the stack aborts with an empty result."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Course Schedule II because its statement uses dfs and bfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

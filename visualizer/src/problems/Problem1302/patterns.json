@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Level BFS",
-      "text": "The last level's sum is the answer.",
+      "text": "The last level's sum is the answer. Typical for Deepest Leaves Sum where the input involves array.",
       "subpatterns": []
     },
     {
       "name": "DFS with depth",
       "text": "Reset the sum when a deeper depth is found.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Deepest Leaves Sum because its statement uses array.",
       "subpatterns": []
     }
   ],

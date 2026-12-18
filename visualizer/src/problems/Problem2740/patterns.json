@@ -16,6 +16,11 @@
       "name": "Proof by exchange",
       "text": "Any partition's value is at least some adjacent gap, so taking the smallest gap is optimal.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find the Value of the Partition because its statement uses array and sorting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

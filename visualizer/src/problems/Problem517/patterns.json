@@ -21,6 +21,11 @@
           "text": "The result is the largest of all prefix flows and all individual positive excesses."
         }
       ]
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Super Washing Machines because its statement uses greedy and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

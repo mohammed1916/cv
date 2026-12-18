@@ -25,6 +25,11 @@
           "text": "Compress both the values and their doubles into ranks so the tree stays small."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Reverse Pairs because its statement uses merge sort and bit.",
+      "subpatterns": []
     }
   ],
   "mastery": [

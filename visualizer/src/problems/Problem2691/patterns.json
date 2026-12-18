@@ -20,6 +20,11 @@
       "name": "Recording mutations through a Proxy",
       "text": "A draft proxy captures assignments made by the mutator without changing the original.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Immutability Helper because its statement uses javascript and object.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,12 +15,12 @@
     },
     {
       "name": "String rebuild",
-      "text": "Build the result from kept digits.",
+      "text": "Build the result from kept digits. Typical for Remove Zeros in Decimal Representation where the input involves math, string.",
       "subpatterns": []
     },
     {
       "name": "Convert back",
-      "text": "Parse the string as a number.",
+      "text": "Parse the string as a number. Typical for Remove Zeros in Decimal Representation where the input involves math, string.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply remove zeros from a number",
       "text": "Digits equal to zero are skipped and the rest are joined."
-    },
-    {
-      "name": "Refine with digit filter",
-      "text": "Keep only non-zero digits."
     }
   ]
 }

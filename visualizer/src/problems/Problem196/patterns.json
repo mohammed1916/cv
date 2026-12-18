@@ -21,6 +21,11 @@
           "text": "Wrapping the subquery avoids MySQL's restriction on selecting from the table being deleted."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Delete Duplicate Emails because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

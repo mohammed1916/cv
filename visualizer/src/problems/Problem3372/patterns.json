@@ -16,6 +16,11 @@
       "name": "Independent combination",
       "text": "The answer for each first-tree node is its own count plus the single best second-tree count.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Maximize the Number of Target Nodes After Connecting Trees I because its statement uses tree and breadth-first search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

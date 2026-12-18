@@ -15,6 +15,11 @@
     {
       "name": "Computed column and order",
       "text": "Compute the final price with the discount formula and sort by product id."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Calculate Product Final Price because its statement uses database and left join.",
+      "subpatterns": []
     }
   ],
   "mastery": [

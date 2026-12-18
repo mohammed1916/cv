@@ -21,6 +21,11 @@
           "text": "A suffix sum over bucket counts answers 'how many have at least t bits' instantly."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Number of Excellent Pairs because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

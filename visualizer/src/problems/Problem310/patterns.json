@@ -25,6 +25,11 @@
           "text": "Two searches find the diameter, and its middle one or two nodes are the answer."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Minimum Height Trees because its statement uses graph and topological sort.",
+      "subpatterns": []
     }
   ],
   "mastery": [

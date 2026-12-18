@@ -20,7 +20,7 @@
     },
     {
       "name": "Minimum",
-      "text": "Keep the best cost per position.",
+      "text": "Keep the best cost per position. Typical for Climbing Stairs II where the input involves dynamic programming.",
       "subpatterns": []
     }
   ],

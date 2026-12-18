@@ -15,6 +15,11 @@
     {
       "name": "Count with duplicates",
       "text": "Repeated occurrences of the same banned word each count toward the threshold."
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Report Spam Message because its statement uses bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

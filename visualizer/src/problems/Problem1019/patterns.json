@@ -11,6 +11,11 @@
       "name": "Monotonic stack",
       "text": "Pop indices whose value is smaller than the current one and record it.",
       "subpatterns": []
+    },
+    {
+      "name": "Monotonic or plain stack for pending items",
+      "text": "Monotonic or plain stack for pending items is a reusable approach that fits Next Greater Node In Linked List because its statement uses linked list and stack.",
+      "subpatterns": []
     }
   ],
   "mastery": [

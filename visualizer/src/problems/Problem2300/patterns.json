@@ -15,6 +15,11 @@
     {
       "name": "Count from boundary",
       "text": "Everything from the found index to the end succeeds, so the count is length minus index."
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Successful Pairs of Spells and Potions because its statement uses bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

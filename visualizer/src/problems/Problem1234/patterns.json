@@ -11,6 +11,11 @@
       "name": "Shrinking window",
       "text": "Move left while outside counts stay within a quarter each.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Replace the Substring for Balanced String because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

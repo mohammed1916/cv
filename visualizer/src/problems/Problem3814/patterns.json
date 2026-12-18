@@ -15,12 +15,12 @@
     },
     {
       "name": "Sorted greedy check",
-      "text": "Sorting by ratio helps pruning.",
+      "text": "Sorting by ratio helps pruning. Typical for Maximum Capacity Within Budget where the input involves array, two pointers, sorting.",
       "subpatterns": []
     },
     {
       "name": "Limit",
-      "text": "Stay within the budget.",
+      "text": "Stay within the budget. Typical for Maximum Capacity Within Budget where the input involves array, two pointers, sorting.",
       "subpatterns": []
     }
   ],

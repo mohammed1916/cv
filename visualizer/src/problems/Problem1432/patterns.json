@@ -9,6 +9,11 @@
     {
       "name": "Greedy min replace",
       "text": "Make the first digit 1, or later the first digit not 0/1 into 0."
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Max Difference You Can Get From Changing an Integer because its statement uses greedy and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -21,6 +21,11 @@
           "text": "Set each child pointer to null after splicing so the result is a single level."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Flatten a Multilevel Doubly Linked List because its statement uses linkedlist and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

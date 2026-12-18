@@ -15,6 +15,11 @@
     {
       "name": "Chicken McNugget formula",
       "text": "For two coprime values the largest non-representable amount is their product minus their sum, giving a constant-time answer."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Most Expensive Item That Can Not Be Bought because its statement uses math and number theory.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -11,6 +11,11 @@
       "name": "Frequency map consumption",
       "text": "Decrement counts of x and 2x as pairs form; any shortfall means failure.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Array of Doubled Pairs because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

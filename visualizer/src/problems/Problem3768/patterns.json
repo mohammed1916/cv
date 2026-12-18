@@ -20,7 +20,7 @@
     },
     {
       "name": "Minimum over windows",
-      "text": "Keep the smallest count.",
+      "text": "Keep the smallest count. Typical for Minimum Inversion Count in Subarrays of Fixed Length where the input involves array, greedy.",
       "subpatterns": []
     }
   ],

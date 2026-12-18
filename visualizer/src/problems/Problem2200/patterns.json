@@ -4,13 +4,23 @@
   "patterns": [
     {
       "name": "Range marking",
-      "text": "Mark indices within k of any key.",
+      "text": "Mark indices within k of any key. Typical for Find All K-Distant Indices in an Array where the input involves this kind of input.",
       "subpatterns": [
         {
           "name": "Sweep pointer",
           "text": "Avoid re-marking by tracking furthest marked."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find All K-Distant Indices in an Array because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Find All K-Distant Indices in an Array because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

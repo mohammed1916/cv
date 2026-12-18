@@ -15,6 +15,11 @@
     {
       "name": "Compare against budget",
       "text": "After computing the minimum loss, the walk is safe if the remaining health stays at least one."
+    },
+    {
+      "name": "Breadth-first search level by level",
+      "text": "Breadth-first search level by level is a reusable approach that fits Find a Safe Walk Through a Grid because its statement uses breadth-first search and graph.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -21,6 +21,11 @@
           "text": "A length of zero yields an empty string without special handling."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Encode and Decode Strings because its statement uses array and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

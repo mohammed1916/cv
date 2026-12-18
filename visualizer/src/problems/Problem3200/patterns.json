@@ -15,6 +15,11 @@
     {
       "name": "Closed form by parity sums",
       "text": "Odd rows sum to a square and even rows to a pronic number, so heights can also be found with square roots."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Maximum Height of a Triangle because its statement uses math and enumeration.",
+      "subpatterns": []
     }
   ],
   "mastery": [

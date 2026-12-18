@@ -21,6 +21,11 @@
           "text": "Comparing the date two rows back with the current date confirms no gaps exist."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Rolling Average Steps because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

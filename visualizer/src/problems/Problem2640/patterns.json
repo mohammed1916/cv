@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Running maximum",
-      "text": "Track the max seen so far.",
+      "text": "Track the max seen so far. Typical for Find the Score of All Prefixes of an Array where the input involves array, bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Prefix sum",
-      "text": "Accumulate conversion values.",
+      "text": "Accumulate conversion values. Typical for Find the Score of All Prefixes of an Array where the input involves array, bit manipulation.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find the Score of All Prefixes of an Array because its statement uses array and bit manipulation.",
       "subpatterns": []
     }
   ],

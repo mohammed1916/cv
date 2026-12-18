@@ -15,6 +15,11 @@
     {
       "name": "Min-cost flow or Hungarian algorithm",
       "text": "A polynomial assignment solver replaces exponential subset DP when n is large."
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Minimum Time to Break Locks II because its statement uses greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

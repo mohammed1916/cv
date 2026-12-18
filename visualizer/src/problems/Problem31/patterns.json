@@ -16,6 +16,11 @@
       "name": "Swap then reverse the suffix",
       "text": "Swap the pivot with the smallest larger value to its right, then reverse the descending tail to get the smallest arrangement after the prefix.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Next Permutation because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

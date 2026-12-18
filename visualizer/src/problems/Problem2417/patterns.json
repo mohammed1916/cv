@@ -16,6 +16,11 @@
       "name": "Bounded search",
       "text": "Within the same even length, scan upward checking digit parity counts, falling back to the next length when exhausted.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Closest Fair Integer because its statement uses math and enumeration.",
+      "subpatterns": []
     }
   ],
   "mastery": [

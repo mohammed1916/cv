@@ -16,6 +16,11 @@
       "name": "Overflow guard before multiply",
       "text": "Check the accumulator against the bound before the next multiply-and-add, so an out-of-range result is detected rather than wrapping.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Reverse Integer because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

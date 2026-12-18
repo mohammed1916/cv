@@ -16,6 +16,11 @@
       "name": "Piecewise area accumulation",
       "text": "For a candidate height, each square contributes its side times the clipped height below the line, with overlaps counted repeatedly.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Separate Squares I because its statement uses array and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

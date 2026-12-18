@@ -15,6 +15,11 @@
     {
       "name": "Direct small simulation",
       "text": "With small limits a step-by-step simulation that flips direction at either end is also correct and easy to verify."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find the Child Who Has the Ball After K Seconds because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

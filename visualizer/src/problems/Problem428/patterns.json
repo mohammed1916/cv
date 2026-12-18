@@ -21,6 +21,11 @@
           "text": "Advance a single index through the tokens so every recursive call consumes its own part."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Serialize and Deserialize N-ary Tree because its statement uses tree and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

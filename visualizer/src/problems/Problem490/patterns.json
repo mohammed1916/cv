@@ -21,6 +21,11 @@
           "text": "Rolling through the destination without stopping there does not count as reaching it."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits The Maze because its statement uses bfs and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

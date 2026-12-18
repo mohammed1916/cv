@@ -25,6 +25,11 @@
           "text": "Skip masks whose abbreviation cannot beat the best found so far."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Minimum Unique Word Abbreviation because its statement uses backtracking and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

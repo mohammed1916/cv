@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Month table",
-      "text": "Store day counts per month.",
+      "text": "Store day counts per month. Typical for Number of Days in a Month where the input involves this kind of input.",
       "subpatterns": []
     },
     {
       "name": "Leap rule",
       "text": "Divisible by 4, except centuries not divisible by 400.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Number of Days in a Month because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using month table; this is the baseline to beat."
+      "text": "Try each candidate directly without month table; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply month table",
-      "text": "Store day counts per month."
+      "text": "Store day counts per month. Typical for Number of Days in a Month where the input involves this kind of input."
     }
   ]
 }

@@ -15,6 +15,11 @@
     {
       "name": "Deterministic output ordering",
       "text": "Sort the final rows by city id so results are stable."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits The First Day of the Maximum Recorded Degree in Each City because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

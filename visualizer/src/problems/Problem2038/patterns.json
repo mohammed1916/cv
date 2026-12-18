@@ -4,7 +4,17 @@
   "patterns": [
     {
       "name": "Count triples",
-      "text": "Count middle positions for each player.",
+      "text": "Count middle positions for each player. Typical for Remove Colored Pieces if Both Neighbors are the Same Color where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Remove Colored Pieces if Both Neighbors are the Same Color because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Remove Colored Pieces if Both Neighbors are the Same Color because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

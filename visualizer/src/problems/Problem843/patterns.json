@@ -25,6 +25,11 @@
           "text": "Group the remaining candidates by their match count with a potential guess and take the largest group."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Guess the Word because its statement uses string and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

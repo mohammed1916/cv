@@ -16,6 +16,11 @@
       "name": "Edges from adjacency",
       "text": "Consecutive elements in each given sequence create ordering edges, and duplicates or values outside the range must be handled before building the graph.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Sequence Reconstruction because its statement uses topological sort and graph.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -20,6 +20,11 @@
       "name": "Start from every one",
       "text": "Launch the search in all four diagonal directions from each cell containing one and keep the maximum.",
       "subpatterns": []
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Length of Longest V-Shaped Diagonal Segment because its statement uses dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

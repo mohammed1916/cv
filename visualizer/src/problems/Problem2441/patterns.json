@@ -17,6 +17,11 @@
       "name": "No match default",
       "text": "If no value has its negative counterpart, return -1, which must be the initial answer.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Largest Positive Integer That Exists With Its Negative because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

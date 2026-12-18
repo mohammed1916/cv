@@ -25,6 +25,11 @@
           "text": "Scanning left to right and only replacing on strictly better distance keeps the smallest seat."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Exam Room because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

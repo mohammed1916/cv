@@ -16,6 +16,11 @@
       "name": "Frequency with limited operations",
       "text": "At each target combine existing equal elements with up to the allowed number of other covering elements.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Maximum Frequency of an Element After Performing Operations II because its statement uses greedy and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

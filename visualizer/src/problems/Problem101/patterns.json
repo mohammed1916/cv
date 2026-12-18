@@ -16,6 +16,11 @@
       "name": "Pair queue BFS",
       "text": "Push node pairs into a queue and check each pair matches.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Symmetric Tree because its statement uses tree and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

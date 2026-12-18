@@ -21,6 +21,11 @@
           "text": "Keep a single index into the value list so each recursive call continues where the previous one stopped."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Serialize and Deserialize BST because its statement uses tree and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

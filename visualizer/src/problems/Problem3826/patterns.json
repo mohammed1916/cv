@@ -15,12 +15,12 @@
     },
     {
       "name": "Layered DP",
-      "text": "Use one layer per part count.",
+      "text": "Use one layer per part count. Typical for Minimum Partition Score where the input involves array, dynamic programming, prefix sum.",
       "subpatterns": []
     },
     {
       "name": "Minimum",
-      "text": "Keep the least total.",
+      "text": "Keep the least total. Typical for Minimum Partition Score where the input involves array, dynamic programming, prefix sum.",
       "subpatterns": []
     }
   ],

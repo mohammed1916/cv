@@ -20,6 +20,11 @@
       "name": "Sliding window over a circle",
       "text": "Each window of length k is valid exactly when the run ending at its last element is at least k.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Alternating Groups II because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

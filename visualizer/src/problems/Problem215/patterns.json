@@ -25,6 +25,11 @@
           "text": "Grouping values equal to the pivot keeps duplicate-heavy arrays from slowing the search."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Kth Largest Element in an Array because its statement uses array and divide and conquer.",
+      "subpatterns": []
     }
   ],
   "mastery": [

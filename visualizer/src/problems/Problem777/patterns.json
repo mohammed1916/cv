@@ -25,6 +25,11 @@
           "text": "An R in the target must sit at an index no smaller than its position in the start."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Swap Adjacent in LR String because its statement uses string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Deterministic ordering",
       "text": "Group by user id and name, then order the output by user id as required.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Total Traveled Distance because its statement uses database and join.",
+      "subpatterns": []
     }
   ],
   "mastery": [

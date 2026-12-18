@@ -15,6 +15,11 @@
     {
       "name": "Prefix simulation",
       "text": "The maximum may occur midway, so the distance is evaluated after every step."
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Maximum Manhattan Distance After K Changes because its statement uses string and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

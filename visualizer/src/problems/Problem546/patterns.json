@@ -20,6 +20,11 @@
       "name": "Merge equal colors",
       "text": "Instead of removing the left group immediately, try clearing the middle segment up to a later box of the same color so both groups join and score a larger square.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Remove Boxes because its statement uses array and dp.",
+      "subpatterns": []
     }
   ],
   "mastery": [

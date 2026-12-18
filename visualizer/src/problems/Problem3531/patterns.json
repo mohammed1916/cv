@@ -16,6 +16,11 @@
       "name": "Strict inequality check",
       "text": "Coverage needs a neighbour strictly on each side, so equal extremes fail.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Count Covered Buildings because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

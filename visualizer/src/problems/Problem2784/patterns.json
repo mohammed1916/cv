@@ -16,6 +16,11 @@
       "name": "Sort and compare to template",
       "text": "Sorting lets each position be compared directly against the expected permutation-with-duplicate.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Check if Array is Good because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

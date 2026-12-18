@@ -16,6 +16,11 @@
       "name": "BFS by blank moves",
       "text": "Neighbours are boards where the blank swaps with an adjacent tile, and BFS gives the fewest moves to the solved board.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Sliding Puzzle because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

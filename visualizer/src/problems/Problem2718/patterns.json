@@ -21,6 +21,11 @@
           "text": "Counters of untouched rows and columns shrink as lines are fixed."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Sum of Matrix After Queries because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

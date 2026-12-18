@@ -11,6 +11,11 @@
       "name": "Anchor on first two points",
       "text": "Fix the direction from the first two points and test every other point against it.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Check If It Is a Straight Line because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

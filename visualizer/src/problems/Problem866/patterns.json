@@ -25,6 +25,11 @@
           "text": "Check primality of each candidate by dividing up to its square root."
         }
       ]
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Prime Palindrome because its statement uses dynamic programming and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

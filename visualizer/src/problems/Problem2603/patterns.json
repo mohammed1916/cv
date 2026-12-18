@@ -11,6 +11,11 @@
       "name": "Two-layer trim",
       "text": "Then remove two more leaf layers since coins within distance two are collected without walking there.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Collect Coins in a Tree because its statement uses graph and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Lookup table of choices",
       "text": "A fixed mapping from each digit to its candidate characters keeps the branching step a single table access.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Letter Combinations of a Phone Number because its statement uses string and backtracking.",
+      "subpatterns": []
     }
   ],
   "mastery": [

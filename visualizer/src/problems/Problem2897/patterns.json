@@ -25,6 +25,11 @@
           "text": "Add each constructed square modulo the given prime to avoid overflow."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Apply Operations on Array to Maximize Sum of Squares because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

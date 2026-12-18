@@ -16,6 +16,11 @@
       "name": "Deterministic ordering",
       "text": "Sort the matching rows by product identifier as required.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Find Products with Valid Serial Numbers because its statement uses database and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

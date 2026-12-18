@@ -11,6 +11,11 @@
       "name": "Modulo seven",
       "text": "The weekday is the offset modulo 7 from the anchor weekday.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Day of the Week because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

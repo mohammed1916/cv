@@ -11,6 +11,11 @@
       "name": "Sum qualifying lengths",
       "text": "Add the length of every word that fits.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find Words That Can Be Formed by Characters because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

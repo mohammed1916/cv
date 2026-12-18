@@ -21,6 +21,11 @@
           "text": "Successive set bits from the top contribute with alternating plus and minus signs."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Minimum One Bit Operations to Make Integers Zero because its statement uses math and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

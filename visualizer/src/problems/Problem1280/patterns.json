@@ -11,6 +11,11 @@
       "name": "Left join count",
       "text": "Left join attendance and count matches per pair.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Students and Examinations because its statement uses database and cross join.",
+      "subpatterns": []
     }
   ],
   "mastery": [

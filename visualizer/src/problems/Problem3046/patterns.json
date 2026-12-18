@@ -16,6 +16,11 @@
       "name": "Even length guarantee",
       "text": "Because the array length is even, any value appearing at most twice can be placed into the two halves.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Split the Array because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

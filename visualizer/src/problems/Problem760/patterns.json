@@ -11,6 +11,11 @@
       "name": "Duplicates handling",
       "text": "Any matching index is acceptable, so a list or single index per value works.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find Anagram Mappings because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

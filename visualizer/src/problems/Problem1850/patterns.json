@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Next permutation",
-      "text": "Apply k times.",
+      "text": "Apply k times. Typical for Minimum Adjacent Swaps to Reach the Kth Smallest Number where the input involves greedy, math, heap.",
       "subpatterns": []
     },
     {
       "name": "Swap counting",
-      "text": "Adjacent swaps.",
+      "text": "Adjacent swaps. Typical for Minimum Adjacent Swaps to Reach the Kth Smallest Number where the input involves greedy, math, heap.",
+      "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Minimum Adjacent Swaps to Reach the Kth Smallest Number because its statement uses greedy and math.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using next permutation; this is the baseline to beat."
+      "text": "Try each candidate directly without next permutation; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply next permutation",
-      "text": "Apply k times."
+      "text": "Apply k times. Typical for Minimum Adjacent Swaps to Reach the Kth Smallest Number where the input involves greedy, math, heap."
     }
   ]
 }

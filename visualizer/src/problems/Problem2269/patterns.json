@@ -16,6 +16,11 @@
       "name": "Zero divisor guard",
       "text": "Skip windows whose value is zero since they cannot divide the number.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Find the K-Beauty of a Number because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,6 +15,11 @@
     {
       "name": "Reset on zero",
       "text": "A zero invalidates earlier prefixes, so clear the list when one arrives."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Product of the Last K Numbers because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

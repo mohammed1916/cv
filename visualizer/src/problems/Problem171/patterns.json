@@ -16,6 +16,11 @@
       "name": "Letter to digit mapping",
       "text": "Map A to one through Z to twenty-six by subtracting the code of A and adding one, since the system has no zero digit.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Excel Sheet Column Number because its statement uses string and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

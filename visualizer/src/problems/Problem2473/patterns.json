@@ -15,6 +15,11 @@
     {
       "name": "Round-trip scaling",
       "text": "The return trip costs k times the forward road, so edges weigh (k+1) times their cost."
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Minimum Cost to Buy Apples because its statement uses graph and shortest path.",
+      "subpatterns": []
     }
   ],
   "mastery": [

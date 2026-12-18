@@ -11,6 +11,16 @@
           "text": "BFS layer equals the height."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Map of Highest Peak because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Map of Highest Peak because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [
@@ -21,10 +31,6 @@
     {
       "name": "Apply multi-source bfs",
       "text": "Start from all water cells at height zero and expand layer by layer."
-    },
-    {
-      "name": "Refine with distance as height",
-      "text": "BFS layer equals the height."
     }
   ]
 }

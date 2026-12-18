@@ -16,6 +16,11 @@
       "name": "Best and second best tracking",
       "text": "Keep the two cheapest previous digit choices to transition each column in constant time.",
       "subpatterns": []
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Minimum Number of Operations to Satisfy Conditions because its statement uses dynamic programming and matrix.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -23,6 +23,11 @@
     {
       "name": "Price lookup table",
       "text": "Store prices in an array indexed by dimensions so the base case is a direct read."
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Selling Pieces of Wood because its statement uses dynamic programming and cutting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -9,7 +9,12 @@
     },
     {
       "name": "House robber DP",
-      "text": "Count subsets avoiding adjacent k-differences.",
+      "text": "Count subsets avoiding adjacent k-differences. Typical for Count the Number of K-Free Subsets where the input involves array, hash table, dynamic programming.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Count the Number of K-Free Subsets because its statement uses array and hash table.",
       "subpatterns": []
     }
   ],

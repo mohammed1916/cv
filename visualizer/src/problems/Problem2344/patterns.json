@@ -15,6 +15,11 @@
     {
       "name": "Smallest valid after sorting",
       "text": "Sort the numbers and delete from the front until the first one dividing the gcd, returning -1 if none does."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Deletions to Make Array Divisible because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

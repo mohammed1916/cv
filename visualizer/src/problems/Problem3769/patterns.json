@@ -15,12 +15,12 @@
     },
     {
       "name": "Stable tie breaking",
-      "text": "Equal keys sort by the original value.",
+      "text": "Equal keys sort by the original value. Typical for Sort Integers by Binary Reflection where the input involves math, bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Custom sort",
-      "text": "Use a comparator on the key.",
+      "text": "Use a comparator on the key. Typical for Sort Integers by Binary Reflection where the input involves math, bit manipulation.",
       "subpatterns": []
     }
   ],

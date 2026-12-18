@@ -15,12 +15,12 @@
     },
     {
       "name": "Bit operations",
-      "text": "XOR combines bitwise.",
+      "text": "XOR combines bitwise. Typical for Minimum Removals to Achieve Target XOR where the input involves array, dynamic programming, bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Minimum",
-      "text": "Keep the least removals.",
+      "text": "Keep the least removals. Typical for Minimum Removals to Achieve Target XOR where the input involves array, dynamic programming, bit manipulation.",
       "subpatterns": []
     }
   ],

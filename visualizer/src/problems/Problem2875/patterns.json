@@ -21,6 +21,11 @@
           "text": "Alternatively a prefix sum map finds exact sums on the doubled array."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Size Subarray in Infinite Array because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

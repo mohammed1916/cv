@@ -21,6 +21,11 @@
           "text": "The remainder inside the chosen rectangle is decoded into a column and row offset from its lower-left corner."
         }
       ]
+    },
+    {
+      "name": "Binary search on the answer or a sorted range",
+      "text": "Binary search on the answer or a sorted range is a reusable approach that fits Random Point in Rectangles because its statement uses random and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

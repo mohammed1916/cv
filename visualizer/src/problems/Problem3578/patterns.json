@@ -15,12 +15,12 @@
     },
     {
       "name": "Prefix counts of partitions",
-      "text": "Count partitions ending at each index.",
+      "text": "Count partitions ending at each index. Typical for Count Partitions With Max-Min Difference at Most K where the input involves dynamic programming, greedy.",
       "subpatterns": []
     },
     {
       "name": "Modular total",
-      "text": "Reduce the count modulo the prime.",
+      "text": "Reduce the count modulo the prime. Typical for Count Partitions With Max-Min Difference at Most K where the input involves dynamic programming, greedy.",
       "subpatterns": []
     }
   ],

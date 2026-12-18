@@ -15,12 +15,12 @@
     },
     {
       "name": "Position lists",
-      "text": "Store positions per value.",
+      "text": "Store positions per value. Typical for Minimum Distance Between Three Equal Elements II where the input involves array, hash table.",
       "subpatterns": []
     },
     {
       "name": "Minimum span",
-      "text": "Keep the smallest span.",
+      "text": "Keep the smallest span. Typical for Minimum Distance Between Three Equal Elements II where the input involves array, hash table.",
       "subpatterns": []
     }
   ],

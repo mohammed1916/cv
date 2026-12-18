@@ -20,6 +20,11 @@
       "name": "Coin value after shifts",
       "text": "The coin seen at a node is its original value shifted right by the accumulated halvings.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Maximum Points After Collecting Coins From All Nodes because its statement uses tree and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

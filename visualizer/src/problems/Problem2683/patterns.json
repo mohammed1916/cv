@@ -16,6 +16,11 @@
       "name": "Parity invariant",
       "text": "XOR of all derived values cancels every original bit twice, so a valid original exists exactly when that total is zero.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Neighboring Bitwise XOR because its statement uses math and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

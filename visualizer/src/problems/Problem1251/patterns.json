@@ -11,6 +11,11 @@
       "name": "Weighted average",
       "text": "Sum price times units, divide by total units, guarding empty groups.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Average Selling Price because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

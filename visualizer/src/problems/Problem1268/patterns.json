@@ -16,6 +16,11 @@
       "name": "Trie with top-k",
       "text": "Store the three smallest words at each trie node.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Search Suggestions System because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

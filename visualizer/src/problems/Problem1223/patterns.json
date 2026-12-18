@@ -16,6 +16,11 @@
       "name": "Constraint per face",
       "text": "Extending a run is allowed only below that face's limit.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Dice Roll Simulation because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

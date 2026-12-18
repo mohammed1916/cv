@@ -21,6 +21,11 @@
           "text": "Running the trailing call starts a fresh cooldown so bursts stay throttled."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Throttle because its statement uses javascript and timers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

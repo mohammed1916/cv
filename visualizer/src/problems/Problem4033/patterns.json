@@ -15,12 +15,12 @@
     },
     {
       "name": "Window check",
-      "text": "Grow and shrink the window.",
+      "text": "Grow and shrink the window. Typical for Valid K-Unique Subarrays I where the input involves array, hash table, counting.",
       "subpatterns": []
     },
     {
       "name": "Count result",
-      "text": "Add the valid lengths.",
+      "text": "Add the valid lengths. Typical for Valid K-Unique Subarrays I where the input involves array, hash table, counting.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply k-unique subarrays by counting",
       "text": "Subarrays where each value appears a bounded number of times are counted with a window."
-    },
-    {
-      "name": "Refine with count per value",
-      "text": "Track counts in a map."
     }
   ]
 }

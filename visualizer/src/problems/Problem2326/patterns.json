@@ -25,6 +25,11 @@
           "text": "Initialise every cell to -1 so cells left over after the list ends already hold the required value."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Spiral Matrix IV because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

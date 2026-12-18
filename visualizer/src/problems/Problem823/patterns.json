@@ -16,6 +16,11 @@
       "name": "Hash lookups",
       "text": "Store values in a map from value to dp so checking whether the quotient exists is constant time.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Binary Trees With Factors because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

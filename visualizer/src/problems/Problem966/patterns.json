@@ -21,6 +21,11 @@
           "text": "Use a put-if-absent style insert so later words never overwrite an earlier key owner."
         }
       ]
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Vowel Spellchecker because its statement uses hash table and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

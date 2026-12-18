@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Minimum enclosing circle",
-      "text": "Randomised incremental Welzl algorithm.",
+      "text": "Randomised incremental Welzl algorithm. Typical for Erect the Fence II where the input involves geometry, array, math.",
       "subpatterns": []
     },
     {
       "name": "Circle from points",
-      "text": "Build from two or three boundary points.",
+      "text": "Build from two or three boundary points. Typical for Erect the Fence II where the input involves geometry, array, math.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Erect the Fence II because its statement uses geometry and array.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using minimum enclosing circle; this is the baseline to beat."
+      "text": "Try each candidate directly without minimum enclosing circle; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply minimum enclosing circle",
-      "text": "Randomised incremental Welzl algorithm."
+      "text": "Randomised incremental Welzl algorithm. Typical for Erect the Fence II where the input involves geometry, array, math."
     }
   ]
 }

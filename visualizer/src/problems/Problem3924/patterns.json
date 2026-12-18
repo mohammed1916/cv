@@ -20,7 +20,7 @@
     },
     {
       "name": "Priority search",
-      "text": "Use a heap on the state.",
+      "text": "Use a heap on the state. Typical for Minimum Threshold Path With Limited Heavy Edges where the input involves graph, greedy.",
       "subpatterns": []
     }
   ],

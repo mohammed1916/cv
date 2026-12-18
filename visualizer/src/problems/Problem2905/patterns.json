@@ -20,6 +20,11 @@
       "name": "No-answer sentinel",
       "text": "If no position ever reaches the required value difference, return minus one for both indices.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find Indices With Index and Value Difference II because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

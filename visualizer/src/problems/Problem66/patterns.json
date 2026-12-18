@@ -16,6 +16,11 @@
       "name": "Overflow grows the array",
       "text": "If every digit is nine, the result gains a leading one, so the array length must be handled as a special case.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Plus One because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

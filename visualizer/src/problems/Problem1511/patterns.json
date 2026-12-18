@@ -4,18 +4,28 @@
   "patterns": [
     {
       "name": "Monthly conditional sums",
-      "text": "Spend per month with HAVING.",
+      "text": "Spend per month with HAVING. Typical for Customer Order Frequency where the input involves database.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Customer Order Frequency because its statement uses database.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Customer Order Frequency because its statement uses database.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using monthly conditional sums; this is the baseline to beat."
+      "text": "Try each candidate directly without monthly conditional sums; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply monthly conditional sums",
-      "text": "Spend per month with HAVING."
+      "text": "Spend per month with HAVING. Typical for Customer Order Frequency where the input involves database."
     }
   ]
 }

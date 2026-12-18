@@ -11,6 +11,11 @@
       "name": "Power-of-two scan",
       "text": "The answer is the smallest power of two not present.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Impossible OR because its statement uses array and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

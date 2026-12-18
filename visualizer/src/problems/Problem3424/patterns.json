@@ -15,6 +15,11 @@
     {
       "name": "Compare two options",
       "text": "Answer is the smaller of the direct cost and the sorted cost plus the fixed rearrange charge."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Cost to Make Arrays Identical because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

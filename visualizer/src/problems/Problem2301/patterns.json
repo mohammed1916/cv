@@ -19,6 +19,11 @@
     {
       "name": "Single-use mapping semantics",
       "text": "Because each pattern character is replaced independently, the check is per position and no global consistency between positions is needed."
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Match Substring After Replacement because its statement uses string and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

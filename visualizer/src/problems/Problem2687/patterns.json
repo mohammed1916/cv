@@ -16,6 +16,11 @@
       "name": "Sorted output",
       "text": "Order the aggregated rows by last-used time descending to match the required ranking.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Bikes Last Time Used because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

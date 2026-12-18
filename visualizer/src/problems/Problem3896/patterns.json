@@ -15,12 +15,12 @@
     },
     {
       "name": "Sieve",
-      "text": "Precompute primes for fast tests.",
+      "text": "Precompute primes for fast tests. Typical for Minimum Operations to Transform Array into Alternating Prime where the input involves array, math, greedy.",
       "subpatterns": []
     },
     {
       "name": "Minimum operations",
-      "text": "Count changes.",
+      "text": "Count changes. Typical for Minimum Operations to Transform Array into Alternating Prime where the input involves array, math, greedy.",
       "subpatterns": []
     }
   ],

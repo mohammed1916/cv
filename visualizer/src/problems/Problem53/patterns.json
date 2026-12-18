@@ -16,6 +16,11 @@
       "name": "Track a global and a local best",
       "text": "Store the best answer seen so far separately from the running value so a negative prefix never hides a later peak.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximum Subarray because its statement uses dp and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

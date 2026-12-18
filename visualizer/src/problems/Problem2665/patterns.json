@@ -16,6 +16,11 @@
       "name": "Object of methods",
       "text": "Returning several functions together exposes increment, decrement and reset on the same hidden value.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Counter II because its statement uses javascript and closure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

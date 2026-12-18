@@ -21,6 +21,11 @@
           "text": "A finished component contributes zero to its parent so the parent restarts accumulation."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Create Components With Same Value because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

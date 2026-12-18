@@ -21,6 +21,11 @@
           "text": "Each repeated subtree of the call tree collapses into one cached lookup."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Fibonacci Number because its statement uses math and memoization.",
+      "subpatterns": []
     }
   ],
   "mastery": [

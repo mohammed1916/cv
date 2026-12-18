@@ -4,21 +4,26 @@
   "patterns": [
     {
       "name": "Find broken pairs",
-      "text": "Pairs without a common language."
+      "text": "Pairs without a common language. Typical for Minimum Number of People to Teach where the input involves array, greedy, graph."
     },
     {
       "name": "Count per language",
-      "text": "Teach the most-known language to the rest."
+      "text": "Teach the most-known language to the rest. Typical for Minimum Number of People to Teach where the input involves array, greedy, graph."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Number of People to Teach because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using find broken pairs; this is the baseline to beat."
+      "text": "Try each candidate directly without find broken pairs; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply find broken pairs",
-      "text": "Pairs without a common language."
+      "text": "Pairs without a common language. Typical for Minimum Number of People to Teach where the input involves array, greedy, graph."
     }
   ]
 }

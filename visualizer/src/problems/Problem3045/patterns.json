@@ -16,6 +16,11 @@
       "name": "Process in index order",
       "text": "Walk each word first to count earlier matches, then insert it, so only pairs with i<j are counted.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Count Prefix and Suffix Pairs II because its statement uses array and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -11,6 +11,16 @@
           "text": "Binary search the next dry day."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Avoid Flood in The City because its statement uses general.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Avoid Flood in The City because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

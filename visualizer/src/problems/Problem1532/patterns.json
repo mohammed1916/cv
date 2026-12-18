@@ -4,18 +4,28 @@
   "patterns": [
     {
       "name": "Window ranking",
-      "text": "ROW_NUMBER per customer by date.",
+      "text": "ROW_NUMBER per customer by date. Typical for The Most Recent Three Orders where the input involves database.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits The Most Recent Three Orders because its statement uses database.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits The Most Recent Three Orders because its statement uses database.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using window ranking; this is the baseline to beat."
+      "text": "Try each candidate directly without window ranking; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply window ranking",
-      "text": "ROW_NUMBER per customer by date."
+      "text": "ROW_NUMBER per customer by date. Typical for The Most Recent Three Orders where the input involves database."
     }
   ]
 }

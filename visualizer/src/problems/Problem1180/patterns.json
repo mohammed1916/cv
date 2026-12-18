@@ -11,6 +11,11 @@
       "name": "Triangular count",
       "text": "A run of length L contributes L(L+1)/2 substrings.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Count Substrings with Only One Distinct Letter because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

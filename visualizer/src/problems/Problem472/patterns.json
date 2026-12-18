@@ -25,6 +25,11 @@
           "text": "Skip empty strings so they never appear as a building block that matches everywhere."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Concatenated Words because its statement uses dp and trie.",
+      "subpatterns": []
     }
   ],
   "mastery": [

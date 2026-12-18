@@ -15,6 +15,11 @@
     {
       "name": "Choose the cheaper axis",
       "text": "Since only all rows or all columns need to be palindromic, the answer is the minimum of the two mismatch totals."
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Minimum Number of Flips to Make Binary Grid Palindromic I because its statement uses greedy and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

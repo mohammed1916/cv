@@ -16,6 +16,11 @@
       "name": "Width from the stack boundary",
       "text": "After popping, the width of a popped bar runs from the new stack top plus one up to the current index minus one. A sentinel at the end flushes the remaining bars.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Largest Rectangle in Histogram because its statement uses array and stack.",
+      "subpatterns": []
     }
   ],
   "mastery": [

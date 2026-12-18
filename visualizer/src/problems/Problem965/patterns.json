@@ -21,6 +21,11 @@
           "text": "An empty child is simply skipped, so a lone root is trivially univalued."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Univalued Binary Tree because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

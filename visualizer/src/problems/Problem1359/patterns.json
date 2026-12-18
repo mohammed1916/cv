@@ -15,6 +15,11 @@
     {
       "name": "Modular product",
       "text": "Accumulate the product modulo a prime to avoid overflow."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Count All Valid Pickup and Delivery Options because its statement uses math and combinatorics.",
+      "subpatterns": []
     }
   ],
   "mastery": [

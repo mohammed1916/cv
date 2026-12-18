@@ -19,6 +19,11 @@
     {
       "name": "Cost composition",
       "text": "Each path cost adds both the cell values visited and the per-edge move costs, which must be included in the same transition."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Path Cost in a Grid because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

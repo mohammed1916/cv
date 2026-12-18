@@ -11,6 +11,11 @@
       "name": "Dual structure",
       "text": "Combine a stack order with a max-ordered heap or tree.",
       "subpatterns": []
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Max Stack because its statement uses design and stack.",
+      "subpatterns": []
     }
   ],
   "mastery": [

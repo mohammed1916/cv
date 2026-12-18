@@ -16,6 +16,11 @@
       "name": "No ones edge case",
       "text": "An array without any one cannot be split into good parts, so the answer is zero.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Ways to Split Array Into Good Subarrays because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

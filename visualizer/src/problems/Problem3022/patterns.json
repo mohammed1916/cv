@@ -16,6 +16,11 @@
       "name": "Feasibility check",
       "text": "A bit can be cleared if the merges required stay within the allowed operations.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimize OR of Remaining Elements Using Operations because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -4,11 +4,16 @@
   "patterns": [
     {
       "name": "Digit extraction",
-      "text": "Read digits one at a time."
+      "text": "Read digits one at a time. Typical for Alternating Digit Sum where the input involves math."
     },
     {
       "name": "Alternating sign",
-      "text": "Flip the sign for each successive digit."
+      "text": "Flip the sign for each successive digit. Typical for Alternating Digit Sum where the input involves math."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Alternating Digit Sum because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

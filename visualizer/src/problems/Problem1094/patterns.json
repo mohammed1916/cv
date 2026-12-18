@@ -14,7 +14,12 @@
     },
     {
       "name": "Capacity check",
-      "text": "Fail if any running load exceeds capacity.",
+      "text": "Fail if any running load exceeds capacity. Typical for Car Pooling where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Car Pooling because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

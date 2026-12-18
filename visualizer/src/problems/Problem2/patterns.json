@@ -16,6 +16,11 @@
       "name": "Dummy head list building",
       "text": "A sentinel node lets the result list be appended to uniformly, with no special case for the first node.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Add Two Numbers because its statement uses linked list and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

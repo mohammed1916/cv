@@ -16,6 +16,11 @@
       "name": "Memoize by size",
       "text": "Cache the list of trees built for each node count so each size is generated once. Shared subtrees can be reused across different parents.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits All Possible Full Binary Trees because its statement uses graph and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

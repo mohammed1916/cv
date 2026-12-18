@@ -15,12 +15,12 @@
     },
     {
       "name": "Greedy choice",
-      "text": "Choose the best segment to sort.",
+      "text": "Choose the best segment to sort. Typical for Transform Binary String Using Subsequence Sort where the input involves string, greedy, prefix sum.",
       "subpatterns": []
     },
     {
       "name": "Target string",
-      "text": "The result is a sorted target.",
+      "text": "The result is a sorted target. Typical for Transform Binary String Using Subsequence Sort where the input involves string, greedy, prefix sum.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply subsequence sort transform",
       "text": "Transforming a binary string with subsequence sorts is greedy on positions of ones."
-    },
-    {
-      "name": "Refine with prefix counts",
-      "text": "Use prefix sums of ones."
     }
   ]
 }

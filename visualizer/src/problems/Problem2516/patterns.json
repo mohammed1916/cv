@@ -9,6 +9,11 @@
     {
       "name": "Sliding window counts",
       "text": "Grow the kept window and shrink it while any letter would fall below k outside it."
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Take K of Each Character From Left and Right because its statement uses bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

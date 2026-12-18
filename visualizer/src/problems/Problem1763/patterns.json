@@ -9,7 +9,12 @@
     },
     {
       "name": "Brute force substrings",
-      "text": "Small inputs allow checking all substrings.",
+      "text": "Small inputs allow checking all substrings. Typical for Longest Nice Substring where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Longest Nice Substring because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

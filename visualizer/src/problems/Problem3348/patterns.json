@@ -25,6 +25,11 @@
           "text": "Digits after the first zero in the input must be replaced, since zero is not allowed."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Smallest Divisible Digit Product II because its statement uses math and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

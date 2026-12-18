@@ -15,7 +15,7 @@
     },
     {
       "name": "Operation costs",
-      "text": "Replace, insert and delete have fixed costs.",
+      "text": "Replace, insert and delete have fixed costs. Typical for Minimum Steps to Convert String with Operations where the input involves string, greedy.",
       "subpatterns": []
     },
     {

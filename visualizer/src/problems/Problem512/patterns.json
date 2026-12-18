@@ -16,6 +16,11 @@
       "name": "Row number filter",
       "text": "Number rows per player by date and keep row one, which retrieves every column of the first login in one pass.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Game Play Analysis II because its statement uses sql and window function.",
+      "subpatterns": []
     }
   ],
   "mastery": [

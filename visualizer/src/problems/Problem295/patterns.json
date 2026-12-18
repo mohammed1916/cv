@@ -21,6 +21,11 @@
           "text": "With an odd total the bigger heap's top is the median; with an even total average both tops."
         }
       ]
+    },
+    {
+      "name": "Sort then scan for adjacent relations",
+      "text": "Sort then scan for adjacent relations is a reusable approach that fits Find Median from Data Stream because its statement uses sorting and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

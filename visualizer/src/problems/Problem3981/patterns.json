@@ -15,12 +15,12 @@
     },
     {
       "name": "Bit state",
-      "text": "Track which characters are used.",
+      "text": "Track which characters are used. Typical for Count Distinct Ways to Form Target from Two Strings where the input involves string, bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Modular counting",
-      "text": "Reduce counts modulo the requirement.",
+      "text": "Reduce counts modulo the requirement. Typical for Count Distinct Ways to Form Target from Two Strings where the input involves string, bit manipulation.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply counting target formations",
       "text": "Forming a target from two strings is counting subsequence matches."
-    },
-    {
-      "name": "Refine with subsequence dp",
-      "text": "Track matched prefix lengths."
     }
   ]
 }

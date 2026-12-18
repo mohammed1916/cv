@@ -21,6 +21,11 @@
           "text": "Checking Object.keys length works too but builds the full key list first."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Is Object Empty because its statement uses object and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

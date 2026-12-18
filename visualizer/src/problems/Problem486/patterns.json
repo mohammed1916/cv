@@ -29,6 +29,11 @@
           "text": "Only the previous length's values are needed, so a single array can be reused."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Predict the Winner because its statement uses game theory and dp.",
+      "subpatterns": []
     }
   ],
   "mastery": [

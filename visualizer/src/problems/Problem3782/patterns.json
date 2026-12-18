@@ -15,12 +15,12 @@
     },
     {
       "name": "Recursive reduction",
-      "text": "Reduce the problem to a smaller size.",
+      "text": "Reduce the problem to a smaller size. Typical for Last Remaining Integer After Alternating Deletion Operations where the input involves math.",
       "subpatterns": []
     },
     {
       "name": "Closed form",
-      "text": "Powers of two give the answer.",
+      "text": "Powers of two give the answer. Typical for Last Remaining Integer After Alternating Deletion Operations where the input involves math.",
       "subpatterns": []
     }
   ],

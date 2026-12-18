@@ -16,6 +16,11 @@
       "name": "Climb parents",
       "text": "Otherwise walk up parent links until arriving from a left child; that parent is the successor, and reaching the root means there is none.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Inorder Successor in BST II because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -5,6 +5,16 @@
     {
       "name": "LCS to LIS",
       "text": "Map to target indices; distinct target turns LCS into LIS."
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Minimum Operations to Make a Subsequence because its statement uses dynamic programming and greedy.",
+      "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Minimum Operations to Make a Subsequence because its statement uses dynamic programming and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -20,7 +20,7 @@
     },
     {
       "name": "Track the maximum length",
-      "text": "Record the largest valid window seen.",
+      "text": "Record the largest valid window seen. Typical for Longest Semi-Repeating Subarray where the input involves array, hash table, sliding window.",
       "subpatterns": []
     }
   ],

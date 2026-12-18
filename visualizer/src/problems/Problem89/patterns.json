@@ -16,6 +16,11 @@
       "name": "Closed-form bit trick",
       "text": "Each Gray code value equals the number XOR its right shift by one. This gives the same sequence directly without building earlier levels.",
       "subpatterns": []
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Gray Code because its statement uses bit manipulation and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

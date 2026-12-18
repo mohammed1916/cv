@@ -25,6 +25,11 @@
           "text": "After the cycle is resolved, assign tail nodes from the end of the path toward its start."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Count Visited Nodes in a Directed Graph because its statement uses graph.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Sorted-input shortcut",
       "text": "When equal values are adjacent, comparing each value with the last kept value is enough to detect a duplicate without any extra memory.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Remove Duplicates from Sorted Array because its statement uses array and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

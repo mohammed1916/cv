@@ -11,6 +11,11 @@
       "name": "Halving rounds",
       "text": "Each pass halves the list and doubles the step, so it finishes in log rounds.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Elimination Game because its statement uses math and simulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

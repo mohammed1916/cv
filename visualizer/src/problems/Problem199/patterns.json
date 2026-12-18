@@ -25,6 +25,11 @@
           "text": "The first node reached at a new depth is the rightmost one there."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Binary Tree Right Side View because its statement uses tree and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

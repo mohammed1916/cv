@@ -21,6 +21,11 @@
           "text": "Inserting words in order lets later indices overwrite earlier ones naturally."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Prefix and Suffix Search because its statement uses array and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

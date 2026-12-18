@@ -21,6 +21,11 @@
           "text": "Use a separate flag when null could be a valid element."
         }
       ]
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Peeking Iterator because its statement uses design and iterator.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -20,7 +20,7 @@
     },
     {
       "name": "Dynamic programming on pairs",
-      "text": "Store best lengths for pairs of nodes.",
+      "text": "Store best lengths for pairs of nodes. Typical for Longest Palindromic Path in Graph where the input involves graph, bitmask, dynamic programming.",
       "subpatterns": []
     }
   ],

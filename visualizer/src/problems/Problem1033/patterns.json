@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Sort positions",
-      "text": "Order three positions and reason about gaps.",
+      "text": "Order three positions and reason about gaps. Typical for Moving Stones Until Consecutive where the input involves math, greedy.",
       "subpatterns": []
     },
     {
       "name": "Gap casework",
       "text": "Minimum is 0, 1 or 2 depending on gaps; maximum is total gap count.",
+      "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Moving Stones Until Consecutive because its statement uses math and greedy.",
       "subpatterns": []
     }
   ],

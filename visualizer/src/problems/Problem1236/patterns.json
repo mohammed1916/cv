@@ -11,6 +11,11 @@
       "name": "Host filter",
       "text": "Only follow links that share the starting hostname.",
       "subpatterns": []
+    },
+    {
+      "name": "Depth-first traversal with an explicit or recursive stack",
+      "text": "Depth-first traversal with an explicit or recursive stack is a reusable approach that fits Web Crawler because its statement uses depth-first search and breadth-first search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

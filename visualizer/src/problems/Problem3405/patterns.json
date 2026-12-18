@@ -19,6 +19,11 @@
     {
       "name": "Modular arithmetic tools",
       "text": "Precompute factorials and inverse factorials and use fast exponentiation so every term is computed under the modulus."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Count the Number of Arrays with K Matching Adjacent Elements because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

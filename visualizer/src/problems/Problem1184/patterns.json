@@ -9,7 +9,12 @@
     },
     {
       "name": "Normalise endpoints",
-      "text": "Swap so start is before destination.",
+      "text": "Swap so start is before destination. Typical for Distance Between Bus Stops where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Distance Between Bus Stops because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],

@@ -16,6 +16,11 @@
           "text": "Giving the least greedy child the smallest workable cookie keeps larger cookies for greedier children."
         }
       ]
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Assign Cookies because its statement uses greedy and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

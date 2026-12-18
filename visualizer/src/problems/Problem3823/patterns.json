@@ -15,12 +15,12 @@
     },
     {
       "name": "Two pointers",
-      "text": "Reverse each sequence with pointers.",
+      "text": "Reverse each sequence with pointers. Typical for Reverse Letters Then Special Characters in a String where the input involves string.",
       "subpatterns": []
     },
     {
       "name": "Rebuild",
-      "text": "Join the parts in place.",
+      "text": "Join the parts in place. Typical for Reverse Letters Then Special Characters in a String where the input involves string.",
       "subpatterns": []
     }
   ],

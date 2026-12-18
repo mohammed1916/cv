@@ -16,6 +16,11 @@
       "name": "First element base case",
       "text": "The first original value equals the first prefix value directly, and the rest follow from adjacent pairs.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find The Original Array of Prefix Xor because its statement uses array and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

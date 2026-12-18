@@ -21,6 +21,11 @@
           "text": "The link between cousins comes from the parent's next pointer, which reaches the adjacent subtree."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Populating Next Right Pointers in Each Node because its statement uses tree and level order.",
+      "subpatterns": []
     }
   ],
   "mastery": [

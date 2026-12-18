@@ -15,12 +15,12 @@
     },
     {
       "name": "Prefix DP",
-      "text": "Build from the left.",
+      "text": "Build from the left. Typical for Subsequence After One Replacement where the input involves dynamic programming.",
       "subpatterns": []
     },
     {
       "name": "Best length",
-      "text": "Keep the longest valid subsequence.",
+      "text": "Keep the longest valid subsequence. Typical for Subsequence After One Replacement where the input involves dynamic programming.",
       "subpatterns": []
     }
   ],

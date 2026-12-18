@@ -11,6 +11,16 @@
           "text": "Gcd per pair once."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Maximize Score After N Operations because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Maximize Score After N Operations because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [
@@ -21,10 +31,6 @@
     {
       "name": "Apply bitmask dp",
       "text": "State is used numbers; operation index is implied by popcount."
-    },
-    {
-      "name": "Refine with precomputed gcd",
-      "text": "Gcd per pair once."
     }
   ]
 }

@@ -19,6 +19,11 @@
     {
       "name": "Gcd placement rule",
       "text": "Only place a number at a position when their greatest common divisor is one, pruning invalid branches."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Number of Self-Divisible Permutations because its statement uses math and backtracking.",
+      "subpatterns": []
     }
   ],
   "mastery": [

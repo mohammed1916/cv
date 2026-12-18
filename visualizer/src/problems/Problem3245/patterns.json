@@ -21,6 +21,11 @@
           "text": "Store break positions in an ordered set so a colour update splits or merges at most two runs."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Alternating Groups III because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

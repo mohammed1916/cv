@@ -16,6 +16,11 @@
       "name": "Prefix and suffix increasing bounds",
       "text": "Precomputing the longest strictly increasing prefix and suffix prepares the faster two-pointer counting used in the harder version.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Count the Number of Incremovable Subarrays I because its statement uses array and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -21,6 +21,11 @@
           "text": "Bucketing run lengths avoids a full sort."
         }
       ]
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Maximum Number of Potholes That Can Be Fixed because its statement uses greedy and sorting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

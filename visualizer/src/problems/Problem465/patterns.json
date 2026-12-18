@@ -20,6 +20,11 @@
           "text": "An alternative counts the most disjoint zero-sum groups with a bitmask DP."
         }
       ]
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Optimal Account Balancing because its statement uses backtracking and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

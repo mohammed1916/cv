@@ -20,6 +20,11 @@
       "name": "Relative coordinates",
       "text": "Since the true position is unknown, treat the start as the origin and record visited cells by offsets from it.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Robot Room Cleaner because its statement uses dfs and backtracking.",
+      "subpatterns": []
     }
   ],
   "mastery": [

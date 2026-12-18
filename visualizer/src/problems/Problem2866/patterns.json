@@ -15,6 +15,11 @@
     {
       "name": "Combine both sides",
       "text": "Total for peak i is left plus right minus its own height counted twice."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Beautiful Towers II because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

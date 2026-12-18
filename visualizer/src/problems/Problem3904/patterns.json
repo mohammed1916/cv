@@ -5,12 +5,12 @@
   "patterns": [
     {
       "name": "Single scan",
-      "text": "Check each index in order.",
+      "text": "Check each index in order. Typical for Smallest Stable Index II where the input involves array.",
       "subpatterns": []
     },
     {
       "name": "Smallest index",
-      "text": "Return the first stable index.",
+      "text": "Return the first stable index. Typical for Smallest Stable Index II where the input involves array.",
       "subpatterns": [
         {
           "name": "Smallest stable index, second version",
@@ -23,16 +23,21 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Smallest Stable Index II because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using single scan; this is the baseline to beat."
+      "text": "Try each candidate directly without single scan; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply single scan",
-      "text": "Check each index in order."
+      "text": "Check each index in order. Typical for Smallest Stable Index II where the input involves array."
     }
   ]
 }

@@ -15,6 +15,11 @@
           "text": "A prime maps to itself, which ends the loop."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Smallest Value After Replacing With Sum of Prime Factors because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

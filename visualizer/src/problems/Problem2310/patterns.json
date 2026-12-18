@@ -15,6 +15,11 @@
     {
       "name": "Feasibility bound and zero case",
       "text": "A zero target needs no numbers, and a count is valid only if k times count does not exceed the target."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Sum of Numbers With Units Digit K because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

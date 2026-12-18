@@ -8,7 +8,12 @@
     },
     {
       "name": "Max-heap with tracked min",
-      "text": "Halve the max while it is even."
+      "text": "Halve the max while it is even. Typical for Minimize Deviation in Array where the input involves array, greedy."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimize Deviation in Array because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

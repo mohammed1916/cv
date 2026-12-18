@@ -25,6 +25,11 @@
           "text": "Store node references rather than values, since different nodes can hold equal values."
         }
       ]
+    },
+    {
+      "name": "Two pointers moving inward or in one direction",
+      "text": "Two pointers moving inward or in one direction is a reusable approach that fits Linked List Cycle because its statement uses linked list and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

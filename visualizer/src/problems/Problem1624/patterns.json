@@ -16,6 +16,11 @@
       "name": "Maximise gap",
       "text": "The answer is the largest j - i - 1 over equal characters, or -1 when none repeat.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Largest Substring Between Two Equal Characters because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

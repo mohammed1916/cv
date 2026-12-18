@@ -15,12 +15,12 @@
     },
     {
       "name": "Priority search",
-      "text": "Heap orders states by cost.",
+      "text": "Heap orders states by cost. Typical for Minimum Cost Path with Teleportations where the input involves graph, greedy, bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Grid boundaries",
-      "text": "Stay inside the grid.",
+      "text": "Stay inside the grid. Typical for Minimum Cost Path with Teleportations where the input involves graph, greedy, bit manipulation.",
       "subpatterns": []
     }
   ],

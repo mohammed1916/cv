@@ -16,6 +16,11 @@
       "name": "Divisibility check",
       "text": "Return the digit sum when it divides the number evenly, and minus one otherwise.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Harshad Number because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

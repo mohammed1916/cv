@@ -15,12 +15,12 @@
     },
     {
       "name": "Seen set",
-      "text": "Track characters already used.",
+      "text": "Track characters already used. Typical for Lexicographically Smallest String After Deleting Duplicate Characters where the input involves graph, string.",
       "subpatterns": []
     },
     {
       "name": "Greedy",
-      "text": "Keep the earliest smallest choice.",
+      "text": "Keep the earliest smallest choice. Typical for Lexicographically Smallest String After Deleting Duplicate Characters where the input involves graph, string.",
       "subpatterns": []
     }
   ],

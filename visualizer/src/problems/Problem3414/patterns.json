@@ -15,6 +15,11 @@
     {
       "name": "Lexicographic tie-breaking",
       "text": "Store the chosen index list with each state and compare lists when weights tie, keeping the smallest."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Maximum Score of Non-overlapping Intervals because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

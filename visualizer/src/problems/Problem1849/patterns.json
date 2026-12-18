@@ -4,18 +4,28 @@
   "patterns": [
     {
       "name": "Backtracking",
-      "text": "Try first piece then descend.",
+      "text": "Try first piece then descend. Typical for Splitting a String Into Descending Consecutive Values where the input involves this kind of input.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Splitting a String Into Descending Consecutive Values because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Splitting a String Into Descending Consecutive Values because its statement uses a standard structure.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using backtracking; this is the baseline to beat."
+      "text": "Try each candidate directly without backtracking; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply backtracking",
-      "text": "Try first piece then descend."
+      "text": "Try first piece then descend. Typical for Splitting a String Into Descending Consecutive Values where the input involves this kind of input."
     }
   ]
 }

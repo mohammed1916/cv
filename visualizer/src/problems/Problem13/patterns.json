@@ -21,6 +21,11 @@
           "text": "Seven fixed symbol entries mean the lookup costs constant time and space."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Roman to Integer because its statement uses string and hash map.",
+      "subpatterns": []
     }
   ],
   "mastery": [

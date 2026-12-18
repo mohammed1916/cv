@@ -15,12 +15,12 @@
     },
     {
       "name": "Hash tables",
-      "text": "Counts are stored in a map.",
+      "text": "Counts are stored in a map. Typical for Frequency Balance Subarray where the input involves array, hash table, sliding window.",
       "subpatterns": []
     },
     {
       "name": "Window bounds",
-      "text": "Maintain the window as it moves.",
+      "text": "Maintain the window as it moves. Typical for Frequency Balance Subarray where the input involves array, hash table, sliding window.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply sliding frequency balance",
       "text": "Frequency balance over subarrays uses counts that update as the window slides."
-    },
-    {
-      "name": "Refine with count balance",
-      "text": "Track the difference between counts."
     }
   ]
 }

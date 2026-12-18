@@ -15,6 +15,11 @@
     {
       "name": "Clamp at zero",
       "text": "Each chosen value cannot fall below zero, so add the maximum of zero and the decremented value."
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Maximize Happiness of Selected Children because its statement uses greedy and sorting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

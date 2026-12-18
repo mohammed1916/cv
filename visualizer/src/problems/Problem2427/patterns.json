@@ -21,6 +21,11 @@
           "text": "Count the root once when d times d equals g so it is not doubled."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Number of Common Factors because its statement uses math and number theory.",
+      "subpatterns": []
     }
   ],
   "mastery": [

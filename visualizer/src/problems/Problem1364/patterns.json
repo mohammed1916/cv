@@ -9,6 +9,11 @@
     {
       "name": "Conditional count",
       "text": "Count only contacts whose email appears in the customers table."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Number of Trusted Contacts of a Customer because its statement uses database and sql.",
+      "subpatterns": []
     }
   ],
   "mastery": [

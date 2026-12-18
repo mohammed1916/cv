@@ -21,6 +21,11 @@
           "text": "When a rise follows a descent, reset both counters before counting the new climb."
         }
       ]
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Longest Mountain in Array because its statement uses dynamic programming and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

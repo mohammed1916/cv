@@ -25,6 +25,11 @@
           "text": "The state at index i chooses between pairing i with i-1 by distance or paying the half cost alone."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Apply Operations to Make Two Strings Equal because its statement uses string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

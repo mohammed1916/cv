@@ -11,6 +11,11 @@
       "name": "Row by occurrence",
       "text": "The i-th occurrence of a value goes into row i.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Convert an Array Into a 2D Array With Conditions because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

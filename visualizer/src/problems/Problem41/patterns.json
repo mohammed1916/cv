@@ -16,6 +16,11 @@
       "name": "Ignore out-of-range values",
       "text": "Values below one or above the array length cannot affect the answer, so they can be treated as noise during placement.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits First Missing Positive because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

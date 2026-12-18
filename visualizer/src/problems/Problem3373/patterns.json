@@ -16,6 +16,11 @@
       "name": "Parity flip across the new edge",
       "text": "Crossing the added edge adds one, so the best contribution from the second tree is its larger colour class.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Maximize the Number of Target Nodes After Connecting Trees II because its statement uses tree and depth-first search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

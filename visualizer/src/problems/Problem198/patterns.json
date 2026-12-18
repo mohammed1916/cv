@@ -25,6 +25,11 @@
           "text": "After computing the new best, the pair slides forward by one house."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits House Robber because its statement uses array and dp.",
+      "subpatterns": []
     }
   ],
   "mastery": [

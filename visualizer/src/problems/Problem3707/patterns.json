@@ -15,12 +15,12 @@
     },
     {
       "name": "Hash map of prefixes",
-      "text": "Store earlier prefix values.",
+      "text": "Store earlier prefix values. Typical for Equal Score Substrings where the input involves tree, string, bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Counting equal pairs",
-      "text": "Each matching pair is a valid substring.",
+      "text": "Each matching pair is a valid substring. Typical for Equal Score Substrings where the input involves tree, string, bit manipulation.",
       "subpatterns": []
     }
   ],

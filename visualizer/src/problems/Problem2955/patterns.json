@@ -16,6 +16,11 @@
       "name": "Combinatorial pair counting",
       "text": "A letter appearing f times in the range yields f*(f+1)/2 substrings that start and end with it, including single-character ones; summing over letters answers each query.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Number of Same-End Substrings because its statement uses string and prefix sum.",
+      "subpatterns": []
     }
   ],
   "mastery": [

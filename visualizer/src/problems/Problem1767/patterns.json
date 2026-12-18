@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Recursive CTE",
-      "text": "Generate subtask numbers 1..n per task.",
+      "text": "Generate subtask numbers 1..n per task. Typical for Find the Subtasks That Did Not Execute where the input involves database, recursive cte.",
       "subpatterns": []
     },
     {
       "name": "Anti-join",
-      "text": "Remove executed subtasks.",
+      "text": "Remove executed subtasks. Typical for Find the Subtasks That Did Not Execute where the input involves database, recursive cte.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find the Subtasks That Did Not Execute because its statement uses database and recursive cte.",
       "subpatterns": []
     }
   ],

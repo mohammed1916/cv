@@ -11,6 +11,11 @@
       "name": "Symmetric moves",
       "text": "Shifting x down and num up together closes the gap by two per operation.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Find the Maximum Achievable Number because its statement uses greedy and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

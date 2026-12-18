@@ -15,12 +15,12 @@
     },
     {
       "name": "Sorting",
-      "text": "Sorting exposes the middle.",
+      "text": "Sorting exposes the middle. Typical for Unique Middle Element where the input involves array, counting.",
       "subpatterns": []
     },
     {
       "name": "Uniqueness check",
-      "text": "Only one value qualifies.",
+      "text": "Only one value qualifies. Typical for Unique Middle Element where the input involves array, counting.",
       "subpatterns": []
     }
   ],

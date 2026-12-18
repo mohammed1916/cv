@@ -11,6 +11,16 @@
           "text": "Order by price, shop and movie."
         }
       ]
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Design Movie Rental System because its statement uses design and heap.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Design Movie Rental System because its statement uses design and heap.",
+      "subpatterns": []
     }
   ],
   "mastery": [

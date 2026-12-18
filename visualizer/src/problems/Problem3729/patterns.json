@@ -20,7 +20,7 @@
     },
     {
       "name": "Duplicate handling",
-      "text": "Repeated values change counts.",
+      "text": "Repeated values change counts. Typical for Count Distinct Subarrays Divisible by K in Sorted Array where the input involves array, binary search, prefix sum.",
       "subpatterns": []
     }
   ],

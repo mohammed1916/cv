@@ -29,6 +29,11 @@
           "text": "Storing each character's last index lets the left edge jump directly past the oldest type."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Longest Substring with At Most Two Distinct Characters because its statement uses string and sliding window.",
+      "subpatterns": []
     }
   ],
   "mastery": [

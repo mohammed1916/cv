@@ -4,7 +4,17 @@
   "patterns": [
     {
       "name": "Enumerate candidate gcd",
-      "text": "For each g, gcd of present multiples.",
+      "text": "For each g, gcd of present multiples. Typical for Number of Different Subsequences GCDs where the input involves math, number theory, dynamic programming.",
+      "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Number of Different Subsequences GCDs because its statement uses math and number theory.",
+      "subpatterns": []
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Number of Different Subsequences GCDs because its statement uses math and number theory.",
       "subpatterns": []
     }
   ],

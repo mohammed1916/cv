@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Group by pair",
-      "text": "Group rows by actor and director together.",
+      "text": "Group rows by actor and director together. Typical for Actors and Directors Who Cooperated At Least Three Times where the input involves database.",
       "subpatterns": []
     },
     {
       "name": "HAVING count",
-      "text": "Keep groups with at least three rows.",
+      "text": "Keep groups with at least three rows. Typical for Actors and Directors Who Cooperated At Least Three Times where the input involves database.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Actors and Directors Who Cooperated At Least Three Times because its statement uses database.",
       "subpatterns": []
     }
   ],

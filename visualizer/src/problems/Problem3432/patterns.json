@@ -15,6 +15,11 @@
     {
       "name": "Split enumeration",
       "text": "Each of the n-1 split points is checked independently, and the count of passing splits is the answer."
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Count Partitions with Even Sum Difference because its statement uses dynamic programming and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

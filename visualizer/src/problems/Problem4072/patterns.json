@@ -15,12 +15,12 @@
     },
     {
       "name": "Greedy alternation",
-      "text": "Alternate signs.",
+      "text": "Alternate signs. Typical for Maximum Alternating Subarray Sum With One Deletion where the input involves array, greedy.",
       "subpatterns": []
     },
     {
       "name": "Maximum",
-      "text": "Keep the best total.",
+      "text": "Keep the best total. Typical for Maximum Alternating Subarray Sum With One Deletion where the input involves array, greedy.",
       "subpatterns": []
     }
   ],

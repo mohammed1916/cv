@@ -15,6 +15,11 @@
     {
       "name": "Rank frequency counting",
       "text": "Count rank occurrences to decide between three of a kind, pair and high card."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Best Poker Hand because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

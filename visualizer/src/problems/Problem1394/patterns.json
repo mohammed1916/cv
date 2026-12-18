@@ -8,7 +8,12 @@
     },
     {
       "name": "Max selection",
-      "text": "Return the largest such value or -1."
+      "text": "Return the largest such value or -1. Typical for Find Lucky Integer in an Array where the input involves this kind of input."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find Lucky Integer in an Array because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

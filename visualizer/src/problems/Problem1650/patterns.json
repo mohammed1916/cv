@@ -16,6 +16,11 @@
           "text": "Each pointer travels both depths, so they align at the meeting point."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Lowest Common Ancestor of a Binary Tree III because its statement uses tree and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

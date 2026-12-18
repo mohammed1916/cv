@@ -21,6 +21,11 @@
           "text": "Generation can overshoot n by one character, so only count ones at indices below n."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Magical String because its statement uses string and simulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

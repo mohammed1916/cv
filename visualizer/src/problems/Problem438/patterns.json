@@ -16,6 +16,11 @@
       "name": "Match counter",
       "text": "Tracking how many letters currently have equal counts in window and pattern lets each step test for an anagram in constant time, and a pattern longer than the text yields nothing.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Find All Anagrams in String because its statement uses string and sliding window.",
+      "subpatterns": []
     }
   ],
   "mastery": [

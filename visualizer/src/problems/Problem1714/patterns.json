@@ -4,13 +4,23 @@
   "patterns": [
     {
       "name": "Sqrt decomposition",
-      "text": "Small steps precomputed, large steps brute force.",
+      "text": "Small steps precomputed, large steps brute force. Typical for Sum Of Special Evenly-Spaced Elements In Array where the input involves array, prefix sum.",
       "subpatterns": [
         {
           "name": "Suffix sums per step",
           "text": "s[i]=a[i]+s[i+y]."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Sum Of Special Evenly-Spaced Elements In Array because its statement uses array and prefix sum.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prefix sums or prefix state over indices",
+      "text": "Prefix sums or prefix state over indices is a reusable approach that fits Sum Of Special Evenly-Spaced Elements In Array because its statement uses array and prefix sum.",
+      "subpatterns": []
     }
   ],
   "mastery": [
@@ -21,10 +31,6 @@
     {
       "name": "Apply sqrt decomposition",
       "text": "Small steps precomputed, large steps brute force."
-    },
-    {
-      "name": "Refine with suffix sums per step",
-      "text": "s[i]=a[i]+s[i+y]."
     }
   ]
 }

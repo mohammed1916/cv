@@ -16,6 +16,11 @@
       "name": "Row-by-row memory",
       "text": "Because each direction only looks at the current or previous row, two rows of state are enough.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Longest Line of Consecutive One in Matrix because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

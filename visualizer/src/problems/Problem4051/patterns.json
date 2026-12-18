@@ -15,12 +15,12 @@
     },
     {
       "name": "Binary search",
-      "text": "Count prefixes in a range.",
+      "text": "Count prefixes in a range. Typical for Count Subarrays with Distant Sums where the input involves array, prefix sum, binary search.",
       "subpatterns": []
     },
     {
       "name": "Counting",
-      "text": "Each valid pair is one subarray.",
+      "text": "Each valid pair is one subarray. Typical for Count Subarrays with Distant Sums where the input involves array, prefix sum, binary search.",
       "subpatterns": []
     }
   ],

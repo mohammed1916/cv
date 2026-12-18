@@ -16,6 +16,11 @@
       "name": "Merge spans",
       "text": "On each new price, pop every stack entry with price at most the new price and add their spans to the current one. Push the new price with the merged span.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Online Stock Span because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -20,6 +20,11 @@
       "name": "Small alphabet bound",
       "text": "There are at most 26 distinct frequencies, so trying each as the base is cheap.",
       "subpatterns": []
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Minimum Deletions to Make String K-Special because its statement uses hash table and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

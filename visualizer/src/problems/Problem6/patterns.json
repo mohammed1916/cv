@@ -16,6 +16,11 @@
       "name": "Index-to-bucket mapping",
       "text": "Mapping a sequence position to a bucket with a period-based formula turns a geometric layout into a simple loop.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Zigzag Conversion because its statement uses string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

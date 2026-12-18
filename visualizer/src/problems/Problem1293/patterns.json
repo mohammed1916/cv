@@ -4,7 +4,7 @@
   "patterns": [
     {
       "name": "Augmented BFS",
-      "text": "State is (row, col, eliminations left).",
+      "text": "State is (row, col, eliminations left). Typical for Shortest Path in a Grid with Obstacles Elimination where the input involves graph, bfs, matrix.",
       "subpatterns": [
         {
           "name": "Elimination state",
@@ -15,6 +15,11 @@
     {
       "name": "Best remaining pruning",
       "text": "Skip a cell if already visited with at least as many eliminations left.",
+      "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Shortest Path in a Grid with Obstacles Elimination because its statement uses graph and bfs.",
       "subpatterns": []
     }
   ],

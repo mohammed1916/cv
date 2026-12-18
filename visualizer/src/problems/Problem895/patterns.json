@@ -16,6 +16,11 @@
       "name": "Track max frequency",
       "text": "Pop from the stack at the current maximum frequency, which returns the most recent most-frequent value. When that stack empties, lower the maximum by one.",
       "subpatterns": []
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Maximum Frequency Stack because its statement uses design and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -21,6 +21,11 @@
           "text": "The difference of sums divided by the length gives the same answer."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find the Integer Added to Array I because its statement uses array and sorting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

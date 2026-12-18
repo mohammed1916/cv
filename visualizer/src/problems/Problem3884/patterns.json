@@ -15,12 +15,12 @@
     },
     {
       "name": "Character set",
-      "text": "Compare characters.",
+      "text": "Compare characters. Typical for First Matching Character From Both Ends where the input involves string, two pointers.",
       "subpatterns": []
     },
     {
       "name": "Smallest result",
-      "text": "Return the smallest matching letter.",
+      "text": "Return the smallest matching letter. Typical for First Matching Character From Both Ends where the input involves string, two pointers.",
       "subpatterns": []
     }
   ],

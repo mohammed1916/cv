@@ -16,6 +16,11 @@
       "name": "Post-order tree DP",
       "text": "Compute each subtree's minimum kept cost from its children upward, treating leaves as forced to stay.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Maximum Score After Applying Operations on a Tree because its statement uses graph and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

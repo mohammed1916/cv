@@ -8,7 +8,12 @@
     },
     {
       "name": "CASE expression",
-      "text": "Choose the sign inside the aggregate."
+      "text": "Choose the sign inside the aggregate. Typical for Capital Gain/Loss where the input involves database, conditional aggregation."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Capital Gain/Loss because its statement uses database and conditional aggregation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

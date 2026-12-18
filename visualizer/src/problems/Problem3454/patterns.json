@@ -20,6 +20,11 @@
       "name": "Locating the half-area height",
       "text": "After recording cumulative strip areas, find the strip where the running total reaches half and interpolate within it linearly.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Separate Squares II because its statement uses array and geometry.",
+      "subpatterns": []
     }
   ],
   "mastery": [

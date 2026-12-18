@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Month extraction",
-      "text": "Format dates to year-month for grouping.",
+      "text": "Format dates to year-month for grouping. Typical for Monthly Transactions I where the input involves database, sql, aggregation.",
       "subpatterns": []
     },
     {
       "name": "Conditional sums",
       "text": "Count and sum only approved rows with CASE inside aggregates.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Monthly Transactions I because its statement uses database and sql.",
       "subpatterns": []
     }
   ],

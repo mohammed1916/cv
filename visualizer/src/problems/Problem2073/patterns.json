@@ -4,11 +4,16 @@
   "patterns": [
     {
       "name": "Queue simulation",
-      "text": "Rotate people until the target finishes."
+      "text": "Rotate people until the target finishes. Typical for Time Needed to Buy Tickets where the input involves this kind of input."
     },
     {
       "name": "Direct counting",
       "text": "Each person ahead contributes min(t, need), behind min(t, need-1)."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Time Needed to Buy Tickets because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

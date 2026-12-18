@@ -20,6 +20,11 @@
       "name": "Grouped counting with ordering",
       "text": "Count how many log rows share each invalid address and sort by that count and then by the address itself to break ties.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Find Invalid IP Addresses because its statement uses database and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

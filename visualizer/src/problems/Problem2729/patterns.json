@@ -21,6 +21,11 @@
           "text": "The joined string must contain exactly nine characters, which rejects many inputs immediately."
         }
       ]
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Check if The Number is Fascinating because its statement uses hash table and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

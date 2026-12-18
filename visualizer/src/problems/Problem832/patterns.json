@@ -21,6 +21,11 @@
           "text": "When the row length is odd, the centre element only needs to be inverted, not swapped."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Flipping an Image because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -25,6 +25,11 @@
           "text": "A minus at the start or after an opening bracket simply flips the sign of the next term."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Basic Calculator because its statement uses math and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

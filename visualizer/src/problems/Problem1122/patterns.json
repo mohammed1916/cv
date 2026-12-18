@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Counting array",
-      "text": "Count every value first.",
+      "text": "Count every value first. Typical for Relative Sort Array where the input involves this kind of input.",
       "subpatterns": []
     },
     {
       "name": "Ordered emission",
       "text": "Emit listed values in given order, then the rest ascending.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Relative Sort Array because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using counting array; this is the baseline to beat."
+      "text": "Try each candidate directly without counting array; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply counting array",
-      "text": "Count every value first."
+      "text": "Count every value first. Typical for Relative Sort Array where the input involves this kind of input."
     }
   ]
 }

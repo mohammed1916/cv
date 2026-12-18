@@ -9,6 +9,11 @@
     {
       "name": "Prefix and suffix tracking",
       "text": "Keep the leading digits with floats and the trailing digits modulo."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Abbreviating the Product of a Range because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Prototype chain walk",
-      "text": "Follow Object.getPrototypeOf until null or a match.",
+      "text": "Follow Object.getPrototypeOf until null or a match. Typical for Check if Object Instance of Class where the input involves javascript, prototype.",
       "subpatterns": []
     },
     {
       "name": "Primitive boxing",
       "text": "Primitives must be treated as their wrapper prototypes.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Check if Object Instance of Class because its statement uses javascript and prototype.",
       "subpatterns": []
     }
   ],

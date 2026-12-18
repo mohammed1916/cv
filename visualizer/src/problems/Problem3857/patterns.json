@@ -15,12 +15,12 @@
     },
     {
       "name": "Memoised DP",
-      "text": "Store results for repeated values.",
+      "text": "Store results for repeated values. Typical for Minimum Cost to Split into Ones where the input involves math, dynamic programming.",
       "subpatterns": []
     },
     {
       "name": "Minimum",
-      "text": "Keep the least cost.",
+      "text": "Keep the least cost. Typical for Minimum Cost to Split into Ones where the input involves math, dynamic programming.",
       "subpatterns": []
     }
   ],

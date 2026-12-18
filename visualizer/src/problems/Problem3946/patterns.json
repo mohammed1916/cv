@@ -15,12 +15,12 @@
     },
     {
       "name": "Price ordering",
-      "text": "Cheaper items are considered first.",
+      "text": "Cheaper items are considered first. Typical for Maximum Number of Items From Sale I where the input involves array, math, dynamic programming.",
       "subpatterns": []
     },
     {
       "name": "Count output",
-      "text": "Report the largest count.",
+      "text": "Report the largest count. Typical for Maximum Number of Items From Sale I where the input involves array, math, dynamic programming.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply sale items by dynamic programming",
       "text": "Maximum items from a sale is a knapsack-like choice under a budget."
-    },
-    {
-      "name": "Refine with budget table",
-      "text": "Store best counts per budget."
     }
   ]
 }

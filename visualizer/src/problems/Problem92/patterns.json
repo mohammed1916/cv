@@ -16,6 +16,11 @@
       "name": "Anchor pointers around the segment",
       "text": "Keep a pointer to the node before the segment and to the segment's first node. Reconnect both ends once the reversal is complete.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Reverse Linked List II because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

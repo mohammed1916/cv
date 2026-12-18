@@ -16,6 +16,11 @@
       "name": "Index arithmetic",
       "text": "Each element belongs to chunk floor(i / size), so the output can also be built by pushing into the bucket for that index.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Chunk Array because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

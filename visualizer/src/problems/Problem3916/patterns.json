@@ -20,7 +20,7 @@
     },
     {
       "name": "Modular arithmetic",
-      "text": "Reduce counts modulo the required value.",
+      "text": "Reduce counts modulo the required value. Typical for Number of ZigZag Arrays III where the input involves dynamic programming, prefix sum, combinatorics.",
       "subpatterns": []
     }
   ],

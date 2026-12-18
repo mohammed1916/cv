@@ -16,6 +16,11 @@
       "name": "Close the circle",
       "text": "After the traversal the first and last nodes must point to each other so the list becomes circular, and an empty tree simply returns nothing.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Convert Binary Search Tree to Sorted Doubly Linked List because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

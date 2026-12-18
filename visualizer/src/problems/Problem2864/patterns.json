@@ -15,6 +15,11 @@
     {
       "name": "Count and rebuild",
       "text": "Counting ones and zeros lets the answer be constructed directly without sorting."
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Maximum Odd Binary Number because its statement uses greedy and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

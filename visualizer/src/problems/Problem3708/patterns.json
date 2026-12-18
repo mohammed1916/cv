@@ -15,12 +15,12 @@
     },
     {
       "name": "Sliding window",
-      "text": "Restart the window when the rule breaks.",
+      "text": "Restart the window when the rule breaks. Typical for Longest Fibonacci Subarray where the input involves dynamic programming, array.",
       "subpatterns": []
     },
     {
       "name": "Maximum length",
-      "text": "Keep the longest run.",
+      "text": "Keep the longest run. Typical for Longest Fibonacci Subarray where the input involves dynamic programming, array.",
       "subpatterns": []
     }
   ],

@@ -5,6 +5,16 @@
     {
       "name": "Counting greedy",
       "text": "Each count c needs ceil(c/3) rounds unless c=1."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Minimum Rounds to Complete All Tasks because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Minimum Rounds to Complete All Tasks because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

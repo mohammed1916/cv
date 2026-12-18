@@ -16,6 +16,11 @@
       "name": "Single pass simulation",
       "text": "Process devices left to right once, incrementing the counter on each successful test.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Count Tested Devices After Test Operations because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

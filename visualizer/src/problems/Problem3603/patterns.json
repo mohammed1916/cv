@@ -15,7 +15,7 @@
     },
     {
       "name": "Priority search",
-      "text": "A heap orders cells by total cost.",
+      "text": "A heap orders cells by total cost. Typical for Minimum Cost Path with Alternating Directions II where the input involves graph, greedy.",
       "subpatterns": []
     },
     {

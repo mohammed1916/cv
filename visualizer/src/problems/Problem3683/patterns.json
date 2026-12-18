@@ -20,7 +20,7 @@
     },
     {
       "name": "Single pass",
-      "text": "One scan suffices.",
+      "text": "One scan suffices. Typical for Earliest Time to Finish One Task where the input involves general.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply earliest finish of one task",
       "text": "Each task finishes at start plus duration, so the answer is the minimum over tasks."
-    },
-    {
-      "name": "Refine with scan for minimum",
-      "text": "Take the smallest finish time."
     }
   ]
 }

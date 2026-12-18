@@ -16,6 +16,11 @@
       "name": "Stale max is fine",
       "text": "The recorded maximum frequency never needs to drop, because a smaller max can never produce a longer valid window than one already found.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Longest Repeating Character Replacement because its statement uses string and sliding window.",
+      "subpatterns": []
     }
   ],
   "mastery": [

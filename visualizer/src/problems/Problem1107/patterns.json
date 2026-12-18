@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "First login per user",
-      "text": "Find each user's earliest login.",
+      "text": "Find each user's earliest login. Typical for New Users Daily Count where the input involves database.",
       "subpatterns": []
     },
     {
       "name": "Window and group",
-      "text": "Filter recent dates and count by date.",
+      "text": "Filter recent dates and count by date. Typical for New Users Daily Count where the input involves database.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits New Users Daily Count because its statement uses database.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using first login per user; this is the baseline to beat."
+      "text": "Try each candidate directly without first login per user; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply first login per user",
-      "text": "Find each user's earliest login."
+      "text": "Find each user's earliest login. Typical for New Users Daily Count where the input involves database."
     }
   ]
 }

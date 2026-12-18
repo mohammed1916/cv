@@ -21,6 +21,11 @@
           "text": "A heap entry is valid only if its stored count matches the current count."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Design a 3D Binary Matrix with Efficient Layer Tracking because its statement uses array and design.",
+      "subpatterns": []
     }
   ],
   "mastery": [

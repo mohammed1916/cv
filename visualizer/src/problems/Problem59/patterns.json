@@ -16,6 +16,11 @@
       "name": "Counter as state",
       "text": "Keep a running value that increments on each write so the traversal and the fill share one loop.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Spiral Matrix II because its statement uses array and matrix.",
+      "subpatterns": []
     }
   ],
   "mastery": [

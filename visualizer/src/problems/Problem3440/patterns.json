@@ -15,6 +15,11 @@
     {
       "name": "Prefix and suffix maxima",
       "text": "Largest gap to the left and right of each meeting answer the fit question in constant time."
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Reschedule Meetings for Maximum Free Time II because its statement uses greedy and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -21,6 +21,11 @@
           "text": "An upward step extends the previous downward length by one, and vice versa."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Longest Turbulent Subarray because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

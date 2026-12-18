@@ -16,6 +16,11 @@
       "name": "Binary string conversion",
       "text": "Each number is converted to binary without leading zeros, and the chosen concatenation is parsed back to an integer.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Maximum Possible Number by Binary Concatenation because its statement uses greedy and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

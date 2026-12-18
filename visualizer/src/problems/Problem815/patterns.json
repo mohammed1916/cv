@@ -16,6 +16,11 @@
       "name": "Expand each route once",
       "text": "Mark routes and stops as visited so every route's stop list is scanned at most once.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Bus Routes because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

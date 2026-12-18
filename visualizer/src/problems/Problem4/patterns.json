@@ -16,6 +16,11 @@
       "name": "Logarithmic search over the shorter input",
       "text": "Searching the smaller array keeps the cost logarithmic in the smaller length, which is the key to meeting a sublinear bound.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Median of Two Sorted Arrays because its statement uses array and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

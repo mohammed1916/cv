@@ -21,6 +21,11 @@
           "text": "If no project is affordable, further rounds cannot help, so stop early."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits IPO because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

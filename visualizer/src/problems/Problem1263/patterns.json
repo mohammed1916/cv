@@ -16,6 +16,11 @@
       "name": "0-1 BFS / nested reachability",
       "text": "Check the player can reach the push-side cell before each push, using a deque or inner BFS.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Minimum Moves to Move a Box to Their Target Location because its statement uses greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

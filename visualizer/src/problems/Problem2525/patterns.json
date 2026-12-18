@@ -9,6 +9,11 @@
     {
       "name": "Combine categories",
       "text": "Map the pair of flags to one of four labels."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Categorize Box According to Criteria because its statement uses math and simulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

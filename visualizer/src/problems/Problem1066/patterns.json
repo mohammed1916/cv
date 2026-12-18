@@ -16,6 +16,11 @@
       "name": "Assignment minimization",
       "text": "Try each free bike for the next worker and keep the minimum total.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Campus Bikes II because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

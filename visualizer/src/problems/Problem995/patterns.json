@@ -21,6 +21,11 @@
           "text": "A queue of flip start indices can replace the difference array by dropping starts that fall out of the window."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Number of K Consecutive Bit Flips because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

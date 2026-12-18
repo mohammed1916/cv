@@ -19,6 +19,11 @@
     {
       "name": "Permutation counting",
       "text": "Shorter lengths are counted with falling factorial products of remaining digits."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Count Special Integers because its statement uses math and digit dp.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -4,7 +4,7 @@
   "patterns": [
     {
       "name": "Expression parsing with a stack",
-      "text": "Build values for parenthesised subexpressions.",
+      "text": "Build values for parenthesised subexpressions. Typical for Minimum Cost to Change the Final Value of Expression where the input involves stack, recursion, dynamic programming.",
       "subpatterns": []
     },
     {
@@ -16,16 +16,21 @@
           "text": "Flipping may change the operator or one operand."
         }
       ]
+    },
+    {
+      "name": "Monotonic or plain stack for pending items",
+      "text": "Monotonic or plain stack for pending items is a reusable approach that fits Minimum Cost to Change the Final Value of Expression because its statement uses stack and recursion.",
+      "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using expression parsing with a stack; this is the baseline to beat."
+      "text": "Try each candidate directly without expression parsing with a stack; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply expression parsing with a stack",
-      "text": "Build values for parenthesised subexpressions."
+      "text": "Build values for parenthesised subexpressions. Typical for Minimum Cost to Change the Final Value of Expression where the input involves stack, recursion, dynamic programming."
     }
   ]
 }

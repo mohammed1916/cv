@@ -15,6 +15,11 @@
           "text": "One DFS can return depths and distances to compute the farthest node directly."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Amount of Time for Binary Tree to Be Infected because its statement uses graph and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,12 +15,12 @@
     },
     {
       "name": "Frequency map",
-      "text": "Count occurrences.",
+      "text": "Count occurrences. Typical for Smallest Pair With Different Frequencies where the input involves array, hash table, counting.",
       "subpatterns": []
     },
     {
       "name": "Lexicographic pair",
-      "text": "Take the smallest pair.",
+      "text": "Take the smallest pair. Typical for Smallest Pair With Different Frequencies where the input involves array, hash table, counting.",
       "subpatterns": []
     }
   ],

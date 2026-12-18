@@ -21,6 +21,11 @@
           "text": "Run the same counting routine with the arrays swapped to cover both triplet types."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Number of Ways Where Square of Number Is Equal to Product of Two Numbers because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

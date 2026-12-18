@@ -19,6 +19,11 @@
     {
       "name": "Ignore redundant adds",
       "text": "Adding back a number that is already present or not yet removed must do nothing."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Smallest Number in Infinite Set because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

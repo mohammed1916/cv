@@ -20,6 +20,11 @@
       "name": "Modulus without division",
       "text": "The modulus is not prime, so division-based tricks fail and zero-safe prefix and suffix products are required.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Construct Product Matrix because its statement uses array and matrix.",
+      "subpatterns": []
     }
   ],
   "mastery": [

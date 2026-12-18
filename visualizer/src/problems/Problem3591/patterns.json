@@ -15,7 +15,7 @@
     },
     {
       "name": "Frequency map",
-      "text": "Count values in a hash map.",
+      "text": "Count values in a hash map. Typical for Check if Any Element Has Prime Frequency where the input involves math.",
       "subpatterns": []
     },
     {

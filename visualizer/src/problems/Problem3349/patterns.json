@@ -16,6 +16,11 @@
       "name": "Adjacent runs",
       "text": "Two consecutive runs work when the smaller length is at least k.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Adjacent Increasing Subarrays Detection I because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

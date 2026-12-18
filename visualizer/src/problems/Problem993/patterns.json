@@ -21,6 +21,11 @@
           "text": "While expanding a node, reject the case where its two children are the two targets."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Cousins in Binary Tree because its statement uses tree and bfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

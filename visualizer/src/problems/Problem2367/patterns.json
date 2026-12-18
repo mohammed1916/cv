@@ -9,6 +9,11 @@
     {
       "name": "Strict increase",
       "text": "The array is strictly increasing, so each value determines at most one triplet."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Number of Arithmetic Triplets because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

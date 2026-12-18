@@ -16,6 +16,11 @@
       "name": "Weighted transitions",
       "text": "Each transition multiplies by the number of values in [1, m] with the chosen parity.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Find the Number of K-Even Arrays because its statement uses math and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -20,6 +20,11 @@
       "name": "Path splitting",
       "text": "Split each path on slashes, skip the empty root piece, and walk the trie creating missing nodes for mkdir and file writes.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Design In-Memory File System because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

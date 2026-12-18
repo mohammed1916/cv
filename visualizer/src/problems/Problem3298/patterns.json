@@ -15,6 +15,11 @@
     {
       "name": "Count by left end",
       "text": "For each left end the smallest valid right end makes all longer substrings valid."
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Count Substrings That Can Be Rearranged to Contain a String II because its statement uses tree and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

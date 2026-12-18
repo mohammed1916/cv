@@ -21,6 +21,11 @@
           "text": "Alternatively keep the two tallest per level to answer each removal."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Height of Binary Tree After Subtree Removal Queries because its statement uses graph and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

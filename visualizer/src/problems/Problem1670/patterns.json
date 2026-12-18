@@ -11,6 +11,16 @@
           "text": "Move one element across."
         }
       ]
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Design Front Middle Back Queue because its statement uses design and queue.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Design Front Middle Back Queue because its statement uses design and queue.",
+      "subpatterns": []
     }
   ],
   "mastery": [
@@ -21,10 +31,6 @@
     {
       "name": "Apply two balanced deques",
       "text": "Front half and back half kept within size one."
-    },
-    {
-      "name": "Refine with rebalance after each op",
-      "text": "Move one element across."
     }
   ]
 }

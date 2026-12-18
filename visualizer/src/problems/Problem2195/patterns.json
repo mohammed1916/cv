@@ -8,7 +8,12 @@
     },
     {
       "name": "Arithmetic series",
-      "text": "Sum a gap block in O(1)."
+      "text": "Sum a gap block in O(1). Typical for Append K Integers With Minimal Sum where the input involves this kind of input."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Append K Integers With Minimal Sum because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Modular product",
       "text": "Multiply after taking the modulus with 64-bit arithmetic.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Maximum Area of a Piece of Cake After Horizontal and Vertical Cuts because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

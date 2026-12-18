@@ -11,6 +11,11 @@
       "name": "Semaphores pair",
       "text": "Use counting semaphores for free slots and filled slots plus a mutex.",
       "subpatterns": []
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Design Bounded Blocking Queue because its statement uses concurrency and design.",
+      "subpatterns": []
     }
   ],
   "mastery": [

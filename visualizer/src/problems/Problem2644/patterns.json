@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Divisor counting",
-      "text": "Count divisible numbers for each divisor.",
+      "text": "Count divisible numbers for each divisor. Typical for Find the Maximum Divisibility Score where the input involves array, math, enumeration.",
       "subpatterns": []
     },
     {
       "name": "Tie break",
-      "text": "Choose the smallest divisor on ties.",
+      "text": "Choose the smallest divisor on ties. Typical for Find the Maximum Divisibility Score where the input involves array, math, enumeration.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find the Maximum Divisibility Score because its statement uses array and math.",
       "subpatterns": []
     }
   ],

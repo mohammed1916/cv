@@ -15,6 +15,11 @@
     {
       "name": "Sort and sweep maximum end",
       "text": "Sort by left end ascending and right end descending, then a mountain is visible only if its right end exceeds the running maximum."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Finding the Number of Visible Mountains because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

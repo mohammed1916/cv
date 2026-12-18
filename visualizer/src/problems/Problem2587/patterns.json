@@ -11,6 +11,11 @@
       "name": "Prefix counting",
       "text": "Count how many prefix sums stay positive after reordering.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Rearrange Array to Maximize Prefix Score because its statement uses greedy and sorting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,7 +15,7 @@
     },
     {
       "name": "Coin change DP",
-      "text": "The forward recurrence over coins is reversed.",
+      "text": "The forward recurrence over coins is reversed. Typical for Inverse Coin Change where the input involves dynamic programming.",
       "subpatterns": []
     },
     {

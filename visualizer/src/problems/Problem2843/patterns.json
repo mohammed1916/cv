@@ -16,6 +16,11 @@
       "name": "Range enumeration",
       "text": "The range is small enough that testing every integer directly is efficient.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Count Symmetric Integers because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

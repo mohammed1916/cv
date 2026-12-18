@@ -16,6 +16,11 @@
       "name": "Two-pointer counting",
       "text": "For each prefix end, advance a suffix pointer to the first suffix element larger than the prefix's last value and add the number of valid suffix starts.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Count the Number of Incremovable Subarrays II because its statement uses array and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

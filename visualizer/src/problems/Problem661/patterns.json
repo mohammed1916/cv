@@ -21,6 +21,11 @@
           "text": "Write results into a new grid so later cells still read original values."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Image Smoother because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

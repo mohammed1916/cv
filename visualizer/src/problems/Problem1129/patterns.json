@@ -4,7 +4,7 @@
   "patterns": [
     {
       "name": "State BFS",
-      "text": "Nodes are (vertex, last edge colour).",
+      "text": "Nodes are (vertex, last edge colour). Typical for Shortest Path with Alternating Colors where the input involves graph, bfs.",
       "subpatterns": [
         {
           "name": "Colour-tagged states",
@@ -14,7 +14,12 @@
     },
     {
       "name": "Alternate edges",
-      "text": "Only follow edges of the other colour.",
+      "text": "Only follow edges of the other colour. Typical for Shortest Path with Alternating Colors where the input involves graph, bfs.",
+      "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Shortest Path with Alternating Colors because its statement uses graph and bfs.",
       "subpatterns": []
     }
   ],

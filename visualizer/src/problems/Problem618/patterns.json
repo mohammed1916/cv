@@ -16,6 +16,11 @@
       "name": "Conditional aggregation",
       "text": "Use MAX of CASE per continent to place each name in its own column. Missing entries become NULL for shorter continents.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Students Report By Geography because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

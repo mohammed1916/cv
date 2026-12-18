@@ -15,12 +15,12 @@
     },
     {
       "name": "Counting",
-      "text": "Count valid positions.",
+      "text": "Count valid positions. Typical for Maximum Valid Split Positions II where the input involves array, math, number theory.",
       "subpatterns": []
     },
     {
       "name": "Gcd",
-      "text": "Use gcd of prefixes.",
+      "text": "Use gcd of prefixes. Typical for Maximum Valid Split Positions II where the input involves array, math, number theory.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply valid split positions with prefix gcd",
       "text": "Like the first version, prefix structures make each split check fast."
-    },
-    {
-      "name": "Refine with prefix structure",
-      "text": "Precompute prefix values."
     }
   ]
 }

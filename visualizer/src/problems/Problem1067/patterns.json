@@ -4,7 +4,7 @@
   "patterns": [
     {
       "name": "Range via prefix",
-      "text": "Answer for [lo,hi] equals count(hi) minus count(lo-1).",
+      "text": "Answer for [lo,hi] equals count(hi) minus count(lo-1). Typical for Digit Count in Range where the input involves math, dynamic programming.",
       "subpatterns": [
         {
           "name": "Digit position contribution",
@@ -15,6 +15,11 @@
     {
       "name": "Per-position counting",
       "text": "For each place value, count occurrences from higher, current and lower parts, with a zero-digit correction.",
+      "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Digit Count in Range because its statement uses math and dynamic programming.",
       "subpatterns": []
     }
   ],

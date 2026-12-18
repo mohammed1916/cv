@@ -15,12 +15,12 @@
     },
     {
       "name": "Euclid gcd",
-      "text": "Compute the gcd of the two sums.",
+      "text": "Compute the gcd of the two sums. Typical for GCD of Odd and Even Sums where the input involves math, array.",
       "subpatterns": []
     },
     {
       "name": "Small cases",
-      "text": "Small n shows the pattern.",
+      "text": "Small n shows the pattern. Typical for GCD of Odd and Even Sums where the input involves math, array.",
       "subpatterns": []
     }
   ],

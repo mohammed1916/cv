@@ -20,6 +20,11 @@
       "name": "Threshold filter",
       "text": "Any element above the threshold ends the run immediately and cannot start a new one.",
       "subpatterns": []
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Longest Even Odd Subarray With Threshold because its statement uses dynamic programming and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

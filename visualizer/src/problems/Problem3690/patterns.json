@@ -15,12 +15,12 @@
     },
     {
       "name": "Greedy alignment",
-      "text": "Keep as many aligned elements as possible.",
+      "text": "Keep as many aligned elements as possible. Typical for Split and Merge Array Transformation where the input involves array, breadth-first search.",
       "subpatterns": []
     },
     {
       "name": "Operation count",
-      "text": "Each misplaced block costs one operation.",
+      "text": "Each misplaced block costs one operation. Typical for Split and Merge Array Transformation where the input involves array, breadth-first search.",
       "subpatterns": []
     }
   ],

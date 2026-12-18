@@ -15,6 +15,11 @@
     {
       "name": "Budget consumption with early stop",
       "text": "Subtract each gap from the rock supply until the next gap no longer fits, then stop because later gaps are only larger."
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Maximum Bags With Full Capacity of Rocks because its statement uses greedy and sorting.",
+      "subpatterns": []
     }
   ],
   "mastery": [

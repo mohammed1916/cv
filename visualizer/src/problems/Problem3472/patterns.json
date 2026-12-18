@@ -16,6 +16,11 @@
       "name": "Budgeted pairing",
       "text": "Pair the two ends when the remaining budget covers their cost, otherwise drop one end.",
       "subpatterns": []
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Longest Palindromic Subsequence After at Most K Operations because its statement uses dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

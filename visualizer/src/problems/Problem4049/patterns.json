@@ -15,12 +15,12 @@
     },
     {
       "name": "Gap check",
-      "text": "Compare consecutive gaps.",
+      "text": "Compare consecutive gaps. Typical for Count Values With Equally Spaced Occurrences II where the input involves array, hash table.",
       "subpatterns": []
     },
     {
       "name": "Count",
-      "text": "Count qualifying values.",
+      "text": "Count qualifying values. Typical for Count Values With Equally Spaced Occurrences II where the input involves array, hash table.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply equally spaced occurrences, larger input",
       "text": "Like the first version, positions per value determine spacing with a larger input bound."
-    },
-    {
-      "name": "Refine with position lists",
-      "text": "Store positions per value."
     }
   ]
 }

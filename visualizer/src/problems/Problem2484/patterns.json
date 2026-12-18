@@ -15,6 +15,11 @@
     {
       "name": "Prefix and suffix tables",
       "text": "Precompute left pair counts and right pair counts per index."
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Count Palindromic Subsequences because its statement uses dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

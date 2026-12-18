@@ -21,6 +21,11 @@
           "text": "Calling with no arguments yields a length of zero."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Return Length of Arguments Passed because its statement uses function and rest parameters.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,6 +15,11 @@
     {
       "name": "Two-source distance merge",
       "text": "Compute distances from both starts and pick the node minimising the larger of the two, breaking ties by index."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find Closest Node to Given Two Nodes because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

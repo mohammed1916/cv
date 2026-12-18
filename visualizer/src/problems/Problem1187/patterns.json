@@ -16,6 +16,11 @@
       "name": "Binary search replacement",
       "text": "Replace with the smallest value in the sorted second array greater than the previous.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Make Array Strictly Increasing because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

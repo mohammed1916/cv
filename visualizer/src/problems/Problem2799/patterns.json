@@ -20,6 +20,11 @@
       "name": "Frequency map maintenance",
       "text": "A hash map tracks counts so the distinct total updates in constant time.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Count Complete Subarrays in an Array because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

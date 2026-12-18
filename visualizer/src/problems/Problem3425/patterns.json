@@ -19,6 +19,11 @@
     {
       "name": "Prefix distances",
       "text": "Keep prefix lengths by depth so the window length is a subtraction, with ties broken by fewer nodes."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Longest Special Path because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

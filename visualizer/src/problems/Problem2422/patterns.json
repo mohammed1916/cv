@@ -16,6 +16,11 @@
       "name": "Greedy correctness",
       "text": "Matching equal sums immediately and merging otherwise yields the minimum merges because any palindrome must pair the outer sums.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Merge Operations to Turn Array Into a Palindrome because its statement uses array and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

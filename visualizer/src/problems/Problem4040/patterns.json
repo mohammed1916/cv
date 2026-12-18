@@ -15,12 +15,12 @@
     },
     {
       "name": "Bit operations",
-      "text": "Reachability uses bit shifts.",
+      "text": "Reachability uses bit shifts. Typical for Minimum Operations to Form Subset Sum I where the input involves array, dynamic programming, bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Minimum count",
-      "text": "Track the least operations.",
+      "text": "Track the least operations. Typical for Minimum Operations to Form Subset Sum I where the input involves array, dynamic programming, bit manipulation.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply subset sum with minimum operations",
       "text": "Forming a target subset sum with operations is DP over achievable sums with a count."
-    },
-    {
-      "name": "Refine with bit dp on sums",
-      "text": "Store reachable sums as bits."
     }
   ]
 }

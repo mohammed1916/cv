@@ -21,6 +21,11 @@
           "text": "Use COUNT DISTINCT to avoid inflation from duplicate rows."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Second Degree Follower because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

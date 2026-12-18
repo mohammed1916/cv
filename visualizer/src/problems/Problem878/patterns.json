@@ -25,6 +25,11 @@
           "text": "Apply the modulus only to the final answer so comparisons stay exact."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Nth Magical Number because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

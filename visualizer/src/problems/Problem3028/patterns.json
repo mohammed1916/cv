@@ -16,6 +16,11 @@
       "name": "Signed steps",
       "text": "Treat positive values as moves right and negative values as moves left so one addition handles both directions.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Ant on the Boundary because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

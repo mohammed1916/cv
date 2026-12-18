@@ -15,12 +15,12 @@
     },
     {
       "name": "Greedy scan",
-      "text": "Fix descents left to right.",
+      "text": "Fix descents left to right. Typical for Minimum Operations to Make Array Non Decreasing where the input involves array, greedy.",
       "subpatterns": []
     },
     {
       "name": "Total operations",
-      "text": "Sum the operations needed.",
+      "text": "Sum the operations needed. Typical for Minimum Operations to Make Array Non Decreasing where the input involves array, greedy.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply minimum operations to make array non-decreasing",
       "text": "Each operation fixes a descent over a subarray, so greedy choices cover the descents with the fewest operations."
-    },
-    {
-      "name": "Refine with descent coverage",
-      "text": "Count the descents to cover."
     }
   ]
 }

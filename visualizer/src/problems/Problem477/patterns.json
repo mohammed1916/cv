@@ -16,6 +16,11 @@
       "name": "Pair contribution",
       "text": "At each bit, every pairing of a number with a one and a number with a zero differs there, so that bit contributes ones times zeros to the total.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Total Hamming Distance because its statement uses bit and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

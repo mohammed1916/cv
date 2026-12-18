@@ -15,12 +15,12 @@
     },
     {
       "name": "Parity of positions",
-      "text": "Turn order follows index parity.",
+      "text": "Turn order follows index parity. Typical for Find the Score Difference in a Game where the input involves array, simulation.",
       "subpatterns": []
     },
     {
       "name": "Final value",
-      "text": "Return the total difference.",
+      "text": "Return the total difference. Typical for Find the Score Difference in a Game where the input involves array, simulation.",
       "subpatterns": []
     }
   ],

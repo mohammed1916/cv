@@ -8,7 +8,12 @@
     },
     {
       "name": "Divisibility check",
-      "text": "Count digits that divide the original number."
+      "text": "Count digits that divide the original number. Typical for Count the Digits That Divide a Number where the input involves math."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Count the Digits That Divide a Number because its statement uses math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

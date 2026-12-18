@@ -15,12 +15,12 @@
     },
     {
       "name": "Suffix check",
-      "text": "Check suffixes in order.",
+      "text": "Check suffixes in order. Typical for Minimum Prefix Removal to Make Array Strictly Increasing where the input involves array, greedy.",
       "subpatterns": []
     },
     {
       "name": "Count of removals",
-      "text": "The answer is the cut length.",
+      "text": "The answer is the cut length. Typical for Minimum Prefix Removal to Make Array Strictly Increasing where the input involves array, greedy.",
       "subpatterns": []
     }
   ],

@@ -16,6 +16,11 @@
       "name": "Aggregate sum update",
       "text": "The second array's total grows by p times the count of ones, so only a running sum is needed.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Handling Sum Queries After Update because its statement uses array and segment tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

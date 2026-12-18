@@ -16,6 +16,11 @@
       "name": "Assign singleton groups",
       "text": "Give ungrouped items their own fresh group id.",
       "subpatterns": []
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Sort Items by Groups Respecting Dependencies because its statement uses bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

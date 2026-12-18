@@ -25,6 +25,11 @@
           "text": "The new node's parent and side follow directly from its index."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Complete Binary Tree Inserter because its statement uses graph and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -20,6 +20,11 @@
       "name": "Count by threshold",
       "text": "Alternatively count subsequences whose minimum gap is at least d for each candidate d and sum differences of counts.",
       "subpatterns": []
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Find the Sum of Subsequence Powers because its statement uses dynamic programming and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

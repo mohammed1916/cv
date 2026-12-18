@@ -25,6 +25,11 @@
           "text": "When both healths are equal, both robots are removed and the loop stops."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Robot Collisions because its statement uses array and stack.",
+      "subpatterns": []
     }
   ],
   "mastery": [

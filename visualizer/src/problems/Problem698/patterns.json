@@ -20,6 +20,11 @@
       "name": "Symmetry pruning",
       "text": "If placing an item into an empty bucket fails, trying another empty bucket is identical, so stop that branch.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Partition to K Equal Sum Subsets because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

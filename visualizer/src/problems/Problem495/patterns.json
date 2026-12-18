@@ -21,6 +21,11 @@
           "text": "With no attacks the total is zero, so guard the final addition."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Teemo Attacking because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

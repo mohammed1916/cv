@@ -16,6 +16,11 @@
       "name": "Edge cases with short input",
       "text": "A string of length two yields one pair, and the loop naturally handles the minimum length.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Score of a String because its statement uses string and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

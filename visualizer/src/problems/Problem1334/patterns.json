@@ -9,7 +9,12 @@
     },
     {
       "name": "Count reachable",
-      "text": "Count within threshold; tie to larger id.",
+      "text": "Count within threshold; tie to larger id. Typical for Find the City With the Smallest Number of Neighbors at a Threshold Distance where the input involves dynamic programming, graph, shortest path.",
+      "subpatterns": []
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Find the City With the Smallest Number of Neighbors at a Threshold Distance because its statement uses dynamic programming and graph.",
       "subpatterns": []
     }
   ],

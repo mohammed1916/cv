@@ -21,6 +21,11 @@
           "text": "Querying before adding the current point counts each unordered pair once."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Count Pairs of Points With Distance k because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -21,6 +21,11 @@
           "text": "The first marked node popped from the heap is already the answer."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Find the Closest Marked Node because its statement uses graph and shortest path.",
+      "subpatterns": []
     }
   ],
   "mastery": [

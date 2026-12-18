@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Border flood",
-      "text": "Erase land reachable from the boundary.",
+      "text": "Erase land reachable from the boundary. Typical for Number of Enclaves where the input involves array, depth-first search, breadth-first search.",
       "subpatterns": []
     },
     {
       "name": "Count remaining",
       "text": "Remaining land cells cannot walk off the grid.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Number of Enclaves because its statement uses array and depth-first search.",
       "subpatterns": []
     }
   ],

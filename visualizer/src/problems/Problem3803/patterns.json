@@ -15,12 +15,12 @@
     },
     {
       "name": "Prefix scan",
-      "text": "Check each prefix in one pass.",
+      "text": "Check each prefix in one pass. Typical for Count Residue Prefixes where the input involves hash table, string.",
       "subpatterns": []
     },
     {
       "name": "Counting",
-      "text": "Count the qualifying prefixes.",
+      "text": "Count the qualifying prefixes. Typical for Count Residue Prefixes where the input involves hash table, string.",
       "subpatterns": []
     }
   ],

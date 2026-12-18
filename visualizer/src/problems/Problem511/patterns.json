@@ -16,6 +16,11 @@
       "name": "Window alternative",
       "text": "A ranking window function ordered by date within each player also finds the first row and extends easily when more columns are needed.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Game Play Analysis I because its statement uses sql and window function.",
+      "subpatterns": []
     }
   ],
   "mastery": [

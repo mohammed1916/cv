@@ -15,12 +15,12 @@
     },
     {
       "name": "Power rule",
-      "text": "Updates depend on powers of values.",
+      "text": "Updates depend on powers of values. Typical for Power Update After K-th Largest Insertion I where the input involves array, sorting, math.",
       "subpatterns": []
     },
     {
       "name": "Simulation order",
-      "text": "Apply each step in sequence.",
+      "text": "Apply each step in sequence. Typical for Power Update After K-th Largest Insertion I where the input involves array, sorting, math.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply heap-based update",
       "text": "Insertions move the k-th largest, so a heap tracks the boundary."
-    },
-    {
-      "name": "Refine with size-k heap",
-      "text": "Maintain k entries."
     }
   ]
 }

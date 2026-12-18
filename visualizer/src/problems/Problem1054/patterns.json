@@ -16,6 +16,11 @@
       "name": "Max-heap greedy",
       "text": "Repeatedly take the most frequent value that differs from the previous one.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Distant Barcodes because its statement uses general.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -25,6 +25,11 @@
           "text": "The split touches one node per level, giving time proportional to the tree height."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Split BST because its statement uses tree and bst.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -21,6 +21,11 @@
           "text": "Add one, then add one more if the parity does not match."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Constructing Two Increasing Arrays because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

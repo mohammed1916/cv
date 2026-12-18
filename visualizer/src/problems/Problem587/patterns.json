@@ -16,6 +16,11 @@
       "name": "Cross product orientation",
       "text": "Use the sign of the cross product to tell left turns from right turns, popping only strict clockwise turns so collinear fence points stay.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Erect the Fence because its statement uses geometry and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -21,6 +21,11 @@
           "text": "Absorb each overlapping interval by taking the minimum start and maximum end."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Insert Interval because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

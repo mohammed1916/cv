@@ -15,12 +15,12 @@
     },
     {
       "name": "Dynamic programming over columns",
-      "text": "Choose a consistent subset.",
+      "text": "Choose a consistent subset. Typical for Maximum Consistent Columns in a Grid where the input involves array, matrix, dynamic programming.",
       "subpatterns": []
     },
     {
       "name": "Count result",
-      "text": "Return the largest count.",
+      "text": "Return the largest count. Typical for Maximum Consistent Columns in a Grid where the input involves array, matrix, dynamic programming.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply maximum consistent columns",
       "text": "Columns that stay consistent across rows are found by comparing values row by row."
-    },
-    {
-      "name": "Refine with column signature",
-      "text": "Compare columns as signatures."
     }
   ]
 }

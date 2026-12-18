@@ -11,6 +11,11 @@
       "name": "Positionwise check",
       "text": "Compare words index by index after checking lengths match.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Sentence Similarity because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

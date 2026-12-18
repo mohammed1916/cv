@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Pattern construction",
-      "text": "Seed a repeating row pattern.",
+      "text": "Seed a repeating row pattern. Typical for Color the Triangle Red where the input involves bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Row period",
-      "text": "Patterns repeat every four rows.",
+      "text": "Patterns repeat every four rows. Typical for Color the Triangle Red where the input involves bit manipulation.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Color the Triangle Red because its statement uses bit manipulation.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using pattern construction; this is the baseline to beat."
+      "text": "Try each candidate directly without pattern construction; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply pattern construction",
-      "text": "Seed a repeating row pattern."
+      "text": "Seed a repeating row pattern. Typical for Color the Triangle Red where the input involves bit manipulation."
     }
   ]
 }

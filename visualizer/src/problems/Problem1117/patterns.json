@@ -11,6 +11,11 @@
       "name": "Barrier grouping",
       "text": "Reset permits once a full group has formed.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Building H2O because its statement uses concurrency and multithreading.",
+      "subpatterns": []
     }
   ],
   "mastery": [

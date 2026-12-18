@@ -16,6 +16,11 @@
       "name": "Cut and detach",
       "text": "Walk each part's size and set the last node's next pointer to null to split the list in place.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Split Linked List in Parts because its statement uses linked list.",
+      "subpatterns": []
     }
   ],
   "mastery": [

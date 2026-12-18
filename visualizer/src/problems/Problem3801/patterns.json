@@ -15,12 +15,12 @@
     },
     {
       "name": "Huffman-style merging",
-      "text": "The merge tree is built greedily.",
+      "text": "The merge tree is built greedily. Typical for Minimum Cost to Merge Sorted Lists where the input involves array, greedy, binary search.",
       "subpatterns": []
     },
     {
       "name": "Cost accumulation",
-      "text": "Add each merge cost.",
+      "text": "Add each merge cost. Typical for Minimum Cost to Merge Sorted Lists where the input involves array, greedy, binary search.",
       "subpatterns": []
     }
   ],

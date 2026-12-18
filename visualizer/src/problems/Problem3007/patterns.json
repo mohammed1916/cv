@@ -21,6 +21,11 @@
           "text": "Only bit positions that are multiples of x contribute to the price."
         }
       ]
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Maximum Number That Sum of the Prices Is Less Than or Equal to K because its statement uses math and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

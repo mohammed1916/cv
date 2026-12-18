@@ -15,12 +15,12 @@
     },
     {
       "name": "Best insertion position",
-      "text": "Choose the insertion that adds the most.",
+      "text": "Choose the insertion that adds the most. Typical for Maximum Number of Subsequences After One Inserting where the input involves string, prefix sum, counting.",
       "subpatterns": []
     },
     {
       "name": "Subsequence DP",
-      "text": "Track counts of matched prefixes.",
+      "text": "Track counts of matched prefixes. Typical for Maximum Number of Subsequences After One Inserting where the input involves string, prefix sum, counting.",
       "subpatterns": []
     }
   ],

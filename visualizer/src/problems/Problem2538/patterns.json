@@ -9,6 +9,11 @@
     {
       "name": "Exclude endpoint",
       "text": "The cost is the best path minus one endpoint, tracked with two states."
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Difference Between Maximum and Minimum Price Sum because its statement uses tree and depth-first search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

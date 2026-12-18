@@ -20,7 +20,7 @@
     },
     {
       "name": "Visited set",
-      "text": "Avoid revisiting positions.",
+      "text": "Avoid revisiting positions. Typical for Minimum Generations to Target Point where the input involves array, breadth-first search, simulation.",
       "subpatterns": []
     }
   ],

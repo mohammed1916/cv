@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Symmetric friendship",
-      "text": "Union both directions of each friendship.",
+      "text": "Union both directions of each friendship. Typical for Page Recommendations II where the input involves database.",
       "subpatterns": []
     },
     {
       "name": "Join and anti-join",
       "text": "Join friend likes, exclude own likes, count per page.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Page Recommendations II because its statement uses database.",
       "subpatterns": []
     }
   ],

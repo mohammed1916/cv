@@ -29,6 +29,11 @@
           "text": "The remainder of the used sum modulo the side length tells how much of the current side is filled."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Matchsticks to Square because its statement uses backtracking and dp.",
+      "subpatterns": []
     }
   ],
   "mastery": [

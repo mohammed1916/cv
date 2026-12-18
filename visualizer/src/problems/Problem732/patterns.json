@@ -21,6 +21,11 @@
           "text": "A lazy segment tree over compressed times supports range add and global max in logarithmic time."
         }
       ]
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits My Calendar III because its statement uses design and segment tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

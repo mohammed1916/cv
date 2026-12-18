@@ -21,6 +21,11 @@
           "text": "Store letter-to-digit and digit-to-letter maps to catch conflicts from either side."
         }
       ]
+    },
+    {
+      "name": "Grid traversal with direction vectors",
+      "text": "Grid traversal with direction vectors is a reusable approach that fits Match Alphanumerical Pattern in Matrix I because its statement uses matrix and enumeration.",
+      "subpatterns": []
     }
   ],
   "mastery": [

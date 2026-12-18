@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Level sums",
-      "text": "Compute sum per depth.",
+      "text": "Compute sum per depth. Typical for Cousins in Binary Tree II where the input involves graph, tree.",
       "subpatterns": []
     },
     {
       "name": "Sibling subtraction",
-      "text": "Subtract sibling sum from level sum.",
+      "text": "Subtract sibling sum from level sum. Typical for Cousins in Binary Tree II where the input involves graph, tree.",
+      "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Cousins in Binary Tree II because its statement uses graph and tree.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using level sums; this is the baseline to beat."
+      "text": "Try each candidate directly without level sums; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply level sums",
-      "text": "Compute sum per depth."
+      "text": "Compute sum per depth. Typical for Cousins in Binary Tree II where the input involves graph, tree."
     }
   ]
 }

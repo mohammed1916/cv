@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Dijkstra",
-      "text": "Answer each query with a heap.",
+      "text": "Answer each query with a heap. Typical for Design Graph With Shortest Path Calculator where the input involves graph, design.",
       "subpatterns": []
     },
     {
       "name": "Dynamic edges",
-      "text": "Edges are appended over time.",
+      "text": "Edges are appended over time. Typical for Design Graph With Shortest Path Calculator where the input involves graph, design.",
+      "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Design Graph With Shortest Path Calculator because its statement uses graph and design.",
       "subpatterns": []
     }
   ],

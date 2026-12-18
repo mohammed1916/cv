@@ -15,12 +15,12 @@
     },
     {
       "name": "Pair search",
-      "text": "Check candidate pairs for disjoint masks.",
+      "text": "Check candidate pairs for disjoint masks. Typical for Maximum Product of Two Integers With No Common Bits where the input involves array, bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Maximum product",
-      "text": "Keep the largest product found.",
+      "text": "Keep the largest product found. Typical for Maximum Product of Two Integers With No Common Bits where the input involves array, bit manipulation.",
       "subpatterns": []
     }
   ],

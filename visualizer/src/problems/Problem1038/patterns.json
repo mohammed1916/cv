@@ -11,6 +11,11 @@
       "name": "Running total",
       "text": "Add to the running sum and write it into each node.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Binary Search Tree to Greater Sum Tree because its statement uses graph and tree.",
+      "subpatterns": []
     }
   ],
   "mastery": [

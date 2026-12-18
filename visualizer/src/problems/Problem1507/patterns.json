@@ -4,7 +4,17 @@
   "patterns": [
     {
       "name": "String parsing",
-      "text": "Strip suffix and map month names.",
+      "text": "Strip suffix and map month names. Typical for Reformat Date where the input involves string.",
+      "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Reformat Date because its statement uses string.",
+      "subpatterns": []
+    },
+    {
+      "name": "Compare substrings through a sliding or two-pointer window",
+      "text": "Compare substrings through a sliding or two-pointer window is a reusable approach that fits Reformat Date because its statement uses string.",
       "subpatterns": []
     }
   ],

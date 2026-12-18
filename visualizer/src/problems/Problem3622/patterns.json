@@ -20,7 +20,7 @@
     },
     {
       "name": "Single test",
-      "text": "One divisibility check gives the answer.",
+      "text": "One divisibility check gives the answer. Typical for Check Divisibility by Digit Sum and Product where the input involves math.",
       "subpatterns": []
     }
   ],

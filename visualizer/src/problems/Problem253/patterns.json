@@ -25,6 +25,11 @@
           "text": "Sorting starts and ends separately and walking them with two pointers gives the same peak."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Meeting Rooms II because its statement uses interval and heap.",
+      "subpatterns": []
     }
   ],
   "mastery": [

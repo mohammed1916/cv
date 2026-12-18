@@ -21,6 +21,11 @@
           "text": "Keeping only the first index maximises the span and makes the length check reliable."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Continuous Subarray Sum because its statement uses array and hash map.",
+      "subpatterns": []
     }
   ],
   "mastery": [

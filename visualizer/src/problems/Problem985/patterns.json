@@ -21,6 +21,11 @@
           "text": "Parity checks must treat negative numbers correctly, using value modulo 2 equal to zero."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Sum of Even Numbers After Queries because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

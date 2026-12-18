@@ -16,6 +16,11 @@
       "name": "Last two positions",
       "text": "Track the last two occurrences of each letter while scanning to compute contributions incrementally in one pass.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Count Unique Characters of All Substrings of a Given String because its statement uses tree and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

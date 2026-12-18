@@ -11,6 +11,16 @@
           "text": "Bounded values allow linear-time pairing."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Minimize Product Sum of Two Arrays because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Minimize Product Sum of Two Arrays because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [
@@ -21,10 +31,6 @@
     {
       "name": "Apply rearrangement inequality",
       "text": "Pair the largest of one array with the smallest of the other."
-    },
-    {
-      "name": "Refine with counting sort for small values",
-      "text": "Bounded values allow linear-time pairing."
     }
   ]
 }

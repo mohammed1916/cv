@@ -21,6 +21,11 @@
           "text": "Returning the longest run starting at each node also works when combined at the parent."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Binary Tree Longest Consecutive Sequence because its statement uses tree and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

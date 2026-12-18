@@ -16,6 +16,11 @@
       "name": "String building",
       "text": "Once the structure is known, build the expression directly with one pair of parentheses around everything after the first number.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Optimal Division because its statement uses math and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

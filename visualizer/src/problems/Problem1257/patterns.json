@@ -11,6 +11,11 @@
       "name": "Ancestor set",
       "text": "Collect all ancestors of one region, then climb from the other until hitting the set.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Smallest Common Region because its statement uses array and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

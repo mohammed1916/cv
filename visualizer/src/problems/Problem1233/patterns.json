@@ -11,6 +11,11 @@
       "name": "Trie of segments",
       "text": "Insert paths and stop at nodes that already end a folder.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Remove Sub-Folders from the Filesystem because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

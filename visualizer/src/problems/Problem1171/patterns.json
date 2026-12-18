@@ -16,6 +16,11 @@
       "name": "Two-pass relinking",
       "text": "Record the last node per prefix sum, then link each node to that node's next.",
       "subpatterns": []
+    },
+    {
+      "name": "Hash map counting or lookup",
+      "text": "Hash map counting or lookup is a reusable approach that fits Remove Zero Sum Consecutive Nodes from Linked List because its statement uses hash table and linked list.",
+      "subpatterns": []
     }
   ],
   "mastery": [

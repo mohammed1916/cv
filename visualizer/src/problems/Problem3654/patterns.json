@@ -20,7 +20,7 @@
     },
     {
       "name": "Remainder matching",
-      "text": "Equal remainders mark deletable segments.",
+      "text": "Equal remainders mark deletable segments. Typical for Minimum Sum After Divisible Sum Deletions where the input involves array, prefix sum, dynamic programming.",
       "subpatterns": []
     }
   ],

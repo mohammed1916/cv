@@ -16,6 +16,11 @@
       "name": "Preserving separators and order",
       "text": "Keep the original spacing and order rows by the identifier so output matches row for row.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits First Letter Capitalization because its statement uses database and string functions.",
+      "subpatterns": []
     }
   ],
   "mastery": [

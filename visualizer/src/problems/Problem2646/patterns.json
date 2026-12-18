@@ -9,7 +9,12 @@
     },
     {
       "name": "Tree DP halving",
-      "text": "Choose non-adjacent nodes to halve.",
+      "text": "Choose non-adjacent nodes to halve. Typical for Minimize the Total Price of the Trips where the input involves tree, depth-first search, dynamic programming.",
+      "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Minimize the Total Price of the Trips because its statement uses tree and depth-first search.",
       "subpatterns": []
     }
   ],

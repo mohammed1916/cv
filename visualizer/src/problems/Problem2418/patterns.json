@@ -16,6 +16,11 @@
       "name": "Distinct keys",
       "text": "Heights are distinct, so no tie-breaking rule is needed and the output order is unique.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Sort the People because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

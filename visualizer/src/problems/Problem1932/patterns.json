@@ -9,7 +9,12 @@
     },
     {
       "name": "Merge by leaf value",
-      "text": "Attach trees and validate bounds.",
+      "text": "Attach trees and validate bounds. Typical for Merge BSTs to Create Single BST where the input involves tree, binary search tree, greedy.",
+      "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Merge BSTs to Create Single BST because its statement uses tree and binary search tree.",
       "subpatterns": []
     }
   ],

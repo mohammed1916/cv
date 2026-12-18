@@ -16,6 +16,11 @@
       "name": "Forward-only subsequence choice",
       "text": "Moves only go rightward, so the problem is a best-subsequence choice processed in one left-to-right pass.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Visit Array Positions to Maximize Score because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

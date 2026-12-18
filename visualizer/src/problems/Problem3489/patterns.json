@@ -21,6 +21,11 @@
           "text": "Since feasibility is monotone in the prefix length, the prefix can also be found by binary search."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Zero Array Transformation IV because its statement uses array and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

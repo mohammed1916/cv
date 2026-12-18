@@ -20,6 +20,11 @@
       "name": "LCS with reverse",
       "text": "The longest palindromic subsequence equals the longest common subsequence of the string and its reverse, reusing a familiar table.",
       "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Longest Palindromic Subsequence because its statement uses dp and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

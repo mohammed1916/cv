@@ -21,6 +21,11 @@
           "text": "A generated calendar crossed with groups ensures all rows appear."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Friday Purchase III because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

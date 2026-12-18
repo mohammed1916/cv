@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Column read",
-      "text": "Read the i-th char of each word.",
+      "text": "Read the i-th char of each word. Typical for Print Words Vertically where the input involves string, simulation.",
       "subpatterns": []
     },
     {
       "name": "Trailing trim",
       "text": "Pad short words with spaces while reading columns, then strip spaces from the end of each line.",
+      "subpatterns": []
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Print Words Vertically because its statement uses string and simulation.",
       "subpatterns": []
     }
   ],

@@ -15,12 +15,12 @@
     },
     {
       "name": "Bottom-up merge",
-      "text": "Combine children results.",
+      "text": "Combine children results. Typical for Maximum Subgraph Score in a Tree where the input involves graph, tree, greedy.",
       "subpatterns": []
     },
     {
       "name": "Maximum score",
-      "text": "Keep the best score per state.",
+      "text": "Keep the best score per state. Typical for Maximum Subgraph Score in a Tree where the input involves graph, tree, greedy.",
       "subpatterns": []
     }
   ],

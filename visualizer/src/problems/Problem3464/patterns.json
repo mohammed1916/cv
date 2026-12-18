@@ -21,6 +21,11 @@
           "text": "The last chosen point must also stay at least d away from the first around the cycle."
         }
       ]
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Maximize the Distance Between Points on a Square because its statement uses greedy and binary search.",
+      "subpatterns": []
     }
   ],
   "mastery": [

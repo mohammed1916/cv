@@ -16,6 +16,11 @@
       "name": "Sentinel head for deletion",
       "text": "A dummy node in front of the head removes the special case of deleting the first node.",
       "subpatterns": []
+    },
+    {
+      "name": "Two pointers moving inward or in one direction",
+      "text": "Two pointers moving inward or in one direction is a reusable approach that fits Remove Nth Node From End of List because its statement uses linked list and two pointers.",
+      "subpatterns": []
     }
   ],
   "mastery": [

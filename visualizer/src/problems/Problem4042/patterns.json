@@ -15,12 +15,12 @@
     },
     {
       "name": "Window shrink",
-      "text": "Shrink to restore the limit.",
+      "text": "Shrink to restore the limit. Typical for Valid K-Unique Subarrays II where the input involves array, hash table, bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Count",
-      "text": "Add window counts.",
+      "text": "Add window counts. Typical for Valid K-Unique Subarrays II where the input involves array, hash table, bit manipulation.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply k-unique subarrays with bits",
       "text": "Windows with bounded distinct values use a sliding window and bit flags for presence."
-    },
-    {
-      "name": "Refine with bit flags",
-      "text": "Track distinct values with masks."
     }
   ]
 }

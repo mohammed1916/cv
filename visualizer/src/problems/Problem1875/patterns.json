@@ -9,7 +9,12 @@
     },
     {
       "name": "Dense ranking",
-      "text": "Assign team ids by DENSE_RANK over salary.",
+      "text": "Assign team ids by DENSE_RANK over salary. Typical for Group Employees of the Same Salary where the input involves database.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Group Employees of the Same Salary because its statement uses database.",
       "subpatterns": []
     }
   ],

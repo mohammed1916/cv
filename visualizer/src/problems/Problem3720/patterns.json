@@ -15,12 +15,12 @@
     },
     {
       "name": "Counting letters",
-      "text": "Letter counts constrain the choices.",
+      "text": "Letter counts constrain the choices. Typical for Lexicographically Smallest Permutation Greater Than Target where the input involves graph, backtracking.",
       "subpatterns": []
     },
     {
       "name": "Fill the rest sorted",
-      "text": "Remaining letters are placed in increasing order.",
+      "text": "Remaining letters are placed in increasing order. Typical for Lexicographically Smallest Permutation Greater Than Target where the input involves graph, backtracking.",
       "subpatterns": []
     }
   ],

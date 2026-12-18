@@ -15,12 +15,12 @@
     },
     {
       "name": "Counting matching pairs",
-      "text": "Count pairs of endpoints whose conditions match.",
+      "text": "Count pairs of endpoints whose conditions match. Typical for Stable Subarrays With Equal Boundary and Interior Sum where the input involves array, prefix sum.",
       "subpatterns": []
     },
     {
       "name": "Length at least three",
-      "text": "Subarrays must be long enough.",
+      "text": "Subarrays must be long enough. Typical for Stable Subarrays With Equal Boundary and Interior Sum where the input involves array, prefix sum.",
       "subpatterns": []
     }
   ],

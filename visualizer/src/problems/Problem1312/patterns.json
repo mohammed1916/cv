@@ -4,7 +4,7 @@
   "patterns": [
     {
       "name": "Interval DP",
-      "text": "Cost of making s[i..j] a palindrome.",
+      "text": "Cost of making s[i..j] a palindrome. Typical for Minimum Insertion Steps to Make a String Palindrome where the input involves dynamic programming, string, greedy.",
       "subpatterns": [
         {
           "name": "Palindrome gap",
@@ -15,6 +15,11 @@
     {
       "name": "Length minus LPS",
       "text": "Insertions equal length minus the longest palindromic subsequence.",
+      "subpatterns": []
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Minimum Insertion Steps to Make a String Palindrome because its statement uses dynamic programming and string.",
       "subpatterns": []
     }
   ],

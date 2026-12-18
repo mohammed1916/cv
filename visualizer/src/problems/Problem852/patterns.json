@@ -21,6 +21,11 @@
           "text": "Search for the first index whose value exceeds the following one."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Peak Index in a Mountain Array because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

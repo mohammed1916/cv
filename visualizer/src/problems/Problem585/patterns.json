@@ -16,6 +16,11 @@
       "name": "Combine conditions",
       "text": "Keep policies whose 2015 value is shared by another holder but whose location is unique, then sum their 2016 values and round the total.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Investments in 2016 because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

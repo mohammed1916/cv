@@ -25,6 +25,11 @@
           "text": "Manacher's algorithm counts all palindromes in linear time."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Palindromic Substrings because its statement uses string and dp.",
+      "subpatterns": []
     }
   ],
   "mastery": [

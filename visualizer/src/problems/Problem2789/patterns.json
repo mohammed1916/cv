@@ -16,6 +16,11 @@
       "name": "Track the maximum block",
       "text": "The answer is the largest running sum reached during the sweep, which fits a 64-bit integer.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Largest Element in an Array after Merge Operations because its statement uses array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

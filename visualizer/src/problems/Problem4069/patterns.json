@@ -15,12 +15,12 @@
     },
     {
       "name": "Dynamic programming",
-      "text": "Best profit per state.",
+      "text": "Best profit per state. Typical for Best Time to Buy and Sell Stock with Cooldown II where the input involves array, dynamic programming.",
       "subpatterns": []
     },
     {
       "name": "Transitions",
-      "text": "Each day moves between states.",
+      "text": "Each day moves between states. Typical for Best Time to Buy and Sell Stock with Cooldown II where the input involves array, dynamic programming.",
       "subpatterns": []
     }
   ],

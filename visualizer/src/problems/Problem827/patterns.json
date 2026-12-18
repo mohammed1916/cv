@@ -16,6 +16,11 @@
       "name": "Try each zero",
       "text": "For each water cell, add one plus the sizes of the distinct islands among its four neighbours, using a set to avoid double counting.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Making A Large Island because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

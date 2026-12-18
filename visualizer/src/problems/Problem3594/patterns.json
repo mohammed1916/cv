@@ -15,12 +15,12 @@
     },
     {
       "name": "Capacity limit",
-      "text": "Each trip carries at most k people.",
+      "text": "Each trip carries at most k people. Typical for Minimum Time to Transport All Individuals where the input involves greedy, bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Minimum time",
-      "text": "Choose the fastest feasible trip.",
+      "text": "Choose the fastest feasible trip. Typical for Minimum Time to Transport All Individuals where the input involves greedy, bit manipulation.",
       "subpatterns": []
     }
   ],

@@ -6,6 +6,16 @@
       "name": "Word-prefix match",
       "text": "Match code at start or after a space.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Patients With a Condition because its statement uses database.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Patients With a Condition because its statement uses database.",
+      "subpatterns": []
     }
   ],
   "mastery": [

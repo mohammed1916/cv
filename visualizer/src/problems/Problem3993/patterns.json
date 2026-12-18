@@ -15,12 +15,12 @@
     },
     {
       "name": "Simulation",
-      "text": "Walk the sequence applying the rule.",
+      "text": "Walk the sequence applying the rule. Typical for Maximum Value of an Alternating Sequence where the input involves math, greedy, simulation.",
       "subpatterns": []
     },
     {
       "name": "Sum tracking",
-      "text": "Accumulate the value.",
+      "text": "Accumulate the value. Typical for Maximum Value of an Alternating Sequence where the input involves math, greedy, simulation.",
       "subpatterns": []
     }
   ],
@@ -32,10 +32,6 @@
     {
       "name": "Apply alternating sequence maximum",
       "text": "The maximum value of an alternating sequence comes from greedy choices of peaks and valleys."
-    },
-    {
-      "name": "Refine with peak and valley",
-      "text": "Alternate taking maxima and minima."
     }
   ]
 }

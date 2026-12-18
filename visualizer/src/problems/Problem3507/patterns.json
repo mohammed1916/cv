@@ -15,6 +15,11 @@
     {
       "name": "Sortedness check",
       "text": "After each merge, scan the array to test whether it is already non-decreasing, stopping immediately when it is."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Pair Removal to Sort Array I because its statement uses array and simulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

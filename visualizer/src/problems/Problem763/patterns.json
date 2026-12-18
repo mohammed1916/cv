@@ -16,6 +16,11 @@
           "text": "Cutting at the first valid point never reduces the number of later parts."
         }
       ]
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Partition Labels because its statement uses dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Multiset counting",
       "text": "Counting each distinct value and choosing from the counts is an alternative way to enumerate arrangements without duplicates.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Permutations II because its statement uses array and backtracking.",
+      "subpatterns": []
     }
   ],
   "mastery": [

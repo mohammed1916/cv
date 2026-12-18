@@ -21,6 +21,11 @@
           "text": "Count settled nodes and return -1 when fewer than all nodes were reached."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Network Delay Time because its statement uses graph and dijkstra.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Residual bookkeeping",
       "text": "Subtracting the placed value from both totals keeps the remaining demand consistent because the sums match overall.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find Valid Matrix Given Row and Column Sums because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

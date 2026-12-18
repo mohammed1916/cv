@@ -25,6 +25,11 @@
           "text": "Store the first target's ancestors so the second climb stops at the first shared one."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Lowest Common Ancestor of a Binary Tree because its statement uses tree and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -9,6 +9,11 @@
     {
       "name": "Intersection test",
       "text": "A cell qualifies if it equals both. Its value must be the minimum of its row and the maximum of its column."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Lucky Numbers in a Matrix because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

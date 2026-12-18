@@ -20,7 +20,7 @@
     },
     {
       "name": "Maximum length",
-      "text": "Keep the longest valid window.",
+      "text": "Keep the longest valid window. Typical for Trionic Array II where the input involves array.",
       "subpatterns": []
     }
   ],

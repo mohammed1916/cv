@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Recursive generators",
-      "text": "yield* into subarrays.",
+      "text": "yield* into subarrays. Typical for Nested Array Generator where the input involves array, bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Explicit stack",
-      "text": "Iterative traversal.",
+      "text": "Iterative traversal. Typical for Nested Array Generator where the input involves array, bit manipulation.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Nested Array Generator because its statement uses array and bit manipulation.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive check of every candidate",
-      "text": "Try each candidate directly without using recursive generators; this is the baseline to beat."
+      "text": "Try each candidate directly without recursive generators; this sets the baseline the faster approach must beat."
     },
     {
       "name": "Apply recursive generators",
-      "text": "yield* into subarrays."
+      "text": "yield* into subarrays. Typical for Nested Array Generator where the input involves array, bit manipulation."
     }
   ]
 }

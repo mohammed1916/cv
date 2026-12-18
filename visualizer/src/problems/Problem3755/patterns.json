@@ -20,7 +20,7 @@
     },
     {
       "name": "Maximum length",
-      "text": "Keep the largest span.",
+      "text": "Keep the largest span. Typical for Find Maximum Balanced XOR Subarray Length where the input involves array, prefix sum, hash table.",
       "subpatterns": []
     }
   ],

@@ -19,6 +19,11 @@
     {
       "name": "Duplicate word pruning",
       "text": "Keep only the cheapest cost for each distinct word since identical strings are interchangeable."
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Construct String with Minimum Cost (Easy) because its statement uses string and dynamic programming.",
+      "subpatterns": []
     }
   ],
   "mastery": [

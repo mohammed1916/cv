@@ -15,12 +15,12 @@
     },
     {
       "name": "Counting",
-      "text": "Count subarrays with good ORs.",
+      "text": "Count subarrays with good ORs. Typical for Count Good Subarrays where the input involves array, bit manipulation.",
       "subpatterns": []
     },
     {
       "name": "Bit limits",
-      "text": "Bits bound the number of distinct values.",
+      "text": "Bits bound the number of distinct values. Typical for Count Good Subarrays where the input involves array, bit manipulation.",
       "subpatterns": []
     }
   ],

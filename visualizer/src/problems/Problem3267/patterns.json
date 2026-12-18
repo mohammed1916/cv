@@ -19,6 +19,11 @@
     {
       "name": "Frequency map in length order",
       "text": "Sort numbers and count how many previous numbers equal any variant of the current one."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Count Almost Equal Pairs II because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Count new starts",
       "text": "Each time a point falls beyond the current rectangle's right edge, open a new rectangle.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Minimum Rectangles to Cover Points because its statement uses array and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

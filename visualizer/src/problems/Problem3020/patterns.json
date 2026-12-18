@@ -16,6 +16,11 @@
       "name": "Special case for one",
       "text": "Ones square to themselves, so their usable count is the largest odd number not above their frequency.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find the Maximum Number of Elements in Subset because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

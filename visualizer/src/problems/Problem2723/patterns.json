@@ -16,6 +16,11 @@
       "name": "Async function return wrapping",
       "text": "Returning a plain number from an async function produces a promise resolving to that number.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Add Two Promises because its statement uses promise.",
+      "subpatterns": []
     }
   ],
   "mastery": [

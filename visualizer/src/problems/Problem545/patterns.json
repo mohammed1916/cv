@@ -20,6 +20,11 @@
       "name": "Exclude duplicates",
       "text": "Skip leaves while walking the boundaries and treat the root separately so each node appears exactly once.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Boundary of Binary Tree because its statement uses tree and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -25,6 +25,11 @@
           "text": "Multiplicities let overlapping ranges contribute correctly without duplicating logic."
         }
       ]
+    },
+    {
+      "name": "Stateful design with per-operation updates",
+      "text": "Stateful design with per-operation updates is a reusable approach that fits Design Excel Sum Formula because its statement uses design and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

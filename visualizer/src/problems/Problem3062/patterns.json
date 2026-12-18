@@ -15,6 +15,11 @@
     {
       "name": "Score tally and verdict",
       "text": "Count points for each side and return the winner, or a tie when the counts are equal."
+    },
+    {
+      "name": "Direct simulation of the stated process",
+      "text": "Direct simulation of the stated process is a reusable approach that fits Winner of the Linked List Game because its statement uses linked list and simulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

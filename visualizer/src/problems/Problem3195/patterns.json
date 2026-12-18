@@ -15,6 +15,11 @@
     {
       "name": "Single pass",
       "text": "Every cell is visited once, so the solution is linear in the grid size."
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Find the Minimum Area to Cover All Ones I because its statement uses greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

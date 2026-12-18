@@ -16,6 +16,11 @@
       "name": "Incremental cost update",
       "text": "Increasing k by one only adds one new candidate price per type, so the total can be refreshed in linear time per k.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Collecting Chocolates because its statement uses array and enumeration.",
+      "subpatterns": []
     }
   ],
   "mastery": [

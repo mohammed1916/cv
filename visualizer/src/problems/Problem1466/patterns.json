@@ -4,13 +4,23 @@
   "patterns": [
     {
       "name": "Tree traversal from root",
-      "text": "Walk the undirected tree from city 0.",
+      "text": "Walk the undirected tree from city 0. Typical for Reorder Routes to Make All Paths Lead to the City Zero where the input involves graph, bit manipulation.",
       "subpatterns": [
         {
           "name": "Edge direction cost",
           "text": "Mark original edges cost 1 and reversed edges cost 0."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Reorder Routes to Make All Paths Lead to the City Zero because its statement uses graph and bit manipulation.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Reorder Routes to Make All Paths Lead to the City Zero because its statement uses graph and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

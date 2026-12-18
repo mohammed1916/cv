@@ -11,6 +11,11 @@
       "name": "Fill zeros",
       "text": "Generate every count from zero to the maximum so missing counts appear with frequency zero.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Number of Transactions per Visit because its statement uses database and join.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Remove smallest",
       "text": "Alternatively take all, then drop the smallest one or two numbers fixing the remainder.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Greatest Sum Divisible by Three because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

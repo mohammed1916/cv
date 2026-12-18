@@ -25,6 +25,11 @@
           "text": "When ends and middle are equal, either half could hold the minimum."
         }
       ]
+    },
+    {
+      "name": "Binary search on the answer or a sorted range",
+      "text": "Binary search on the answer or a sorted range is a reusable approach that fits Find Minimum in Rotated Sorted Array II because its statement uses binary search and array.",
+      "subpatterns": []
     }
   ],
   "mastery": [

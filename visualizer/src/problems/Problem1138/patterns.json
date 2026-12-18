@@ -11,6 +11,11 @@
       "name": "Safe move order",
       "text": "Move up and left before down and right to avoid the short last row.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Alphabet Board Path because its statement uses graph.",
+      "subpatterns": []
     }
   ],
   "mastery": [

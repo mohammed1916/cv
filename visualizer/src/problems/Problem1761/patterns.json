@@ -16,6 +16,11 @@
       "name": "Degree arithmetic",
       "text": "Trio degree is the degree sum minus six.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Minimum Degree of a Connected Trio in a Graph because its statement uses graph and enumeration.",
+      "subpatterns": []
     }
   ],
   "mastery": [
@@ -26,10 +31,6 @@
     {
       "name": "Apply graph enumeration",
       "text": "Check every edge and a third node to find triangles."
-    },
-    {
-      "name": "Refine with adjacency matrix",
-      "text": "Constant-time edge tests."
     }
   ]
 }

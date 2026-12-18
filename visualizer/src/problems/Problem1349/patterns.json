@@ -16,6 +16,11 @@
       "name": "Compatibility",
       "text": "A mask is valid if no two students sit side by side and none sits diagonally ahead of another.",
       "subpatterns": []
+    },
+    {
+      "name": "Greedy choice with an exchange argument",
+      "text": "Greedy choice with an exchange argument is a reusable approach that fits Maximum Students Taking Exam because its statement uses greedy and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

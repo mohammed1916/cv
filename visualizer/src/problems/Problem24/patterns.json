@@ -16,6 +16,11 @@
       "name": "Dummy head with a trailing pointer",
       "text": "A sentinel before the head and a pointer tracking the last settled node keep all swaps uniform.",
       "subpatterns": []
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Swap Nodes in Pairs because its statement uses linked list.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -16,6 +16,11 @@
       "name": "Weight threshold",
       "text": "The second constraint t limits weight or count in each state, so states carry both values.",
       "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Maximum Weighted K-Edge Path because its statement uses graph and greedy.",
+      "subpatterns": []
     }
   ],
   "mastery": [

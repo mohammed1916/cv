@@ -16,6 +16,11 @@
       "name": "Shrinking pool",
       "text": "Remove each chosen digit from the available list so that the index computed for the next position refers only to remaining digits.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Permutation Sequence because its statement uses math and backtracking.",
+      "subpatterns": []
     }
   ],
   "mastery": [

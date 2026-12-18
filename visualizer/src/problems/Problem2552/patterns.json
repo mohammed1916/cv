@@ -16,6 +16,11 @@
           "text": "Build less-than counts incrementally while scanning positions."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Count Increasing Quadruplets because its statement uses array and enumeration.",
+      "subpatterns": []
     }
   ],
   "mastery": [

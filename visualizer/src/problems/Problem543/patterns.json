@@ -16,6 +16,11 @@
       "name": "Post-order traversal",
       "text": "Children are solved before their parent combines them, so each node is processed once.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Diameter of Binary Tree because its statement uses tree and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

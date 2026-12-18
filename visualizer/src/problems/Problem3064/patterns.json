@@ -15,6 +15,11 @@
     {
       "name": "Assembling with bitwise OR",
       "text": "Combine confirmed bits with OR so the final integer is built in one pass."
+    },
+    {
+      "name": "Bitwise operations on masks and parity",
+      "text": "Bitwise operations on masks and parity is a reusable approach that fits Guess the Number Using Bitwise Questions I because its statement uses bit manipulation and interactive.",
+      "subpatterns": []
     }
   ],
   "mastery": [

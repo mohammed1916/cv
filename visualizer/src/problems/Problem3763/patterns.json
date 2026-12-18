@@ -20,7 +20,7 @@
     },
     {
       "name": "Sum output",
-      "text": "Return the total of kept values.",
+      "text": "Return the total of kept values. Typical for Maximum Total Sum with Threshold Constraints where the input involves array, greedy, sorting.",
       "subpatterns": []
     }
   ],

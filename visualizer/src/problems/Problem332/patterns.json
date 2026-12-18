@@ -25,6 +25,11 @@
           "text": "A heap or reverse-sorted list pops the smallest destination each time."
         }
       ]
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Reconstruct Itinerary because its statement uses graph and eulerian path.",
+      "subpatterns": []
     }
   ],
   "mastery": [

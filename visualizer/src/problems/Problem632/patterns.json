@@ -25,6 +25,11 @@
           "text": "Count how many distinct lists are present in the window to know when it is valid."
         }
       ]
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Smallest Range Covering Elements from K Lists because its statement uses array and hash table.",
+      "subpatterns": []
     }
   ],
   "mastery": [

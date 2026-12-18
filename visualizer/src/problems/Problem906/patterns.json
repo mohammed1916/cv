@@ -25,6 +25,11 @@
           "text": "Use arbitrary-precision or 64-bit arithmetic because the squares exceed 32-bit limits."
         }
       ]
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Super Palindromes because its statement uses dynamic programming and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

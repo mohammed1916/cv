@@ -4,7 +4,17 @@
   "patterns": [
     {
       "name": "Fast and slow pointers",
-      "text": "Stop slow one before the middle."
+      "text": "Stop slow one before the middle. Typical for Delete the Middle Node of a Linked List where the input involves this kind of input."
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Delete the Middle Node of a Linked List because its statement uses a standard structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reduce to a smaller equivalent subproblem",
+      "text": "Reduce to a smaller equivalent subproblem is a reusable approach that fits Delete the Middle Node of a Linked List because its statement uses a standard structure.",
+      "subpatterns": []
     }
   ],
   "mastery": [

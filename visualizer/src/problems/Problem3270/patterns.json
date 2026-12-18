@@ -15,6 +15,11 @@
     {
       "name": "Leading zero removal",
       "text": "Build the key as an integer so any leading zeros vanish automatically."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Find the Key of the Numbers because its statement uses math and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

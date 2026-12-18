@@ -15,6 +15,11 @@
     {
       "name": "Counting under a bound",
       "text": "Count every cell whose prefix sum stays within the limit, since all submatrices share the top-left corner."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Count Submatrices with Top-Left Element and Sum Less Than k because its statement uses array and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

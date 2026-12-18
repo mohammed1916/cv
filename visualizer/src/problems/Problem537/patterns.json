@@ -16,6 +16,11 @@
       "name": "Expand the product",
       "text": "Apply (a+bi)(c+di) = (ac-bd) + (ad+bc)i, using i squared equals minus one, and format the result in the same style.",
       "subpatterns": []
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Complex Number Multiplication because its statement uses math and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

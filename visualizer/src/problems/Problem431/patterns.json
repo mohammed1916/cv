@@ -16,6 +16,11 @@
       "name": "Reversible mapping",
       "text": "Decoding walks each left child and then follows its right chain to rebuild the original child list in order, with an empty tree mapping to null both ways.",
       "subpatterns": []
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Encode N-ary Tree to Binary Tree because its statement uses tree and encoding.",
+      "subpatterns": []
     }
   ],
   "mastery": [

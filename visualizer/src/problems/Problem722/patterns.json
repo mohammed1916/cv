@@ -11,6 +11,11 @@
       "name": "Line buffering",
       "text": "Accumulate kept characters and emit a line only when it is non-empty outside a block.",
       "subpatterns": []
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Remove Comments because its statement uses array and string.",
+      "subpatterns": []
     }
   ],
   "mastery": [

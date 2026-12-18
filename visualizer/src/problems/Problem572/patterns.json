@@ -25,6 +25,11 @@
           "text": "Prefixing every value with a separator stops a value like 2 from matching inside 12."
         }
       ]
+    },
+    {
+      "name": "Tree traversal with subtree results",
+      "text": "Tree traversal with subtree results is a reusable approach that fits Subtree of Another Tree because its statement uses tree and dfs.",
+      "subpatterns": []
     }
   ],
   "mastery": [

@@ -15,6 +15,11 @@
     {
       "name": "Power-of-two bound",
       "text": "The count equals the smallest power of two exceeding n, because XORs never exceed that bit width."
+    },
+    {
+      "name": "Arithmetic formula or number-theoretic identity",
+      "text": "Arithmetic formula or number-theoretic identity is a reusable approach that fits Number of Unique XOR Triplets I because its statement uses math and bit manipulation.",
+      "subpatterns": []
     }
   ],
   "mastery": [

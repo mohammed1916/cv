@@ -21,6 +21,11 @@
           "text": "Append one more digit when a carry remains after both strings are exhausted."
         }
       ]
+    },
+    {
+      "name": "Character scan with a pointer or counter",
+      "text": "Character scan with a pointer or counter is a reusable approach that fits Add Binary because its statement uses string and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

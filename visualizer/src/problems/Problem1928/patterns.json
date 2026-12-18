@@ -4,13 +4,23 @@
   "patterns": [
     {
       "name": "State-expanded shortest path",
-      "text": "State is node and time used.",
+      "text": "State is node and time used. Typical for Minimum Cost to Reach Destination in Time where the input involves dynamic programming, graph.",
       "subpatterns": [
         {
           "name": "DP over time",
           "text": "dp[t][v] minimum cost."
         }
       ]
+    },
+    {
+      "name": "Dynamic programming over states with a recurrence",
+      "text": "Dynamic programming over states with a recurrence is a reusable approach that fits Minimum Cost to Reach Destination in Time because its statement uses dynamic programming and graph.",
+      "subpatterns": []
+    },
+    {
+      "name": "Graph traversal with visited tracking",
+      "text": "Graph traversal with visited tracking is a reusable approach that fits Minimum Cost to Reach Destination in Time because its statement uses dynamic programming and graph.",
+      "subpatterns": []
     }
   ],
   "mastery": [
@@ -21,10 +31,6 @@
     {
       "name": "Apply state-expanded shortest path",
       "text": "State is node and time used."
-    },
-    {
-      "name": "Refine with dp over time",
-      "text": "dp[t][v] minimum cost."
     }
   ]
 }

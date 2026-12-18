@@ -25,6 +25,11 @@
           "text": "Join the peak and total results by employee for the final row."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Find Overlapping Shifts II because its statement uses database and window function.",
+      "subpatterns": []
     }
   ],
   "mastery": [

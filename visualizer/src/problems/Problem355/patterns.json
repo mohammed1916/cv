@@ -16,6 +16,11 @@
           "text": "Each heap entry remembers which user list and position it came from."
         }
       ]
+    },
+    {
+      "name": "Direct case analysis on the input",
+      "text": "Direct case analysis on the input is a reusable approach that fits Design Twitter because its statement uses data structure and hash map.",
+      "subpatterns": []
     }
   ],
   "mastery": [

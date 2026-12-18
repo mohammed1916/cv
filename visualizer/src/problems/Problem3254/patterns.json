@@ -15,6 +15,11 @@
     {
       "name": "Invalid window marker",
       "text": "Windows that break the consecutive ascending rule produce minus one instead of a value."
+    },
+    {
+      "name": "Single pass with a running state",
+      "text": "Single pass with a running state is a reusable approach that fits Find the Power of K-Size Subarrays I because its statement uses array and math.",
+      "subpatterns": []
     }
   ],
   "mastery": [

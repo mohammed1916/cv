@@ -20,7 +20,7 @@
     },
     {
       "name": "Heap of segments",
-      "text": "A heap keeps the best k candidates.",
+      "text": "A heap keeps the best k candidates. Typical for Maximum Total Subarray Value I where the input involves array, greedy.",
       "subpatterns": []
     }
   ],
