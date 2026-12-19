@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { onAuthStateChanged } from 'firebase/auth';
-import { doc, getDoc, getFirestore } from 'firebase/firestore';
 import { auth, firebaseApp } from '../access/firebase';
 import { isFreeProblem } from '../access/policy';
 import { ALL_PROBLEMS, PROBLEM_CATALOG_READY_EVENT, isFullCatalogLoaded } from '../data/problemRoutes.js';
@@ -24,7 +23,9 @@ function useSolvedNumbers() {
   useEffect(() => {
     if (!uid) { setSolved(new Set()); return undefined; }
     let live = true;
-    getDoc(doc(getFirestore(firebaseApp), 'users', uid, 'progress', 'guided'))
+    // Firestore loads only when a signed-in user opens the catalogue, not with the app's startup code.
+    import('firebase/firestore')
+      .then(({ doc, getDoc, getFirestore }) => getDoc(doc(getFirestore(firebaseApp), 'users', uid, 'progress', 'guided')))
       .then(snap => {
         if (!live) return;
         const entries = snap.exists() ? snap.data()?.problems || {} : {};
