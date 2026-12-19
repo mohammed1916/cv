@@ -3,7 +3,16 @@ import { createPortal } from 'react-dom';
 import ZoomControls from './ZoomControls';
 import ThemeToggle from './ThemeToggle';
 import LayoutControls from './LayoutControls';
+import { usePrerequisitesEnabled, setPrerequisitesEnabled } from '../config/featureFlags.js';
 import './ViewMenu.css';
+
+function PrerequisitesSwitch() {
+  const enabled = usePrerequisitesEnabled();
+  return <label className="layout-label" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+    <span>Prerequisites</span>
+    <input type="checkbox" role="switch" aria-label="Prerequisites" checked={enabled} onChange={e => setPrerequisitesEnabled(e.target.checked)} />
+  </label>;
+}
 
 export default function ViewMenu({layoutWidth,onLayoutChange,showTheme=false,children=null}) {
   const ref = useRef(null);
@@ -50,6 +59,7 @@ export default function ViewMenu({layoutWidth,onLayoutChange,showTheme=false,chi
         <span className="layout-label">Theme</span>
         <ThemeToggle />
       </>}
+      <PrerequisitesSwitch />
       {children}
     </div>, document.body)}
   </details>;

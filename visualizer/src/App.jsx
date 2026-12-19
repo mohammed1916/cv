@@ -2,6 +2,7 @@ import DesktopSignIn, { desktopRequestId } from './access/DesktopSignIn';
 import ProblemNavigation from "./components/ProblemNavigation";
 import { ProblemNotesProvider } from "./components/ProblemNotes";
 import ViewMenu from './components/ViewMenu';
+import { usePrerequisitesEnabled, prerequisitesEnabled } from './config/featureFlags.js';
 import { ALL_PROBLEMS, PROBLEM_CATALOG_READY_EVENT } from './data/problemRoutes.js';
 import { createPortal } from 'react-dom';
 import { openPrerequisiteMap, openAskAI, openFeedback, openGuided } from './components/shared/phoneDock';
@@ -177,7 +178,7 @@ function HelpMenu({ onTutorial, onAbout, onProgress, onQuest }) {
           </svg>
           Help &amp; Tutorial
         </button>
-        <button type="button" role="menuitem" onClick={() => choose(onQuest)}>Mastery quest</button>
+        {onQuest && <button type="button" role="menuitem" onClick={() => choose(onQuest)}>Mastery quest</button>}
         <button type="button" role="menuitem" onClick={() => choose(onProgress)}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M4 20V10" />
@@ -274,6 +275,7 @@ function ProblemPage({
   enableTransitions,
   utilityControls,
 }) {
+  const prerequisitesOn = usePrerequisitesEnabled();
   const Component = problem.component;
   const { publishStep, publishDescription } = useVisualizationContext();
   useEffect(() => {
@@ -353,7 +355,7 @@ function ProblemPage({
       {createPortal(
         <nav className="phone-bottom-nav" aria-label="Quick actions">
           <div className="phone-proxies">
-            <button type="button" className="phone-try-problem" onClick={openPrerequisiteMap}>Try a problem</button>
+            {prerequisitesOn && <button type="button" className="phone-try-problem" onClick={openPrerequisiteMap}>Try a problem</button>}
             <button type="button" className="phone-guided" onClick={openGuided}>← Guided</button>
             <button type="button" onClick={openAskAI}>Ask AI</button>
             <button type="button" onClick={openFeedback}>Feedback</button>
@@ -431,6 +433,7 @@ function HomePage({
   utilityControls,
   onNavDock,
 }) {
+  const prerequisitesOn = usePrerequisitesEnabled();
   const Shell = enableTransitions ? motion.div : "div";
   const shellProps = enableTransitions
     ? {
@@ -456,9 +459,9 @@ function HomePage({
           )
         }
       />
-      <Suspense fallback={<p className="prerequisite-loading">Loading prerequisite map…</p>}>
+      {prerequisitesOn && <Suspense fallback={<p className="prerequisite-loading">Loading prerequisite map…</p>}>
         <PrerequisiteMap onSelect={onSelect} pro={pro} toolbar={utilityControls} onDockChange={onNavDock} />
-      </Suspense>
+      </Suspense>}
     </Shell>
   );
 }
@@ -581,7 +584,14 @@ export default function App() {
   const [track, setTrack] = useState(TRACKS.LEETCODE);
   const [showPrerequisites, setShowPrerequisites] = useState(() => window.location.hash === '#prerequisites');
   const [showProgress, setShowProgress] = useState(() => window.location.hash === '#progress');
-  const [showQuest, setShowQuest] = useState(() => window.location.hash === '#quest');
+  const [showQuest, setShowQuest] = useState(() => window.location.hash === '#quest' && prerequisitesEnabled());
+  const prerequisitesOn = usePrerequisitesEnabled();
+  // Turning prerequisites off closes their pages (handled in the change listener, not an effect body).
+  useEffect(() => {
+    const off = event => { if (!event.detail) { setShowPrerequisites(false); setShowQuest(false); } };
+    window.addEventListener('cpviz-prerequisites-flag', off);
+    return () => window.removeEventListener('cpviz-prerequisites-flag', off);
+  }, []);
   useEffect(() => {
     const path = showPrerequisites ? '/prerequisites' : showPlayground ? '/playground' : active ? `/problems/${active.slug}` : '/';
     const title = showPrerequisites ? 'Learning prerequisites' : showPlayground ? 'Code playground' : active ? `${active.number || ''} ${active.title}`.trim() : 'Algorithm catalogue';
@@ -604,9 +614,9 @@ export default function App() {
         ALL_PROBLEMS.find((p) => `#${p.slug}` === window.location.hash) || null,
       );
       setShowPlayground(window.location.hash === "#playground");
-      setShowPrerequisites(window.location.hash === '#prerequisites');
+      setShowPrerequisites(window.location.hash === '#prerequisites' && prerequisitesEnabled());
       setShowProgress(window.location.hash === '#progress');
-      setShowQuest(window.location.hash === '#quest');
+      setShowQuest(window.location.hash === '#quest' && prerequisitesEnabled());
     };
     window.addEventListener("popstate", onPop);
     window.addEventListener("hashchange", onPop);
@@ -633,9 +643,9 @@ export default function App() {
     setShowPrerequisites(false);
   };
 
-  const openPrerequisites = () => setShowPrerequisites(true);
+  const openPrerequisites = () => { if (prerequisitesEnabled()) setShowPrerequisites(true); };
   useEffect(() => {
-    const open = () => setShowPrerequisites(true);
+    const open = () => { if (prerequisitesEnabled()) setShowPrerequisites(true); };
     window.addEventListener('cpviz-open-prerequisites', open);
     return () => window.removeEventListener('cpviz-open-prerequisites', open);
   }, []);
@@ -659,6 +669,7 @@ export default function App() {
   };
   // Mastery quest is a full page like progress: opening it clears the active problem.
   const openQuest = () => {
+    if (!prerequisitesEnabled()) return;
     setShowPrerequisites(false);
     window.history.pushState({ view: "quest" }, "", "#quest");
     setActive(null);
@@ -785,7 +796,7 @@ export default function App() {
           onTutorial={() => navigateTour(0)}
           onAbout={() => setAboutOpen(true)}
           onProgress={openProgress}
-          onQuest={openQuest}
+          onQuest={prerequisitesOn ? openQuest : undefined}
         />
       </div>
     </>
@@ -796,7 +807,7 @@ export default function App() {
   });
   const utilityControls = renderUtilityControls();
 
-  const pageContent = showQuest ? (
+  const pageContent = showQuest && prerequisitesOn ? (
     <div key="quest-page" style={{ display: "flex", flexDirection: "column", height: "100%", minHeight: 0 }}>
       <Suspense fallback={null}>
         <MasteryQuest
@@ -906,7 +917,7 @@ export default function App() {
       <DesktopSignIn access={access}/>
       <ZoomProvider>
         {/* The 'Try any LeetCode problem' bar belongs to the home page, not problem pages. */}
-        {(!active || showPrerequisites) && !showProgress && <PrerequisiteDrawer open={showPrerequisites} onOpen={openPrerequisites} onClose={closePrerequisites} tracks={drawerTracks} signedIn={Boolean(access.user)} onSelect={selectProblem} pro={access.pro} />}
+        {prerequisitesOn && (!active || showPrerequisites) && !showProgress && <PrerequisiteDrawer open={showPrerequisites} onOpen={openPrerequisites} onClose={closePrerequisites} tracks={drawerTracks} signedIn={Boolean(access.user)} onSelect={selectProblem} pro={access.pro} />}
         <div className={`app layout-${layoutWidth}`}>
           <PrivacyPreferences />
           <AboutDialog open={aboutOpen} onClose={() => setAboutOpen(false)} />
