@@ -45,3 +45,11 @@ Read [source/held-work evidence](docs/reviews/2026-11-02-claude-unblock.md), [st
 Preserve the dirty working tree. The 36 held tracked files are in 12 folders, with 12 test files; compare and merge rather than blanket restore. A blocked source blocks that entry, not all work. Continue the next ready queue without repeatedly asking whether to proceed. At a session limit, checkpoint exact remaining work for resumption; never claim unrun verification or full completion.
 
 Before modifying shared views, consult [the October 27 review](docs/reviews/2026-10-27-recent-commits.md) and retain its regression checks. Recheck old findings against current source rather than assuming they remain open.
+
+# Generated data: run by hand, never on dev or build
+
+Generated data is committed as static files. `npm run dev` and `npm run build` must not regenerate it.
+
+- **Pattern hierarchy and mastery chunks** (`src/problemData/pattern-hierarchy.json`, `public/prerequisites/`): run `npm run gen:prerequisites` after `src/problemData/prerequisite-map.json` changes. The map itself comes from `node scripts/build-prerequisite-map.mjs`. Commit the regenerated output with the change that caused it.
+- **Problem catalogue and definition groups** (`predev`/`prebuild` still run `build:definition-groups` and `build-problem-catalog.mjs`): these are scheduled for the same treatment. Until that is done, do not add more generators to `predev` or `prebuild`.
+- Do not add a generator to `predev`, `prebuild` or any watcher. Add a `gen:*` script, document it here, and say when to run it.
