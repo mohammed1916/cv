@@ -2,7 +2,7 @@
 """Build step: turns every problem's Python solutions into canonical step lists.
 
 Reads src/problems/Problem*/algorithm.js, pulls out each Python source (the main `python` export and every
-alternative's `python` field), parses it with Python's ast module, and writes src/generated/solution-steps.json.
+alternative's `python` field), parses it with Python's ast module, and writes public/generated/solution-steps.json.
 
 Each step has a role, so solutions are compared by what they do, not by how they are worded:
   pass     a for loop over a sequence; `over` is the sequence, `style` is index, value, or index and value
@@ -25,7 +25,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PROBLEMS = ROOT / 'src' / 'problems'
-OUT = ROOT / 'src' / 'generated' / 'solution-steps.json'
+OUT = ROOT / 'public' / 'generated' / 'solution-steps.json'
 
 TEMPLATE = re.compile(r'(export const python\s*=|python:)\s*`((?:\\.|[^`\\])*)`', re.S)
 ALT_ID = re.compile(r"id:\s*'([^']+)'")

@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ALL_PROBLEMS } from '../data/problemRoutes';
-import { buildLearningIndex, prerequisitePath } from '../data/learningGraph';
+import { getLearningIndex, prerequisitePath } from '../data/learningGraph';
 import { LEARNING_CONCEPTS, LEARNING_TOPICS, CONCEPT_BY_ID, LEARNING_SOURCES, conceptPath, searchLearningCatalog } from '../data/learningTaxonomy';
 import { isFreeProblem } from '../access/policy';
 import { topicPosition, MAP_HEIGHT } from '../data/learningMapLayout';
 import './PrerequisitesPage.css';
 
-const index = buildLearningIndex(ALL_PROBLEMS);
+const index = () => getLearningIndex(ALL_PROBLEMS);
 const position = topicPosition;
 const mapHeight = MAP_HEIGHT;
 const rootId = id => conceptPath(id)[0];
@@ -17,7 +17,7 @@ function ConceptLinks({ ids, onSelect }) {
 }
 
 function ConceptCard({ concept, style, overview, active, ancestor, onPreview, onGuide, onExpand, buttonRef }) {
-  const entry = index.byConcept[concept.id];
+  const entry = index().byConcept[concept.id];
   return <div style={style} className={`${overview ? 'learning-node' : 'learning-concept-card'} ${active ? 'is-current' : ''} ${ancestor ? 'is-ancestor' : ''}`} onMouseEnter={() => onPreview(concept.id)} onFocus={() => onPreview(concept.id)}>
     <button className="learning-node-guide" onClick={() => onGuide(concept.id)} aria-label={`Open ${concept.title} guide`}>
       <span>{entry.problems.length ? `${entry.problems.length} problem visualizers` : 'Concept only · no indexed visualizer'} <span aria-hidden="true">↗</span></span>
@@ -35,7 +35,7 @@ function ConceptWindow({ id, onClose, onConcept, onBrowse, onSelect, pro }) {
   const [limit, setLimit] = useState(12);
   const [onlyDirect, setOnlyDirect] = useState(false);
   const concept = CONCEPT_BY_ID[id];
-  const entry = index.byConcept[id];
+  const entry = index().byConcept[id];
   const members = onlyDirect ? entry.ungrouped : entry.problems;
   const filtered = members.filter(problem => `${problem.number} ${problem.title} ${problem.difficulty}`.toLowerCase().includes(query.toLowerCase().trim()));
   const path = conceptPath(id);
@@ -55,7 +55,7 @@ function ConceptWindow({ id, onClose, onConcept, onBrowse, onSelect, pro }) {
         <p className="learning-note">Prerequisites are separate from the topic’s home. They describe a suggested learning path, not every possible implementation.</p>
       </section>
       {concept.related.length > 0 && <section className="learning-block"><h3>Also used with</h3><ConceptLinks ids={concept.related} onSelect={onConcept} /><p className="learning-note">These links open the same concept, not a second copy.</p></section>}
-      {entry.capabilities.length > 0 && <section className="learning-block"><h3>See it in motion <small>{entry.capabilities.length}</small></h3><div className="learning-features">{entry.capabilities.map(feature => <details key={feature.id}><summary>{feature.title}</summary><p>{feature.description}</p><div className="learning-chips">{feature.problems.map(number => index.byNumber.get(number)).map(problem => <button key={problem.number} onClick={() => onSelect(problem)}>#{problem.number} {problem.title}{!isFreeProblem(problem) && !pro ? ' · Pro' : ''} ↗</button>)}</div></details>)}</div></section>}
+      {entry.capabilities.length > 0 && <section className="learning-block"><h3>See it in motion <small>{entry.capabilities.length}</small></h3><div className="learning-features">{entry.capabilities.map(feature => <details key={feature.id}><summary>{feature.title}</summary><p>{feature.description}</p><div className="learning-chips">{feature.problems.map(number => index().byNumber.get(number)).map(problem => <button key={problem.number} onClick={() => onSelect(problem)}>#{problem.number} {problem.title}{!isFreeProblem(problem) && !pro ? ' · Pro' : ''} ↗</button>)}</div></details>)}</div></section>}
       <section className="learning-block learning-practice"><h3>Practice & visualizers <small aria-live="polite">{filtered.length} matches</small></h3>
         {!entry.problems.length ? <div className="learning-empty"><strong>Concept only for now</strong><p>No problem visualizer is indexed for this concept yet. Explore its prerequisites{source ? ' or the reference below' : ''}.</p></div> : <>
           {entry.children.length > 0 && <label className="learning-checkbox"><input type="checkbox" checked={onlyDirect} onChange={event => { setOnlyDirect(event.target.checked); setLimit(12); }} />Only problems not yet grouped into subtopics ({entry.ungrouped.length})</label>}
@@ -88,9 +88,9 @@ export default function PrerequisitesPage({ onSelect, pro, toolbar, hero, onDock
   const searching = Boolean(query.trim());
   const visibleRootIds = new Set(searching ? results.map(item => rootId(item.id)) : LEARNING_TOPICS.map(item => item.id));
   const branch = expanded && CONCEPT_BY_ID[expanded];
-  const branchEntry = expanded && index.byConcept[expanded];
+  const branchEntry = expanded && index().byConcept[expanded];
   function browse(id) {
-    if (!index.byConcept[id].children.length) { setSelected(id); return; }
+    if (!index().byConcept[id].children.length) { setSelected(id); return; }
     setSelected(null); setExpanded(id); setHovered(id);
   }
   function overview() { returnTo.current = expanded && rootId(expanded); setExpanded(null); setHovered(null); }
@@ -128,7 +128,7 @@ export default function PrerequisitesPage({ onSelect, pro, toolbar, hero, onDock
         <nav className="learning-crumb" aria-label="Breadcrumb"><span>Visualizer Pro / TOPIC</span></nav>
         {scrolled && toolbar && <div className="learning-topbar-tools">{toolbar}</div>}
       </div>
-      <aside className="learning-preview" aria-live="polite"><span className="learning-preview-icon" aria-hidden="true" /><div><strong>{current?.title || 'Start broad. Expand only what you need.'}</strong><p>{current?.summary || 'Prefix sums lives under Arrays; string and range-query techniques link to that same entry. Follow breadcrumbs to explore deeper without losing your place.'}</p>{current && <small>{index.byConcept[current.id].capabilities.slice(0, 2).map(feature => feature.title).join(' · ') || (index.byConcept[current.id].problems.length ? 'Open the guide for suggested problems' : 'Concept only · no indexed visualizer yet')}</small>}</div>{current && <button onClick={() => setSelected(current.id)}>Open guide ↗</button>}</aside>
+      <aside className="learning-preview" aria-live="polite"><span className="learning-preview-icon" aria-hidden="true" /><div><strong>{current?.title || 'Start broad. Expand only what you need.'}</strong><p>{current?.summary || 'Prefix sums lives under Arrays; string and range-query techniques link to that same entry. Follow breadcrumbs to explore deeper without losing your place.'}</p>{current && <small>{index().byConcept[current.id].capabilities.slice(0, 2).map(feature => feature.title).join(' · ') || (index().byConcept[current.id].problems.length ? 'Open the guide for suggested problems' : 'Concept only · no indexed visualizer yet')}</small>}</div>{current && <button onClick={() => setSelected(current.id)}>Open guide ↗</button>}</aside>
     </div>
     </div>
     <header className="learning-header"><span className="learning-eyebrow">LEARNING MAP / {LEARNING_TOPICS.length} AREAS / {LEARNING_CONCEPTS.length} CONCEPTS</span></header>

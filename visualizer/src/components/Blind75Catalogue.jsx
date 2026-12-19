@@ -4,7 +4,7 @@ import { doc, getDoc, getFirestore } from 'firebase/firestore';
 import { auth, firebaseApp } from '../access/firebase';
 import { isFreeProblem } from '../access/policy';
 import { ALL_PROBLEMS, PROBLEM_CATALOG_READY_EVENT, isFullCatalogLoaded } from '../data/problemRoutes.js';
-import { buildLearningIndex } from '../data/learningGraph';
+import { getLearningIndex } from '../data/learningGraph';
 import { LEARNING_CONCEPTS, LEARNING_TOPICS, conceptPath } from '../data/learningTaxonomy';
 import PatternPicker from './shared/PatternPicker';
 import RangeNavigator from './RangeNavigator';
@@ -38,10 +38,10 @@ function useSolvedNumbers() {
 
 // The sidebar uses the prerequisite topics (the learning map). A problem belongs to every concept on the path of each of
 // its direct concepts, so it can be selected by its top-level topic or by any subtopic on that path.
-const learningIndex = buildLearningIndex(ALL_PROBLEMS);
+const learning = () => getLearningIndex(ALL_PROBLEMS);
 function topicsOf(number) {
   const ids = new Set();
-  for (const id of learningIndex.byProblem[String(number)]?.directConcepts ?? []) {
+  for (const id of learning().byProblem[String(number)]?.directConcepts ?? []) {
     for (const step of conceptPath(id)) ids.add(step);
   }
   return [...ids];

@@ -69,3 +69,15 @@ export function buildLearningIndex(problems) {
   }]));
   return { byConcept, byProblem, byNumber };
 }
+
+// Built on first use, not at import: a module that only reads the index inside a function no longer
+// pays for indexing the whole catalogue when it loads. Rebuilt only when the catalogue has grown.
+let cachedIndex = null;
+let cachedFor = -1;
+export function getLearningIndex(problems) {
+  if (!cachedIndex || cachedFor !== problems.length) {
+    cachedIndex = buildLearningIndex(problems);
+    cachedFor = problems.length;
+  }
+  return cachedIndex;
+}

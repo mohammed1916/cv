@@ -2,12 +2,12 @@ import { useMemo, useRef, useState } from 'react';
 import { LEARNING_TOPICS, LEARNING_CONCEPTS, CONCEPT_BY_ID, conceptPath } from '../../data/learningTaxonomy';
 import { MAP_WIDTH, MAP_HEIGHT, CARD_WIDTH, CARD_HEIGHT, topicPosition } from '../../data/learningMapLayout';
 import { ALL_PROBLEMS } from '../../data/problemRoutes';
-import { buildLearningIndex } from '../../data/learningGraph';
+import { getLearningIndex } from '../../data/learningGraph';
 import { motion } from 'framer-motion';
 import SvgViewport from './SvgViewport';
 import '../PrerequisitesPage.css';
 
-const learningIndex = buildLearningIndex(ALL_PROBLEMS);
+const learning = () => getLearningIndex(ALL_PROBLEMS);
 const PAD = 260; // room around the grid for a cluster that fans out past its edge
 const TOPIC_IDS = new Set(LEARNING_TOPICS.map(topic => topic.id));
 const byId = Object.fromEntries(LEARNING_TOPICS.map(topic => [topic.id, topic]));
@@ -87,7 +87,7 @@ function TopicCard({ topic, own, similar, hasChildren, onTap }) {
 export default function LearningTopicMap({ own = new Set(), similar = new Set() }) {
   const [openId, setOpenId] = useState(null);
   const lastTap = useRef(null);
-  const childrenOf = id => learningIndex.byConcept[id]?.children ?? [];
+  const childrenOf = id => learning().byConcept[id]?.children ?? [];
 
   const onTap = id => {
     const now = Date.now();

@@ -5,7 +5,8 @@ import { problemLink, problemPath } from './problemLinks';
 // The steps file is about 6.7 MB. It loads on first use, not at startup, so the dev server's dependency scan stays fast.
 let solutionStepsPromise = null;
 function loadSolutionSteps() {
-  solutionStepsPromise ??= import('../../generated/solution-steps.json').then(m => m.default ?? m);
+  // Served from public/ and fetched when a template section opens, so the 6.7 MB file never enters the module graph.
+  solutionStepsPromise ??= fetch('/generated/solution-steps.json').then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); });
   return solutionStepsPromise;
 }
 function useSolutionSteps() {
@@ -19,16 +20,16 @@ function useSolutionSteps() {
 }
 import comparisons from '../../generated/comparisons.json';
 import { ALL_PROBLEMS } from '../../data/problemRoutes';
-import { buildLearningIndex } from '../../data/learningGraph';
+import { getLearningIndex } from '../../data/learningGraph';
 import { conceptPath, CONCEPT_BY_ID } from '../../data/learningTaxonomy';
 import PatternPicker from './PatternPicker';
 
-const learningIndex = buildLearningIndex(ALL_PROBLEMS);
+const learning = () => getLearningIndex(ALL_PROBLEMS);
 
 // The learning map popup: the same topic list (icons and counts) as the catalogue sidebar. Topics of this problem are
 // active; each count is how many of this problem and its similar problems sit under that topic.
 function PrerequisiteMap({ problemNumber, similar = [] }) {
-  const topicsOf = number => new Set((learningIndex.byProblem[String(number)]?.directConcepts ?? []).map(id => conceptPath(id)[0]));
+  const topicsOf = number => new Set((learning().byProblem[String(number)]?.directConcepts ?? []).map(id => conceptPath(id)[0]));
   const mine = problemNumber !== undefined ? topicsOf(problemNumber) : new Set();
   const problems = [problemNumber, ...similar].filter(number => number !== undefined);
   const allTopics = new Set(problems.flatMap(number => [...topicsOf(number)]));
@@ -548,7 +549,7 @@ function SimilarScene({ template, problemNumber }) {
   const items = template.similarProblems ?? [];
   const shown = items.filter(FILTERS.find(f => f.id === filter).match);
   const trail = useMemo(() => {
-    const concept = learningIndex.byProblem[String(problemNumber)]?.directConcepts?.[0];
+    const concept = learning().byProblem[String(problemNumber)]?.directConcepts?.[0];
     if (!concept) return [template.category, template.pattern, template.templateName].filter(Boolean);
     return conceptPath(concept).map(id => CONCEPT_BY_ID[id]?.title ?? id);
   }, [problemNumber, template]);

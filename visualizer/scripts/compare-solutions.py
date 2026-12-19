@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build step: section headers and tags for comparing a problem with each of its similar problems.
 
-Reads src/generated/solution-steps.json (written by extract-solution-steps.py) and, for every pair of a problem and a
+Reads public/generated/solution-steps.json (written by extract-solution-steps.py) and, for every pair of a problem and a
 problem it lists as similar (number: fields in src/problems/*/templates.js), writes the comparison to
 src/generated/comparisons.json, keyed "<problem>-<similar>".
 
@@ -18,7 +18,7 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-STEPS = ROOT / 'src' / 'generated' / 'solution-steps.json'
+STEPS = ROOT / 'public' / 'generated' / 'solution-steps.json'
 PROBLEMS = ROOT / 'src' / 'problems'
 OUT = ROOT / 'src' / 'generated' / 'comparisons.json'
 
