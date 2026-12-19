@@ -1,0 +1,5593 @@
+{
+ "schemaVersion": 1,
+ "generatedBy": "scripts/build-pattern-hierarchy.mjs",
+ "stats": {
+  "families": 678,
+  "groups": 32,
+  "domains": 15,
+  "methods": 5,
+  "unclassifiedFamilies": 52
+ },
+ "methods": [
+  {
+   "id": "scan-pointers",
+   "name": "Scanning and pointers",
+   "domains": [
+    "single-pass",
+    "pointers-windows",
+    "prefix-aggregation"
+   ]
+  },
+  {
+   "id": "search-structure",
+   "name": "Search and structure",
+   "domains": [
+    "graphs",
+    "trees",
+    "search-order",
+    "counting-hashing",
+    "linked-stacks"
+   ]
+  },
+  {
+   "id": "dynamic-programming",
+   "name": "Dynamic programming",
+   "domains": [
+    "dp"
+   ]
+  },
+  {
+   "id": "math-bits",
+   "name": "Math and bits",
+   "domains": [
+    "number-theory",
+    "bits",
+    "arithmetic"
+   ]
+  },
+  {
+   "id": "specialised",
+   "name": "Strings, SQL and design",
+   "domains": [
+    "strings",
+    "sql-design",
+    "other"
+   ]
+  }
+ ],
+ "domains": [
+  {
+   "id": "single-pass",
+   "name": "Single pass and running state",
+   "method": "scan-pointers",
+   "groups": [
+    "single-pass",
+    "array-edit"
+   ],
+   "problems": 56
+  },
+  {
+   "id": "pointers-windows",
+   "name": "Pointers and windows",
+   "method": "scan-pointers",
+   "groups": [
+    "two-pointers",
+    "sliding-window"
+   ],
+   "problems": 381
+  },
+  {
+   "id": "prefix-aggregation",
+   "name": "Prefix sums and aggregation",
+   "method": "scan-pointers",
+   "groups": [
+    "prefix",
+    "extremes"
+   ],
+   "problems": 334
+  },
+  {
+   "id": "graphs",
+   "name": "Graphs",
+   "method": "search-structure",
+   "groups": [
+    "shortest-paths",
+    "bfs",
+    "dfs-graph",
+    "union-find",
+    "topological",
+    "grid"
+   ],
+   "problems": 240
+  },
+  {
+   "id": "trees",
+   "name": "Trees",
+   "method": "search-structure",
+   "groups": [
+    "tree-dfs",
+    "trie-segment"
+   ],
+   "problems": 215
+  },
+  {
+   "id": "search-order",
+   "name": "Searching and ordering",
+   "method": "search-structure",
+   "groups": [
+    "binary-search",
+    "sorting",
+    "greedy"
+   ],
+   "problems": 700
+  },
+  {
+   "id": "counting-hashing",
+   "name": "Counting and hashing",
+   "method": "search-structure",
+   "groups": [
+    "counting-aggregate"
+   ],
+   "problems": 352
+  },
+  {
+   "id": "linked-stacks",
+   "name": "Linked lists, stacks and heaps",
+   "method": "search-structure",
+   "groups": [
+    "linked",
+    "stack",
+    "heap"
+   ],
+   "problems": 116
+  },
+  {
+   "id": "dp",
+   "name": "Dynamic programming",
+   "method": "dynamic-programming",
+   "groups": [
+    "bitmask-dp",
+    "interval-dp",
+    "sequence-dp"
+   ],
+   "problems": 510
+  },
+  {
+   "id": "number-theory",
+   "name": "Number theory and combinatorics",
+   "method": "math-bits",
+   "groups": [
+    "number-theory",
+    "combinatorics"
+   ],
+   "problems": 121
+  },
+  {
+   "id": "bits",
+   "name": "Bit manipulation",
+   "method": "math-bits",
+   "groups": [
+    "bit-ops"
+   ],
+   "problems": 10
+  },
+  {
+   "id": "arithmetic",
+   "name": "Arithmetic and simulation",
+   "method": "math-bits",
+   "groups": [
+    "formulas",
+    "simulation"
+   ],
+   "problems": 1744
+  },
+  {
+   "id": "strings",
+   "name": "Strings and parsing",
+   "method": "specialised",
+   "groups": [
+    "string-scan"
+   ],
+   "problems": 788
+  },
+  {
+   "id": "sql-design",
+   "name": "SQL and state design",
+   "method": "specialised",
+   "groups": [
+    "sql"
+   ],
+   "problems": 41
+  },
+  {
+   "id": "other",
+   "name": "Unclassified",
+   "method": "specialised",
+   "groups": [
+    "unclassified"
+   ],
+   "problems": 131
+  }
+ ],
+ "groups": [
+  {
+   "id": "shortest-paths",
+   "name": "Shortest paths",
+   "domain": "graphs",
+   "families": [
+    {
+     "id": "family:dijkstra",
+     "name": "Dijkstra",
+     "problems": 7
+    },
+    {
+     "id": "family:bfs-shortest-path",
+     "name": "BFS shortest path",
+     "problems": 2
+    },
+    {
+     "id": "family:0-1-bfs",
+     "name": "0-1 BFS",
+     "problems": 2
+    },
+    {
+     "id": "family:all-pairs-shortest-paths",
+     "name": "All-pairs shortest paths",
+     "problems": 3
+    },
+    {
+     "id": "family:dijkstra-shortest-path",
+     "name": "Dijkstra shortest path",
+     "problems": 2
+    },
+    {
+     "id": "family:dijkstra-with-waiting",
+     "name": "Dijkstra with waiting",
+     "problems": 2
+    }
+   ],
+   "problemCount": 18
+  },
+  {
+   "id": "bfs",
+   "name": "Breadth-first search",
+   "domain": "graphs",
+   "families": [
+    {
+     "id": "family:level-order-bfs",
+     "name": "Level-order BFS",
+     "problems": 6
+    },
+    {
+     "id": "family:bfs-by-level",
+     "name": "BFS by level",
+     "problems": 2
+    },
+    {
+     "id": "family:bfs-by-layers",
+     "name": "BFS by layers",
+     "problems": 2
+    },
+    {
+     "id": "family:bfs-over-states",
+     "name": "BFS over states",
+     "problems": 2
+    },
+    {
+     "id": "family:multi-source-bfs",
+     "name": "Multi-source BFS",
+     "problems": 7
+    },
+    {
+     "id": "family:level-bfs",
+     "name": "Level BFS",
+     "problems": 6
+    },
+    {
+     "id": "family:state-bfs",
+     "name": "State BFS",
+     "problems": 3
+    },
+    {
+     "id": "family:grid-bfs",
+     "name": "Grid BFS",
+     "problems": 2
+    },
+    {
+     "id": "family:breadth-first-search",
+     "name": "Breadth-first search",
+     "problems": 5
+    },
+    {
+     "id": "family:bfs-on-states",
+     "name": "BFS on states",
+     "problems": 3
+    },
+    {
+     "id": "family:level-order-traversal",
+     "name": "Level order traversal",
+     "problems": 2
+    },
+    {
+     "id": "family:breadth-first-search-level-by-level",
+     "name": "Breadth-first search level by level",
+     "problems": 4
+    }
+   ],
+   "problemCount": 44
+  },
+  {
+   "id": "dfs-graph",
+   "name": "Depth-first search",
+   "domain": "graphs",
+   "families": [
+    {
+     "id": "family:graph-traversal-with-visited-tracking",
+     "name": "Graph traversal with visited tracking",
+     "problems": 119
+    },
+    {
+     "id": "family:root-to-leaf-dfs",
+     "name": "Root-to-leaf DFS",
+     "problems": 2
+    },
+    {
+     "id": "family:memoised-dfs",
+     "name": "Memoised DFS",
+     "problems": 2
+    },
+    {
+     "id": "family:memoized-dfs",
+     "name": "Memoized DFS",
+     "problems": 2
+    },
+    {
+     "id": "family:floyd-cycle-detection",
+     "name": "Floyd cycle detection",
+     "problems": 3
+    },
+    {
+     "id": "family:pruned-dfs",
+     "name": "Pruned DFS",
+     "problems": 2
+    },
+    {
+     "id": "family:cycle-detection",
+     "name": "Cycle detection",
+     "problems": 4
+    },
+    {
+     "id": "family:backtracking-dfs",
+     "name": "Backtracking DFS",
+     "problems": 2
+    },
+    {
+     "id": "family:dfs-with-path",
+     "name": "DFS with path",
+     "problems": 2
+    },
+    {
+     "id": "family:dfs-with-depth",
+     "name": "DFS with depth",
+     "problems": 2
+    },
+    {
+     "id": "family:graph-traversal",
+     "name": "Graph traversal",
+     "problems": 4
+    },
+    {
+     "id": "family:depth-first-traversal",
+     "name": "Depth-first traversal",
+     "problems": 3
+    },
+    {
+     "id": "family:depth-first-traversal-with-an-explicit-or-recursive-stack",
+     "name": "Depth-first traversal with an explicit or recursive stack",
+     "problems": 10
+    },
+    {
+     "id": "family:dfs-exploration",
+     "name": "DFS exploration",
+     "problems": 2
+    }
+   ],
+   "problemCount": 155
+  },
+  {
+   "id": "union-find",
+   "name": "Union-find and components",
+   "domain": "graphs",
+   "families": [
+    {
+     "id": "family:connectivity-check",
+     "name": "Connectivity check",
+     "problems": 2
+    },
+    {
+     "id": "family:union-find",
+     "name": "Union-find",
+     "problems": 14
+    },
+    {
+     "id": "family:flood-fill",
+     "name": "Flood fill",
+     "problems": 4
+    },
+    {
+     "id": "family:kruskal-with-union-find",
+     "name": "Kruskal with union-find",
+     "problems": 2
+    },
+    {
+     "id": "family:union-find-components",
+     "name": "Union-find components",
+     "problems": 3
+    },
+    {
+     "id": "family:component-counting",
+     "name": "Component counting",
+     "problems": 3
+    },
+    {
+     "id": "family:component-count",
+     "name": "Component count",
+     "problems": 2
+    },
+    {
+     "id": "family:weighted-union-find",
+     "name": "Weighted union-find",
+     "problems": 2
+    },
+    {
+     "id": "family:union-find-connectivity",
+     "name": "Union-find connectivity",
+     "problems": 3
+    },
+    {
+     "id": "family:component-sizes",
+     "name": "Component sizes",
+     "problems": 2
+    },
+    {
+     "id": "family:union-find-groups",
+     "name": "Union-find groups",
+     "problems": 2
+    }
+   ],
+   "problemCount": 38
+  },
+  {
+   "id": "topological",
+   "name": "Topological ordering",
+   "domain": "graphs",
+   "families": [
+    {
+     "id": "family:topological-peeling",
+     "name": "Topological peeling",
+     "problems": 2
+    },
+    {
+     "id": "family:topological-sort",
+     "name": "Topological sort",
+     "problems": 4
+    },
+    {
+     "id": "family:topological-propagation",
+     "name": "Topological propagation",
+     "problems": 2
+    }
+   ],
+   "problemCount": 8
+  },
+  {
+   "id": "grid",
+   "name": "Grid traversal",
+   "domain": "graphs",
+   "families": [
+    {
+     "id": "family:grid-traversal-with-direction-vectors",
+     "name": "Grid traversal with direction vectors",
+     "problems": 5
+    },
+    {
+     "id": "family:row-and-column-counts",
+     "name": "Row and column counts",
+     "problems": 2
+    },
+    {
+     "id": "family:grid-dp",
+     "name": "Grid DP",
+     "problems": 2
+    },
+    {
+     "id": "family:grid-moves",
+     "name": "Grid moves",
+     "problems": 3
+    }
+   ],
+   "problemCount": 11
+  },
+  {
+   "id": "tree-dfs",
+   "name": "Tree traversal and subtree results",
+   "domain": "trees",
+   "families": [
+    {
+     "id": "family:tree-traversal-with-subtree-results",
+     "name": "Tree traversal with subtree results",
+     "problems": 156
+    },
+    {
+     "id": "family:search-from-square-root",
+     "name": "Search from square root",
+     "problems": 2
+    },
+    {
+     "id": "family:parent-map",
+     "name": "Parent map",
+     "problems": 2
+    },
+    {
+     "id": "family:bst-descent",
+     "name": "BST descent",
+     "problems": 3
+    },
+    {
+     "id": "family:reverse-inorder",
+     "name": "Reverse inorder",
+     "problems": 2
+    },
+    {
+     "id": "family:recursive-descent-parser",
+     "name": "Recursive descent parser",
+     "problems": 2
+    },
+    {
+     "id": "family:post-order-summary",
+     "name": "Post-order summary",
+     "problems": 2
+    },
+    {
+     "id": "family:middle-as-root",
+     "name": "Middle as root",
+     "problems": 2
+    },
+    {
+     "id": "family:parent-pointers",
+     "name": "Parent pointers",
+     "problems": 2
+    },
+    {
+     "id": "family:post-order-aggregation",
+     "name": "Post-order aggregation",
+     "problems": 2
+    },
+    {
+     "id": "family:postorder-check",
+     "name": "Postorder check",
+     "problems": 2
+    },
+    {
+     "id": "family:post-order-traversal",
+     "name": "Post-order traversal",
+     "problems": 4
+    },
+    {
+     "id": "family:recursive-descent",
+     "name": "Recursive descent",
+     "problems": 4
+    },
+    {
+     "id": "family:fenwick-tree",
+     "name": "Fenwick tree",
+     "problems": 3
+    },
+    {
+     "id": "family:segment-tree",
+     "name": "Segment tree",
+     "problems": 4
+    },
+    {
+     "id": "family:subtree-sizes",
+     "name": "Subtree sizes",
+     "problems": 2
+    },
+    {
+     "id": "family:return-depth-and-node",
+     "name": "Return depth and node",
+     "problems": 2
+    },
+    {
+     "id": "family:tree-to-graph",
+     "name": "Tree to graph",
+     "problems": 2
+    },
+    {
+     "id": "family:fenwick-tree-counting",
+     "name": "Fenwick tree counting",
+     "problems": 2
+    },
+    {
+     "id": "family:post-order-delete",
+     "name": "Post-order delete",
+     "problems": 2
+    },
+    {
+     "id": "family:compare-substrings-through-a-sliding-or-two-pointer-window",
+     "name": "Compare substrings through a sliding or two-pointer window",
+     "problems": 7
+    },
+    {
+     "id": "family:rerooting-dp",
+     "name": "Rerooting DP",
+     "problems": 3
+    },
+    {
+     "id": "family:tree-dp",
+     "name": "Tree DP",
+     "problems": 2
+    },
+    {
+     "id": "family:post-order-tree-dp",
+     "name": "Post-order tree DP",
+     "problems": 2
+    },
+    {
+     "id": "family:subtree-sums",
+     "name": "Subtree sums",
+     "problems": 2
+    },
+    {
+     "id": "family:post-order-evaluation",
+     "name": "Post-order evaluation",
+     "problems": 2
+    },
+    {
+     "id": "family:rooted-traversal",
+     "name": "Rooted traversal",
+     "problems": 3
+    },
+    {
+     "id": "family:tree-traversal",
+     "name": "Tree traversal",
+     "problems": 3
+    }
+   ],
+   "problemCount": 202
+  },
+  {
+   "id": "trie-segment",
+   "name": "Tries and range structures",
+   "domain": "trees",
+   "families": [
+    {
+     "id": "family:binary-trie",
+     "name": "Binary trie",
+     "problems": 4
+    },
+    {
+     "id": "family:trie-with-counters",
+     "name": "Trie with counters",
+     "problems": 2
+    },
+    {
+     "id": "family:reversed-trie",
+     "name": "Reversed trie",
+     "problems": 2
+    },
+    {
+     "id": "family:bitwise-trie-for-max-xor",
+     "name": "Bitwise trie for max XOR",
+     "problems": 2
+    },
+    {
+     "id": "family:trie-of-segments",
+     "name": "Trie of segments",
+     "problems": 2
+    },
+    {
+     "id": "family:bit-trie",
+     "name": "Bit trie",
+     "problems": 2
+    }
+   ],
+   "problemCount": 14
+  },
+  {
+   "id": "binary-search",
+   "name": "Binary search",
+   "domain": "search-order",
+   "families": [
+    {
+     "id": "family:binary-search-on-the-answer-or-a-sorted-range",
+     "name": "Binary search on the answer or a sorted range",
+     "problems": 19
+    },
+    {
+     "id": "family:binary-search-on-value",
+     "name": "Binary search on value",
+     "problems": 5
+    },
+    {
+     "id": "family:binary-search-on-answer",
+     "name": "Binary search on answer",
+     "problems": 25
+    },
+    {
+     "id": "family:greedy-feasibility",
+     "name": "Greedy feasibility",
+     "problems": 2
+    },
+    {
+     "id": "family:quickselect",
+     "name": "Quickselect",
+     "problems": 3
+    },
+    {
+     "id": "family:sort-and-binary-search",
+     "name": "Sort and binary search",
+     "problems": 5
+    },
+    {
+     "id": "family:binary-search",
+     "name": "Binary search",
+     "problems": 16
+    },
+    {
+     "id": "family:feasibility-check",
+     "name": "Feasibility check",
+     "problems": 10
+    },
+    {
+     "id": "family:binary-search-on-slope",
+     "name": "Binary search on slope",
+     "problems": 2
+    },
+    {
+     "id": "family:permutation-counting",
+     "name": "Permutation counting",
+     "problems": 2
+    },
+    {
+     "id": "family:binary-search-on-the-answer",
+     "name": "Binary search on the answer",
+     "problems": 19
+    },
+    {
+     "id": "family:lower-bound",
+     "name": "Lower bound",
+     "problems": 2
+    },
+    {
+     "id": "family:binary-search-alternative",
+     "name": "Binary search alternative",
+     "problems": 3
+    },
+    {
+     "id": "family:per-position-counting",
+     "name": "Per-position counting",
+     "problems": 2
+    },
+    {
+     "id": "family:binary-search-on-count",
+     "name": "Binary search on count",
+     "problems": 3
+    },
+    {
+     "id": "family:binary-search-per-row",
+     "name": "Binary search per row",
+     "problems": 2
+    },
+    {
+     "id": "family:feasibility",
+     "name": "Feasibility",
+     "problems": 3
+    },
+    {
+     "id": "family:binary-search-on-length",
+     "name": "Binary search on length",
+     "problems": 4
+    },
+    {
+     "id": "family:contribution-counting",
+     "name": "Contribution counting",
+     "problems": 4
+    },
+    {
+     "id": "family:monotone-feasibility",
+     "name": "Monotone feasibility",
+     "problems": 2
+    },
+    {
+     "id": "family:binary-search-on-sum",
+     "name": "Binary search on sum",
+     "problems": 2
+    },
+    {
+     "id": "family:greedy-feasibility-check",
+     "name": "Greedy feasibility check",
+     "problems": 2
+    },
+    {
+     "id": "family:binary-search-on-time",
+     "name": "Binary search on time",
+     "problems": 6
+    },
+    {
+     "id": "family:prefix-sums-with-binary-search",
+     "name": "Prefix sums with binary search",
+     "problems": 3
+    },
+    {
+     "id": "family:binary-search-bounds",
+     "name": "Binary search bounds",
+     "problems": 2
+    },
+    {
+     "id": "family:dynamic-programming-on-counts-and-last-bit",
+     "name": "Dynamic programming on counts and last bit",
+     "problems": 2
+    }
+   ],
+   "problemCount": 139
+  },
+  {
+   "id": "sorting",
+   "name": "Sorting and comparison",
+   "domain": "search-order",
+   "families": [
+    {
+     "id": "family:minimum-operations",
+     "name": "Minimum operations",
+     "problems": 3
+    },
+    {
+     "id": "family:split-enumeration",
+     "name": "Split enumeration",
+     "problems": 2
+    },
+    {
+     "id": "family:sort-then-scan-for-adjacent-relations",
+     "name": "Sort then scan for adjacent relations",
+     "problems": 9
+    },
+    {
+     "id": "family:tie-break-ordering",
+     "name": "Tie-break ordering",
+     "problems": 2
+    },
+    {
+     "id": "family:sort-then-two-pointers",
+     "name": "Sort then two pointers",
+     "problems": 3
+    },
+    {
+     "id": "family:dense-ranking",
+     "name": "Dense ranking",
+     "problems": 2
+    },
+    {
+     "id": "family:sort-by-end",
+     "name": "Sort by end",
+     "problems": 3
+    },
+    {
+     "id": "family:bitwise-operations-on-masks-and-parity",
+     "name": "Bitwise operations on masks and parity",
+     "problems": 72
+    },
+    {
+     "id": "family:sort-by-start",
+     "name": "Sort by start",
+     "problems": 3
+    },
+    {
+     "id": "family:merge-sort-counting",
+     "name": "Merge sort counting",
+     "problems": 2
+    },
+    {
+     "id": "family:stateful-design-with-per-operation-updates",
+     "name": "Stateful design with per-operation updates",
+     "problems": 48
+    },
+    {
+     "id": "family:reverse-iteration",
+     "name": "Reverse iteration",
+     "problems": 3
+    },
+    {
+     "id": "family:coordinate-compression",
+     "name": "Coordinate compression",
+     "problems": 3
+    },
+    {
+     "id": "family:tie-handling",
+     "name": "Tie handling",
+     "problems": 8
+    },
+    {
+     "id": "family:bitmask-enumeration",
+     "name": "Bitmask enumeration",
+     "problems": 3
+    },
+    {
+     "id": "family:counting-sort",
+     "name": "Counting sort",
+     "problems": 5
+    },
+    {
+     "id": "family:sort-and-two-pointers",
+     "name": "Sort and two pointers",
+     "problems": 10
+    },
+    {
+     "id": "family:sort-and-scan",
+     "name": "Sort and scan",
+     "problems": 3
+    },
+    {
+     "id": "family:sort-both-sides",
+     "name": "Sort both sides",
+     "problems": 3
+    },
+    {
+     "id": "family:sort-and-compare",
+     "name": "Sort and compare",
+     "problems": 2
+    },
+    {
+     "id": "family:composite-sort-key",
+     "name": "Composite sort key",
+     "problems": 2
+    },
+    {
+     "id": "family:window-ranking",
+     "name": "Window ranking",
+     "problems": 6
+    },
+    {
+     "id": "family:next-permutation",
+     "name": "Next permutation",
+     "problems": 2
+    },
+    {
+     "id": "family:sort-by-length",
+     "name": "Sort by length",
+     "problems": 2
+    },
+    {
+     "id": "family:sorted-output",
+     "name": "Sorted output",
+     "problems": 6
+    },
+    {
+     "id": "family:pair-enumeration",
+     "name": "Pair enumeration",
+     "problems": 2
+    },
+    {
+     "id": "family:sort-to-fix-one-dimension",
+     "name": "Sort to fix one dimension",
+     "problems": 2
+    },
+    {
+     "id": "family:sort-and-compare-neighbours",
+     "name": "Sort and compare neighbours",
+     "problems": 2
+    },
+    {
+     "id": "family:tie-breaking",
+     "name": "Tie-breaking",
+     "problems": 5
+    },
+    {
+     "id": "family:subset-enumeration",
+     "name": "Subset enumeration",
+     "problems": 7
+    },
+    {
+     "id": "family:rearrangement-inequality",
+     "name": "Rearrangement inequality",
+     "problems": 3
+    },
+    {
+     "id": "family:sort-and-pair-extremes",
+     "name": "Sort and pair extremes",
+     "problems": 2
+    },
+    {
+     "id": "family:patience-sorting",
+     "name": "Patience sorting",
+     "problems": 2
+    },
+    {
+     "id": "family:enumeration",
+     "name": "Enumeration",
+     "problems": 6
+    },
+    {
+     "id": "family:brute-force-enumeration",
+     "name": "Brute force enumeration",
+     "problems": 2
+    },
+    {
+     "id": "family:sort-and-greedy",
+     "name": "Sort and greedy",
+     "problems": 2
+    },
+    {
+     "id": "family:sorting",
+     "name": "Sorting",
+     "problems": 11
+    },
+    {
+     "id": "family:custom-sort-key",
+     "name": "Custom sort key",
+     "problems": 2
+    },
+    {
+     "id": "family:sorting-and-prefix-sums",
+     "name": "Sorting and prefix sums",
+     "problems": 2
+    },
+    {
+     "id": "family:ordering",
+     "name": "Ordering",
+     "problems": 2
+    },
+    {
+     "id": "family:sort-by-ratio",
+     "name": "Sort by ratio",
+     "problems": 2
+    },
+    {
+     "id": "family:submask-enumeration",
+     "name": "Submask enumeration",
+     "problems": 2
+    },
+    {
+     "id": "family:permutation-rank",
+     "name": "Permutation rank",
+     "problems": 2
+    },
+    {
+     "id": "family:frequency-sort",
+     "name": "Frequency sort",
+     "problems": 2
+    },
+    {
+     "id": "family:custom-sort",
+     "name": "Custom sort",
+     "problems": 4
+    },
+    {
+     "id": "family:sort-by-a-derived-key",
+     "name": "Sort by a derived key",
+     "problems": 2
+    },
+    {
+     "id": "family:divisor-enumeration",
+     "name": "Divisor enumeration",
+     "problems": 2
+    },
+    {
+     "id": "family:exchange-argument-ordering",
+     "name": "Exchange-argument ordering",
+     "problems": 2
+    },
+    {
+     "id": "family:output-ordering",
+     "name": "Output ordering",
+     "problems": 3
+    },
+    {
+     "id": "family:design-operations",
+     "name": "Design operations",
+     "problems": 4
+    },
+    {
+     "id": "family:bit-operations",
+     "name": "Bit operations",
+     "problems": 5
+    },
+    {
+     "id": "family:tie-break",
+     "name": "Tie break",
+     "problems": 2
+    },
+    {
+     "id": "family:process-in-sorted-order",
+     "name": "Process in sorted order",
+     "problems": 2
+    },
+    {
+     "id": "family:deterministic-ordering",
+     "name": "Deterministic ordering",
+     "problems": 4
+    },
+    {
+     "id": "family:rank-with-ties",
+     "name": "Rank with ties",
+     "problems": 2
+    },
+    {
+     "id": "family:counting-operations",
+     "name": "Counting operations",
+     "problems": 2
+    }
+   ],
+   "problemCount": 292
+  },
+  {
+   "id": "greedy",
+   "name": "Greedy choice",
+   "domain": "search-order",
+   "families": [
+    {
+     "id": "family:greedy-choice-with-an-exchange-argument",
+     "name": "Greedy choice with an exchange argument",
+     "problems": 172
+    },
+    {
+     "id": "family:smallest-index",
+     "name": "Smallest index",
+     "problems": 3
+    },
+    {
+     "id": "family:greedy-merge",
+     "name": "Greedy merge",
+     "problems": 2
+    },
+    {
+     "id": "family:greedy-scan",
+     "name": "Greedy scan",
+     "problems": 2
+    },
+    {
+     "id": "family:interval-minimax-dp",
+     "name": "Interval minimax DP",
+     "problems": 2
+    },
+    {
+     "id": "family:greedy-placement",
+     "name": "Greedy placement",
+     "problems": 4
+    },
+    {
+     "id": "family:bottom-up-merge",
+     "name": "Bottom-up merge",
+     "problems": 2
+    },
+    {
+     "id": "family:interval-scheduling",
+     "name": "Interval scheduling",
+     "problems": 2
+    },
+    {
+     "id": "family:linear-sweep",
+     "name": "Linear sweep",
+     "problems": 2
+    },
+    {
+     "id": "family:divisor-pairing",
+     "name": "Divisor pairing",
+     "problems": 2
+    },
+    {
+     "id": "family:interval-dp",
+     "name": "Interval DP",
+     "problems": 16
+    },
+    {
+     "id": "family:sweep-line",
+     "name": "Sweep line",
+     "problems": 4
+    },
+    {
+     "id": "family:greedy-leftmost-improvement",
+     "name": "Greedy leftmost improvement",
+     "problems": 2
+    },
+    {
+     "id": "family:early-failure",
+     "name": "Early failure",
+     "problems": 2
+    },
+    {
+     "id": "family:candidate-elimination",
+     "name": "Candidate elimination",
+     "problems": 2
+    },
+    {
+     "id": "family:verification-pass",
+     "name": "Verification pass",
+     "problems": 2
+    },
+    {
+     "id": "family:interval-intersection",
+     "name": "Interval intersection",
+     "problems": 3
+    },
+    {
+     "id": "family:disjoint-interval-set",
+     "name": "Disjoint interval set",
+     "problems": 2
+    },
+    {
+     "id": "family:greedy-max-heap",
+     "name": "Greedy max heap",
+     "problems": 3
+    },
+    {
+     "id": "family:early-exit",
+     "name": "Early exit",
+     "problems": 6
+    },
+    {
+     "id": "family:two-pointer-merge",
+     "name": "Two-pointer merge",
+     "problems": 6
+    },
+    {
+     "id": "family:greedy-from-smallest",
+     "name": "Greedy from smallest",
+     "problems": 2
+    },
+    {
+     "id": "family:max-heap-greedy",
+     "name": "Max-heap greedy",
+     "problems": 2
+    },
+    {
+     "id": "family:early-stop",
+     "name": "Early stop",
+     "problems": 3
+    },
+    {
+     "id": "family:greedy-by-frequency",
+     "name": "Greedy by frequency",
+     "problems": 2
+    },
+    {
+     "id": "family:exchange-simulation",
+     "name": "Exchange simulation",
+     "problems": 2
+    },
+    {
+     "id": "family:greedy-placement-check",
+     "name": "Greedy placement check",
+     "problems": 2
+    },
+    {
+     "id": "family:exchange-argument",
+     "name": "Exchange argument",
+     "problems": 5
+    },
+    {
+     "id": "family:greedy-by-value",
+     "name": "Greedy by value",
+     "problems": 2
+    },
+    {
+     "id": "family:greedy",
+     "name": "Greedy",
+     "problems": 6
+    },
+    {
+     "id": "family:greedy-counting",
+     "name": "Greedy counting",
+     "problems": 2
+    },
+    {
+     "id": "family:greedy-matching",
+     "name": "Greedy matching",
+     "problems": 4
+    },
+    {
+     "id": "family:greedy-pairing",
+     "name": "Greedy pairing",
+     "problems": 4
+    },
+    {
+     "id": "family:greedy-two-pointers",
+     "name": "Greedy two pointers",
+     "problems": 2
+    },
+    {
+     "id": "family:min-heap-greedy",
+     "name": "Min-heap greedy",
+     "problems": 2
+    },
+    {
+     "id": "family:triangle-inequality",
+     "name": "Triangle inequality",
+     "problems": 3
+    },
+    {
+     "id": "family:interval-merging",
+     "name": "Interval merging",
+     "problems": 2
+    },
+    {
+     "id": "family:merge-spans",
+     "name": "Merge spans",
+     "problems": 2
+    },
+    {
+     "id": "family:greedy-construction",
+     "name": "Greedy construction",
+     "problems": 3
+    },
+    {
+     "id": "family:greedy-cuts",
+     "name": "Greedy cuts",
+     "problems": 2
+    },
+    {
+     "id": "family:greedy-covering",
+     "name": "Greedy covering",
+     "problems": 2
+    },
+    {
+     "id": "family:weighted-interval-scheduling",
+     "name": "Weighted interval scheduling",
+     "problems": 3
+    },
+    {
+     "id": "family:interval-dynamic-programming",
+     "name": "Interval dynamic programming",
+     "problems": 2
+    },
+    {
+     "id": "family:greedy-choice",
+     "name": "Greedy choice",
+     "problems": 6
+    },
+    {
+     "id": "family:greedy-bit-placement",
+     "name": "Greedy bit placement",
+     "problems": 2
+    },
+    {
+     "id": "family:greedy-smallest-first",
+     "name": "Greedy smallest first",
+     "problems": 3
+    },
+    {
+     "id": "family:greedy-count",
+     "name": "Greedy count",
+     "problems": 2
+    },
+    {
+     "id": "family:greedy-selection",
+     "name": "Greedy selection",
+     "problems": 2
+    },
+    {
+     "id": "family:greedy-alternation",
+     "name": "Greedy alternation",
+     "problems": 3
+    },
+    {
+     "id": "family:greedy-by-largest-cost-first",
+     "name": "Greedy by largest cost first",
+     "problems": 2
+    },
+    {
+     "id": "family:greedy-largest-first",
+     "name": "Greedy largest-first",
+     "problems": 2
+    },
+    {
+     "id": "family:greedy-grouping",
+     "name": "Greedy grouping",
+     "problems": 2
+    },
+    {
+     "id": "family:greedy-assignment",
+     "name": "Greedy assignment",
+     "problems": 5
+    },
+    {
+     "id": "family:lexicographic-reconstruction",
+     "name": "Lexicographic reconstruction",
+     "problems": 2
+    },
+    {
+     "id": "family:construction",
+     "name": "Construction",
+     "problems": 4
+    },
+    {
+     "id": "family:result-construction",
+     "name": "Result construction",
+     "problems": 2
+    }
+   ],
+   "problemCount": 315
+  },
+  {
+   "id": "linked",
+   "name": "Linked lists and cycles",
+   "domain": "linked-stacks",
+   "families": [
+    {
+     "id": "family:head-insertion",
+     "name": "Head insertion",
+     "problems": 2
+    },
+    {
+     "id": "family:fast-slow-middle",
+     "name": "Fast/slow middle",
+     "problems": 2
+    },
+    {
+     "id": "family:dummy-head",
+     "name": "Dummy head",
+     "problems": 2
+    },
+    {
+     "id": "family:fast-modular-power",
+     "name": "Fast modular power",
+     "problems": 3
+    },
+    {
+     "id": "family:linked-list-traversal",
+     "name": "Linked list traversal",
+     "problems": 3
+    },
+    {
+     "id": "family:in-place-reversal",
+     "name": "In-place reversal",
+     "problems": 2
+    },
+    {
+     "id": "family:fast-and-slow-pointers",
+     "name": "Fast and slow pointers",
+     "problems": 4
+    }
+   ],
+   "problemCount": 17
+  },
+  {
+   "id": "stack",
+   "name": "Monotonic stacks and deques",
+   "domain": "linked-stacks",
+   "families": [
+    {
+     "id": "family:iterative-stack",
+     "name": "Iterative stack",
+     "problems": 2
+    },
+    {
+     "id": "family:monotonic-stack",
+     "name": "Monotonic stack",
+     "problems": 20
+    },
+    {
+     "id": "family:xor-cancellation",
+     "name": "XOR cancellation",
+     "problems": 3
+    },
+    {
+     "id": "family:monotonic-deque",
+     "name": "Monotonic deque",
+     "problems": 5
+    },
+    {
+     "id": "family:monotonic-stack-build",
+     "name": "Monotonic stack build",
+     "problems": 2
+    },
+    {
+     "id": "family:monotonic-or-plain-stack-for-pending-items",
+     "name": "Monotonic or plain stack for pending items",
+     "problems": 16
+    },
+    {
+     "id": "family:explicit-stack",
+     "name": "Explicit stack",
+     "problems": 3
+    },
+    {
+     "id": "family:monotonic-decreasing-stack",
+     "name": "Monotonic decreasing stack",
+     "problems": 2
+    },
+    {
+     "id": "family:stack-cancellation",
+     "name": "Stack cancellation",
+     "problems": 3
+    },
+    {
+     "id": "family:monotonic-stack-spans",
+     "name": "Monotonic stack spans",
+     "problems": 3
+    },
+    {
+     "id": "family:monotonic-stack-boundaries",
+     "name": "Monotonic stack boundaries",
+     "problems": 2
+    },
+    {
+     "id": "family:boundaries",
+     "name": "Boundaries",
+     "problems": 2
+    },
+    {
+     "id": "family:boundary-cases",
+     "name": "Boundary cases",
+     "problems": 2
+    },
+    {
+     "id": "family:boundary-handling",
+     "name": "Boundary handling",
+     "problems": 2
+    }
+   ],
+   "problemCount": 64
+  },
+  {
+   "id": "heap",
+   "name": "Heaps and top-k",
+   "domain": "linked-stacks",
+   "families": [
+    {
+     "id": "family:two-heaps",
+     "name": "Two heaps",
+     "problems": 7
+    },
+    {
+     "id": "family:lazy-deletion",
+     "name": "Lazy deletion",
+     "problems": 2
+    },
+    {
+     "id": "family:size-k-min-heap",
+     "name": "Size-k min-heap",
+     "problems": 2
+    },
+    {
+     "id": "family:bucket-hashing",
+     "name": "Bucket hashing",
+     "problems": 2
+    },
+    {
+     "id": "family:remainder-buckets",
+     "name": "Remainder buckets",
+     "problems": 2
+    },
+    {
+     "id": "family:max-heap-simulation",
+     "name": "Max-heap simulation",
+     "problems": 2
+    },
+    {
+     "id": "family:top-two-tracking",
+     "name": "Top-two tracking",
+     "problems": 3
+    },
+    {
+     "id": "family:top-k-selection",
+     "name": "Top-k selection",
+     "problems": 3
+    },
+    {
+     "id": "family:parity-buckets",
+     "name": "Parity buckets",
+     "problems": 2
+    },
+    {
+     "id": "family:bounded-max-heap",
+     "name": "Bounded max-heap",
+     "problems": 2
+    },
+    {
+     "id": "family:lazy-max-heap",
+     "name": "Lazy max-heap",
+     "problems": 2
+    },
+    {
+     "id": "family:bounded-state-space",
+     "name": "Bounded state space",
+     "problems": 2
+    },
+    {
+     "id": "family:bounded-search",
+     "name": "Bounded search",
+     "problems": 3
+    },
+    {
+     "id": "family:min-heap-simulation",
+     "name": "Min-heap simulation",
+     "problems": 3
+    }
+   ],
+   "problemCount": 36
+  },
+  {
+   "id": "two-pointers",
+   "name": "Two pointers",
+   "domain": "pointers-windows",
+   "families": [
+    {
+     "id": "family:two-pointers-inward",
+     "name": "Two pointers inward",
+     "problems": 2
+    },
+    {
+     "id": "family:two-pointers-moving-inward-or-in-one-direction",
+     "name": "Two pointers moving inward or in one direction",
+     "problems": 21
+    },
+    {
+     "id": "family:two-pointer-reversal",
+     "name": "Two-pointer reversal",
+     "problems": 2
+    },
+    {
+     "id": "family:character-scan-with-a-pointer-or-counter",
+     "name": "Character scan with a pointer or counter",
+     "problems": 244
+    },
+    {
+     "id": "family:two-pointer-swap",
+     "name": "Two-pointer swap",
+     "problems": 2
+    },
+    {
+     "id": "family:two-pointers",
+     "name": "Two pointers",
+     "problems": 26
+    },
+    {
+     "id": "family:two-pointer-counting",
+     "name": "Two-pointer counting",
+     "problems": 2
+    },
+    {
+     "id": "family:meet-in-the-middle",
+     "name": "Meet in the middle",
+     "problems": 4
+    },
+    {
+     "id": "family:converging-two-pointers",
+     "name": "Converging two pointers",
+     "problems": 2
+    },
+    {
+     "id": "family:two-pointers-from-both-ends",
+     "name": "Two pointers from both ends",
+     "problems": 2
+    },
+    {
+     "id": "family:monotone-two-pointers",
+     "name": "Monotone two pointers",
+     "problems": 2
+    },
+    {
+     "id": "family:fix-the-middle-element",
+     "name": "Fix the middle element",
+     "problems": 3
+    }
+   ],
+   "problemCount": 301
+  },
+  {
+   "id": "sliding-window",
+   "name": "Sliding windows",
+   "domain": "pointers-windows",
+   "families": [
+    {
+     "id": "family:window-sums",
+     "name": "Window sums",
+     "problems": 2
+    },
+    {
+     "id": "family:rolling-variables",
+     "name": "Rolling variables",
+     "problems": 9
+    },
+    {
+     "id": "family:fixed-sliding-window",
+     "name": "Fixed sliding window",
+     "problems": 8
+    },
+    {
+     "id": "family:sliding-window",
+     "name": "Sliding window",
+     "problems": 22
+    },
+    {
+     "id": "family:sliding-window-with-expanding-and-shrinking-bounds",
+     "name": "Sliding window with expanding and shrinking bounds",
+     "problems": 3
+    },
+    {
+     "id": "family:shrink-while-valid",
+     "name": "Shrink while valid",
+     "problems": 2
+    },
+    {
+     "id": "family:sliding-window-with-counts",
+     "name": "Sliding window with counts",
+     "problems": 3
+    },
+    {
+     "id": "family:running-window-sum",
+     "name": "Running window sum",
+     "problems": 2
+    },
+    {
+     "id": "family:fixed-length-sliding-window",
+     "name": "Fixed-length sliding window",
+     "problems": 2
+    },
+    {
+     "id": "family:sliding-window-sum",
+     "name": "Sliding window sum",
+     "problems": 2
+    },
+    {
+     "id": "family:variable-sliding-window",
+     "name": "Variable sliding window",
+     "problems": 4
+    },
+    {
+     "id": "family:shrinking-window",
+     "name": "Shrinking window",
+     "problems": 2
+    },
+    {
+     "id": "family:sliding-window-counts",
+     "name": "Sliding window counts",
+     "problems": 2
+    },
+    {
+     "id": "family:fixed-size-sliding-window",
+     "name": "Fixed-size sliding window",
+     "problems": 5
+    },
+    {
+     "id": "family:running-total-window",
+     "name": "Running total window",
+     "problems": 2
+    },
+    {
+     "id": "family:complement-window",
+     "name": "Complement window",
+     "problems": 3
+    },
+    {
+     "id": "family:fixed-window-of-three",
+     "name": "Fixed window of three",
+     "problems": 2
+    },
+    {
+     "id": "family:circular-sliding-window",
+     "name": "Circular sliding window",
+     "problems": 2
+    },
+    {
+     "id": "family:sliding-window-frequency-map",
+     "name": "Sliding window frequency map",
+     "problems": 2
+    },
+    {
+     "id": "family:window-check",
+     "name": "Window check",
+     "problems": 2
+    },
+    {
+     "id": "family:sliding-window-counting",
+     "name": "Sliding window counting",
+     "problems": 2
+    },
+    {
+     "id": "family:minimum-over-windows",
+     "name": "Minimum over windows",
+     "problems": 2
+    },
+    {
+     "id": "family:sliding-window-with-bit-counts",
+     "name": "Sliding window with bit counts",
+     "problems": 2
+    },
+    {
+     "id": "family:rolling-window",
+     "name": "Rolling window",
+     "problems": 2
+    },
+    {
+     "id": "family:window-shrink",
+     "name": "Window shrink",
+     "problems": 2
+    },
+    {
+     "id": "family:window-matching",
+     "name": "Window matching",
+     "problems": 2
+    }
+   ],
+   "problemCount": 89
+  },
+  {
+   "id": "prefix",
+   "name": "Prefix sums and differences",
+   "domain": "prefix-aggregation",
+   "families": [
+    {
+     "id": "family:accumulate",
+     "name": "Accumulate",
+     "problems": 3
+    },
+    {
+     "id": "family:prefix-sums",
+     "name": "Prefix sums",
+     "problems": 35
+    },
+    {
+     "id": "family:sum-equations",
+     "name": "Sum equations",
+     "problems": 2
+    },
+    {
+     "id": "family:prefix-function",
+     "name": "Prefix function",
+     "problems": 2
+    },
+    {
+     "id": "family:prefix-and-suffix-products",
+     "name": "Prefix and suffix products",
+     "problems": 2
+    },
+    {
+     "id": "family:delta-updates",
+     "name": "Delta updates",
+     "problems": 2
+    },
+    {
+     "id": "family:score-difference-dp",
+     "name": "Score difference DP",
+     "problems": 2
+    },
+    {
+     "id": "family:running-total",
+     "name": "Running total",
+     "problems": 3
+    },
+    {
+     "id": "family:prefix-sum",
+     "name": "Prefix sum",
+     "problems": 4
+    },
+    {
+     "id": "family:difference-map",
+     "name": "Difference map",
+     "problems": 3
+    },
+    {
+     "id": "family:prefix-dp",
+     "name": "Prefix DP",
+     "problems": 4
+    },
+    {
+     "id": "family:2d-prefix-sums",
+     "name": "2D prefix sums",
+     "problems": 5
+    },
+    {
+     "id": "family:difference-array",
+     "name": "Difference array",
+     "problems": 8
+    },
+    {
+     "id": "family:suffix-sums",
+     "name": "Suffix sums",
+     "problems": 2
+    },
+    {
+     "id": "family:prefix-sum-optimisation",
+     "name": "Prefix-sum optimisation",
+     "problems": 2
+    },
+    {
+     "id": "family:prefix-parity-mask",
+     "name": "Prefix parity mask",
+     "problems": 2
+    },
+    {
+     "id": "family:prefix-xor",
+     "name": "Prefix XOR",
+     "problems": 5
+    },
+    {
+     "id": "family:prefix-sum-counting",
+     "name": "Prefix sum counting",
+     "problems": 2
+    },
+    {
+     "id": "family:prefix-and-suffix-distinct-counts",
+     "name": "Prefix and suffix distinct counts",
+     "problems": 3
+    },
+    {
+     "id": "family:parity-bitmask-prefix",
+     "name": "Parity bitmask prefix",
+     "problems": 2
+    },
+    {
+     "id": "family:prefix-max-and-suffix-min",
+     "name": "Prefix max and suffix min",
+     "problems": 2
+    },
+    {
+     "id": "family:prefix-difference",
+     "name": "Prefix difference",
+     "problems": 2
+    },
+    {
+     "id": "family:prefix-differences",
+     "name": "Prefix differences",
+     "problems": 2
+    },
+    {
+     "id": "family:frequency-difference",
+     "name": "Frequency difference",
+     "problems": 2
+    },
+    {
+     "id": "family:2d-difference-array",
+     "name": "2D difference array",
+     "problems": 2
+    },
+    {
+     "id": "family:prefix-counting",
+     "name": "Prefix counting",
+     "problems": 3
+    },
+    {
+     "id": "family:prefix-max-vs-suffix-min",
+     "name": "Prefix max vs suffix min",
+     "problems": 2
+    },
+    {
+     "id": "family:prefix-sums-or-prefix-state-over-indices",
+     "name": "Prefix sums or prefix state over indices",
+     "problems": 18
+    },
+    {
+     "id": "family:difference-array-over-targets",
+     "name": "Difference array over targets",
+     "problems": 2
+    },
+    {
+     "id": "family:longest-common-prefix-table",
+     "name": "Longest common prefix table",
+     "problems": 2
+    },
+    {
+     "id": "family:prefix-best",
+     "name": "Prefix best",
+     "problems": 2
+    },
+    {
+     "id": "family:prefix-and-suffix-sums",
+     "name": "Prefix and suffix sums",
+     "problems": 2
+    },
+    {
+     "id": "family:hash-of-prefixes",
+     "name": "Hash of prefixes",
+     "problems": 2
+    },
+    {
+     "id": "family:prefix-products",
+     "name": "Prefix products",
+     "problems": 2
+    },
+    {
+     "id": "family:suffix-dp",
+     "name": "Suffix DP",
+     "problems": 2
+    },
+    {
+     "id": "family:absolute-difference",
+     "name": "Absolute difference",
+     "problems": 3
+    },
+    {
+     "id": "family:prefix-and-suffix-maxima",
+     "name": "Prefix and suffix maxima",
+     "problems": 3
+    },
+    {
+     "id": "family:suffix-dynamic-programming",
+     "name": "Suffix dynamic programming",
+     "problems": 2
+    },
+    {
+     "id": "family:prefix-counts",
+     "name": "Prefix counts",
+     "problems": 2
+    },
+    {
+     "id": "family:range-difference",
+     "name": "Range difference",
+     "problems": 4
+    },
+    {
+     "id": "family:partition-dp-with-prefix-sums",
+     "name": "Partition DP with prefix sums",
+     "problems": 2
+    },
+    {
+     "id": "family:running-sum",
+     "name": "Running sum",
+     "problems": 2
+    }
+   ],
+   "problemCount": 149
+  },
+  {
+   "id": "extremes",
+   "name": "Running extremes",
+   "domain": "prefix-aggregation",
+   "families": [
+    {
+     "id": "family:maximum-sum",
+     "name": "Maximum sum",
+     "problems": 2
+    },
+    {
+     "id": "family:dynamic-programming-over-states-with-a-recurrence",
+     "name": "Dynamic programming over states with a recurrence",
+     "problems": 82
+    },
+    {
+     "id": "family:track-extremes",
+     "name": "Track extremes",
+     "problems": 2
+    },
+    {
+     "id": "family:track-maximum",
+     "name": "Track maximum",
+     "problems": 3
+    },
+    {
+     "id": "family:backtracking-with-pruning",
+     "name": "Backtracking with pruning",
+     "problems": 3
+    },
+    {
+     "id": "family:pruned-backtracking",
+     "name": "Pruned backtracking",
+     "problems": 2
+    },
+    {
+     "id": "family:running-max",
+     "name": "Running max",
+     "problems": 2
+    },
+    {
+     "id": "family:running-minimum",
+     "name": "Running minimum",
+     "problems": 2
+    },
+    {
+     "id": "family:max-minus-min",
+     "name": "Max minus min",
+     "problems": 2
+    },
+    {
+     "id": "family:two-state-kadane",
+     "name": "Two-state Kadane",
+     "problems": 2
+    },
+    {
+     "id": "family:memoized-minimax",
+     "name": "Memoized minimax",
+     "problems": 2
+    },
+    {
+     "id": "family:backtracking",
+     "name": "Backtracking",
+     "problems": 10
+    },
+    {
+     "id": "family:max-tracking",
+     "name": "Max tracking",
+     "problems": 2
+    },
+    {
+     "id": "family:kadane-both-ways",
+     "name": "Kadane both ways",
+     "problems": 2
+    },
+    {
+     "id": "family:balance-tracking",
+     "name": "Balance tracking",
+     "problems": 2
+    },
+    {
+     "id": "family:dynamic-programming",
+     "name": "Dynamic programming",
+     "problems": 12
+    },
+    {
+     "id": "family:backtracking-with-counts",
+     "name": "Backtracking with counts",
+     "problems": 2
+    },
+    {
+     "id": "family:bitmask-dynamic-programming",
+     "name": "Bitmask dynamic programming",
+     "problems": 3
+    },
+    {
+     "id": "family:early-termination",
+     "name": "Early termination",
+     "problems": 3
+    },
+    {
+     "id": "family:maximum-length",
+     "name": "Maximum length",
+     "problems": 9
+    },
+    {
+     "id": "family:running-maximum",
+     "name": "Running maximum",
+     "problems": 2
+    },
+    {
+     "id": "family:dynamic-programming-over-segments",
+     "name": "Dynamic programming over segments",
+     "problems": 2
+    },
+    {
+     "id": "family:maximum",
+     "name": "Maximum",
+     "problems": 8
+    },
+    {
+     "id": "family:minimum",
+     "name": "Minimum",
+     "problems": 10
+    },
+    {
+     "id": "family:maximum-score",
+     "name": "Maximum score",
+     "problems": 3
+    },
+    {
+     "id": "family:kadane-s-algorithm",
+     "name": "Kadane's algorithm",
+     "problems": 2
+    },
+    {
+     "id": "family:minimum-span",
+     "name": "Minimum span",
+     "problems": 2
+    },
+    {
+     "id": "family:minimum-count",
+     "name": "Minimum count",
+     "problems": 2
+    },
+    {
+     "id": "family:maximum-total",
+     "name": "Maximum total",
+     "problems": 2
+    },
+    {
+     "id": "family:maximum-tracking",
+     "name": "Maximum tracking",
+     "problems": 2
+    },
+    {
+     "id": "family:minimum-cost",
+     "name": "Minimum cost",
+     "problems": 3
+    },
+    {
+     "id": "family:sum-tracking",
+     "name": "Sum tracking",
+     "problems": 3
+    },
+    {
+     "id": "family:minimum-moves",
+     "name": "Minimum moves",
+     "problems": 2
+    },
+    {
+     "id": "family:kadane-style",
+     "name": "Kadane style",
+     "problems": 2
+    }
+   ],
+   "problemCount": 192
+  },
+  {
+   "id": "counting-aggregate",
+   "name": "Frequency and group counting",
+   "domain": "counting-hashing",
+   "families": [
+    {
+     "id": "family:first-occurrence-map",
+     "name": "First occurrence map",
+     "problems": 5
+    },
+    {
+     "id": "family:hash-map-counting-or-lookup",
+     "name": "Hash map counting or lookup",
+     "problems": 60
+    },
+    {
+     "id": "family:frequency-map",
+     "name": "Frequency map",
+     "problems": 13
+    },
+    {
+     "id": "family:group-and-count",
+     "name": "Group and count",
+     "problems": 6
+    },
+    {
+     "id": "family:index-map",
+     "name": "Index map",
+     "problems": 3
+    },
+    {
+     "id": "family:last-occurrence-table",
+     "name": "Last occurrence table",
+     "problems": 2
+    },
+    {
+     "id": "family:seen-set",
+     "name": "Seen set",
+     "problems": 5
+    },
+    {
+     "id": "family:set-membership",
+     "name": "Set membership",
+     "problems": 3
+    },
+    {
+     "id": "family:two-pass-counting",
+     "name": "Two-pass counting",
+     "problems": 2
+    },
+    {
+     "id": "family:visited-set",
+     "name": "Visited set",
+     "problems": 7
+    },
+    {
+     "id": "family:hash-map-counting",
+     "name": "Hash map counting",
+     "problems": 2
+    },
+    {
+     "id": "family:frequency-counting",
+     "name": "Frequency counting",
+     "problems": 20
+    },
+    {
+     "id": "family:subset-sum-dp",
+     "name": "Subset-sum DP",
+     "problems": 3
+    },
+    {
+     "id": "family:hash-grouping",
+     "name": "Hash grouping",
+     "problems": 6
+    },
+    {
+     "id": "family:counting-map",
+     "name": "Counting map",
+     "problems": 3
+    },
+    {
+     "id": "family:count-map",
+     "name": "Count map",
+     "problems": 3
+    },
+    {
+     "id": "family:run-length-counting",
+     "name": "Run-length counting",
+     "problems": 7
+    },
+    {
+     "id": "family:modular-counting",
+     "name": "Modular counting",
+     "problems": 14
+    },
+    {
+     "id": "family:frequency-count",
+     "name": "Frequency count",
+     "problems": 2
+    },
+    {
+     "id": "family:membership-filter",
+     "name": "Membership filter",
+     "problems": 2
+    },
+    {
+     "id": "family:counting-array",
+     "name": "Counting array",
+     "problems": 3
+    },
+    {
+     "id": "family:digit-count",
+     "name": "Digit count",
+     "problems": 2
+    },
+    {
+     "id": "family:complement-counting",
+     "name": "Complement counting",
+     "problems": 12
+    },
+    {
+     "id": "family:line-counters",
+     "name": "Line counters",
+     "problems": 3
+    },
+    {
+     "id": "family:frequency-array",
+     "name": "Frequency array",
+     "problems": 2
+    },
+    {
+     "id": "family:match-counter",
+     "name": "Match counter",
+     "problems": 2
+    },
+    {
+     "id": "family:balance-counter",
+     "name": "Balance counter",
+     "problems": 4
+    },
+    {
+     "id": "family:bit-counting",
+     "name": "Bit counting",
+     "problems": 2
+    },
+    {
+     "id": "family:parity-counting",
+     "name": "Parity counting",
+     "problems": 2
+    },
+    {
+     "id": "family:index-mapping",
+     "name": "Index mapping",
+     "problems": 5
+    },
+    {
+     "id": "family:per-bit-counting",
+     "name": "Per-bit counting",
+     "problems": 3
+    },
+    {
+     "id": "family:hash-set",
+     "name": "Hash set",
+     "problems": 2
+    },
+    {
+     "id": "family:last-seen-indices",
+     "name": "Last-seen indices",
+     "problems": 3
+    },
+    {
+     "id": "family:popcount",
+     "name": "Popcount",
+     "problems": 2
+    },
+    {
+     "id": "family:single-pass-counting",
+     "name": "Single pass counting",
+     "problems": 3
+    },
+    {
+     "id": "family:index-lists",
+     "name": "Index lists",
+     "problems": 2
+    },
+    {
+     "id": "family:distinct-counting",
+     "name": "Distinct counting",
+     "problems": 6
+    },
+    {
+     "id": "family:shift-counting",
+     "name": "Shift counting",
+     "problems": 2
+    },
+    {
+     "id": "family:streak-counter",
+     "name": "Streak counter",
+     "problems": 2
+    },
+    {
+     "id": "family:degree-counting",
+     "name": "Degree counting",
+     "problems": 3
+    },
+    {
+     "id": "family:hash-counts",
+     "name": "Hash counts",
+     "problems": 3
+    },
+    {
+     "id": "family:rolling-hash",
+     "name": "Rolling hash",
+     "problems": 6
+    },
+    {
+     "id": "family:group-count",
+     "name": "Group count",
+     "problems": 3
+    },
+    {
+     "id": "family:counting",
+     "name": "Counting",
+     "problems": 22
+    },
+    {
+     "id": "family:modulo-counting",
+     "name": "Modulo counting",
+     "problems": 2
+    },
+    {
+     "id": "family:counting-pairs",
+     "name": "Counting pairs",
+     "problems": 2
+    },
+    {
+     "id": "family:hash-set-lookup",
+     "name": "Hash set lookup",
+     "problems": 5
+    },
+    {
+     "id": "family:counter-map",
+     "name": "Counter map",
+     "problems": 2
+    },
+    {
+     "id": "family:popcount-parity",
+     "name": "Popcount parity",
+     "problems": 2
+    },
+    {
+     "id": "family:letter-counts",
+     "name": "Letter counts",
+     "problems": 2
+    },
+    {
+     "id": "family:value-index-map",
+     "name": "Value index map",
+     "problems": 2
+    },
+    {
+     "id": "family:value-counting",
+     "name": "Value counting",
+     "problems": 2
+    },
+    {
+     "id": "family:count-ones",
+     "name": "Count ones",
+     "problems": 2
+    },
+    {
+     "id": "family:combinatorial-counting",
+     "name": "Combinatorial counting",
+     "problems": 4
+    },
+    {
+     "id": "family:power-of-two-counting",
+     "name": "Power of two counting",
+     "problems": 2
+    },
+    {
+     "id": "family:xor-of-final-values",
+     "name": "XOR of final values",
+     "problems": 2
+    },
+    {
+     "id": "family:group-by-key",
+     "name": "Group by key",
+     "problems": 3
+    },
+    {
+     "id": "family:hash-aggregation",
+     "name": "Hash aggregation",
+     "problems": 2
+    },
+    {
+     "id": "family:hash-set-membership",
+     "name": "Hash set membership",
+     "problems": 3
+    },
+    {
+     "id": "family:remainder-complement-counting",
+     "name": "Remainder complement counting",
+     "problems": 2
+    },
+    {
+     "id": "family:pair-counting",
+     "name": "Pair counting",
+     "problems": 6
+    },
+    {
+     "id": "family:counting-dp",
+     "name": "Counting DP",
+     "problems": 3
+    },
+    {
+     "id": "family:run-length-grouping",
+     "name": "Run-length grouping",
+     "problems": 2
+    },
+    {
+     "id": "family:count-result",
+     "name": "Count result",
+     "problems": 5
+    },
+    {
+     "id": "family:modular-count",
+     "name": "Modular count",
+     "problems": 3
+    },
+    {
+     "id": "family:range-counting",
+     "name": "Range counting",
+     "problems": 8
+    },
+    {
+     "id": "family:count-output",
+     "name": "Count output",
+     "problems": 2
+    },
+    {
+     "id": "family:group-by-id",
+     "name": "Group by id",
+     "problems": 2
+    },
+    {
+     "id": "family:store-seen-values-for-constant-time-checks",
+     "name": "Store seen values for constant-time checks",
+     "problems": 2
+    },
+    {
+     "id": "family:index-arithmetic",
+     "name": "Index arithmetic",
+     "problems": 3
+    },
+    {
+     "id": "family:frequency",
+     "name": "Frequency",
+     "problems": 2
+    },
+    {
+     "id": "family:hash-counting",
+     "name": "Hash counting",
+     "problems": 5
+    },
+    {
+     "id": "family:counting-subarrays",
+     "name": "Counting subarrays",
+     "problems": 4
+    },
+    {
+     "id": "family:count",
+     "name": "Count",
+     "problems": 8
+    },
+    {
+     "id": "family:left-join-count",
+     "name": "Left join count",
+     "problems": 2
+    },
+    {
+     "id": "family:grouped-counting",
+     "name": "Grouped counting",
+     "problems": 2
+    },
+    {
+     "id": "family:grouped-string-aggregation",
+     "name": "Grouped string aggregation",
+     "problems": 2
+    },
+    {
+     "id": "family:grouped-aggregation",
+     "name": "Grouped aggregation",
+     "problems": 2
+    }
+   ],
+   "problemCount": 352
+  },
+  {
+   "id": "bitmask-dp",
+   "name": "Bitmask DP",
+   "domain": "dp",
+   "families": [
+    {
+     "id": "family:bitmask-dp",
+     "name": "Bitmask DP",
+     "problems": 15
+    },
+    {
+     "id": "family:bitmask-state",
+     "name": "Bitmask state",
+     "problems": 4
+    },
+    {
+     "id": "family:bitmask-encoding",
+     "name": "Bitmask encoding",
+     "problems": 2
+    }
+   ],
+   "problemCount": 21
+  },
+  {
+   "id": "interval-dp",
+   "name": "Interval and partition DP",
+   "domain": "dp",
+   "families": [
+    {
+     "id": "family:split-dp",
+     "name": "Split DP",
+     "problems": 2
+    },
+    {
+     "id": "family:two-string-dp",
+     "name": "Two-string DP",
+     "problems": 2
+    },
+    {
+     "id": "family:partition-dp",
+     "name": "Partition DP",
+     "problems": 12
+    },
+    {
+     "id": "family:palindrome-table",
+     "name": "Palindrome table",
+     "problems": 2
+    }
+   ],
+   "problemCount": 18
+  },
+  {
+   "id": "sequence-dp",
+   "name": "Sequence and state DP",
+   "domain": "dp",
+   "families": [
+    {
+     "id": "family:rolling-array",
+     "name": "Rolling array",
+     "problems": 3
+    },
+    {
+     "id": "family:rolling-state",
+     "name": "Rolling state",
+     "problems": 2
+    },
+    {
+     "id": "family:take-or-skip",
+     "name": "Take or skip",
+     "problems": 2
+    },
+    {
+     "id": "family:overflow-safe-midpoint",
+     "name": "Overflow-safe midpoint",
+     "problems": 2
+    },
+    {
+     "id": "family:recursive-rebuild",
+     "name": "Recursive rebuild",
+     "problems": 2
+    },
+    {
+     "id": "family:row-dp",
+     "name": "Row DP",
+     "problems": 5
+    },
+    {
+     "id": "family:memoised-recursion",
+     "name": "Memoised recursion",
+     "problems": 3
+    },
+    {
+     "id": "family:recurrence",
+     "name": "Recurrence",
+     "problems": 6
+    },
+    {
+     "id": "family:recursive-split",
+     "name": "Recursive split",
+     "problems": 2
+    },
+    {
+     "id": "family:divide-and-conquer",
+     "name": "Divide and conquer",
+     "problems": 4
+    },
+    {
+     "id": "family:take-or-skip-dp",
+     "name": "Take or skip DP",
+     "problems": 2
+    },
+    {
+     "id": "family:win-lose-dp",
+     "name": "Win/lose DP",
+     "problems": 2
+    },
+    {
+     "id": "family:state-machine-dp",
+     "name": "State machine DP",
+     "problems": 2
+    },
+    {
+     "id": "family:rolling-arrays",
+     "name": "Rolling arrays",
+     "problems": 2
+    },
+    {
+     "id": "family:backward-dp",
+     "name": "Backward DP",
+     "problems": 2
+    },
+    {
+     "id": "family:digit-dp",
+     "name": "Digit DP",
+     "problems": 4
+    },
+    {
+     "id": "family:run-length-dp",
+     "name": "Run-length DP",
+     "problems": 2
+    },
+    {
+     "id": "family:remainder-dp",
+     "name": "Remainder DP",
+     "problems": 2
+    },
+    {
+     "id": "family:reduce-to-a-smaller-equivalent-subproblem",
+     "name": "Reduce to a smaller equivalent subproblem",
+     "problems": 413
+    },
+    {
+     "id": "family:offline-queries",
+     "name": "Offline queries",
+     "problems": 2
+    },
+    {
+     "id": "family:two-state-dp",
+     "name": "Two-state DP",
+     "problems": 4
+    },
+    {
+     "id": "family:probability-dp",
+     "name": "Probability DP",
+     "problems": 3
+    },
+    {
+     "id": "family:work-backwards",
+     "name": "Work backwards",
+     "problems": 2
+    },
+    {
+     "id": "family:digit-dp-with-tight-flag",
+     "name": "Digit DP with tight flag",
+     "problems": 3
+    },
+    {
+     "id": "family:binary-lifting",
+     "name": "Binary lifting",
+     "problems": 2
+    },
+    {
+     "id": "family:recursive-cte",
+     "name": "Recursive CTE",
+     "problems": 3
+    }
+   ],
+   "problemCount": 475
+  },
+  {
+   "id": "number-theory",
+   "name": "Number theory",
+   "domain": "number-theory",
+   "families": [
+    {
+     "id": "family:sieve",
+     "name": "Sieve",
+     "problems": 2
+    },
+    {
+     "id": "family:modular-exponentiation",
+     "name": "Modular exponentiation",
+     "problems": 4
+    },
+    {
+     "id": "family:gcd-reduction",
+     "name": "GCD reduction",
+     "problems": 2
+    },
+    {
+     "id": "family:letter-to-digit-mapping",
+     "name": "Letter to digit mapping",
+     "problems": 2
+    },
+    {
+     "id": "family:digit-extraction",
+     "name": "Digit extraction",
+     "problems": 7
+    },
+    {
+     "id": "family:modular-arithmetic",
+     "name": "Modular arithmetic",
+     "problems": 17
+    },
+    {
+     "id": "family:factorial-product",
+     "name": "Factorial product",
+     "problems": 2
+    },
+    {
+     "id": "family:sieve-of-eratosthenes",
+     "name": "Sieve of Eratosthenes",
+     "problems": 4
+    },
+    {
+     "id": "family:bezout-identity",
+     "name": "Bezout identity",
+     "problems": 2
+    },
+    {
+     "id": "family:parity-filter",
+     "name": "Parity filter",
+     "problems": 3
+    },
+    {
+     "id": "family:parity-bitmask",
+     "name": "Parity bitmask",
+     "problems": 2
+    },
+    {
+     "id": "family:modular-product",
+     "name": "Modular product",
+     "problems": 4
+    },
+    {
+     "id": "family:base-conversion",
+     "name": "Base conversion",
+     "problems": 5
+    },
+    {
+     "id": "family:parity",
+     "name": "Parity",
+     "problems": 2
+    },
+    {
+     "id": "family:modular-combinatorics",
+     "name": "Modular combinatorics",
+     "problems": 2
+    },
+    {
+     "id": "family:divisor-pairs",
+     "name": "Divisor pairs",
+     "problems": 2
+    },
+    {
+     "id": "family:euclid-gcd",
+     "name": "Euclid gcd",
+     "problems": 2
+    },
+    {
+     "id": "family:digit-sum",
+     "name": "Digit sum",
+     "problems": 6
+    },
+    {
+     "id": "family:parity-argument",
+     "name": "Parity argument",
+     "problems": 3
+    },
+    {
+     "id": "family:prime-factorisation",
+     "name": "Prime factorisation",
+     "problems": 2
+    },
+    {
+     "id": "family:modular-inverse",
+     "name": "Modular inverse",
+     "problems": 2
+    },
+    {
+     "id": "family:modular-multiplication",
+     "name": "Modular multiplication",
+     "problems": 2
+    },
+    {
+     "id": "family:modular-total",
+     "name": "Modular total",
+     "problems": 5
+    },
+    {
+     "id": "family:digit-reversal",
+     "name": "Digit reversal",
+     "problems": 2
+    },
+    {
+     "id": "family:modular-sums",
+     "name": "Modular sums",
+     "problems": 2
+    },
+    {
+     "id": "family:digit-sums",
+     "name": "Digit sums",
+     "problems": 3
+    },
+    {
+     "id": "family:modular-products",
+     "name": "Modular products",
+     "problems": 2
+    },
+    {
+     "id": "family:modular-result",
+     "name": "Modular result",
+     "problems": 3
+    }
+   ],
+   "problemCount": 95
+  },
+  {
+   "id": "combinatorics",
+   "name": "Combinatorics and counting paths",
+   "domain": "number-theory",
+   "families": [
+    {
+     "id": "family:inclusion-exclusion",
+     "name": "Inclusion-exclusion",
+     "problems": 7
+    },
+    {
+     "id": "family:contribution-technique",
+     "name": "Contribution technique",
+     "problems": 2
+    },
+    {
+     "id": "family:stars-and-bars",
+     "name": "Stars and bars",
+     "problems": 5
+    },
+    {
+     "id": "family:bit-contribution",
+     "name": "Bit contribution",
+     "problems": 2
+    },
+    {
+     "id": "family:binomial-coefficients",
+     "name": "Binomial coefficients",
+     "problems": 2
+    },
+    {
+     "id": "family:combinatorics",
+     "name": "Combinatorics",
+     "problems": 7
+    },
+    {
+     "id": "family:inclusion-exclusion-over-caps",
+     "name": "Inclusion-exclusion over caps",
+     "problems": 3
+    },
+    {
+     "id": "family:combination-check",
+     "name": "Combination check",
+     "problems": 2
+    },
+    {
+     "id": "family:pair-contributions",
+     "name": "Pair contributions",
+     "problems": 2
+    }
+   ],
+   "problemCount": 29
+  },
+  {
+   "id": "bit-ops",
+   "name": "Bitwise operations",
+   "domain": "bits",
+   "families": [
+    {
+     "id": "family:clear-lowest-bit",
+     "name": "Clear lowest bit",
+     "problems": 2
+    },
+    {
+     "id": "family:all-ones-mask",
+     "name": "All-ones mask",
+     "problems": 2
+    },
+    {
+     "id": "family:xor-accumulation",
+     "name": "XOR accumulation",
+     "problems": 2
+    },
+    {
+     "id": "family:xor-inverse",
+     "name": "XOR inverse",
+     "problems": 2
+    },
+    {
+     "id": "family:bit-reasoning",
+     "name": "Bit reasoning",
+     "problems": 2
+    }
+   ],
+   "problemCount": 10
+  },
+  {
+   "id": "formulas",
+   "name": "Formulas and identities",
+   "domain": "arithmetic",
+   "families": [
+    {
+     "id": "family:repeated-division",
+     "name": "Repeated division",
+     "problems": 4
+    },
+    {
+     "id": "family:arithmetic-formula-or-number-theoretic-identity",
+     "name": "Arithmetic formula or number-theoretic identity",
+     "problems": 198
+    },
+    {
+     "id": "family:circular-distance",
+     "name": "Circular distance",
+     "problems": 5
+    },
+    {
+     "id": "family:round-simulation",
+     "name": "Round simulation",
+     "problems": 2
+    },
+    {
+     "id": "family:expand-around-center",
+     "name": "Expand around center",
+     "problems": 2
+    },
+    {
+     "id": "family:date-arithmetic",
+     "name": "Date arithmetic",
+     "problems": 3
+    },
+    {
+     "id": "family:manhattan-distance",
+     "name": "Manhattan distance",
+     "problems": 2
+    },
+    {
+     "id": "family:leap-year-rule",
+     "name": "Leap year rule",
+     "problems": 2
+    },
+    {
+     "id": "family:closed-form",
+     "name": "Closed form",
+     "problems": 5
+    },
+    {
+     "id": "family:chebyshev-distance",
+     "name": "Chebyshev distance",
+     "problems": 2
+    },
+    {
+     "id": "family:triangular-numbers",
+     "name": "Triangular numbers",
+     "problems": 2
+    },
+    {
+     "id": "family:overflow-check",
+     "name": "Overflow check",
+     "problems": 2
+    },
+    {
+     "id": "family:arithmetic-series",
+     "name": "Arithmetic series",
+     "problems": 4
+    },
+    {
+     "id": "family:ceiling-division",
+     "name": "Ceiling division",
+     "problems": 6
+    },
+    {
+     "id": "family:distance-check",
+     "name": "Distance check",
+     "problems": 2
+    },
+    {
+     "id": "family:arithmetic",
+     "name": "Arithmetic",
+     "problems": 4
+    },
+    {
+     "id": "family:safe-division",
+     "name": "Safe division",
+     "problems": 2
+    },
+    {
+     "id": "family:wraparound",
+     "name": "Wraparound",
+     "problems": 2
+    },
+    {
+     "id": "family:point-updates",
+     "name": "Point updates",
+     "problems": 3
+    },
+    {
+     "id": "family:pair-formula",
+     "name": "Pair formula",
+     "problems": 2
+    },
+    {
+     "id": "family:rounding",
+     "name": "Rounding",
+     "problems": 2
+    },
+    {
+     "id": "family:date-filtering-by-weekday",
+     "name": "Date filtering by weekday",
+     "problems": 2
+    }
+   ],
+   "problemCount": 250
+  },
+  {
+   "id": "simulation",
+   "name": "Direct simulation and case analysis",
+   "domain": "arithmetic",
+   "families": [
+    {
+     "id": "family:direct-case-analysis-on-the-input",
+     "name": "Direct case analysis on the input",
+     "problems": 1467
+    },
+    {
+     "id": "family:output-format",
+     "name": "Output format",
+     "problems": 2
+    },
+    {
+     "id": "family:sign-marking",
+     "name": "Sign marking",
+     "problems": 3
+    },
+    {
+     "id": "family:direct-simulation-of-the-stated-process",
+     "name": "Direct simulation of the stated process",
+     "problems": 7
+    },
+    {
+     "id": "family:leading-zero-pruning",
+     "name": "Leading zero pruning",
+     "problems": 2
+    },
+    {
+     "id": "family:visited-marking",
+     "name": "Visited marking",
+     "problems": 3
+    },
+    {
+     "id": "family:choose-recurse-undo",
+     "name": "Choose, recurse, undo",
+     "problems": 2
+    },
+    {
+     "id": "family:null-for-missing",
+     "name": "Null for missing",
+     "problems": 2
+    },
+    {
+     "id": "family:simulation",
+     "name": "Simulation",
+     "problems": 20
+    },
+    {
+     "id": "family:rebuild-string",
+     "name": "Rebuild string",
+     "problems": 2
+    },
+    {
+     "id": "family:pruning",
+     "name": "Pruning",
+     "problems": 3
+    },
+    {
+     "id": "family:mark-then-apply",
+     "name": "Mark then apply",
+     "problems": 2
+    },
+    {
+     "id": "family:case-analysis",
+     "name": "Case analysis",
+     "problems": 3
+    },
+    {
+     "id": "family:case-classification",
+     "name": "CASE classification",
+     "problems": 2
+    },
+    {
+     "id": "family:case-expression",
+     "name": "CASE expression",
+     "problems": 2
+    },
+    {
+     "id": "family:step-simulation",
+     "name": "Step simulation",
+     "problems": 2
+    },
+    {
+     "id": "family:direct-simulation",
+     "name": "Direct simulation",
+     "problems": 3
+    },
+    {
+     "id": "family:output",
+     "name": "Output",
+     "problems": 5
+    },
+    {
+     "id": "family:impossible-even-case",
+     "name": "Impossible even case",
+     "problems": 2
+    },
+    {
+     "id": "family:reverse-processing",
+     "name": "Reverse processing",
+     "problems": 2
+    },
+    {
+     "id": "family:edge-cases",
+     "name": "Edge cases",
+     "problems": 4
+    },
+    {
+     "id": "family:string-rebuild",
+     "name": "String rebuild",
+     "problems": 3
+    },
+    {
+     "id": "family:event-simulation",
+     "name": "Event simulation",
+     "problems": 2
+    },
+    {
+     "id": "family:filter-output",
+     "name": "Filter output",
+     "problems": 3
+    },
+    {
+     "id": "family:ordered-output",
+     "name": "Ordered output",
+     "problems": 6
+    },
+    {
+     "id": "family:join-for-output",
+     "name": "Join for output",
+     "problems": 2
+    }
+   ],
+   "problemCount": 1522
+  },
+  {
+   "id": "string-scan",
+   "name": "String scanning and parsing",
+   "domain": "strings",
+   "families": [
+    {
+     "id": "family:single-pass-with-a-running-state",
+     "name": "Single pass with a running state",
+     "problems": 726
+    },
+    {
+     "id": "family:string-parsing",
+     "name": "String parsing",
+     "problems": 2
+    },
+    {
+     "id": "family:sparse-representation",
+     "name": "Sparse representation",
+     "problems": 2
+    },
+    {
+     "id": "family:token-parsing",
+     "name": "Token parsing",
+     "problems": 3
+    },
+    {
+     "id": "family:run-length-scan",
+     "name": "Run length scan",
+     "problems": 5
+    },
+    {
+     "id": "family:strip-leading-zeros",
+     "name": "Strip leading zeros",
+     "problems": 2
+    },
+    {
+     "id": "family:single-pass",
+     "name": "Single pass",
+     "problems": 23
+    },
+    {
+     "id": "family:run-lengths",
+     "name": "Run lengths",
+     "problems": 2
+    },
+    {
+     "id": "family:linear-scan",
+     "name": "Linear scan",
+     "problems": 8
+    },
+    {
+     "id": "family:run-length-encoding",
+     "name": "Run-length encoding",
+     "problems": 4
+    },
+    {
+     "id": "family:string-building",
+     "name": "String building",
+     "problems": 4
+    },
+    {
+     "id": "family:run-scanning",
+     "name": "Run scanning",
+     "problems": 2
+    },
+    {
+     "id": "family:ignore-other-characters",
+     "name": "Ignore other characters",
+     "problems": 2
+    },
+    {
+     "id": "family:mismatch-positions",
+     "name": "Mismatch positions",
+     "problems": 2
+    },
+    {
+     "id": "family:run-scan",
+     "name": "Run scan",
+     "problems": 2
+    },
+    {
+     "id": "family:concatenation",
+     "name": "Concatenation",
+     "problems": 2
+    },
+    {
+     "id": "family:trailing-trim",
+     "name": "Trailing trim",
+     "problems": 2
+    },
+    {
+     "id": "family:column-scan",
+     "name": "Column scan",
+     "problems": 2
+    },
+    {
+     "id": "family:run-extension-scan",
+     "name": "Run extension scan",
+     "problems": 2
+    },
+    {
+     "id": "family:increasing-run-lengths",
+     "name": "Increasing run lengths",
+     "problems": 2
+    },
+    {
+     "id": "family:leading-zeros",
+     "name": "Leading zeros",
+     "problems": 3
+    }
+   ],
+   "problemCount": 788
+  },
+  {
+   "id": "sql",
+   "name": "SQL joins and aggregation",
+   "domain": "sql-design",
+   "families": [
+    {
+     "id": "family:left-join",
+     "name": "Left join",
+     "problems": 2
+    },
+    {
+     "id": "family:having-filter",
+     "name": "HAVING filter",
+     "problems": 3
+    },
+    {
+     "id": "family:conditional-aggregation",
+     "name": "Conditional aggregation",
+     "problems": 10
+    },
+    {
+     "id": "family:anti-join",
+     "name": "Anti-join",
+     "problems": 9
+    },
+    {
+     "id": "family:conditional-average",
+     "name": "Conditional average",
+     "problems": 3
+    },
+    {
+     "id": "family:self-join",
+     "name": "Self-join",
+     "problems": 4
+    },
+    {
+     "id": "family:join-to-names",
+     "name": "Join to names",
+     "problems": 3
+    },
+    {
+     "id": "family:cross-join",
+     "name": "Cross join",
+     "problems": 3
+    },
+    {
+     "id": "family:join-then-aggregate",
+     "name": "Join then aggregate",
+     "problems": 3
+    },
+    {
+     "id": "family:join-and-aggregate",
+     "name": "Join and aggregate",
+     "problems": 2
+    },
+    {
+     "id": "family:left-join-with-aggregation",
+     "name": "Left join with aggregation",
+     "problems": 2
+    }
+   ],
+   "problemCount": 41
+  },
+  {
+   "id": "single-pass",
+   "name": "Single pass with running state",
+   "domain": "single-pass",
+   "families": [
+    {
+     "id": "family:single-scan",
+     "name": "Single scan",
+     "problems": 9
+    },
+    {
+     "id": "family:neighbour-comparison-scan",
+     "name": "Neighbour comparison scan",
+     "problems": 3
+    },
+    {
+     "id": "family:adjacent-pair-scan",
+     "name": "Adjacent pair scan",
+     "problems": 2
+    },
+    {
+     "id": "family:left-to-right-scan",
+     "name": "Left-to-right scan",
+     "problems": 3
+    }
+   ],
+   "problemCount": 17
+  },
+  {
+   "id": "array-edit",
+   "name": "In-place array edits and filters",
+   "domain": "single-pass",
+   "families": [
+    {
+     "id": "family:hold-free-states",
+     "name": "Hold/free states",
+     "problems": 2
+    },
+    {
+     "id": "family:swap-with-last",
+     "name": "Swap with last",
+     "problems": 2
+    },
+    {
+     "id": "family:in-place",
+     "name": "In place",
+     "problems": 3
+    },
+    {
+     "id": "family:skip-duplicates",
+     "name": "Skip duplicates",
+     "problems": 2
+    },
+    {
+     "id": "family:range-filter",
+     "name": "Range filter",
+     "problems": 2
+    },
+    {
+     "id": "family:rejection-sampling",
+     "name": "Rejection sampling",
+     "problems": 2
+    },
+    {
+     "id": "family:old-to-new-map",
+     "name": "Old-to-new map",
+     "problems": 2
+    },
+    {
+     "id": "family:length-bound",
+     "name": "Length bound",
+     "problems": 2
+    },
+    {
+     "id": "family:collisions-as-pass-through",
+     "name": "Collisions as pass-through",
+     "problems": 2
+    },
+    {
+     "id": "family:length-filter",
+     "name": "Length filter",
+     "problems": 2
+    },
+    {
+     "id": "family:filter",
+     "name": "Filter",
+     "problems": 2
+    },
+    {
+     "id": "family:median-target",
+     "name": "Median target",
+     "problems": 2
+    },
+    {
+     "id": "family:adjacent-pair-check",
+     "name": "Adjacent pair check",
+     "problems": 3
+    },
+    {
+     "id": "family:median-cost",
+     "name": "Median cost",
+     "problems": 2
+    },
+    {
+     "id": "family:duplicate-removal",
+     "name": "Duplicate removal",
+     "problems": 2
+    },
+    {
+     "id": "family:threshold-filter",
+     "name": "Threshold filter",
+     "problems": 3
+    },
+    {
+     "id": "family:range-sum",
+     "name": "Range sum",
+     "problems": 2
+    },
+    {
+     "id": "family:range-bounds",
+     "name": "Range bounds",
+     "problems": 2
+    }
+   ],
+   "problemCount": 39
+  },
+  {
+   "id": "unclassified",
+   "name": "Unclassified",
+   "domain": "other",
+   "families": [
+    {
+     "id": "family:canonical-key",
+     "name": "Canonical key",
+     "problems": 2
+    },
+    {
+     "id": "family:cost-accumulation",
+     "name": "Cost accumulation",
+     "problems": 3
+    },
+    {
+     "id": "family:right-to-left-carry",
+     "name": "Right-to-left carry",
+     "problems": 2
+    },
+    {
+     "id": "family:carry-propagation",
+     "name": "Carry propagation",
+     "problems": 4
+    },
+    {
+     "id": "family:independent-dimensions",
+     "name": "Independent dimensions",
+     "problems": 3
+    },
+    {
+     "id": "family:reachability",
+     "name": "Reachability",
+     "problems": 2
+    },
+    {
+     "id": "family:priority-search",
+     "name": "Priority search",
+     "problems": 7
+    },
+    {
+     "id": "family:impossibility-check",
+     "name": "Impossibility check",
+     "problems": 3
+    },
+    {
+     "id": "family:empty-and-negative-totals",
+     "name": "Empty and negative totals",
+     "problems": 3
+    },
+    {
+     "id": "family:reverse-traversal",
+     "name": "Reverse traversal",
+     "problems": 2
+    },
+    {
+     "id": "family:gap-array",
+     "name": "Gap array",
+     "problems": 2
+    },
+    {
+     "id": "family:strict-inequality-check",
+     "name": "Strict inequality check",
+     "problems": 2
+    },
+    {
+     "id": "family:functional-graph-walk",
+     "name": "Functional graph walk",
+     "problems": 2
+    },
+    {
+     "id": "family:binary-decomposition",
+     "name": "Binary decomposition",
+     "problems": 2
+    },
+    {
+     "id": "family:bipartite-check",
+     "name": "Bipartite check",
+     "problems": 2
+    },
+    {
+     "id": "family:custom-comparator",
+     "name": "Custom comparator",
+     "problems": 2
+    },
+    {
+     "id": "family:bounds",
+     "name": "Bounds",
+     "problems": 4
+    },
+    {
+     "id": "family:both-directions",
+     "name": "Both directions",
+     "problems": 2
+    },
+    {
+     "id": "family:divisibility-test",
+     "name": "Divisibility test",
+     "problems": 2
+    },
+    {
+     "id": "family:all-negative-fallback",
+     "name": "All-negative fallback",
+     "problems": 2
+    },
+    {
+     "id": "family:divisibility-check",
+     "name": "Divisibility check",
+     "problems": 2
+    },
+    {
+     "id": "family:divisibility",
+     "name": "Divisibility",
+     "problems": 2
+    },
+    {
+     "id": "family:clamp-negative-results",
+     "name": "Clamp negative results",
+     "problems": 2
+    },
+    {
+     "id": "family:validity-check",
+     "name": "Validity check",
+     "problems": 2
+    },
+    {
+     "id": "family:sum",
+     "name": "Sum",
+     "problems": 5
+    },
+    {
+     "id": "family:total",
+     "name": "Total",
+     "problems": 2
+    },
+    {
+     "id": "family:order-preservation",
+     "name": "Order preservation",
+     "problems": 4
+    },
+    {
+     "id": "family:level-search",
+     "name": "Level search",
+     "problems": 3
+    },
+    {
+     "id": "family:circular-wrap",
+     "name": "Circular wrap",
+     "problems": 2
+    },
+    {
+     "id": "family:capacity-limit",
+     "name": "Capacity limit",
+     "problems": 2
+    },
+    {
+     "id": "family:accumulation",
+     "name": "Accumulation",
+     "problems": 3
+    },
+    {
+     "id": "family:balance-condition",
+     "name": "Balance condition",
+     "problems": 2
+    },
+    {
+     "id": "family:no-answer-sentinel",
+     "name": "No-answer sentinel",
+     "problems": 2
+    },
+    {
+     "id": "family:vowel-consonant-balance",
+     "name": "Vowel-consonant balance",
+     "problems": 2
+    },
+    {
+     "id": "family:position-lists",
+     "name": "Position lists",
+     "problems": 2
+    },
+    {
+     "id": "family:total-cost",
+     "name": "Total cost",
+     "problems": 3
+    },
+    {
+     "id": "family:gap-extraction",
+     "name": "Gap extraction",
+     "problems": 2
+    },
+    {
+     "id": "family:argument-forwarding",
+     "name": "Argument forwarding",
+     "problems": 2
+    },
+    {
+     "id": "family:transitions",
+     "name": "Transitions",
+     "problems": 2
+    },
+    {
+     "id": "family:target-check",
+     "name": "Target check",
+     "problems": 2
+    },
+    {
+     "id": "family:zero-handling",
+     "name": "Zero handling",
+     "problems": 2
+    },
+    {
+     "id": "family:gaps-and-islands",
+     "name": "Gaps and islands",
+     "problems": 8
+    },
+    {
+     "id": "family:weighted-average",
+     "name": "Weighted average",
+     "problems": 2
+    },
+    {
+     "id": "family:threshold",
+     "name": "Threshold",
+     "problems": 2
+    },
+    {
+     "id": "family:generated-month-calendar",
+     "name": "Generated month calendar",
+     "problems": 2
+    },
+    {
+     "id": "family:unpivot",
+     "name": "Unpivot",
+     "problems": 2
+    },
+    {
+     "id": "family:prototype-extension",
+     "name": "Prototype extension",
+     "problems": 5
+    },
+    {
+     "id": "family:promise-wrapping",
+     "name": "Promise wrapping",
+     "problems": 2
+    },
+    {
+     "id": "family:timer-cleanup",
+     "name": "Timer cleanup",
+     "problems": 2
+    },
+    {
+     "id": "family:closure-state",
+     "name": "Closure state",
+     "problems": 2
+    },
+    {
+     "id": "family:prototype-method",
+     "name": "Prototype method",
+     "problems": 2
+    },
+    {
+     "id": "family:binary-representation",
+     "name": "Binary representation",
+     "problems": 2
+    }
+   ],
+   "problemCount": 131
+  }
+ ],
+ "edges": {
+  "groups": [
+   {
+    "from": "sequence-dp",
+    "to": "simulation",
+    "weight": 432
+   },
+   {
+    "from": "counting-aggregate",
+    "to": "simulation",
+    "weight": 91
+   },
+   {
+    "from": "simulation",
+    "to": "sorting",
+    "weight": 64
+   },
+   {
+    "from": "prefix",
+    "to": "string-scan",
+    "weight": 52
+   },
+   {
+    "from": "greedy",
+    "to": "simulation",
+    "weight": 50
+   },
+   {
+    "from": "counting-aggregate",
+    "to": "string-scan",
+    "weight": 49
+   },
+   {
+    "from": "simulation",
+    "to": "string-scan",
+    "weight": 45
+   },
+   {
+    "from": "prefix",
+    "to": "simulation",
+    "weight": 45
+   },
+   {
+    "from": "simulation",
+    "to": "sql",
+    "weight": 39
+   },
+   {
+    "from": "simulation",
+    "to": "sliding-window",
+    "weight": 35
+   },
+   {
+    "from": "binary-search",
+    "to": "simulation",
+    "weight": 31
+   },
+   {
+    "from": "extremes",
+    "to": "simulation",
+    "weight": 30
+   },
+   {
+    "from": "binary-search",
+    "to": "string-scan",
+    "weight": 30
+   },
+   {
+    "from": "simulation",
+    "to": "unclassified",
+    "weight": 29
+   },
+   {
+    "from": "formulas",
+    "to": "simulation",
+    "weight": 28
+   },
+   {
+    "from": "counting-aggregate",
+    "to": "sequence-dp",
+    "weight": 28
+   },
+   {
+    "from": "counting-aggregate",
+    "to": "two-pointers",
+    "weight": 28
+   },
+   {
+    "from": "greedy",
+    "to": "string-scan",
+    "weight": 27
+   },
+   {
+    "from": "sorting",
+    "to": "string-scan",
+    "weight": 25
+   },
+   {
+    "from": "dfs-graph",
+    "to": "tree-dfs",
+    "weight": 24
+   },
+   {
+    "from": "sequence-dp",
+    "to": "string-scan",
+    "weight": 23
+   },
+   {
+    "from": "binary-search",
+    "to": "greedy",
+    "weight": 22
+   },
+   {
+    "from": "simulation",
+    "to": "stack",
+    "weight": 22
+   },
+   {
+    "from": "counting-aggregate",
+    "to": "sorting",
+    "weight": 21
+   },
+   {
+    "from": "string-scan",
+    "to": "unclassified",
+    "weight": 21
+   },
+   {
+    "from": "greedy",
+    "to": "sorting",
+    "weight": 20
+   },
+   {
+    "from": "number-theory",
+    "to": "simulation",
+    "weight": 20
+   },
+   {
+    "from": "simulation",
+    "to": "two-pointers",
+    "weight": 20
+   },
+   {
+    "from": "greedy",
+    "to": "sequence-dp",
+    "weight": 18
+   },
+   {
+    "from": "simulation",
+    "to": "union-find",
+    "weight": 17
+   },
+   {
+    "from": "string-scan",
+    "to": "two-pointers",
+    "weight": 17
+   },
+   {
+    "from": "sequence-dp",
+    "to": "sorting",
+    "weight": 17
+   },
+   {
+    "from": "prefix",
+    "to": "sequence-dp",
+    "weight": 17
+   },
+   {
+    "from": "sliding-window",
+    "to": "string-scan",
+    "weight": 17
+   },
+   {
+    "from": "greedy",
+    "to": "two-pointers",
+    "weight": 15
+   },
+   {
+    "from": "extremes",
+    "to": "greedy",
+    "weight": 15
+   },
+   {
+    "from": "dfs-graph",
+    "to": "simulation",
+    "weight": 15
+   },
+   {
+    "from": "binary-search",
+    "to": "sequence-dp",
+    "weight": 14
+   },
+   {
+    "from": "array-edit",
+    "to": "simulation",
+    "weight": 14
+   },
+   {
+    "from": "extremes",
+    "to": "string-scan",
+    "weight": 14
+   },
+   {
+    "from": "heap",
+    "to": "simulation",
+    "weight": 14
+   },
+   {
+    "from": "binary-search",
+    "to": "formulas",
+    "weight": 14
+   },
+   {
+    "from": "counting-aggregate",
+    "to": "greedy",
+    "weight": 12
+   },
+   {
+    "from": "simulation",
+    "to": "tree-dfs",
+    "weight": 12
+   },
+   {
+    "from": "sequence-dp",
+    "to": "sliding-window",
+    "weight": 12
+   },
+   {
+    "from": "dfs-graph",
+    "to": "shortest-paths",
+    "weight": 12
+   },
+   {
+    "from": "counting-aggregate",
+    "to": "formulas",
+    "weight": 12
+   },
+   {
+    "from": "formulas",
+    "to": "number-theory",
+    "weight": 12
+   },
+   {
+    "from": "greedy",
+    "to": "unclassified",
+    "weight": 11
+   },
+   {
+    "from": "bfs",
+    "to": "simulation",
+    "weight": 11
+   },
+   {
+    "from": "linked",
+    "to": "simulation",
+    "weight": 11
+   },
+   {
+    "from": "dfs-graph",
+    "to": "union-find",
+    "weight": 10
+   },
+   {
+    "from": "formulas",
+    "to": "sequence-dp",
+    "weight": 10
+   },
+   {
+    "from": "extremes",
+    "to": "two-pointers",
+    "weight": 10
+   },
+   {
+    "from": "array-edit",
+    "to": "string-scan",
+    "weight": 10
+   },
+   {
+    "from": "number-theory",
+    "to": "string-scan",
+    "weight": 10
+   },
+   {
+    "from": "bfs",
+    "to": "tree-dfs",
+    "weight": 10
+   },
+   {
+    "from": "extremes",
+    "to": "sorting",
+    "weight": 10
+   },
+   {
+    "from": "bitmask-dp",
+    "to": "simulation",
+    "weight": 9
+   },
+   {
+    "from": "counting-aggregate",
+    "to": "sliding-window",
+    "weight": 9
+   },
+   {
+    "from": "counting-aggregate",
+    "to": "number-theory",
+    "weight": 9
+   },
+   {
+    "from": "sliding-window",
+    "to": "two-pointers",
+    "weight": 9
+   },
+   {
+    "from": "extremes",
+    "to": "sequence-dp",
+    "weight": 9
+   },
+   {
+    "from": "counting-aggregate",
+    "to": "prefix",
+    "weight": 9
+   },
+   {
+    "from": "stack",
+    "to": "string-scan",
+    "weight": 9
+   },
+   {
+    "from": "bfs",
+    "to": "dfs-graph",
+    "weight": 9
+   },
+   {
+    "from": "heap",
+    "to": "sequence-dp",
+    "weight": 8
+   },
+   {
+    "from": "sequence-dp",
+    "to": "two-pointers",
+    "weight": 8
+   },
+   {
+    "from": "sequence-dp",
+    "to": "tree-dfs",
+    "weight": 8
+   },
+   {
+    "from": "tree-dfs",
+    "to": "two-pointers",
+    "weight": 8
+   },
+   {
+    "from": "heap",
+    "to": "string-scan",
+    "weight": 8
+   },
+   {
+    "from": "formulas",
+    "to": "unclassified",
+    "weight": 8
+   },
+   {
+    "from": "formulas",
+    "to": "sorting",
+    "weight": 8
+   },
+   {
+    "from": "counting-aggregate",
+    "to": "extremes",
+    "weight": 8
+   },
+   {
+    "from": "extremes",
+    "to": "unclassified",
+    "weight": 8
+   },
+   {
+    "from": "extremes",
+    "to": "sliding-window",
+    "weight": 7
+   },
+   {
+    "from": "sequence-dp",
+    "to": "stack",
+    "weight": 7
+   },
+   {
+    "from": "sorting",
+    "to": "two-pointers",
+    "weight": 7
+   },
+   {
+    "from": "extremes",
+    "to": "prefix",
+    "weight": 7
+   },
+   {
+    "from": "extremes",
+    "to": "formulas",
+    "weight": 7
+   },
+   {
+    "from": "formulas",
+    "to": "tree-dfs",
+    "weight": 7
+   },
+   {
+    "from": "greedy",
+    "to": "prefix",
+    "weight": 6
+   },
+   {
+    "from": "bitmask-dp",
+    "to": "extremes",
+    "weight": 6
+   },
+   {
+    "from": "combinatorics",
+    "to": "simulation",
+    "weight": 6
+   },
+   {
+    "from": "sequence-dp",
+    "to": "sql",
+    "weight": 6
+   },
+   {
+    "from": "number-theory",
+    "to": "sequence-dp",
+    "weight": 6
+   },
+   {
+    "from": "counting-aggregate",
+    "to": "unclassified",
+    "weight": 6
+   },
+   {
+    "from": "formulas",
+    "to": "two-pointers",
+    "weight": 6
+   },
+   {
+    "from": "number-theory",
+    "to": "two-pointers",
+    "weight": 6
+   },
+   {
+    "from": "prefix",
+    "to": "two-pointers",
+    "weight": 6
+   },
+   {
+    "from": "string-scan",
+    "to": "tree-dfs",
+    "weight": 6
+   },
+   {
+    "from": "bitmask-dp",
+    "to": "string-scan",
+    "weight": 6
+   },
+   {
+    "from": "formulas",
+    "to": "string-scan",
+    "weight": 6
+   },
+   {
+    "from": "single-pass",
+    "to": "string-scan",
+    "weight": 6
+   },
+   {
+    "from": "formulas",
+    "to": "greedy",
+    "weight": 5
+   },
+   {
+    "from": "greedy",
+    "to": "number-theory",
+    "weight": 5
+   },
+   {
+    "from": "interval-dp",
+    "to": "simulation",
+    "weight": 5
+   },
+   {
+    "from": "array-edit",
+    "to": "two-pointers",
+    "weight": 5
+   },
+   {
+    "from": "binary-search",
+    "to": "counting-aggregate",
+    "weight": 5
+   },
+   {
+    "from": "counting-aggregate",
+    "to": "tree-dfs",
+    "weight": 5
+   },
+   {
+    "from": "dfs-graph",
+    "to": "string-scan",
+    "weight": 5
+   },
+   {
+    "from": "string-scan",
+    "to": "trie-segment",
+    "weight": 5
+   },
+   {
+    "from": "prefix",
+    "to": "sorting",
+    "weight": 5
+   },
+   {
+    "from": "dfs-graph",
+    "to": "extremes",
+    "weight": 5
+   },
+   {
+    "from": "sorting",
+    "to": "tree-dfs",
+    "weight": 5
+   },
+   {
+    "from": "combinatorics",
+    "to": "formulas",
+    "weight": 5
+   },
+   {
+    "from": "formulas",
+    "to": "prefix",
+    "weight": 5
+   },
+   {
+    "from": "greedy",
+    "to": "heap",
+    "weight": 4
+   },
+   {
+    "from": "greedy",
+    "to": "stack",
+    "weight": 4
+   },
+   {
+    "from": "dfs-graph",
+    "to": "greedy",
+    "weight": 4
+   },
+   {
+    "from": "binary-search",
+    "to": "extremes",
+    "weight": 4
+   },
+   {
+    "from": "binary-search",
+    "to": "prefix",
+    "weight": 4
+   },
+   {
+    "from": "greedy",
+    "to": "sliding-window",
+    "weight": 4
+   },
+   {
+    "from": "counting-aggregate",
+    "to": "sql",
+    "weight": 4
+   },
+   {
+    "from": "extremes",
+    "to": "interval-dp",
+    "weight": 4
+   },
+   {
+    "from": "number-theory",
+    "to": "unclassified",
+    "weight": 4
+   },
+   {
+    "from": "array-edit",
+    "to": "sequence-dp",
+    "weight": 4
+   },
+   {
+    "from": "bitmask-dp",
+    "to": "sequence-dp",
+    "weight": 4
+   },
+   {
+    "from": "binary-search",
+    "to": "sorting",
+    "weight": 4
+   },
+   {
+    "from": "interval-dp",
+    "to": "two-pointers",
+    "weight": 4
+   },
+   {
+    "from": "stack",
+    "to": "two-pointers",
+    "weight": 4
+   },
+   {
+    "from": "counting-aggregate",
+    "to": "stack",
+    "weight": 4
+   },
+   {
+    "from": "bfs",
+    "to": "string-scan",
+    "weight": 4
+   },
+   {
+    "from": "sorting",
+    "to": "unclassified",
+    "weight": 4
+   },
+   {
+    "from": "binary-search",
+    "to": "tree-dfs",
+    "weight": 4
+   },
+   {
+    "from": "heap",
+    "to": "sorting",
+    "weight": 4
+   },
+   {
+    "from": "greedy",
+    "to": "tree-dfs",
+    "weight": 3
+   },
+   {
+    "from": "prefix",
+    "to": "sliding-window",
+    "weight": 3
+   },
+   {
+    "from": "bit-ops",
+    "to": "simulation",
+    "weight": 3
+   },
+   {
+    "from": "array-edit",
+    "to": "number-theory",
+    "weight": 3
+   },
+   {
+    "from": "simulation",
+    "to": "single-pass",
+    "weight": 3
+   },
+   {
+    "from": "bfs",
+    "to": "sequence-dp",
+    "weight": 3
+   },
+   {
+    "from": "sequence-dp",
+    "to": "unclassified",
+    "weight": 3
+   },
+   {
+    "from": "simulation",
+    "to": "topological",
+    "weight": 3
+   },
+   {
+    "from": "linked",
+    "to": "sequence-dp",
+    "weight": 3
+   },
+   {
+    "from": "binary-search",
+    "to": "two-pointers",
+    "weight": 3
+   },
+   {
+    "from": "array-edit",
+    "to": "counting-aggregate",
+    "weight": 3
+   },
+   {
+    "from": "dfs-graph",
+    "to": "prefix",
+    "weight": 3
+   },
+   {
+    "from": "combinatorics",
+    "to": "string-scan",
+    "weight": 3
+   },
+   {
+    "from": "interval-dp",
+    "to": "string-scan",
+    "weight": 3
+   },
+   {
+    "from": "combinatorics",
+    "to": "number-theory",
+    "weight": 3
+   },
+   {
+    "from": "greedy",
+    "to": "single-pass",
+    "weight": 3
+   },
+   {
+    "from": "counting-aggregate",
+    "to": "dfs-graph",
+    "weight": 3
+   },
+   {
+    "from": "extremes",
+    "to": "tree-dfs",
+    "weight": 3
+   },
+   {
+    "from": "formulas",
+    "to": "heap",
+    "weight": 3
+   },
+   {
+    "from": "bit-ops",
+    "to": "formulas",
+    "weight": 3
+   },
+   {
+    "from": "bfs",
+    "to": "formulas",
+    "weight": 3
+   },
+   {
+    "from": "bitmask-dp",
+    "to": "sorting",
+    "weight": 3
+   },
+   {
+    "from": "combinatorics",
+    "to": "counting-aggregate",
+    "weight": 3
+   },
+   {
+    "from": "combinatorics",
+    "to": "unclassified",
+    "weight": 3
+   },
+   {
+    "from": "greedy",
+    "to": "linked",
+    "weight": 2
+   },
+   {
+    "from": "greedy",
+    "to": "shortest-paths",
+    "weight": 2
+   },
+   {
+    "from": "interval-dp",
+    "to": "prefix",
+    "weight": 2
+   },
+   {
+    "from": "simulation",
+    "to": "trie-segment",
+    "weight": 2
+   },
+   {
+    "from": "prefix",
+    "to": "stack",
+    "weight": 2
+   },
+   {
+    "from": "bitmask-dp",
+    "to": "dfs-graph",
+    "weight": 2
+   },
+   {
+    "from": "binary-search",
+    "to": "heap",
+    "weight": 2
+   },
+   {
+    "from": "bit-ops",
+    "to": "sequence-dp",
+    "weight": 2
+   },
+   {
+    "from": "combinatorics",
+    "to": "prefix",
+    "weight": 2
+   },
+   {
+    "from": "sequence-dp",
+    "to": "union-find",
+    "weight": 2
+   },
+   {
+    "from": "combinatorics",
+    "to": "sorting",
+    "weight": 2
+   },
+   {
+    "from": "bfs",
+    "to": "counting-aggregate",
+    "weight": 2
+   },
+   {
+    "from": "sliding-window",
+    "to": "sorting",
+    "weight": 2
+   },
+   {
+    "from": "dfs-graph",
+    "to": "topological",
+    "weight": 2
+   },
+   {
+    "from": "extremes",
+    "to": "stack",
+    "weight": 2
+   },
+   {
+    "from": "linked",
+    "to": "two-pointers",
+    "weight": 2
+   },
+   {
+    "from": "two-pointers",
+    "to": "unclassified",
+    "weight": 2
+   },
+   {
+    "from": "array-edit",
+    "to": "formulas",
+    "weight": 2
+   },
+   {
+    "from": "number-theory",
+    "to": "sorting",
+    "weight": 2
+   },
+   {
+    "from": "string-scan",
+    "to": "union-find",
+    "weight": 2
+   },
+   {
+    "from": "string-scan",
+    "to": "topological",
+    "weight": 2
+   },
+   {
+    "from": "array-edit",
+    "to": "sorting",
+    "weight": 2
+   },
+   {
+    "from": "prefix",
+    "to": "trie-segment",
+    "weight": 2
+   },
+   {
+    "from": "bit-ops",
+    "to": "string-scan",
+    "weight": 2
+   },
+   {
+    "from": "extremes",
+    "to": "single-pass",
+    "weight": 2
+   },
+   {
+    "from": "stack",
+    "to": "tree-dfs",
+    "weight": 2
+   },
+   {
+    "from": "heap",
+    "to": "tree-dfs",
+    "weight": 2
+   },
+   {
+    "from": "number-theory",
+    "to": "tree-dfs",
+    "weight": 2
+   },
+   {
+    "from": "sliding-window",
+    "to": "tree-dfs",
+    "weight": 2
+   },
+   {
+    "from": "binary-search",
+    "to": "combinatorics",
+    "weight": 2
+   },
+   {
+    "from": "extremes",
+    "to": "union-find",
+    "weight": 2
+   },
+   {
+    "from": "extremes",
+    "to": "number-theory",
+    "weight": 2
+   },
+   {
+    "from": "counting-aggregate",
+    "to": "union-find",
+    "weight": 2
+   },
+   {
+    "from": "sorting",
+    "to": "trie-segment",
+    "weight": 2
+   },
+   {
+    "from": "stack",
+    "to": "unclassified",
+    "weight": 2
+   },
+   {
+    "from": "bitmask-dp",
+    "to": "greedy",
+    "weight": 1
+   },
+   {
+    "from": "greedy",
+    "to": "topological",
+    "weight": 1
+   },
+   {
+    "from": "sliding-window",
+    "to": "stack",
+    "weight": 1
+   },
+   {
+    "from": "greedy",
+    "to": "trie-segment",
+    "weight": 1
+   },
+   {
+    "from": "array-edit",
+    "to": "greedy",
+    "weight": 1
+   },
+   {
+    "from": "sliding-window",
+    "to": "unclassified",
+    "weight": 1
+   },
+   {
+    "from": "prefix",
+    "to": "unclassified",
+    "weight": 1
+   },
+   {
+    "from": "linked",
+    "to": "string-scan",
+    "weight": 1
+   },
+   {
+    "from": "formulas",
+    "to": "sql",
+    "weight": 1
+   },
+   {
+    "from": "sequence-dp",
+    "to": "trie-segment",
+    "weight": 1
+   },
+   {
+    "from": "combinatorics",
+    "to": "sequence-dp",
+    "weight": 1
+   },
+   {
+    "from": "grid",
+    "to": "sequence-dp",
+    "weight": 1
+   },
+   {
+    "from": "grid",
+    "to": "simulation",
+    "weight": 1
+   },
+   {
+    "from": "sequence-dp",
+    "to": "topological",
+    "weight": 1
+   },
+   {
+    "from": "bitmask-dp",
+    "to": "counting-aggregate",
+    "weight": 1
+   },
+   {
+    "from": "bfs",
+    "to": "two-pointers",
+    "weight": 1
+   },
+   {
+    "from": "bitmask-dp",
+    "to": "two-pointers",
+    "weight": 1
+   },
+   {
+    "from": "dfs-graph",
+    "to": "two-pointers",
+    "weight": 1
+   },
+   {
+    "from": "trie-segment",
+    "to": "two-pointers",
+    "weight": 1
+   },
+   {
+    "from": "sql",
+    "to": "two-pointers",
+    "weight": 1
+   },
+   {
+    "from": "shortest-paths",
+    "to": "two-pointers",
+    "weight": 1
+   },
+   {
+    "from": "counting-aggregate",
+    "to": "single-pass",
+    "weight": 1
+   },
+   {
+    "from": "single-pass",
+    "to": "two-pointers",
+    "weight": 1
+   },
+   {
+    "from": "binary-search",
+    "to": "dfs-graph",
+    "weight": 1
+   },
+   {
+    "from": "bfs",
+    "to": "bitmask-dp",
+    "weight": 1
+   },
+   {
+    "from": "array-edit",
+    "to": "interval-dp",
+    "weight": 1
+   },
+   {
+    "from": "topological",
+    "to": "unclassified",
+    "weight": 1
+   },
+   {
+    "from": "grid",
+    "to": "string-scan",
+    "weight": 1
+   },
+   {
+    "from": "array-edit",
+    "to": "sliding-window",
+    "weight": 1
+   },
+   {
+    "from": "array-edit",
+    "to": "dfs-graph",
+    "weight": 1
+   },
+   {
+    "from": "prefix",
+    "to": "tree-dfs",
+    "weight": 1
+   },
+   {
+    "from": "dfs-graph",
+    "to": "sorting",
+    "weight": 1
+   },
+   {
+    "from": "linked",
+    "to": "tree-dfs",
+    "weight": 1
+   },
+   {
+    "from": "dfs-graph",
+    "to": "number-theory",
+    "weight": 1
+   },
+   {
+    "from": "array-edit",
+    "to": "tree-dfs",
+    "weight": 1
+   },
+   {
+    "from": "tree-dfs",
+    "to": "trie-segment",
+    "weight": 1
+   },
+   {
+    "from": "formulas",
+    "to": "sliding-window",
+    "weight": 1
+   },
+   {
+    "from": "dfs-graph",
+    "to": "formulas",
+    "weight": 1
+   },
+   {
+    "from": "combinatorics",
+    "to": "greedy",
+    "weight": 1
+   },
+   {
+    "from": "bfs",
+    "to": "number-theory",
+    "weight": 1
+   },
+   {
+    "from": "formulas",
+    "to": "interval-dp",
+    "weight": 1
+   },
+   {
+    "from": "formulas",
+    "to": "shortest-paths",
+    "weight": 1
+   },
+   {
+    "from": "array-edit",
+    "to": "extremes",
+    "weight": 1
+   },
+   {
+    "from": "counting-aggregate",
+    "to": "heap",
+    "weight": 1
+   },
+   {
+    "from": "shortest-paths",
+    "to": "unclassified",
+    "weight": 1
+   },
+   {
+    "from": "sorting",
+    "to": "topological",
+    "weight": 1
+   },
+   {
+    "from": "bfs",
+    "to": "sorting",
+    "weight": 1
+   },
+   {
+    "from": "interval-dp",
+    "to": "sorting",
+    "weight": 1
+   },
+   {
+    "from": "grid",
+    "to": "sorting",
+    "weight": 1
+   },
+   {
+    "from": "sorting",
+    "to": "stack",
+    "weight": 1
+   },
+   {
+    "from": "linked",
+    "to": "sorting",
+    "weight": 1
+   },
+   {
+    "from": "unclassified",
+    "to": "union-find",
+    "weight": 1
+   },
+   {
+    "from": "grid",
+    "to": "sliding-window",
+    "weight": 1
+   },
+   {
+    "from": "linked",
+    "to": "stack",
+    "weight": 1
+   },
+   {
+    "from": "sliding-window",
+    "to": "trie-segment",
+    "weight": 1
+   },
+   {
+    "from": "heap",
+    "to": "sliding-window",
+    "weight": 1
+   },
+   {
+    "from": "binary-search",
+    "to": "interval-dp",
+    "weight": 1
+   },
+   {
+    "from": "number-theory",
+    "to": "stack",
+    "weight": 1
+   },
+   {
+    "from": "array-edit",
+    "to": "unclassified",
+    "weight": 1
+   },
+   {
+    "from": "bfs",
+    "to": "extremes",
+    "weight": 1
+   },
+   {
+    "from": "bfs",
+    "to": "shortest-paths",
+    "weight": 1
+   },
+   {
+    "from": "bit-ops",
+    "to": "greedy",
+    "weight": 1
+   },
+   {
+    "from": "extremes",
+    "to": "grid",
+    "weight": 1
+   },
+   {
+    "from": "array-edit",
+    "to": "grid",
+    "weight": 1
+   },
+   {
+    "from": "number-theory",
+    "to": "prefix",
+    "weight": 1
+   },
+   {
+    "from": "combinatorics",
+    "to": "dfs-graph",
+    "weight": 1
+   },
+   {
+    "from": "counting-aggregate",
+    "to": "trie-segment",
+    "weight": 1
+   }
+  ],
+  "domains": [
+   {
+    "from": "arithmetic",
+    "to": "dp",
+    "weight": 447
+   },
+   {
+    "from": "arithmetic",
+    "to": "search-order",
+    "weight": 166
+   },
+   {
+    "from": "arithmetic",
+    "to": "counting-hashing",
+    "weight": 103
+   },
+   {
+    "from": "arithmetic",
+    "to": "prefix-aggregation",
+    "weight": 87
+   },
+   {
+    "from": "search-order",
+    "to": "strings",
+    "weight": 80
+   },
+   {
+    "from": "prefix-aggregation",
+    "to": "strings",
+    "weight": 64
+   },
+   {
+    "from": "arithmetic",
+    "to": "pointers-windows",
+    "weight": 61
+   },
+   {
+    "from": "dp",
+    "to": "search-order",
+    "weight": 55
+   },
+   {
+    "from": "arithmetic",
+    "to": "strings",
+    "weight": 51
+   },
+   {
+    "from": "arithmetic",
+    "to": "linked-stacks",
+    "weight": 50
+   },
+   {
+    "from": "arithmetic",
+    "to": "graphs",
+    "weight": 49
+   },
+   {
+    "from": "counting-hashing",
+    "to": "strings",
+    "weight": 49
+   },
+   {
+    "from": "arithmetic",
+    "to": "number-theory",
+    "weight": 43
+   },
+   {
+    "from": "prefix-aggregation",
+    "to": "search-order",
+    "weight": 39
+   },
+   {
+    "from": "arithmetic",
+    "to": "sql-design",
+    "weight": 39
+   },
+   {
+    "from": "dp",
+    "to": "prefix-aggregation",
+    "weight": 37
+   },
+   {
+    "from": "counting-hashing",
+    "to": "search-order",
+    "weight": 37
+   },
+   {
+    "from": "arithmetic",
+    "to": "other",
+    "weight": 37
+   },
+   {
+    "from": "pointers-windows",
+    "to": "strings",
+    "weight": 34
+   },
+   {
+    "from": "counting-hashing",
+    "to": "pointers-windows",
+    "weight": 34
+   },
+   {
+    "from": "graphs",
+    "to": "trees",
+    "weight": 33
+   },
+   {
+    "from": "dp",
+    "to": "strings",
+    "weight": 32
+   },
+   {
+    "from": "pointers-windows",
+    "to": "search-order",
+    "weight": 31
+   },
+   {
+    "from": "counting-hashing",
+    "to": "dp",
+    "weight": 29
+   },
+   {
+    "from": "pointers-windows",
+    "to": "prefix-aggregation",
+    "weight": 26
+   },
+   {
+    "from": "dp",
+    "to": "pointers-windows",
+    "weight": 25
+   },
+   {
+    "from": "arithmetic",
+    "to": "trees",
+    "weight": 21
+   },
+   {
+    "from": "other",
+    "to": "strings",
+    "weight": 21
+   },
+   {
+    "from": "arithmetic",
+    "to": "single-pass",
+    "weight": 19
+   },
+   {
+    "from": "linked-stacks",
+    "to": "strings",
+    "weight": 18
+   },
+   {
+    "from": "dp",
+    "to": "linked-stacks",
+    "weight": 18
+   },
+   {
+    "from": "linked-stacks",
+    "to": "search-order",
+    "weight": 17
+   },
+   {
+    "from": "counting-hashing",
+    "to": "prefix-aggregation",
+    "weight": 17
+   },
+   {
+    "from": "single-pass",
+    "to": "strings",
+    "weight": 16
+   },
+   {
+    "from": "search-order",
+    "to": "trees",
+    "weight": 15
+   },
+   {
+    "from": "other",
+    "to": "search-order",
+    "weight": 15
+   },
+   {
+    "from": "graphs",
+    "to": "search-order",
+    "weight": 12
+   },
+   {
+    "from": "number-theory",
+    "to": "search-order",
+    "weight": 12
+   },
+   {
+    "from": "counting-hashing",
+    "to": "number-theory",
+    "weight": 12
+   },
+   {
+    "from": "pointers-windows",
+    "to": "trees",
+    "weight": 12
+   },
+   {
+    "from": "graphs",
+    "to": "strings",
+    "weight": 12
+   },
+   {
+    "from": "graphs",
+    "to": "prefix-aggregation",
+    "weight": 12
+   },
+   {
+    "from": "number-theory",
+    "to": "strings",
+    "weight": 12
+   },
+   {
+    "from": "strings",
+    "to": "trees",
+    "weight": 11
+   },
+   {
+    "from": "dp",
+    "to": "graphs",
+    "weight": 10
+   },
+   {
+    "from": "other",
+    "to": "prefix-aggregation",
+    "weight": 9
+   },
+   {
+    "from": "dp",
+    "to": "trees",
+    "weight": 9
+   },
+   {
+    "from": "linked-stacks",
+    "to": "pointers-windows",
+    "weight": 8
+   },
+   {
+    "from": "pointers-windows",
+    "to": "single-pass",
+    "weight": 7
+   },
+   {
+    "from": "number-theory",
+    "to": "other",
+    "weight": 7
+   },
+   {
+    "from": "dp",
+    "to": "number-theory",
+    "weight": 7
+   },
+   {
+    "from": "counting-hashing",
+    "to": "graphs",
+    "weight": 7
+   },
+   {
+    "from": "search-order",
+    "to": "single-pass",
+    "weight": 6
+   },
+   {
+    "from": "arithmetic",
+    "to": "bits",
+    "weight": 6
+   },
+   {
+    "from": "dp",
+    "to": "sql-design",
+    "weight": 6
+   },
+   {
+    "from": "counting-hashing",
+    "to": "other",
+    "weight": 6
+   },
+   {
+    "from": "number-theory",
+    "to": "pointers-windows",
+    "weight": 6
+   },
+   {
+    "from": "counting-hashing",
+    "to": "trees",
+    "weight": 6
+   },
+   {
+    "from": "prefix-aggregation",
+    "to": "trees",
+    "weight": 6
+   },
+   {
+    "from": "dp",
+    "to": "single-pass",
+    "weight": 5
+   },
+   {
+    "from": "number-theory",
+    "to": "prefix-aggregation",
+    "weight": 5
+   },
+   {
+    "from": "counting-hashing",
+    "to": "linked-stacks",
+    "weight": 5
+   },
+   {
+    "from": "linked-stacks",
+    "to": "trees",
+    "weight": 5
+   },
+   {
+    "from": "counting-hashing",
+    "to": "sql-design",
+    "weight": 4
+   },
+   {
+    "from": "linked-stacks",
+    "to": "prefix-aggregation",
+    "weight": 4
+   },
+   {
+    "from": "graphs",
+    "to": "pointers-windows",
+    "weight": 4
+   },
+   {
+    "from": "counting-hashing",
+    "to": "single-pass",
+    "weight": 4
+   },
+   {
+    "from": "other",
+    "to": "pointers-windows",
+    "weight": 3
+   },
+   {
+    "from": "number-theory",
+    "to": "single-pass",
+    "weight": 3
+   },
+   {
+    "from": "dp",
+    "to": "other",
+    "weight": 3
+   },
+   {
+    "from": "graphs",
+    "to": "other",
+    "weight": 3
+   },
+   {
+    "from": "prefix-aggregation",
+    "to": "single-pass",
+    "weight": 3
+   },
+   {
+    "from": "graphs",
+    "to": "number-theory",
+    "weight": 3
+   },
+   {
+    "from": "bits",
+    "to": "dp",
+    "weight": 2
+   },
+   {
+    "from": "bits",
+    "to": "strings",
+    "weight": 2
+   },
+   {
+    "from": "graphs",
+    "to": "single-pass",
+    "weight": 2
+   },
+   {
+    "from": "number-theory",
+    "to": "trees",
+    "weight": 2
+   },
+   {
+    "from": "linked-stacks",
+    "to": "other",
+    "weight": 2
+   },
+   {
+    "from": "pointers-windows",
+    "to": "sql-design",
+    "weight": 1
+   },
+   {
+    "from": "single-pass",
+    "to": "trees",
+    "weight": 1
+   },
+   {
+    "from": "linked-stacks",
+    "to": "number-theory",
+    "weight": 1
+   },
+   {
+    "from": "other",
+    "to": "single-pass",
+    "weight": 1
+   },
+   {
+    "from": "bits",
+    "to": "search-order",
+    "weight": 1
+   }
+  ],
+  "methods": [
+   {
+    "from": "dynamic-programming",
+    "to": "math-bits",
+    "weight": 449
+   },
+   {
+    "from": "math-bits",
+    "to": "search-structure",
+    "weight": 395
+   },
+   {
+    "from": "search-structure",
+    "to": "specialised",
+    "weight": 190
+   },
+   {
+    "from": "math-bits",
+    "to": "scan-pointers",
+    "weight": 173
+   },
+   {
+    "from": "scan-pointers",
+    "to": "search-structure",
+    "weight": 160
+   },
+   {
+    "from": "math-bits",
+    "to": "specialised",
+    "weight": 145
+   },
+   {
+    "from": "scan-pointers",
+    "to": "specialised",
+    "weight": 126
+   },
+   {
+    "from": "dynamic-programming",
+    "to": "search-structure",
+    "weight": 120
+   },
+   {
+    "from": "dynamic-programming",
+    "to": "scan-pointers",
+    "weight": 65
+   },
+   {
+    "from": "dynamic-programming",
+    "to": "specialised",
+    "weight": 41
+   }
+  ]
+ }
+}
