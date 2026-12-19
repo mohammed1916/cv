@@ -1,11 +1,11 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import StepModeWorkspace from './StepModeWorkspace';
 import GuidedAlternativeScene from './GuidedAlternativeScene';
 import TemplateStage, { TemplateCompareProvider } from './TemplateStage';
 import EdgeCasesPanel from './EdgeCasesPanel';
 import StateFlowGraph from './StateFlowGraph';
 import { presetOverview } from './inputPresets.jsx';
-import { withProblemData } from '../../problemData/loadProblemData';
+import { applyProblemData, loadProblemData } from '../../problemData/loadProblemData';
 import { getAlternatives, mergeAlternatives } from '../../problemData/alternates';
 import { buildGuidedTutorial, guideBeats, TEMPLATE_SECTIONS, PHASE_SECTION } from './guidedTemplate';
 
@@ -25,8 +25,16 @@ export default function GuidedProblemWorkspace({ definition, alternatives: passe
     const own = renderReasoning ? renderReasoning({ run, step }) : null;
     return <>{why && <p className="guided-step-why" data-phase={step?.phase}>{why}</p>}{own}</>;
   };
-  // Similar problems and patterns from the problem folder's JSON files, when filled in.
-  const template = useMemo(() => withProblemData(templateProp, definition.number), [templateProp, definition.number]);
+  // Similar problems and patterns from the problem's static JSON file. The template renders at once with its own
+  // content and gains the file's entries when they arrive; nothing is computed here.
+  const [loaded, setLoaded] = useState({ number: null, data: null });
+  useEffect(() => {
+    let live = true;
+    loadProblemData(definition.number).then(data => { if (live) setLoaded({ number: definition.number, data }); });
+    return () => { live = false; };
+  }, [definition.number]);
+  const problemData = loaded.number === definition.number ? loaded.data : null;
+  const template = useMemo(() => applyProblemData(templateProp, problemData), [templateProp, problemData]);
   const guidedTutorial = useMemo(() => buildGuidedTutorial({ definition, alternatives, edgeCases: edgeCases ? true : undefined, stateFlow: definition.stateFlow ? true : undefined }), [definition, alternatives, edgeCases]);
   const storyguide = useMemo(() => ({ guidedTutorial }), [guidedTutorial]);
   const getLearningSteps = ({ scene, run, approach }) => guideBeats(scene, { definition, alternatives, approach, run, traceNarration: run && traceNarration ? traceNarration(run) : undefined });

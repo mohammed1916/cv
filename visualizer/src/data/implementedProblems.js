@@ -8,10 +8,13 @@ export { TRACKS } from "./tracks.js";
 // Each meta.js exports `meta` (preferred). If absent, infer values from folder name.
 // Globbing meta.js (not index.jsx) keeps the heavy visualizers out of this eager
 // import so they can be code-split via the dynamic import in App.jsx.
-const problemModules = import.meta.glob("../problems/**/meta.js", {
-  eager: true,
-});
+// Same shape as the glob this replaces ({ path: { meta } }), read from the generated JSON
+// (npm run gen:problem-data), so no per-problem module is imported at startup.
+const problemModules = Object.fromEntries(
+  Object.entries(PROBLEM_META).map(([number, meta]) => [`../problems/Problem${number}/meta.js`, { meta }]),
+);
 
+import PROBLEM_META from "../generated/problem-meta.json";
 import { getProblemSummary } from "./problemSummaries.js";
 import { mergeCatalog } from './catalogCoverage.js';
 

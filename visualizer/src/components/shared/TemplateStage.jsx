@@ -1,7 +1,8 @@
 import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import './TemplateStage.css';
-import { problemLink, problemPath } from './problemLinks';
+import { hasSolutionCode, problemLink, problemPath } from './problemLinks';
+import { loadProblemData } from '../../problemData/loadProblemData';
 // The steps file is about 6.7 MB. It loads on first use, not at startup, so the dev server's dependency scan stays fast.
 let solutionStepsPromise = null;
 function loadSolutionSteps() {
@@ -70,16 +71,6 @@ function LearningMapButton({ problemNumber, similar }) {
 
 const RELATION_LABEL = { variation_of: 'Variant', similar_to: 'Similar problem', prerequisite_for: 'Prerequisite' };
 
-// Solution code of every problem the visualizer has, keyed by problem number (from problems/ProblemNNN/algorithm.js).
-const solutionModules = import.meta.glob('../../problems/Problem*/algorithm.js', { eager: true });
-const solutionByNumber = new Map();
-for (const [path, mod] of Object.entries(solutionModules)) {
-  const match = path.match(/Problem(\d+)\//);
-  if (match && typeof mod.python === 'string') solutionByNumber.set(match[1], mod.python);
-}
-export function solutionCode(number) {
-  return solutionByNumber.get(String(number)) ?? null;
-}
 
 // The comparison choice shared by every template scene, so the selected problem stays selected as you move between them.
 const CompareContext = createContext(null);
@@ -439,7 +430,15 @@ function TemplateScene({ template, ownCode, approaches, problemNumber, activeApp
   const stepTable = useSolutionSteps();
   const ownSteps = generatedSteps(problemNumber, chosen.id, stepTable);
   const [expand, setExpand] = useState({ version: 0, open: true });
-  const other = compare ? solutionCode(compare.number) : null;
+  // The compared problem's code comes from its static data file, fetched when a comparison is chosen.
+  const [otherCode, setOtherCode] = useState({ number: null, code: null });
+  useEffect(() => {
+    if (!compare) return undefined;
+    let live = true;
+    loadProblemData(compare.number).then(data => { if (live) setOtherCode({ number: compare.number, code: data.python ?? null }); });
+    return () => { live = false; };
+  }, [compare]);
+  const other = compare && otherCode.number === compare.number ? otherCode.code : null;
   const comparison = compare && problemNumber !== undefined ? comparisons[`${problemNumber}-${compare.number}`] : null;
   const rows = useMemo(() => {
     const own = attachSteps(codeBlocks(ownSource), ownSteps);
@@ -515,7 +514,7 @@ function TemplateScene({ template, ownCode, approaches, problemNumber, activeApp
         const own = problemLink(item.number);
         const title = own?.title || item.title;
         const selected = compare?.number === item.number;
-        const hasCode = solutionCode(item.number) !== null;
+        const hasCode = hasSolutionCode(item.number);
         const pick = () => setCompare(selected ? null : { number: item.number, title });
         const summary = pairSummary(problemNumber, item.number);
         return <div key={item.number} className={`tpl-card${selected ? ' tpl-card--active' : ''}`}>
@@ -575,7 +574,7 @@ function SimilarScene({ template, problemNumber }) {
         {shown.map(item => {
           const own = problemLink(item.number);
           const title = own?.title || item.title;
-          const hasCode = solutionCode(item.number) !== null;
+          const hasCode = hasSolutionCode(item.number);
           const selected = compare?.number === item.number;
           return <tr key={item.number} data-selected={selected} data-relation={item.relation}>
             <td className="template-stage__num">{item.number}</td>
