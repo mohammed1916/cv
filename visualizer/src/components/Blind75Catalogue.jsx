@@ -3,7 +3,7 @@ import { onAuthStateChanged } from 'firebase/auth';
 import { doc, getDoc, getFirestore } from 'firebase/firestore';
 import { auth, firebaseApp } from '../access/firebase';
 import { isFreeProblem } from '../access/policy';
-import { ALL_PROBLEMS } from '../data/problemRoutes.js';
+import { ALL_PROBLEMS, PROBLEM_CATALOG_READY_EVENT, isFullCatalogLoaded } from '../data/problemRoutes.js';
 import { buildLearningIndex } from '../data/learningGraph';
 import { LEARNING_CONCEPTS, LEARNING_TOPICS, conceptPath } from '../data/learningTaxonomy';
 import PatternPicker from './shared/PatternPicker';
@@ -11,6 +11,9 @@ import RangeNavigator from './RangeNavigator';
 import './Blind75Catalogue.css';
 
 const DIFFICULTIES = ['All', 'Easy', 'Medium', 'Hard'];
+// Cards render in windows: the first PAGE_FIRST at once, then STEP_MORE each time the bottom sentinel scrolls into view.
+const PAGE_FIRST = 12;
+const STEP_MORE = 48;
 
 // Solved state comes from the same store the My progress page reads: users/{uid}/progress/guided, where
 // problems[number].done marks a finished lesson. Signed-out users see zero solved. Nothing is kept in localStorage.
@@ -69,6 +72,14 @@ export default function Blind75Catalogue({ title = 'Problem catalogue', items, p
   );
   const percent = total ? Math.round((solvedCount / total) * 100) : 0;
 
+  // The full catalogue is merged in the background; until then the list shows what is already loaded.
+  const [catalogReady, setCatalogReady] = useState(isFullCatalogLoaded);
+  useEffect(() => {
+    const onReady = () => setCatalogReady(true);
+    window.addEventListener(PROBLEM_CATALOG_READY_EVENT, onReady);
+    return () => window.removeEventListener(PROBLEM_CATALOG_READY_EVENT, onReady);
+  }, []);
+
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase().replace(/^#/, '');
     return items.filter(p => {
@@ -82,6 +93,25 @@ export default function Blind75Catalogue({ title = 'Problem catalogue', items, p
         || (p.tags || []).some(tag => tag.toLowerCase().includes(q));
     });
   }, [items, query, difficulty, unsolvedOnly, solvedNumbers, topic]);
+
+  // Render a window of cards; grow it when the bottom sentinel scrolls into view, and start over when filters change.
+  // The window remembers the filters and item list it was grown for; a different filter or list starts it over.
+  const filterKey = `${query}|${difficulty}|${unsolvedOnly}|${topic}`;
+  const [windowState, setWindowState] = useState({ key: filterKey, items, count: PAGE_FIRST });
+  const shownCount = windowState.key === filterKey && windowState.items === items ? windowState.count : PAGE_FIRST;
+  const shown = useMemo(() => visible.slice(0, shownCount), [visible, shownCount]);
+  const moreRef = useRef(null);
+  useEffect(() => {
+    const node = moreRef.current;
+    if (!node || !scroller) return undefined;
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) {
+        setWindowState({ key: filterKey, items, count: shownCount + STEP_MORE });
+      }
+    }, { root: scroller, rootMargin: '240px' });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [shown.length, visible.length, scroller, filterKey, items, shownCount]);
 
   // Column count and first visible card come from the rendered grid, so the
   // navigator follows whatever breakpoint the CSS applies.
@@ -166,6 +196,7 @@ export default function Blind75Catalogue({ title = 'Problem catalogue', items, p
           <div className="b75-title-row">
             <h2 className="b75-title">{title}</h2>
             <span className="b75-solved-pill">{solvedCount} / {total} Solved ({percent}%)</span>
+            {!catalogReady && <span className="b75-loading" role="status"><span className="b75-spinner" aria-hidden="true" /> Loading the full list…</span>}
             <div className="b75-progress" role="progressbar" aria-label="Solved problems" aria-valuemin={0} aria-valuemax={total} aria-valuenow={solvedCount}>
               <span style={{ width: `${percent}%` }} />
             </div>
@@ -199,7 +230,7 @@ export default function Blind75Catalogue({ title = 'Problem catalogue', items, p
         <section className="b75-grid-wrap thin-scroll" aria-label={` problems`} ref={setScroller}>
           {visible.length ? (
             <div className="b75-grid" ref={gridRef}>
-              {visible.map(p => {
+              {shown.map(p => {
                 const solved = solvedNumbers.has(String(p.number));
                 const free = isFreeProblem(p);
                 const diffKey = String(p.difficulty).toLowerCase();
@@ -231,6 +262,7 @@ export default function Blind75Catalogue({ title = 'Problem catalogue', items, p
           ) : (
             <p className="b75-empty">No problems match these filters.</p>
           )}
+          {shown.length < visible.length && <div ref={moreRef} className="b75-more" aria-hidden="true"><span className="b75-spinner" /></div>}
         </section>
       </div>
 

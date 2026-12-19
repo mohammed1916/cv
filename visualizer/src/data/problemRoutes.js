@@ -30,10 +30,16 @@ function toProblem([folder, number, title, slug, difficulty, tags, accent, idOve
 export const ALL_PROBLEMS = PROBLEM_CATALOG_HEAD.map(toProblem);
 
 let fullCatalogPromise = null;
+let fullCatalogReady = false;
+// True once the background batch has been merged into ALL_PROBLEMS.
+export function isFullCatalogLoaded() {
+  return fullCatalogReady;
+}
 export function loadFullCatalog() {
   if (!fullCatalogPromise) {
     fullCatalogPromise = import("./problemCatalog.tail.generated.js").then(({ PROBLEM_CATALOG_TAIL }) => {
       for (const row of PROBLEM_CATALOG_TAIL) ALL_PROBLEMS.push(toProblem(row));
+      fullCatalogReady = true;
       window.dispatchEvent(new Event(PROBLEM_CATALOG_READY_EVENT));
     });
   }
