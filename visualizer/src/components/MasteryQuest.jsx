@@ -14,6 +14,7 @@ import { createProgressStore, firebaseRemote } from '../quest/progressSync';
 //   family     -> one family's pattern tree and problem ladders (when a family opens)
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const familyFile = id => `families/${id.slice('family:'.length)}.json`;
+const NO_PAGES = [];
 
 // Fetch each URL once; a failed fetch is forgotten so the next open retries it.
 const jsonCache = new Map();
@@ -84,7 +85,32 @@ export default function MasteryQuest({ onSelect, onBack, utilityControls = null 
   const [famRef, setFamRef] = useState(null);        // { id, name, file }
   const famChunk = useJson(famRef ? `/prerequisites/${famRef.file}` : null);
   const family = famChunk.data?.families?.[0] ?? null; // { id, name, problems, root }
-  const index = useMemo(() => (famChunk.data ? buildIndex(famChunk.data) : null), [famChunk.data]);
+  // Problem pages (ladders and similar links) load after the head, first page at once, the rest in the background.
+  const famId = famChunk.data?.family ?? null;
+  const [pageState, setPageState] = useState({ fam: null, list: [] });
+  const pageList = pageState.fam === famId ? pageState.list : NO_PAGES;
+  useEffect(() => {
+    if (!famChunk.data || !famRef) return undefined;
+    const base = `/prerequisites/${famRef.file.replace(/\.json$/, '')}`;
+    const total = famChunk.data.pages ?? 0;
+    let live = true;
+    (async () => {
+      for (let k = 0; k < total && live; k++) {
+        const page = await fetch(`${base}/p${k}.json`).then(r => (r.ok ? r.json() : null)).catch(() => null);
+        if (!live) return;
+        if (page) setPageState(s => ({ fam: famId, list: s.fam === famId ? [...s.list, page] : [page] }));
+      }
+    })();
+    return () => { live = false; };
+  }, [famChunk.data, famRef, famId]);
+  const pagesDone = !!famChunk.data && pageList.length >= (famChunk.data.pages ?? 0);
+  const index = useMemo(() => {
+    if (!famChunk.data) return null;
+    return buildIndex({
+      nodes: [...famChunk.data.nodes, ...pageList.flatMap(p => p.nodes)],
+      edges: [...famChunk.data.edges, ...pageList.flatMap(p => p.edges)],
+    });
+  }, [famChunk.data, pageList]);
   const [store] = useState(() => createProgressStore());
   const [, setVersion] = useState(0);
   useEffect(() => store.subscribe(() => setVersion(v => v + 1)), [store]);
@@ -181,10 +207,12 @@ export default function MasteryQuest({ onSelect, onBack, utilityControls = null 
           <div className="mq-problem-head">
             <button onClick={() => { const real = problemByNumber.get(p.num); if (real) onSelect(real); }}>#{p.num} {p.title} ↗</button>
           </div>
-          <ol className="mq-ladder">{p.ladder.map(s => <li key={s.id}>
-            <label><input type="checkbox" checked={stepDone(s)} onChange={() => toggle(s)} /> <strong>{s.name}</strong></label>
-            <p>{s.text}</p>
-          </li>)}</ol>
+          {p.ladder.length
+            ? <ol className="mq-ladder">{p.ladder.map(s => <li key={s.id}>
+              <label><input type="checkbox" checked={stepDone(s)} onChange={() => toggle(s)} /> <strong>{s.name}</strong></label>
+              <p>{s.text}</p>
+            </li>)}</ol>
+            : <p className="mq-status">{pagesDone ? 'No steps recorded for this problem yet.' : 'Loading steps…'}</p>}
         </li>)}</ol>
       </section>
       {selected.links.length > 0 && <section className="mq-step">
