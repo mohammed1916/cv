@@ -4,20 +4,36 @@ import { ALL_PROBLEMS } from '../data/problemRoutes';
 import { auth } from '../access/firebase';
 import { createProgressStore, firebaseRemote } from '../quest/progressSync';
 
-// Mastery quest: pick a pattern family, learn its sub-patterns (any depth) first,
+// Mastery quest: pick a pattern group, then a family in it, learn its sub-patterns (any depth) first,
 // then work through its problems from the naive step to the refined one.
 // Ticks are local-first (one bit each) and sync to the account in the background.
-// The generated map (scripts/build-prerequisite-map.mjs) is loaded only when this page opens.
+//
+// The data loads one level at a time (scripts/build-prerequisite-chunks.mjs):
+//   hierarchy  -> methods, domains and groups (first screen)
+//   group      -> the families in that group (when a group opens)
+//   family     -> one family's pattern tree and problem ladders (when a family opens)
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const familyFile = id => `families/${id.slice('family:'.length)}.json`;
 
-function useMap() {
-  const [map, setMap] = useState(null);
+// Fetch each URL once; a failed fetch is forgotten so the next open retries it.
+const jsonCache = new Map();
+function useJson(url) {
+  const [state, setState] = useState({ url: null, data: null, error: null });
   useEffect(() => {
+    if (!url) return undefined;
     let live = true;
-    import('../problemData/prerequisite-map.json').then(m => { if (live) setMap(m.default ?? m); });
+    if (!jsonCache.has(url)) {
+      jsonCache.set(url, fetch(url).then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+        .catch(error => { jsonCache.delete(url); throw error; }));
+    }
+    jsonCache.get(url).then(data => { if (live) setState({ url, data, error: null }); },
+      error => { if (live) setState({ url, data: null, error }); });
     return () => { live = false; };
-  }, []);
-  return map;
+  }, [url]);
+  if (!url) return { data: null, error: null, loading: false };
+  return state.url === url
+    ? { data: state.data, error: state.error, loading: false }
+    : { data: null, error: null, loading: true };
 }
 
 function buildIndex(map) {
@@ -43,24 +59,32 @@ function buildIndex(map) {
   return { nodes, children, similar, mastery };
 }
 
-// Sub-patterns to any depth. Rendered recursively, so there is no level cap.
-function PatternTree({ id, index, depth = 0 }) {
+// Sub-patterns to any depth. A subnode's "also used in" list appears when it is opened.
+function PatternTree({ id, index, depth = 0, onFamily }) {
   const node = index.nodes.get(id);
   const kids = (index.children.get(id) || []).filter(k => index.nodes.get(k)?.kind !== 'mastery' && index.nodes.get(k)?.kind !== 'problem');
   return <li className="mq-tree-item" data-depth={depth}>
     <details open={depth < 2}>
       <summary><strong>{node.name}</strong>{kids.length ? <small> · {kids.length} deeper</small> : null}</summary>
       <p>{node.text}</p>
-      {kids.length > 0 && <ul className="mq-tree">{kids.map(k => <PatternTree key={k} id={k} index={index} depth={depth + 1} />)}</ul>}
+      {node.alsoIn?.length > 0 && <div className="mq-also">
+        <small>Also used in:</small>
+        <ul>{node.alsoIn.map(f => <li key={f.id}><button onClick={() => onFamily({ id: f.id, name: f.name, file: familyFile(f.id) })}>{f.name}</button></li>)}</ul>
+      </div>}
+      {kids.length > 0 && <ul className="mq-tree">{kids.map(k => <PatternTree key={k} id={k} index={index} depth={depth + 1} onFamily={onFamily} />)}</ul>}
     </details>
   </li>;
 }
 
 export default function MasteryQuest({ onSelect, onBack, utilityControls = null }) {
-  const map = useMap();
-  const index = useMemo(() => (map ? buildIndex(map) : null), [map]);
+  const hier = useJson('/prerequisites/hierarchy.json');
   const [query, setQuery] = useState('');
-  const [family, setFamily] = useState(null);
+  const [group, setGroup] = useState(null);          // a group summary from the hierarchy
+  const groupChunk = useJson(group ? `/prerequisites/groups/${group.id}.json` : null);
+  const [famRef, setFamRef] = useState(null);        // { id, name, file }
+  const famChunk = useJson(famRef ? `/prerequisites/${famRef.file}` : null);
+  const family = famChunk.data?.families?.[0] ?? null; // { id, name, problems, root }
+  const index = useMemo(() => (famChunk.data ? buildIndex(famChunk.data) : null), [famChunk.data]);
   const [store] = useState(() => createProgressStore());
   const [, setVersion] = useState(0);
   useEffect(() => store.subscribe(() => setVersion(v => v + 1)), [store]);
@@ -80,8 +104,8 @@ export default function MasteryQuest({ onSelect, onBack, utilityControls = null 
   }, [store]);
 
   const problemByNumber = useMemo(() => new Map(ALL_PROBLEMS.map(p => [String(p.number), p])), []);
-  const families = useMemo(() => (map ? map.families : []), [map]);
-  const shown = useMemo(() => families.filter(f => f.name.toLowerCase().includes(query.trim().toLowerCase())).slice(0, 60), [families, query]);
+  const groupNames = useMemo(() => new Map((hier.data?.groups ?? []).map(g => [g.id, g.name])), [hier.data]);
+  const families = useMemo(() => (groupChunk.data?.families ?? []).filter(f => f.name.toLowerCase().includes(query.trim().toLowerCase())).slice(0, 80), [groupChunk.data, query]);
 
   const selected = useMemo(() => {
     if (!family || !index) return null;
@@ -99,31 +123,57 @@ export default function MasteryQuest({ onSelect, onBack, utilityControls = null 
 
   const stepDone = s => store.has(s.problem, s.order);
   const toggle = s => store.set(s.problem, s.order, !stepDone(s));
-  const familyProgress = (family) => {
-    if (!index) return { done: 0, total: 0 };
-    let done = 0, total = 0;
-    for (const num of family.problems) for (const s of index.mastery.get(num) || []) { total++; if (store.has(s.problem, s.order)) done++; }
-    return { done, total };
-  };
+
+  const openGroup = g => { setGroup(g); setFamRef(null); setQuery(''); };
+  const closeGroup = () => { setGroup(null); setFamRef(null); setQuery(''); };
+  const openFamily = ref => setFamRef(ref);
+
+  const title = famRef ? famRef.name : group ? group.name : 'Choose a pattern group';
 
   return <main className="mq-page">
     <header className="mq-head">
       <button className="mq-back" onClick={onBack}>← Back</button>
-      <div><span className="mq-eyebrow">Mastery quest</span><h1>{family ? family.name : 'Choose a pattern family'}</h1></div>
+      <div><span className="mq-eyebrow">Mastery quest</span><h1>{title}</h1></div>
       {utilityControls}
     </header>
-    {!map && <p className="mq-status">Loading the pattern map…</p>}
-    {map && !family && <section className="mq-picker">
-      <input type="search" placeholder="Search pattern families" value={query} onChange={e => setQuery(e.target.value)} aria-label="Search pattern families" />
-      <p className="mq-note">{families.length} families connect problems that share a pattern. Pick one to start its quest.</p>
-      <ul className="mq-families">{shown.map(f => { const p = familyProgress(f); return <li key={f.id}><button onClick={() => setFamily(f)}>{f.name} <small>{f.problems.length} problems{p.total ? ` · ${p.done}/${p.total} steps` : ''}</small></button></li>; })}</ul>
+    {hier.error && <p className="mq-status">Could not load the pattern hierarchy ({hier.error.message}).</p>}
+    {hier.loading && <p className="mq-status">Loading the pattern hierarchy…</p>}
+
+    {hier.data && !group && <section className="mq-picker">
+      <p className="mq-note">{hier.data.stats.families} pattern families, grouped into {hier.data.stats.groups - 1} groups, {hier.data.stats.domains} domains and {hier.data.methods.length} methods. Open a group to see its families.</p>
+      {hier.data.methods.map(m => <div key={m.id} className="mq-method">
+        <h2>{m.name}</h2>
+        {hier.data.domains.filter(d => d.method === m.id).map(d => <div key={d.id} className="mq-domain">
+          <h3>{d.name} <small>{d.problems} problems</small></h3>
+          <ul className="mq-families">{d.groups.map(gid => hier.data.groups.find(g => g.id === gid)).filter(Boolean).map(g => <li key={g.id}>
+            <button onClick={() => openGroup(g)}>{g.name} <small>{g.familyCount} families · {g.problemCount} problems</small></button>
+          </li>)}</ul>
+        </div>)}
+      </div>)}
     </section>}
-    {map && family && selected && <>
-      <button className="mq-back" onClick={() => setFamily(null)}>← All families</button>
+
+    {hier.data && group && !famRef && <section className="mq-picker">
+      <button className="mq-back" onClick={closeGroup}>← All groups</button>
+      {group.related?.length > 0 && <p className="mq-note">Related groups: {group.related.map(r => <button key={r.group} onClick={() => openGroup(hier.data.groups.find(g => g.id === r.group))}>{groupNames.get(r.group)}</button>)}</p>}
+      {groupChunk.loading && <p className="mq-status">Loading the families…</p>}
+      {groupChunk.error && <p className="mq-status">Could not load this group ({groupChunk.error.message}).</p>}
+      {groupChunk.data && <>
+        <input type="search" placeholder="Search families in this group" value={query} onChange={e => setQuery(e.target.value)} aria-label="Search families in this group" />
+        <p className="mq-note">{groupChunk.data.families.length} families. Pick one to start its quest.</p>
+        <ul className="mq-families">{families.map(f => <li key={f.id}><button onClick={() => openFamily({ id: f.id, name: f.name, file: f.file })}>{f.name} <small>{f.problems.length} problems</small></button></li>)}</ul>
+      </>}
+    </section>}
+
+    {famRef && <>
+      <button className="mq-back" onClick={() => setFamRef(null)}>← {group?.name ?? 'Families'}</button>
+      {famChunk.loading && <p className="mq-status">Loading this family…</p>}
+      {famChunk.error && <p className="mq-status">Could not load this family ({famChunk.error.message}).</p>}
+    </>}
+    {famRef && selected && <>
       <section className="mq-step">
         <h2>1 · Learn the building blocks first</h2>
         <p className="mq-note">Deepest ideas come first; each sub-pattern is a prerequisite of the one above it.</p>
-        {selected.root ? <ul className="mq-tree"><PatternTree id={selected.root} index={index} /></ul> : <p>No pattern node found for this family.</p>}
+        {selected.root ? <ul className="mq-tree"><PatternTree id={selected.root} index={index} onFamily={openFamily} /></ul> : <p>No pattern node found for this family.</p>}
       </section>
       <section className="mq-step">
         <h2>2 · Work the problems, naive first</h2>
