@@ -42,7 +42,9 @@ const catalog = entries.map(({ folder, meta }) => {
     meta.tags || [],
     meta.accent || '#64748b',
   ];
-  if (id !== baseId) row.push(id);
+  // Always write the idOverride slot (null when unused) and an implemented flag (1 when the folder has index.jsx),
+  // so the app knows which problems have a visualizer without loading the loader map at startup.
+  row.push(id !== baseId ? id : null, fs.existsSync(path.join(problemsDir, folder, 'index.jsx')) ? 1 : 0);
   return row;
 });
 

@@ -63,4 +63,8 @@ for (const dir of fs.readdirSync(problemsDir).sort()) {
 }
 
 fs.writeFileSync(metaOut, JSON.stringify(meta));
+// Small file for links and card checks: title, slug and whether code exists. Kept apart from the full metadata
+// so pages that only link to problems do not load every description.
+const links = Object.fromEntries(Object.entries(meta).map(([n, m]) => [n, { title: m.title ?? '', slug: m.slug, hasCode: m.hasCode === true }]));
+fs.writeFileSync(path.resolve('src/generated/problem-links.json'), JSON.stringify(links));
 console.log(JSON.stringify({ problemsWithData: withData, problemsWithMeta: Object.keys(meta).length }));

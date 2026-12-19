@@ -2,15 +2,13 @@ import React from 'react';
 import { PROBLEM_CATALOG_HEAD } from './problemCatalog.head.generated.js';
 
 // Problem code stays lazy: only a folder's index.jsx is fetched when that problem opens.
-// The catalog comes from scripts/build-problem-catalog.mjs (run before dev and build).
+// The catalog comes from scripts/build-problem-catalog.mjs (npm run gen:catalog, run by hand).
 // Only the first batch is needed for the first screen. The rest is merged in the
 // background by loadFullCatalog(), which then fires PROBLEM_CATALOG_READY_EVENT.
-const lazyModules = import.meta.glob("../problems/*/index.jsx");
-
 export const PROBLEM_CATALOG_READY_EVENT = "problem-catalog-ready";
 
-function toProblem([folder, number, title, slug, difficulty, tags, accent, idOverride]) {
-  const loader = lazyModules[`../problems/${folder}/index.jsx`];
+// Row: [folder, number, title, slug, difficulty, tags, accent, idOverride|null, implemented 0|1].
+function toProblem([folder, number, title, slug, difficulty, tags, accent, idOverride, implemented]) {
   return {
     id: idOverride || `prob-${slug || number}`,
     number,
@@ -21,8 +19,9 @@ function toProblem([folder, number, title, slug, difficulty, tags, accent, idOve
     difficulty,
     tags,
     accent,
-    component: loader ? React.lazy(() => loader()) : null,
-    implemented: !!loader,
+    // The visualizer loads only when the problem is shown; the loader map is a separate module.
+    component: implemented ? React.lazy(() => import("./problemModuleLoaders.js").then(m => m.loadProblemModule(folder))) : null,
+    implemented: implemented === 1,
   };
 }
 

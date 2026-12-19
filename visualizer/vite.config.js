@@ -206,6 +206,18 @@ export default defineConfig(({ mode }) => {
                 test: /src[\\/]problems[\\/][^\\/]+[\\/]meta\.js$/,
                 maxSize: 180000,
               },
+              // Generated per-problem metadata: one cacheable chunk, not copied into each page chunk.
+              {
+                name: "generated-data",
+                test: /src[\\/]generated[\\/]/,
+                priority: 30,
+              },
+              // Firestore is needed only for progress and account data, so it loads apart from the auth core.
+              {
+                name: "firestore-vendor",
+                test: /node_modules[\\/]@firebase[\\/](firestore|firestore-lite)[\\/]/,
+                priority: 25,
+              },
               {
                 name: "firebase-vendor",
                 test: /node_modules[\\/](@firebase|firebase)[\\/]/,
