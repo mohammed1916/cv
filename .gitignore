@@ -65,3 +65,6 @@ _imported-from-vid/
 # Python artifacts not needed in git
 *.pyi
 .ipynb_checkpoints/
+
+# macOS AppleDouble metadata copied from other drives
+._*

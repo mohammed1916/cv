@@ -63,8 +63,6 @@ const RuntimePlayground = React.lazy(
   () => import("./playground/RuntimePlayground"),
 );
 
-const TrailerStudio = import.meta.env.DEV ? React.lazy(() => import('./promo/TrailerStudio')) : null;
-
 /* ── Auto-discovery ──────────────────────────────────────────────────── */
 
 // Metadata lives in a lightweight meta.js (eagerly bundled), while the heavy
@@ -995,20 +993,6 @@ export default function App() {
           )}
           <UpdatesPrompt access={access} />
           {tourStep !== null && <LiveTutorial step={tourStep} onStep={navigateTour} onClose={() => setTourStep(null)} />}
-          {TrailerStudio && new URLSearchParams(window.location.search).has('trailer') && <Suspense fallback={null}>
-            <TrailerStudio canRecord={access.pro && Boolean(access.user)} onNavigate={page => {
-              setTourStep(null);
-              setDialog(null);
-              if (page === 'home') { setTrack(TRACKS.LEETCODE); goBack(); }
-              else if (page === 'prerequisites') openPrerequisites();
-              else if (page === 'playground') openPlayground();
-              else {
-                const problem = ALL_PROBLEMS.find(p => String(p.number) === page && !p.tags?.includes('Codeforces'));
-                if (!problem) throw new Error(`Problem ${page} is not available.`);
-                if (String(active?.number) !== page) selectProblem(problem);
-              }
-            }} />
-          </Suspense>}
           {feedbackContext !== "Home page" && (
             <FeedbackWidget user={access.user} context={feedbackContext} onSignIn={() => setDialog("account")} />
           )}

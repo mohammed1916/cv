@@ -2,3 +2,6 @@
 	path = visualizer-vscode
 	url = https://github.com/mohammed1916/visualizer-vscode.git
 	branch = main
+[submodule "visualizer/tools/promo-video"]
+	path = visualizer/tools/promo-video
+	url = https://github.com/mohammed1916/promo-video.git
