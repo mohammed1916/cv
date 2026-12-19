@@ -148,6 +148,9 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [react(), chatApiPlugin(env), ...(process.env.BUNDLE_REPORT ? [bundleReportPlugin()] : []), publicCopyPlugin()],
     optimizeDeps: {
+      // Scan only the app entry. The default `**/*.html` glob walks dist/ and
+      // public/, which can stall the first dev load for minutes.
+      entries: ["index.html"],
       include: ["@monaco-editor/react", "monaco-editor"],
       exclude: ["pyodide"],
     },

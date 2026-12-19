@@ -2,7 +2,21 @@ import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef,
 import { createPortal } from 'react-dom';
 import './TemplateStage.css';
 import { problemLink, problemPath } from './problemLinks';
-import solutionSteps from '../../generated/solution-steps.json';
+// The steps file is about 6.7 MB. It loads on first use, not at startup, so the dev server's dependency scan stays fast.
+let solutionStepsPromise = null;
+function loadSolutionSteps() {
+  solutionStepsPromise ??= import('../../generated/solution-steps.json').then(m => m.default ?? m);
+  return solutionStepsPromise;
+}
+function useSolutionSteps() {
+  const [table, setTable] = useState(null);
+  useEffect(() => {
+    let live = true;
+    loadSolutionSteps().then(t => { if (live) setTable(t); });
+    return () => { live = false; };
+  }, []);
+  return table;
+}
 import comparisons from '../../generated/comparisons.json';
 import { ALL_PROBLEMS } from '../../data/problemRoutes';
 import { buildLearningIndex } from '../../data/learningGraph';
@@ -108,9 +122,9 @@ function ProblemButton({ number, title, selected, disabled, onClick, compact = f
 const indentOf = text => text.length - text.trimStart().length;
 
 // Steps from the build script (scripts/extract-solution-steps.py) for one problem's approach, or null.
-export function generatedSteps(number, approach = 'main') {
-  if (number === undefined || number === null) return null;
-  return solutionSteps[String(number)]?.[approach] ?? null;
+export function generatedSteps(number, approach = 'main', table = null) {
+  if (number === undefined || number === null || !table) return null;
+  return table[String(number)]?.[approach] ?? null;
 }
 
 // What a generated step is matched by: the same kind of statement doing the same operation.
@@ -421,16 +435,17 @@ function TemplateScene({ template, ownCode, approaches, problemNumber, activeApp
   const approachId = localId ?? lessonId;
   const chosen = options.find(option => option.id === approachId) ?? options[0];
   const ownSource = chosen.code ?? '';
-  const ownSteps = generatedSteps(problemNumber, chosen.id);
+  const stepTable = useSolutionSteps();
+  const ownSteps = generatedSteps(problemNumber, chosen.id, stepTable);
   const [expand, setExpand] = useState({ version: 0, open: true });
   const other = compare ? solutionCode(compare.number) : null;
   const comparison = compare && problemNumber !== undefined ? comparisons[`${problemNumber}-${compare.number}`] : null;
   const rows = useMemo(() => {
     const own = attachSteps(codeBlocks(ownSource), ownSteps);
     if (!other) return own.map(block => ({ kind: 'same', left: block, right: null }));
-    const theirs = attachSteps(codeBlocks(other), generatedSteps(compare.number, 'main'));
+    const theirs = attachSteps(codeBlocks(other), generatedSteps(compare.number, 'main', stepTable));
     return pairBlocks(own, theirs);
-  }, [ownSource, ownSteps, other, compare]);
+  }, [ownSource, ownSteps, other, compare, stepTable]);
   const similar = template.similarProblems ?? [];
   const matched = other ? rows.filter(row => row.kind === 'same' || row.kind === 'changed').length : 0;
   const total = other ? rows.filter(row => row.kind !== 'group').length : 0;
