@@ -161,6 +161,24 @@ export default defineConfig(({ mode }) => {
       host: "127.0.0.1",
       port: 3010,
       strictPort: true,
+      // Pre-transforming every module reachable through the problem glob opens thousands of files at once,
+      // which exhausts Windows handles (EMFILE). Modules compile on request instead.
+      preTransformRequests: false,
+      // The watcher opens a handle per file. These folders hold tens of thousands of generated or
+      // reference files and are not imported by the app, so watching them exhausts Windows handles (EMFILE).
+      watch: {
+        ignored: [
+          "**/solution/**",
+          "**/local-reference/**",
+          "**/public/prerequisites/**",
+          "**/dist/**",
+          "**/functions/**",
+          "**/docs/**",
+          "**/ml/**",
+          "**/tests/**",
+          "**/scratchpad/**",
+        ],
+      },
       hmr: {
         host: "127.0.0.1",
         protocol: "ws",
