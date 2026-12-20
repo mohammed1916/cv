@@ -21,16 +21,26 @@ function useSolutionSteps() {
 }
 import comparisons from '../../generated/comparisons.json';
 import { ALL_PROBLEMS } from '../../data/problemRoutes';
-import { getLearningIndex } from '../../data/learningGraph';
-import { conceptPath, CONCEPT_BY_ID } from '../../data/learningTaxonomy';
+import { useLearningModules } from '../../data/learningModules';
+import { usePrerequisitesEnabled } from '../../config/featureFlags.js';
 import PatternPicker from './PatternPicker';
-
-const learning = () => getLearningIndex(ALL_PROBLEMS);
 
 // The learning map popup: the same topic list (icons and counts) as the catalogue sidebar. Topics of this problem are
 // active; each count is how many of this problem and its similar problems sit under that topic.
-function PrerequisiteMap({ problemNumber, similar = [] }) {
-  const topicsOf = number => new Set((learning().byProblem[String(number)]?.directConcepts ?? []).map(id => conceptPath(id)[0]));
+// Shown only while the Prerequisites switch is on; the taxonomy loads on first use.
+function PrerequisiteMap(props) {
+  const enabled = usePrerequisitesEnabled();
+  const { modules: lm, error, retry } = useLearningModules(enabled);
+  if (!enabled) return null;
+  if (!lm) return error
+    ? <button type="button" className="b75-more" onClick={retry}>Learning map failed to load. Retry</button>
+    : <p className="b75-more">Loading learning map…</p>;
+  return <PrerequisiteMapView {...props} lm={lm} />;
+}
+
+function PrerequisiteMapView({ problemNumber, similar = [], lm }) {
+  const { taxonomy: { conceptPath, CONCEPT_BY_ID } } = lm;
+  const topicsOf = number => new Set((lm.graph.getLearningIndex(ALL_PROBLEMS).byProblem[String(number)]?.directConcepts ?? []).map(id => conceptPath(id)[0]));
   const mine = problemNumber !== undefined ? topicsOf(problemNumber) : new Set();
   const problems = [problemNumber, ...similar].filter(number => number !== undefined);
   const allTopics = new Set(problems.flatMap(number => [...topicsOf(number)]));
@@ -547,11 +557,15 @@ function SimilarScene({ template, problemNumber }) {
   const [filter, setFilter] = useState('all');
   const items = template.similarProblems ?? [];
   const shown = items.filter(FILTERS.find(f => f.id === filter).match);
+  const prerequisitesOn = usePrerequisitesEnabled();
+  const { modules: lm } = useLearningModules(prerequisitesOn);
   const trail = useMemo(() => {
-    const concept = learning().byProblem[String(problemNumber)]?.directConcepts?.[0];
-    if (!concept) return [template.category, template.pattern, template.templateName].filter(Boolean);
-    return conceptPath(concept).map(id => CONCEPT_BY_ID[id]?.title ?? id);
-  }, [problemNumber, template]);
+    const fallback = [template.category, template.pattern, template.templateName].filter(Boolean);
+    if (!lm) return fallback;
+    const concept = lm.graph.getLearningIndex(ALL_PROBLEMS).byProblem[String(problemNumber)]?.directConcepts?.[0];
+    if (!concept) return fallback;
+    return lm.taxonomy.conceptPath(concept).map(id => lm.taxonomy.CONCEPT_BY_ID[id]?.title ?? id);
+  }, [problemNumber, template, lm]);
   return <div className="template-stage__similar-scene" data-section="similar">
     <div className="template-stage__table-head">
       <nav className="template-stage__crumbs" aria-label="Topic breadcrumb">

@@ -3,8 +3,8 @@ import { onAuthStateChanged } from 'firebase/auth';
 import { auth, firebaseApp } from '../access/firebase';
 import { isFreeProblem } from '../access/policy';
 import { ALL_PROBLEMS, PROBLEM_CATALOG_READY_EVENT, isFullCatalogLoaded } from '../data/problemRoutes.js';
-import { getLearningIndex } from '../data/learningGraph';
-import { LEARNING_CONCEPTS, LEARNING_TOPICS, conceptPath } from '../data/learningTaxonomy';
+import { useLearningModules } from '../data/learningModules';
+import { usePrerequisitesEnabled } from '../config/featureFlags.js';
 import PatternPicker from './shared/PatternPicker';
 import RangeNavigator from './RangeNavigator';
 import './Blind75Catalogue.css';
@@ -39,11 +39,10 @@ function useSolvedNumbers() {
 
 // The sidebar uses the prerequisite topics (the learning map). A problem belongs to every concept on the path of each of
 // its direct concepts, so it can be selected by its top-level topic or by any subtopic on that path.
-const learning = () => getLearningIndex(ALL_PROBLEMS);
-function topicsOf(number) {
+function topicsOf(number, lm) {
   const ids = new Set();
-  for (const id of learning().byProblem[String(number)]?.directConcepts ?? []) {
-    for (const step of conceptPath(id)) ids.add(step);
+  for (const id of lm.graph.getLearningIndex(ALL_PROBLEMS).byProblem[String(number)]?.directConcepts ?? []) {
+    for (const step of lm.taxonomy.conceptPath(id)) ids.add(step);
   }
   return [...ids];
 }
@@ -166,20 +165,23 @@ export default function Blind75Catalogue({ title = 'Problem catalogue', items, p
 
   // Groups for the picker: each top-level topic with its count, and beneath it the direct subtopics that have problems
   // in this list. Counts come from the same list as the All Patterns count.
+  const prerequisitesOn = usePrerequisitesEnabled();
+  const { modules: lm, error: learningError, retry: retryLearning } = useLearningModules(prerequisitesOn);
   const topicGroups = useMemo(() => {
+    if (!lm) return [];
     const countOf = new Map();
-    for (const p of items) for (const id of topicsOf(p.number)) countOf.set(id, (countOf.get(id) || 0) + 1);
-    return LEARNING_TOPICS
+    for (const p of items) for (const id of topicsOf(p.number, lm)) countOf.set(id, (countOf.get(id) || 0) + 1);
+    return lm.taxonomy.LEARNING_TOPICS
       .filter(t => !VAGUE_TOPICS.has(t.id) && countOf.get(t.id))
       .map(t => ({
         id: t.id,
         title: t.title,
         count: countOf.get(t.id),
-        children: LEARNING_CONCEPTS
+        children: lm.taxonomy.LEARNING_CONCEPTS
           .filter(c => c.parent === t.id && countOf.get(c.id))
           .map(c => ({ id: c.id, title: c.title, count: countOf.get(c.id) })),
       }));
-  }, [items]);
+  }, [items, lm]);
 
   // If the list changes (another track) and the selected topic is no longer offered, fall back to All Patterns.
   const offeredTopics = useMemo(
@@ -226,7 +228,11 @@ export default function Blind75Catalogue({ title = 'Problem catalogue', items, p
       </div>
 
       <div className="b75-body">
-        <PatternPicker allLabel="All Patterns" allCount={total} topics={topicGroups} selected={topic} onSelect={setTopic} />
+        {prerequisitesOn && (lm
+          ? <PatternPicker allLabel="All Patterns" allCount={total} topics={topicGroups} selected={topic} onSelect={setTopic} />
+          : learningError
+            ? <button type="button" className="b75-more" onClick={retryLearning}>Topics failed to load. Retry</button>
+            : <p className="b75-more">Loading topics…</p>)}
 
         <section className="b75-grid-wrap thin-scroll" aria-label={` problems`} ref={setScroller}>
           {visible.length ? (
