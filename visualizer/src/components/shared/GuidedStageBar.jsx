@@ -20,7 +20,7 @@ function Chevron({ up }) {
 }
 
 export default function GuidedStageBar({ stages, stageIndex, onJump, canJump = () => true, approaches = [], approachIndex = 0,
-  onStepApproach, onPickApproach, renderIcon, renderCheck }) {
+  onStepApproach, onPickApproach, renderIcon, renderCheck, attention = false }) {
   const reduce = useReducedMotion();
   const stateOf = i => (i < stageIndex ? 'done' : i === stageIndex ? 'current' : 'todo');
   const trackRef = useRef(null);
@@ -61,7 +61,9 @@ export default function GuidedStageBar({ stages, stageIndex, onJump, canJump = (
       {minimized && activeStage && <span className="gsb-active">{activeStage.label || activeStage.title}</span>}
       {minimized && <span className="gsb-progress" aria-hidden="true"><span style={{ width: `${((stageIndex + 1) / stages.length) * 100}%` }} /></span>}
       <span className="gsb-count">Stage {stageIndex + 1} of {stages.length}</span>
-      <button type="button" className="gsb-toggle" aria-expanded={!minimized} onClick={() => setMinimized(value => !value)}>
+      {/* attention: the bar has scrolled out of view, so the toggle is highlighted as a way back to the stages. */}
+      <button type="button" className={`gsb-toggle${attention ? ' is-attention' : ''}`} aria-expanded={!minimized}
+        data-attention={attention || undefined} onClick={() => setMinimized(value => !value)}>
         {minimized ? 'Expand' : 'Minimize'}
       </button>
     </div>

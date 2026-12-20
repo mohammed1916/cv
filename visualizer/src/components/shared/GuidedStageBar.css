@@ -347,6 +347,15 @@
 .gsb-count { margin-left: auto; }
 .gsb-toggle { margin-left: 8px; font: inherit; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: inherit; cursor: pointer; white-space: nowrap; }
 .gsb-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+/* Attention: the bar has scrolled out of view, so Minimize is highlighted as the way back to the stages. */
+.gsb-toggle.is-attention { border-color: var(--primary, #7c3aed); color: var(--primary, #7c3aed); box-shadow: 0 0 0 3px rgba(124, 58, 237, .22); }
+@media (prefers-reduced-motion: no-preference) {
+  .gsb-toggle.is-attention { animation: gsb-attention 1.6s ease-in-out 3; }
+}
+@keyframes gsb-attention {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(124, 58, 237, .45); }
+  50% { box-shadow: 0 0 0 5px rgba(124, 58, 237, 0); }
+}
 
 /* Bar and approach panel as one attached card: the bar's bottom edge is the panel's top edge, with no gap. */
 .guided-stage-stack {

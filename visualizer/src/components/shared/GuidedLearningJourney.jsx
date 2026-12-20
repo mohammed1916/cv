@@ -10,7 +10,6 @@ import { entryFor, fromRemoteDoc, lessonPercent, mergeProgress, toRemoteDoc } fr
 import './GuidedLearningJourney.css';
 // Imported after its stylesheet so the stage bar's own CSS comes later and wins ties.
 import GuidedStageBar from './GuidedStageBar';
-import DockedStageCapsule from './DockedStageCapsule';
 import ApproachPanel from './ApproachPanel';
 
 // Line icons drawn in-house (24×24 grid, currentColor stroke), one per stage id.
@@ -114,12 +113,8 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
   useLayoutEffect(() => { setStageSlot(document.getElementById('guided-stage-slot')); }, []);
   // Split layout: the Learning input dialog is portalled to document.body so no page header can clip it.
   const [inputOpen, setInputOpen] = useState(false);
-  // Split layout: the stage stepper turns compact once the guided section (the scroll box) is scrolled.
-  // Two thresholds (on above 24px, off below 8px) stop it flickering as its own height changes.
+  // Split layout: true once the stage bar has scrolled out of view. It only highlights the bar's Minimize button.
   const [scrolled, setScrolled] = useState(false);
-  // Compacting shrinks the stepper, which shortens the page. On a short stage (Patterns) that left almost no scroll
-  // room, so the browser clamped the scroll to the top, the stepper expanded again and the page jumped back up.
-  // The stepper compacts only when the page keeps real scroll room after it shrinks; short stages keep the full bar.
   // The floating playback panel wraps onto two rows on some stages (108px or 154px tall). Its measured height is
   // passed to the CSS as --guided-controls-h, so the page's bottom room always lets the stage footer scroll clear.
   const controlsObserver = useRef(null);
@@ -132,14 +127,8 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
     observer.observe(node);
     controlsObserver.current = observer;
   }, []);
-  const COMPACT_CHAIN_HEIGHT = 64;
-  // Measured on Patterns: 170px of room, a 140px shrink left 30px and the scroll fell from 170 to 29 in one frame.
-  const MIN_ROOM_AFTER_COMPACT = 160;
-  // The header slot exists only on desktop widths (it is hidden below 769px); phones keep the inline compact bar.
-  const dockTarget = scrolled && guide.layout === 'split' && typeof window !== 'undefined' && window.matchMedia('(min-width: 769px)').matches
-    ? document.getElementById('problem-dock-slot') : null;
   // The full stage bar's bottom edge, in scroll-content coordinates. Measured while the bar is mounted and kept after
-  // it unmounts, so the dock can tell when the bar has really left the view.
+  // it unmounts, so "scrolled" can tell when the bar has really left the view.
   const barBottom = useRef(0);
   const onSplitScroll = event => {
     const box = event.currentTarget;
@@ -149,15 +138,8 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
       const bar = chain.getBoundingClientRect();
       barBottom.current = bar.bottom - box.getBoundingClientRect().top + top;
     }
-    setScrolled(current => {
-      // Dock only once the whole bar is out of view. A bar still on screen stays full, so nothing is compacted
-      // while there is room to show it. Off again once the bar is back in view (hysteresis of 40px).
-      if (current) return top > barBottom.current - 40 && top > 8;
-      if (top <= barBottom.current) return false;
-      // Compacting shortens the page; keep real scroll room after it, or the browser clamps the scroll (the Patterns jump).
-      const shrink = Math.max(0, barBottom.current - COMPACT_CHAIN_HEIGHT);
-      return box.scrollHeight - box.clientHeight - shrink > MIN_ROOM_AFTER_COMPACT;
-    });
+    // The bar never moves. Once it is out of view, its Minimize button is highlighted instead (hysteresis of 40px).
+    setScrolled(current => current ? top > barBottom.current - 40 && top > 8 : top > barBottom.current);
   };
   const inputDetails = useRef(null);
   const [notice, setNotice] = useState(() => {
@@ -308,7 +290,7 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
   // exists. Inline is the fallback, and the first render, before the layout effect has found the slot.
   const approachPanel = approaches.length > 0 && <ApproachPanel approaches={approaches} index={approachIndex} onPick={pickApproach}
     onExplore={() => jump(stages.findIndex(item => item.id === 'alternatives'))} />;
-  const stageBar = <GuidedStageBar stages={stages} stageIndex={stageIndex} onJump={jump}
+  const stageBar = <GuidedStageBar stages={stages} stageIndex={stageIndex} onJump={jump} attention={guide.layout === 'split' && scrolled}
     canJump={i => !(guide.navigation?.allowStageJump === false && i > stageIndex + 1)}
     approaches={approaches} approachIndex={approachIndex} onPickApproach={pickApproach}
     renderCheck={() => <Glyph name="check" size={16} />}
@@ -338,17 +320,13 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
     </div>}
     {/* The stage nav and the approach selector form one full-width row of the grid, so they never take a scene column. */}
     <div className="guided-learning__pipeline">
-    {guide.layout === 'split' && !scrolled
+    {guide.layout === 'split'
+      // The stage bar stays in its slot at all scroll positions; it never moves into the page header or a compact nav.
       ? (stageSlot
         // The bar and the approach panel share the slot as one attached stack, so the panel sits flush under the bar.
         ? createPortal(<div className="guided-stage-stack">{stageBar}{approachPanel}</div>, stageSlot)
         : <div className="guided-learning__chain-slot">{stageBar}{approachPanel}</div>)
-      : dockTarget
-        // Docked: the capsule lives in the page header, and this spacer keeps the scroll height the compact bar had.
-        ? <><div className="guided-learning__dock-spacer" aria-hidden="true" />{createPortal(<DockedStageCapsule stages={stages} stageIndex={stageIndex} onJump={jump}
-          canJump={i => !(guide.navigation?.allowStageJump === false && i > stageIndex + 1)}
-          approaches={approaches} approachIndex={approachIndex} onPickApproach={pickApproach} />, dockTarget)}</>
-      : <nav className={`guided-learning__chain${guide.layout === 'split' && scrolled ? ' is-scrolled' : ''}`} aria-label="Learning stages"><span className="guided-learning__chain-title"><strong>Guided learning</strong> · Stage {stageIndex + 1} of {stages.length}</span><div className="guided-learning__chain-steps">{groupsOf.map((group, gi) => [
+      : <nav className="guided-learning__chain" aria-label="Learning stages"><span className="guided-learning__chain-title"><strong>Guided learning</strong> · Stage {stageIndex + 1} of {stages.length}</span><div className="guided-learning__chain-steps">{groupsOf.map((group, gi) => [
         gi > 0 && <span key={`sep-${group.key}`} className="guided-learning__chain-sep" aria-hidden="true"><Glyph name="forward" size={14} /></span>,
         <section key={group.key} className="guided-learning__chain-group" data-group={group.key} aria-label={GROUP_TITLES[group.key] || 'Global setup'}>
           {GROUP_TITLES[group.key] && (group.key === 'branch' && approaches.length
