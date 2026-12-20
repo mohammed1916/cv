@@ -6,7 +6,7 @@ import EdgeCasesPanel from './EdgeCasesPanel';
 import StateFlowGraph from './StateFlowGraph';
 import { presetOverview } from './inputPresets.jsx';
 import { applyProblemData, loadProblemData } from '../../problemData/loadProblemData';
-import { getAlternatives, mergeAlternatives } from '../../problemData/alternates';
+import { useAlternatives, mergeAlternatives } from '../../problemData/alternates';
 import { buildGuidedTutorial, guideBeats, TEMPLATE_SECTIONS, PHASE_SECTION } from './guidedTemplate';
 
 // A problem page in guided learning: problem, alternatives (one stage each), the four template stages
@@ -17,7 +17,8 @@ import { buildGuidedTutorial, guideBeats, TEMPLATE_SECTIONS, PHASE_SECTION } fro
 // a caller's own version replaces the generated one, so problems with bespoke walkthroughs can use this wrapper.
 export default function GuidedProblemWorkspace({ definition, alternatives: passedAlternatives = [], template: templateProp, renderVisual = () => null, renderReasoning, traceNarration, edgeCases, renderOverview, renderPatterns, storyguide: customStoryguide, getLearningSteps: customSteps, renderLearningScene: customScene, ...passThrough }) {
   // Alternate methods: the problem's own list plus any alternate.js in its folder, one stage and one drum entry each.
-  const alternatives = useMemo(() => mergeAlternatives(passedAlternatives, getAlternatives(definition.number)), [passedAlternatives, definition.number]);
+  const fileAlternatives = useAlternatives(definition.number);
+  const alternatives = useMemo(() => mergeAlternatives(passedAlternatives, fileAlternatives), [passedAlternatives, fileAlternatives]);
   // Every step explains itself: the solver's own `why`, else the phase's description, then the step's message.
   // The problem's own reasoning (renderReasoning) follows as the longer explanation.
   const reasoningWithWhy = ({ run, step }) => {

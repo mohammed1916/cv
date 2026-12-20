@@ -3,7 +3,7 @@
 
 Reads public/generated/solution-steps.json (written by extract-solution-steps.py) and, for every pair of a problem and a
 problem it lists as similar (number: fields in src/problems/*/templates.js), writes the comparison to
-src/generated/comparisons.json, keyed "<problem>-<similar>".
+public/generated/comparisons.json, keyed "<problem>-<similar>".
 
 Each comparison has:
   signature  { shared, text } : whether the parameters and the return step match
@@ -20,7 +20,7 @@ import re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 STEPS = ROOT / 'public' / 'generated' / 'solution-steps.json'
 PROBLEMS = ROOT / 'src' / 'problems'
-OUT = ROOT / 'src' / 'generated' / 'comparisons.json'
+OUT = ROOT / 'public' / 'generated' / 'comparisons.json'
 
 STYLE_TEXT = {'index': 'index', 'index and value': 'index and value', 'value': 'value'}
 

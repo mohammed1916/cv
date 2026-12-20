@@ -17,7 +17,7 @@ import LuminoDockPanel from '../LuminoDockPanel'
 import PlaybackControls from '../PlaybackControls'
 import AlgorithmCodePanel from './AlgorithmCodePanel'
 import ApproachMethodSwitch from './ApproachMethodSwitch'
-import { getAlternatives } from '../../problemData/alternates'
+import { useAlternatives } from '../../problemData/alternates'
 import FloatingPanel from './FloatingPanel'
 import CompactPlayback from './CompactPlayback'
 import './TabSwitch.css'
@@ -54,6 +54,7 @@ const TUTORIAL_PANELS = [{ id: 'visual', title: 'Algorithm state' }, { id: 'inpu
 // Problems own validation, execution states, and views. This owns only the shell.
 function AlgorithmWorkspaceContent({ definition, renderVisual, renderReasoning, tutorial, visuals, narration, storyguide, renderLearningScene, getLearningSteps }) {
   const [draft, setDraft] = useState(definition.examples[0].input)
+  const fileAlternatives = useAlternatives(definition.number)
   const [run, setRun] = useState(() => definition.build(definition.parse(definition.examples[0].input)))
   const [error, setError] = useState('')
   const [runVersion,setRunVersion] = useState(0)
@@ -212,7 +213,7 @@ function AlgorithmWorkspaceContent({ definition, renderVisual, renderReasoning, 
   if (run) Object.assign(views, {
     visual: withGoal(adaptive ? <AdaptiveStage visuals={visuals} definition={definition} run={run} step={step}
       previousStep={run.frames[frameIndex-1]} mode={tutorialMode} beat={beat} /> : renderVisual({ run, step }), adaptive ? shownAdaptiveStep : step),
-    code: <ApproachMethodSwitch alternatives={getAlternatives(definition.number)} definition={definition} run={run} input={draft}>
+    code: <ApproachMethodSwitch alternatives={fileAlternatives} definition={definition} run={run} input={draft}>
       <AlgorithmCodePanel key={definition.number} definition={definition} step={step} input={draft} />
     </ApproachMethodSwitch>,
   })

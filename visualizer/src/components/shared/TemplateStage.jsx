@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import './TemplateStage.css';
-import { hasSolutionCode, problemLink, problemPath } from './problemLinks';
+import { useProblemLinks, hasSolutionCode, problemLink, problemPath } from './problemLinks';
 import { loadProblemData } from '../../problemData/loadProblemData';
 // The steps file is about 6.7 MB. It loads on first use, not at startup, so the dev server's dependency scan stays fast.
 let solutionStepsPromise = null;
@@ -19,7 +19,7 @@ function useSolutionSteps() {
   }, []);
   return table;
 }
-import comparisons from '../../generated/comparisons.json';
+import { useComparisons } from '../../problemData/comparisons';
 import { ALL_PROBLEMS } from '../../data/problemRoutes';
 import { useLearningModules } from '../../data/learningModules';
 import { usePrerequisitesEnabled } from '../../config/featureFlags.js';
@@ -427,6 +427,8 @@ function sectionOf(row) {
 }
 
 function TemplateScene({ template, ownCode, approaches, problemNumber, activeApproachId }) {
+  const comparisons = useComparisons();
+  const links = useProblemLinks();
   const { compare, setCompare } = useCompare();
   // This problem's approaches (main and alternatives) are each compared with the similar problem.
   const options = approaches?.length ? approaches : [{ id: 'main', label: 'Main approach', code: ownCode }];
@@ -449,7 +451,7 @@ function TemplateScene({ template, ownCode, approaches, problemNumber, activeApp
     return () => { live = false; };
   }, [compare]);
   const other = compare && otherCode.number === compare.number ? otherCode.code : null;
-  const comparison = compare && problemNumber !== undefined ? comparisons[`${problemNumber}-${compare.number}`] : null;
+  const comparison = compare && problemNumber !== undefined ? comparisons?.[`${problemNumber}-${compare.number}`] : null;
   const rows = useMemo(() => {
     const own = attachSteps(codeBlocks(ownSource), ownSteps);
     if (!other) return own.map(block => ({ kind: 'same', left: block, right: null }));
@@ -498,8 +500,8 @@ function TemplateScene({ template, ownCode, approaches, problemNumber, activeApp
             ? <div className="tpl-scene__pick">
                 <strong>{compare.number} {compare.title}</strong>
                 {other && <span className="tpl-scene__relation">{RELATION_LABEL[similar.find(item => item.number === compare.number)?.relation] ?? 'Similar problem'}</span>}
-                {pairSummary(problemNumber, compare.number) && <span className="tpl-scene__summary">{pairSummary(problemNumber, compare.number)}</span>}
-                {problemLink(compare.number) && <a className="template-stage__open" href={problemPath(problemLink(compare.number).slug)}>Open ↗</a>}
+                {pairSummary(comparisons, problemNumber, compare.number) && <span className="tpl-scene__summary">{pairSummary(comparisons, problemNumber, compare.number)}</span>}
+                {problemLink(links, compare.number) && <a className="template-stage__open" href={problemPath(problemLink(links, compare.number).slug)}>Open ↗</a>}
               </div>
             : <small>Select a similar problem on the right to compare.</small>}
         </div>
@@ -521,12 +523,12 @@ function TemplateScene({ template, ownCode, approaches, problemNumber, activeApp
     <h4 className="tpl-scene__panel-head">Similar Problems</h4>
     <nav className="tpl-scene__index" aria-label="Similar problems">
       {similar.map(item => {
-        const own = problemLink(item.number);
+        const own = problemLink(links, item.number);
         const title = own?.title || item.title;
         const selected = compare?.number === item.number;
-        const hasCode = hasSolutionCode(item.number);
+        const hasCode = hasSolutionCode(links, item.number);
         const pick = () => setCompare(selected ? null : { number: item.number, title });
-        const summary = pairSummary(problemNumber, item.number);
+        const summary = pairSummary(comparisons, problemNumber, item.number);
         return <div key={item.number} className={`tpl-card${selected ? ' tpl-card--active' : ''}`}>
           <ProblemButton number={item.number} title={title} selected={selected} disabled={!hasCode} compact onClick={pick} />
           {selected && <span className="tpl-scene__active">Active Comparison ✓</span>}
@@ -553,6 +555,7 @@ const FILTERS = [
 ];
 
 function SimilarScene({ template, problemNumber }) {
+  const links = useProblemLinks();
   const { compare, setCompare } = useCompare();
   const [filter, setFilter] = useState('all');
   const items = template.similarProblems ?? [];
@@ -586,9 +589,9 @@ function SimilarScene({ template, problemNumber }) {
       <thead><tr><th>#</th><th>Problem</th><th>Key idea</th><th>Relation</th><th>Action</th></tr></thead>
       <tbody>
         {shown.map(item => {
-          const own = problemLink(item.number);
+          const own = problemLink(links, item.number);
           const title = own?.title || item.title;
-          const hasCode = hasSolutionCode(item.number);
+          const hasCode = hasSolutionCode(links, item.number);
           const selected = compare?.number === item.number;
           return <tr key={item.number} data-selected={selected} data-relation={item.relation}>
             <td className="template-stage__num">{item.number}</td>
@@ -608,8 +611,8 @@ function SimilarScene({ template, problemNumber }) {
 }
 
 // The pair's summary for a similar card: how many sections change between this problem and that one (from the comparison data).
-function pairSummary(problemNumber, number) {
-  const pair = comparisons[`${problemNumber}-${number}`];
+function pairSummary(comparisons, problemNumber, number) {
+  const pair = comparisons?.[`${problemNumber}-${number}`];
   if (!pair) return null;
   const changed = pair.sections.filter(item => item.status !== 'shared').length;
   return changed ? `${changed} of ${pair.sections.length} sections change` : 'Same steps';
@@ -618,8 +621,9 @@ function pairSummary(problemNumber, number) {
 // Patterns: what changes in meaning for the chosen similar problem (from the same comparison as the Template stage),
 // then the template's general patterns. Without a choice, only the general patterns are shown.
 function PatternsScene({ template, problemNumber }) {
+  const comparisons = useComparisons();
   const { compare } = useCompare();
-  const comparison = compare && problemNumber !== undefined ? comparisons[`${problemNumber}-${compare.number}`] : null;
+  const comparison = compare && problemNumber !== undefined ? comparisons?.[`${problemNumber}-${compare.number}`] : null;
   // Visual only: one tile per section (changed sections are highlighted) and one tile per shared pattern.
   return <div className="template-stage__patterns-scene" data-compare={compare?.number ?? ''}>
     {comparison && <div className="template-stage__pattern-tiles" data-view="changes" aria-label="Sections that change">

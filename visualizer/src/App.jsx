@@ -513,14 +513,23 @@ export default function App() {
 
   useEffect(() => {
     let cancelled = false;
-    loadLeetCodeCatalog()
-      .then((payload) => {
-        if (cancelled) return;
-        setNavCatalog(Array.isArray(payload?.problems) ? payload.problems : []);
-      })
-      .catch(() => { });
+    // The navigation list is not needed for the first paint: fetch the catalogue once the browser is idle.
+    const start = () => {
+      if (cancelled) return;
+      loadLeetCodeCatalog()
+        .then((payload) => {
+          if (cancelled) return;
+          setNavCatalog(Array.isArray(payload?.problems) ? payload.problems : []);
+        })
+        .catch(() => { });
+    };
+    const handle = window.requestIdleCallback
+      ? window.requestIdleCallback(start, { timeout: 2000 })
+      : window.setTimeout(start, 300);
     return () => {
       cancelled = true;
+      if (window.cancelIdleCallback) window.cancelIdleCallback(handle);
+      else window.clearTimeout(handle);
     };
   }, []);
 
