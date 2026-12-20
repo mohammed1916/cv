@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '532',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Input (JSON object with nums and k)',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify({ nums: example.nums, k: example.k }) })),
   complexity: 'Time is O(n) expected with a hash table: one pass to count and one pass over the distinct values. Space is O(n) for the frequency table.',

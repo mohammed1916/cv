@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '150',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Tokens (JSON array of strings)',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.tokens) })),
   complexity: 'Time is O(n) for n tokens, because each token is pushed once and popped at most once. Space is O(n) for the stack.',

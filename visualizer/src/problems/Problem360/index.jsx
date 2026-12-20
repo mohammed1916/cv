@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '360',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'JSON {"nums": sorted integers, "a", "b", "c"}',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify({ nums: example.nums, a: example.a, b: example.b, c: example.c }) })),
   complexity: 'Time is O(n) with two pointers. Space is O(n) for the output.',

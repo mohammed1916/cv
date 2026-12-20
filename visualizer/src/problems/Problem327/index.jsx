@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '327',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'JSON input: { "nums": [integers], "lower": integer, "upper": integer }',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify({ nums: example.nums, lower: example.lower, upper: example.upper }) })),
   complexity: 'Time is O(n log n): merge sort on n + 1 prefix sums, with two linear pointer sweeps per level. Space is O(n) for the prefix sums and merge buffer.',

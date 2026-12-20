@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '120',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Triangle rows (JSON array)',
   examples: authoredExamples.map(example => ({ label: example.label, input: example.input })),
   complexity: 'Time is O(n²) for n rows, since every cell is relaxed once. Space is O(n) for the single dp row (the input is used in place of a copy of the triangle).',

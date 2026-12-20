@@ -23,7 +23,7 @@ const definition = {
   number: '1036',
   intuition: 'We search outward from the start and, if needed, from the goal, and repeat until one search reaches the other or proves its side is walled in.',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'JSON with blocked, source and target',
   examples,
   complexity: 'Time is O(k^2) for k blocked cells: each search stops after at most k(k-1)/2 + 1 cells. Space is O(k^2).',

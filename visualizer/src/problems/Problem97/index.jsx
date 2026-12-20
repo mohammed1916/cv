@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '97',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'JSON with s1, s2 and s3 (lowercase letters)',
   examples: authoredExamples.map(example => ({
     label: example.label,

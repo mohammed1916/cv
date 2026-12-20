@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '356',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Points as x,y separated by ; (for example 1,2; 9,2)',
   examples: authoredExamples.map(example => ({
     label: example.label,

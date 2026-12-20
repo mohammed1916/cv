@@ -13,7 +13,7 @@ const definition = {
   ...algorithm,
   number: '449',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Tree (JSON level-order array, null for missing children)',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(toLevelOrder(example.tree)) })),
   intuition: 'We do this step and repeat it until every node has been written, then read the values back using bounds.',

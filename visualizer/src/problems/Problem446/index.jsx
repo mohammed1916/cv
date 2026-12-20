@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '446',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Array (JSON array of integers)',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.nums) })),
   intuition: 'We do this step and repeat it until every endpoint has been paired with every earlier index.',

@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '380',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Input JSON: {"operations": [...]}',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify({ operations: example.operations }) })),
   complexity: 'insert, delete and getRandom are O(1) average time. Space is O(n) for the array and the map.',

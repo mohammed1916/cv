@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '369',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'values (JSON array of digits 0 to 9, most significant first)',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.values) })),
   complexity: 'Time is O(n) for n digits: one forward pass plus one pass to zero the suffix. Space is O(1) beyond the list.',

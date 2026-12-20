@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '354',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'width,height pairs separated by ; (for example 3,5; 6,8)',
   examples: authoredExamples.map(example => ({
     label: example.label,

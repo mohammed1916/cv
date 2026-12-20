@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '222',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Node count (non-negative integer)',
   examples: authoredExamples.map(example => ({
     label: `${example.label} (n=${example.n})`,

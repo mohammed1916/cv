@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '144',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Tree in level order (JSON array, null for missing children)',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.arr) })),
   complexity: 'Time is O(n), since each node is pushed and popped once. Space is O(h) for the stack, where h is the tree height.',

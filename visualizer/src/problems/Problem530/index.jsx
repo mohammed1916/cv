@@ -17,7 +17,7 @@ const definition = {
   ...algorithm,
   number: '530',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Tree (level-order JSON array, null for absent children)',
   examples,
   complexity: 'Time is O(n) for n nodes, since each node is visited once. Space is O(h) for the recursion stack, where h is the height.',

@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '1143',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel,
   // Authored presets; the empty-word preset is dropped because the visual needs at least one letter per word.
   examples: [...sampleExamples, ...authoredExamples.filter(example => example.t1 && example.t2).map(example => ({ label: example.label, input: JSON.stringify([example.t1, example.t2]) }))],

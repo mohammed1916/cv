@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '328',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'JSON input: { "values": [integers] } listing the nodes in order',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify({ values: example.values }) })),
   complexity: 'Time is O(n): each node is visited once and only pointers change. Space is O(1) extra pointers.',

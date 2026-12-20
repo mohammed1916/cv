@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '364',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'JSON nested array of integers, e.g. [1,[4,[6]]]',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.list) })),
   complexity: 'Time is O(N) for N list elements, since each element is visited once per pass (two passes). Space is O(D) for the recursion depth D.',

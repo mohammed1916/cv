@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '96',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'n (keys 1 to n, from 1 to 19)',
   examples: authoredExamples.map(example => ({ label: example.label, input: String(example.n) })),
   complexity: 'Time is O(n²) for the table of counts. Space is O(n) for the table.',

@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '99',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Level-order array with null for missing children (at most 31 entries)',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.tree) })),
   complexity: 'Time is O(n) for one in-order walk. Space is O(h) for the stack, where h is the tree height (the walk is iterative).',

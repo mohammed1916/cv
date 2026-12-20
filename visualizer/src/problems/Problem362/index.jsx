@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '362',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'JSON: {"hits": [...], "timestamp": n, "windowSize": n} (the window is a visual parameter; the official design uses 300)',
   examples: authoredExamples.map(example => ({
     label: example.label,

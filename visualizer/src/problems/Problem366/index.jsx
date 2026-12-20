@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '366',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'JSON level-order array with null for missing nodes, e.g. [1,2,3,null,4]',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.arr) })),
   complexity: 'Time is O(n), since each node is visited once. Space is O(h) for the recursion stack, where h is the tree height.',

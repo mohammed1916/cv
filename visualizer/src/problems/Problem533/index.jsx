@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '533',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Input (JSON object with picture and N)',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify({ picture: example.picture, N: example.N }) })),
   complexity: 'Time is O(m x n x m) in this direct form: each black pixel scans its column and compares rows. Space is O(m + n) for the counts plus the row texts.',

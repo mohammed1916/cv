@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '448',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Array (JSON array; values from 1 to n)',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.nums) })),
   intuition: 'We do this step and repeat it until every value has marked its position, then we read the unmarked positions.',

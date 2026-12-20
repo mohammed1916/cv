@@ -17,7 +17,7 @@ const definition = {
   ...algorithm,
   number: '382',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Input JSON: {"values": [...]}',
   examples,
   complexity: 'Time is O(n) for one pass. Space is O(1) beyond the list itself.',

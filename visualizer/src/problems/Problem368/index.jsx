@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '368',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'nums (JSON array of distinct positive integers)',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.input) })),
   complexity: 'Time is O(n²) for n numbers: every pair is compared once after sorting. Space is O(n) for the DP and parent arrays.',

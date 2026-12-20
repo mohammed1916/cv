@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '370',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'JSON object with length and updates [start, end, inc]',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify({ length: example.length, updates: example.updates }) })),
   complexity: 'Time is O(length + k) for k updates: each update touches two cells, then one prefix-sum pass. Space is O(length).',

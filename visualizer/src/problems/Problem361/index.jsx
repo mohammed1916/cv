@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '361',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'JSON grid of rows: "0" empty, "E" enemy, "W" wall',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.grid) })),
   complexity: 'Time is O(m × n): each row and column segment is counted once. Space is O(n) for the column counters.',

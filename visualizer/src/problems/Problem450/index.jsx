@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '450',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Tree and key (JSON object: {"tree": level-order array, "key": integer})',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify({ tree: example.root, key: example.key }) })),
   intuition: 'We do this step and repeat it until the key is found, then remove that node by splicing or by copying its successor.',

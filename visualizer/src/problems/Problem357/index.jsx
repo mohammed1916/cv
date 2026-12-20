@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '357',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'n (whole number 0–8)',
   examples: authoredExamples.map(example => ({ label: example.label, input: String(example.n) })),
   complexity: 'Time is O(n) for the loop over lengths (big-number multiplication aside). Space is O(1).',

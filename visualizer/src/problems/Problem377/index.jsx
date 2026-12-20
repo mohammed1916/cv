@@ -17,7 +17,7 @@ const definition = {
   ...algorithm,
   number: '377',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Input JSON: {"nums": [...], "target": n}',
   examples,
   complexity: 'Time is O(target × n) for n numbers. Space is O(target) for the dp table.',

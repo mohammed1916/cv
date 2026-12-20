@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '378',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Input JSON: {"matrix": [[...]], "k": n}',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify({ matrix: example.matrix, k: example.k }) })),
   complexity: 'Time is O(n + k log n) with a heap of at most n column frontiers. Space is O(n) for the heap.',

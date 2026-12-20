@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '371',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'a, b (integers from -1000 to 1000)',
   examples: authoredExamples.map(example => ({ label: example.label, input: `${example.a}, ${example.b}` })),
   complexity: 'Time is O(1) in practice: each round moves carries left, and a 32-bit value needs at most 32 rounds. Space is O(1).',

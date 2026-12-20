@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '535',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Long URLs (one per line; the picture shows up to 8)',
   examples: authoredExamples.map(example => ({ label: example.label, input: example.url })),
   complexity: 'Each encode or decode is O(1) expected with hash maps. Space is O(total URL length) for the two maps.',

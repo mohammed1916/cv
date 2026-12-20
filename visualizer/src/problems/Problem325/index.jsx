@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '325',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'JSON input: { "nums": [integers], "k": integer }',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify({ nums: example.nums, k: example.k }) })),
   complexity: 'Time is O(n) expected with a hash map (one lookup and at most one insert per number). Space is O(n) for the prefix map.',

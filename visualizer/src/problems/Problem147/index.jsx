@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '147',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'List values (JSON array of integers)',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.head) })),
   complexity: 'Time is O(n^2) in the worst case, because each node may walk the sorted prefix. Space is O(1) beyond the list itself, since nodes are relinked in place.',

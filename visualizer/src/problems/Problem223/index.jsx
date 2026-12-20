@@ -14,7 +14,7 @@ const definition = {
   ...algorithm,
   number: '223',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'ax1 ay1 ax2 ay2 bx1 by1 bx2 by2',
   examples: authoredExamples.map(example => ({
     label: example.label,

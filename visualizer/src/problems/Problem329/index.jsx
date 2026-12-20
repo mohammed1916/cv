@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '329',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'JSON matrix: array of rows, for example [[9,9,4],[6,6,8],[2,1,1]]',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.matrix) })),
   complexity: 'Time is O(m·n): each cell is expanded once and then read from memo, with four neighbour checks per cell. Space is O(m·n) for memo plus the recursion stack.',

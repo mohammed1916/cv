@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '358',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'JSON {"s": lowercase letters, "k": spacing}',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify({ s: example.s, k: example.k }) })),
   complexity: 'Time is O(n log A) with a heap of at most 26 letters, where A is the alphabet size. Space is O(n) for the result.',

@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '105',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'JSON object with preorder and inorder arrays (at most 20 values each)',
   examples: authoredExamples.map(example => ({
     label: example.label,

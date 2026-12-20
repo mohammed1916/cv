@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '326',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'JSON input: { "n": integer }',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify({ n: example.n }) })),
   complexity: 'Time is O(log3 n): each division removes one base-3 digit. Space is O(1).',

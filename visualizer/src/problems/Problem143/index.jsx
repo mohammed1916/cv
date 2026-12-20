@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '143',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Values (JSON list, visual limit 20 values from -99 to 99)',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.arr) })),
   complexity: 'Time is O(n): one pass with slow and fast pointers, one reversal and one weave. Space is O(n) for the reversed half and the output (an in-place pointer version uses O(1) extra space).',

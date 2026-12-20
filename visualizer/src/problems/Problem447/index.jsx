@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '447',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Points (JSON array of [x, y] pairs)',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.points) })),
   intuition: 'We do this step and repeat it until every point has been the pivot once.',

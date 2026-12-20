@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '2333',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'JSON with nums1, nums2, k1 and k2',
   examples: authoredExamples.map(example => ({
     label: example.label,

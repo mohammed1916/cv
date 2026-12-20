@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '531',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Picture (JSON array of rows, each cell "B" or "W")',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.picture) })),
   complexity: 'Time is O(m x n) for an m by n picture: one pass for the counts and one pass to judge each pixel. Space is O(m + n) for the row and column counts.',

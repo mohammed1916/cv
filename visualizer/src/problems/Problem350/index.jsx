@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '350',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'nums1 | nums2 (comma-separated whole numbers)',
   examples: authoredExamples.map(example => ({
     label: example.label,

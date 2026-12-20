@@ -22,7 +22,7 @@ const definition = {
   ...algorithm,
   number: '355',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Operations separated by ; (for example postTweet 1 5; getNewsFeed 1)',
   examples: authoredExamples.map(example => ({ label: example.label, input: presetText(example) })),
   complexity: 'postTweet is O(1). getNewsFeed gathers every tweet of the user and their followees, so it is O(T log T) for T candidate tweets, with a 10-item output. Follow and unfollow are O(1) expected.',

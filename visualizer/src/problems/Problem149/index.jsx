@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '149',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'points (JSON array of [x, y] pairs)',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.points) })),
   complexity: 'Time is O(n^2 log C) for n points with coordinates up to C, because each pair costs one gcd. Space is O(n) for one anchor\'s direction table.',

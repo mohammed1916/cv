@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '151',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Sentence (letters, digits and spaces)',
   examples: authoredExamples.map(example => ({ label: example.label, input: example.s })),
   complexity: 'Time is O(n) for n characters: each character is visited a constant number of times, and the join copies the words once. Space is O(n) for the word list and output.',

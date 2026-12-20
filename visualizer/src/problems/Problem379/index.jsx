@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '379',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Input JSON: {"maxNumbers": n, "operations": [...]}',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify({ maxNumbers: example.maxNumbers, operations: example.operations }) })),
   complexity: 'get and check are O(1) amortised with flags plus a released stack; release is O(1).',

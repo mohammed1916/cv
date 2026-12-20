@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '221',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Binary matrix as a JSON array of rows of "0" and "1"',
   examples: authoredExamples.map(example => ({
     label: example.label,

@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '126',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Object: beginWord, endWord, wordList (JSON)',
   examples: authoredExamples.map(example => ({
     label: example.label,

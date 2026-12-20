@@ -23,7 +23,7 @@ const definition = {
   ...algorithm,
   number: '1307',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Puzzle JSON: {"words": [...], "result": "..."}',
   examples,
   complexity: 'Backtracking tries at most 10 × 9 × … digit assignments for the distinct letters. The visual allows five distinct letters, so at most 30,240 full assignments.',

@@ -12,7 +12,7 @@ const definition = {
   ...algorithm,
   number: '359',
   parse: parseInput,
-  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'JSON {"requests": [{"timestamp", "message"}], "threshold"}',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify({ requests: example.requests, threshold: example.threshold }) })),
   complexity: 'Time is O(1) expected per request with a hash map. Space is O(d) for d distinct messages.',
