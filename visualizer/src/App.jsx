@@ -3,7 +3,8 @@ import ProblemNavigation from "./components/ProblemNavigation";
 import { ProblemNotesProvider } from "./components/ProblemNotes";
 import ViewMenu from './components/ViewMenu';
 import { usePrerequisitesEnabled, prerequisitesEnabled } from './config/featureFlags.js';
-import { ALL_PROBLEMS, PROBLEM_CATALOG_READY_EVENT } from './data/problemRoutes.js';
+import { ALL_PROBLEMS, PROBLEM_CATALOG_READY_EVENT, loadProblemBySlug } from './data/problemRoutes.js';
+import ProblemSkeleton from './components/shared/ProblemSkeleton';
 import { createPortal } from 'react-dom';
 import { openPrerequisiteMap, openAskAI, openFeedback, openGuided } from './components/shared/phoneDock';
 import { resolveVisualSelection } from './components/shared/visualSelection.js';
@@ -340,14 +341,14 @@ function ProblemPage({
           {Component ? (
             <Suspense
               fallback={
-                <BootSplashInline slowAfter={8000} />
+                <ProblemSkeleton title={problem.title} />
               }
             >
               <Component problem={problem} />
             </Suspense>
           ) : (
             /* The visualizer isn't registered yet (catalog still loading): keep the splash, then offer a retry. */
-            <BootSplashInline slowAfter={3000} />
+            <ProblemSkeleton title={problem.title} slowAfter={3000} />
           )}
         </ErrorBoundary>
       </div>
@@ -469,6 +470,11 @@ function HomePage({
 /* ── Root App ────────────────────────────────────────────────────────── */
 // Splash shown only while lazy content is pending (same CSS as index.html's boot splash).
 // Loading splash. After slowAfter ms it adds a short note with a connection check and a Refresh button.
+const VIEW_HASHES = new Set(["#playground", "#prerequisites", "#progress", "#quest"]);
+function isProblemHash(hash) {
+  return hash.length > 1 && !VIEW_HASHES.has(hash);
+}
+
 function BootSplashInline({ slowAfter = 0 }) {
   const [slow, setSlow] = useState(false);
   const [online, setOnline] = useState(() => navigator.onLine);
@@ -613,15 +619,27 @@ export default function App() {
       : active
         ? `Problem ${active.number || ""}: ${active.title}`.replace("Problem :", "Problem")
         : "Home page";
+  // A deep link to a problem outside the first batch resolves from its slug bucket as soon as the page opens.
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (!isProblemHash(hash) || ALL_PROBLEMS.some((p) => `#${p.slug}` === hash)) return undefined;
+    let live = true;
+    loadProblemBySlug(hash.slice(1)).then((problem) => { if (live && problem && window.location.hash === hash) setActive(problem); }, () => {});
+    return () => { live = false; };
+  }, []);
   const [layoutWidth, setLayoutWidth] = useState("full");
   // Page transitions are always on; the option was removed from the interface.
   const navigationTransitionsEnabled = true;
 
   useEffect(() => {
     const onPop = () => {
+      const hash = window.location.hash;
       setActive(
-        ALL_PROBLEMS.find((p) => `#${p.slug}` === window.location.hash) || null,
+        ALL_PROBLEMS.find((p) => `#${p.slug}` === hash) || null,
       );
+      if (isProblemHash(hash) && !ALL_PROBLEMS.some((p) => `#${p.slug}` === hash)) {
+        loadProblemBySlug(hash.slice(1)).then((problem) => { if (problem && window.location.hash === hash) setActive(problem); }, () => {});
+      }
       setShowPlayground(window.location.hash === "#playground");
       setShowPrerequisites(window.location.hash === '#prerequisites' && prerequisitesEnabled());
       setShowProgress(window.location.hash === '#progress');

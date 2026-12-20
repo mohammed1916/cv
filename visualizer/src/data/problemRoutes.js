@@ -44,3 +44,21 @@ export function loadFullCatalog() {
   }
   return fullCatalogPromise;
 }
+
+// One problem by slug, for deep links to problems outside the first batch. Its row comes from the slug bucket
+// (src/data/slugBuckets, npm run gen:catalog), so opening it does not wait for the whole catalogue.
+const SLUG_BUCKET_COUNT = 32;
+const slugBucketLoaders = Array.from({ length: SLUG_BUCKET_COUNT }, (_, k) => () => import(`./slugBuckets/bucket-${k}.js`));
+const slugBucketOf = slug => [...slug].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 0) % SLUG_BUCKET_COUNT;
+const bySlugCache = new Map();
+export function loadProblemBySlug(slug) {
+  const known = ALL_PROBLEMS.find(p => p.slug === slug);
+  if (known) return Promise.resolve(known);
+  if (!bySlugCache.has(slug)) {
+    bySlugCache.set(slug, slugBucketLoaders[slugBucketOf(slug)]().then(module => {
+      const row = module.default[slug];
+      return row ? toProblem(row) : null;
+    }).catch(error => { bySlugCache.delete(slug); throw error; }));
+  }
+  return bySlugCache.get(slug);
+}

@@ -1,0 +1,11 @@
+.problem-skeleton { display: flex; flex-direction: column; gap: 12px; padding: 16px; min-height: 240px; }
+.problem-skeleton__label { margin: 0; color: var(--muted, #64748b); font-size: 0.95rem; }
+.problem-skeleton__frame { display: flex; flex-direction: column; gap: 10px; padding: 14px; border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 10px; }
+.problem-skeleton__bar, .problem-skeleton__grid { display: block; height: 14px; border-radius: 6px; background: linear-gradient(90deg, rgba(148,163,184,.18) 25%, rgba(148,163,184,.35) 50%, rgba(148,163,184,.18) 75%); background-size: 200% 100%; animation: problem-skeleton-shimmer 1.4s ease-in-out infinite; }
+.problem-skeleton__bar--wide { width: 70%; }
+.problem-skeleton__bar { width: 45%; }
+.problem-skeleton__grid { height: 120px; }
+.problem-skeleton__slow { margin: 0; font-size: 0.9rem; }
+.problem-skeleton__slow button { text-decoration: underline; background: none; border: 0; padding: 0; color: inherit; cursor: pointer; }
+@keyframes problem-skeleton-shimmer { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce) { .problem-skeleton__bar, .problem-skeleton__grid { animation: none; } }
