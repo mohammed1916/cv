@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -43,7 +44,7 @@ const edgeCases = {
 };
 
 export default function MinimumDeletionsDivisible() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The kept minimum must divide every value in nums_divide, which is the same as dividing their gcd.</p>
     <p>Scanning sorted values from the smallest, the first divisor of the gcd is the best kept minimum, and every smaller value has to go.</p>
   </>} />

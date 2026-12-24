@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
@@ -68,5 +69,5 @@ const edgeCases = {
 }
 
 export default function ImmediateFoodDelivery() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <p>{reasoning}</p>} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <p>{reasoning}</p>} />
 }

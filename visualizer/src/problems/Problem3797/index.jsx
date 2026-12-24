@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import RouteGridView from './RouteGridView'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -42,7 +43,7 @@ const edgeCases = {
 }
 
 export default function CountRoutesToClimbGrid() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Every route ends on the top row. Arrivals are routes that reached a cell by a start or a step up. Sideways counts add the arrivals within distance d in the same row, excluding the cell itself.</p>
     <p>A sideways count is never summed again, so a sideways move cannot follow another sideways move. Only arrivals and sideways counts together can step up.</p>

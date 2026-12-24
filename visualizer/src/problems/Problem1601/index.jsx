@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -45,7 +46,7 @@ const edgeCases = {
 }
 
 export default function TransferRequests() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Each granted request moves one unit out of its source and into its target. A set of requests is achievable when every building ends with zero net change.</p>
     <p>The search decides for each request whether to grant it, tries both choices, and keeps the largest achievable count.</p>
   </>} />

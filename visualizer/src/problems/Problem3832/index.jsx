@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, sampleText } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -86,7 +87,7 @@ const edgeCases = {
 }
 
 export default function FindUsersWithPersistentBehaviorPatterns() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A day counts only when a user has exactly one action on it. A run is a stretch of such days with the same action and no calendar gap.</p>
     <p>Subtracting a running count from the date gives a constant value across each run, which lets the rows be grouped into runs.</p>
   </>} />

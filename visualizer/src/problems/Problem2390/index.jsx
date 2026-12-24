@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -45,7 +46,7 @@ const edgeCases = {
 };
 
 export default function RemovingStars() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A star always deletes the closest letter that is still present to its left, which is exactly the top of a stack.</p>
     <p>Each star pairs with the most recent surviving letter, so the stack keeps the letters that no star has claimed.</p>
   </>} />

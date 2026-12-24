@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -42,7 +43,7 @@ const edgeCases = {
 }
 
 export default function SmallestAllOnesMultiple() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ run, step }) => <>
     <p>{step.message}</p>
     <p>For k = {run.input.k}, the remainder of each all-ones number follows from the one before it: remainder times 10 plus 1, modulo k.</p>
   </>} />

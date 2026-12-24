@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -44,7 +45,7 @@ const edgeCases = {
 }
 
 export default function FancyWorkspace() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>addAll and multAll only change one shared multiplier and offset, so each one is constant time. Stored values are kept so that their real value is raw times the multiplier plus the offset, which is why appends divide out the current transform first.</p>
   </>} />

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -41,7 +42,7 @@ const edgeCases = {
 }
 
 export default function MinimumOperationsSimilar() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each operation adds 2 to one entry and subtracts 2 from another, so odd values stay odd and even values stay even.</p>
     <p>Matching sorted values within each parity class minimizes the total difference, and each operation can reduce that total by at most four.</p>
   </>} />

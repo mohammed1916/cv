@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3809,
@@ -83,7 +84,7 @@ const edgeCases = {
 }
 
 export default function BestReachableTower() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The dashed diamond is every point whose Manhattan distance from the center equals the radius. Towers inside or on it are reachable.</p>
     <p>Among reachable towers, a higher quality wins. An equal quality is settled by the smaller x, then the smaller y.</p>
   </>} />

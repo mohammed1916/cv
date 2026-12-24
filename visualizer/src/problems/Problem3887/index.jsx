@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
 import { template } from './templates'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3887,
@@ -75,7 +76,7 @@ const edgeCases = {
 }
 
 export default function IncrementalEvenWeightedCycleQueries() {
-  return <GuidedProblemWorkspace definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>An edge is safe to keep when the graph still admits a 0 or 1 label on every node such that each edge weight equals the xor of its endpoint labels. That is exactly the condition that every cycle has even weight.</p>
     <p>Each node stores its parity relative to its component root, so a new edge inside one component can be checked in one comparison.</p>
   </>} />

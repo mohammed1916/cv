@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import ValidSubarrayView from './ValidSubarrayView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -51,7 +52,7 @@ const edgeCases = {
 
 export default function ValidKUniqueSubarraysI() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition} edgeCases={edgeCases}
       renderVisual={renderVisual}
       renderReasoning={({ step }) => <p>{step.message}</p>}

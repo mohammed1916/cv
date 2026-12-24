@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import SqlStages from './SqlStages'
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function InterviewCandidatesVisual() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A user qualifies with three gold medals in total, or with a medal in three consecutive contest IDs. A user meeting both rules is listed once.</p>
     <p>The medal list stacks the three medal columns, so the same test works for every kind of medal.</p>
   </>} />

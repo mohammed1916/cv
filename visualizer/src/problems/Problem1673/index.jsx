@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -51,7 +52,7 @@ const edgeCases = {
 }
 
 export default function MostCompetitive() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Keep small values late:</strong> a larger value sitting on top of the stack is replaced by a smaller newcomer, as long as enough values remain to still fill k places.</p>
     <p><strong>Room check:</strong> the length test stops popping when removing another value would leave too few values to reach length k.</p>
   </>} />

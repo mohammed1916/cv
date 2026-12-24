@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -66,7 +67,7 @@ const edgeCases = {
 }
 
 export default function SpecialValue() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Bounded candidates:</strong> the answer cannot exceed the number of entries, so only 0 to n need checking.</p>
     <p><strong>Exact match:</strong> a candidate works only when the count of qualifying entries equals the candidate itself.</p>
     <p><strong>Edge notes:</strong> all zeros have no solution, values larger than the length still cap the candidate at the length, and a count that jumps past the candidate means no match.</p>

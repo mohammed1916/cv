@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -43,7 +44,7 @@ const edgeCases = {
 };
 
 export default function LongestBinarySubsequence() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Leading zeros add nothing to a value, so every zero to the left of the kept part is free to include.</p>
     <p>The kept part is the longest suffix whose binary value stays at most k. Extending it leftward only adds a larger place value, so the scan stops at the first one that does not fit.</p>
   </>} />

@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import * as model from './algorithm'
@@ -36,7 +37,7 @@ const edgeCases = {
 }
 
 export default function ProblemVisual() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition}
     renderVisual={renderVisual}
     renderReasoning={() => <>{model.WHY.map((text, i) => <p key={i}>{text}</p>)}</>} />
 }

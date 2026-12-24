@@ -3,6 +3,7 @@ import Problem3907View from './Problem3907View'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
 import { template } from './templates'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3907,
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function Problem3907Visualizer() {
-  return <GuidedProblemWorkspace definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Scanning from the right means every value already on a shelf sits at a later index, so the count is only a search on the opposite shelf.</p>
   </>} />

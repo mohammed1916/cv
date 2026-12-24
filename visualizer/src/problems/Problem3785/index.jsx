@@ -3,6 +3,7 @@ import edgeCaseData from './edgeCaseData.json'
 import ConflictView from './ConflictView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import IndexedSequence from '../../components/shared/IndexedSequence'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -43,7 +44,7 @@ const edgeCases = {
 }
 
 export default function MinimumSwapsToAvoidForbiddenValues() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>An index conflicts when nums and forbidden hold the same value there. Each swap can fix at most two conflicts, and only when the two conflicts hold different values.</p>
     <p>The answer is the larger of two bounds: ceil(conflicts / 2), and the size of the largest group of conflicts sharing one value. A value that appears more than n times across both arrays cannot be placed at all, so the answer is -1.</p>
   </>} />

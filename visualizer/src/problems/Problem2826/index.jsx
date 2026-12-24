@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -44,7 +45,7 @@ const edgeCases = {
 }
 
 export default function SortingThreeGroups() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>The values left after deletions must be non-decreasing, so the task is to keep the longest such subsequence and delete the rest.</p>
     <p>Only three values exist, so the best kept run is tracked for each value, and each new value extends the best run among values at or below it.</p>
   </>} />

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -51,7 +52,7 @@ const edgeCases = {
 }
 
 export default function FixedBounds() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition}
     renderVisual={renderVisual} renderReasoning={() => <>
     <p>A subarray ending at r works when it contains minK, contains maxK, and has no value outside the range. Track the last position of each: the last out-of-range value (lastBad), the last minK, and the last maxK.</p>
     <p>The subarrays ending at r that start after lastBad and include both bounds number min(lastMin, lastMax) - lastBad.</p>

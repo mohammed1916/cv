@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
@@ -45,7 +46,7 @@ const edgeCases = {
 }
 
 export default function ProblemVisual() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition}
     renderVisual={renderVisual}
     renderReasoning={() => <p>Fix k, then num1 - k * num2 must equal a sum of exactly k powers of two. That is possible when its set-bit count is at most k and it is at least k.</p>} />
 }

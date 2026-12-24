@@ -3,6 +3,7 @@ import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/s
 import authoredExamples from '../../config/examples/296.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import BestMeetingPointScene from './BestMeetingPointScene';
+import OverviewVisual from './OverviewVisual';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -25,7 +26,7 @@ const definition = {
 }
 
 function BestMeetingPointVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <BestMeetingPointScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => <BestMeetingPointScene run={run} step={step} />} />
 }
 
 export default BestMeetingPointVisualizer;

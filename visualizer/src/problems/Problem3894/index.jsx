@@ -3,6 +3,7 @@ import authoredExamples0 from '../../config/examples/local--3894.js';
 
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, pythonLineMap } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 const definition = {
   parse: parseInput, build: buildTrace, code, python, pythonLineMap, inputLabel: 'Timer in seconds (JSON integer)',
   url: 'https://leetcode.com/problems/traffic-signal-color/',
@@ -21,7 +22,7 @@ const definition = {
   examples: authoredExamples0,
 }
 function TrafficSignal() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Timer (unchanged during evaluation)" length={1} valueAt={() => run.input} />
     <svg width={220} height={260} role="img" aria-label={`Traffic signal: ${step.result || 'not decided'}`}>
       <rect x={15} y={10} width={90} height={235} rx={15} fill="var(--surface2)" stroke="currentColor" />

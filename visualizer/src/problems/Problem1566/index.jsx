@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -52,7 +53,7 @@ const edgeCases = {
 }
 
 export default function RepeatedPattern() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Key idea:</strong> a block of k copies of a length-m pattern is the same as a stretch of (k-1) times m consecutive positions where each value equals the one m places later.</p>
     <p><strong>One pass:</strong> keep the length of the current stretch of matches; the first time it reaches (k-1) times m, the answer is yes.</p>
   </>} />

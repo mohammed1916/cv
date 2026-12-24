@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import RunStateView from './RunStateView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3970,
@@ -44,7 +45,7 @@ const edgeCases = {
 }
 
 export default function ShortestPathWithAtMostKConsecutiveIdenticalCharacters() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ run, step }) => (
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ run, step }) => (
     <p>A state is a node plus the length of the identical run that ends there, so the run limit becomes an ordinary state constraint. {step.message} {run ? `Answer: ${run.result}.` : ''}</p>
   )} />
 }

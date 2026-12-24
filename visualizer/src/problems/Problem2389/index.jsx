@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
@@ -46,7 +47,7 @@ const edgeCases = {
 };
 
 export default function LongestSubsequenceLimitedSum() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Taking the smallest numbers first gives the most items for any sum, so the best subsequence is always a prefix of the sorted numbers.</p>
     <p>Prefix sums only grow, so the largest count within a limit is found by binary search: lo and hi bound the answer, and the middle count decides which half remains.</p>
   </>} />

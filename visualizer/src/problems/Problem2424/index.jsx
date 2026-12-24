@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import OperationLog from '../../components/shared/OperationLog'
@@ -49,7 +50,7 @@ const edgeCases = {
 }
 
 export default function LUPrefixVisual() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The prefix length only moves forward. When a video arrives, check whether it extends the prefix; if so, keep advancing while the next video is already uploaded.</p>
     <p>Each video is passed over by the pointer at most once, so the total work over all calls stays linear.</p>
   </>} />

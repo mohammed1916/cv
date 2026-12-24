@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3897,
@@ -73,7 +74,7 @@ const edgeCases = {
 }
 
 export default function MaximumValueOfConcatenatedBinarySegments() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Placing a segment shifts everything before it left by the segment length, so a segment with a high value per bit is best placed earlier.</p>
     <p>Two adjacent segments are ordered by comparing their values scaled by each other's lengths, which gives a fixed sort order.</p>
   </>} />

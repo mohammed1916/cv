@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, costOf } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3891,
@@ -74,7 +75,7 @@ const edgeCases = {
 }
 
 export default function MinimumIncreaseToMaximizeSpecialIndices() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Two special indices cannot be neighbours, because each would have to be larger than the other. So the choice is a set of interior positions with gaps between them.</p>
     <p>Raising a value only ever helps that position itself, so each chosen index is priced as the raise needed to beat its larger neighbour.</p>
   </>} />

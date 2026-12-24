@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import XorStateView from "./XorStateView";
 import { code, python, parseInput, buildTrace, phases } from "./algorithm.js";
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: "4047",
@@ -45,7 +46,7 @@ const edgeCases = {
 
 export default function Problem4047Visualizer() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition} edgeCases={edgeCases}
       renderVisual={renderVisual}
       renderReasoning={({ step }) => <p>{step.message} Replacing a value by its XOR with a different value changes the total XOR to the XOR with the value that was kept, so the search tracks the array itself.</p>}

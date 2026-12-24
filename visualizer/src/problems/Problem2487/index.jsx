@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -50,7 +51,7 @@ const edgeCases = {
 }
 
 export default function RemoveNodes() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases}
     definition={definition}
     renderVisual={renderVisual}
     renderReasoning={() => <>

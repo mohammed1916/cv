@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -46,7 +47,7 @@ const edgeCases = {
 };
 
 export default function FoodRatingSystem() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Changing a rating does not remove the old heap entry; the entry is skipped later when its rating no longer matches the food.</p>
     <p>Ties on rating go to the lexicographically smaller name, which the heap order gives directly.</p>
   </>} />

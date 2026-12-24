@@ -3,6 +3,7 @@ import Problem3879View from './Problem3879View'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
 import { template } from './templates'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3879,
@@ -47,7 +48,7 @@ const edgeCases = {
 }
 
 export default function Problem3879Visualizer() {
-  return <GuidedProblemWorkspace definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>A path in a tree is unique between its two ends, so growing paths from every start node and refusing repeated values reaches every candidate.</p>
   </>} />

@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import LayeredCostView from './LayeredCostView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -42,7 +43,7 @@ const edgeCases = {
 }
 
 export default function FindShortestPathWithKHops() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual}
     renderReasoning={({ step }) => <>
       <p>{step.message}</p>
       <p>Each node is split into one state per number of free hops already used. A free edge moves to the next column at the same cost; a paid edge stays in its column.</p>

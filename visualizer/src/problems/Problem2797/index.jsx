@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -51,7 +52,7 @@ const edgeCases = {
 }
 
 export default function PartialFunctionWithPlaceholders() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Each placeholder "_" in the bound list is replaced by the next call argument, in order. Call arguments left over are appended after the bound list.</p>
     <p>Every call builds a new list, so the bound list is not changed and later calls start fresh.</p>
   </>} />

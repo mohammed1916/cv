@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
@@ -48,7 +49,7 @@ const edgeCases = {
 }
 
 export default function GoodLeafPairs() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each subtree reports how many leaves lie at each depth below it. Two leaves meet at their lowest common ancestor, so their distance is the sum of their depths measured from that node.</p>
     <p>Counting pairs at each meeting point, and never twice, gives the answer in one pass.</p>
   </>} />

@@ -3,6 +3,7 @@ import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/s
 import authoredExamples from '../../config/examples/range-sum-query-immutable.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import RangeSumScene from './RangeSumScene';
+import OverviewVisual from './OverviewVisual';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -21,7 +22,7 @@ const definition = {
 }
 
 function RangeSumQueryImmutableVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <RangeSumScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => <RangeSumScene run={run} step={step} />} />
 }
 
 export default RangeSumQueryImmutableVisualizer;

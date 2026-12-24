@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -66,7 +67,7 @@ const edgeCases = {
 }
 
 export default function SumAbsoluteDifferences() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Split at the current value:</strong> values to the left are never larger, so their gap is value times count minus their sum; values to the right give the mirror term.</p>
     <p><strong>Running sums:</strong> the total and a prefix sum move one value at a time, so no pair is compared twice.</p>
   </>} />

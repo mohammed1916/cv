@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function NumberOfEffectiveSubsequences() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A removal is effective exactly when the remaining numbers miss at least one bit of the strength, so the count is all subsets minus those whose remainder still has the full strength.</p>
     <p>Inclusion-exclusion over the submasks of the strength counts the subsets that cover every bit, with alternating signs.</p>
   </>} />

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -51,7 +52,7 @@ const edgeCases = {
 }
 
 export default function AwesomeSubstring() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition}
     renderVisual={renderVisual}
     renderReasoning={() => <>
       <p><strong>Parity masks:</strong> a substring has at most one odd digit count exactly when its two prefix masks differ in at most one bit.</p>

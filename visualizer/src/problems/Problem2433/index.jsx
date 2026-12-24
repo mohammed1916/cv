@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -41,7 +42,7 @@ const edgeCases = {
 }
 
 export default function RestorePrefixXor() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Let p be the prefix xors. Then p[i] xor p[i-1] is exactly the original value at index i, because xor cancels the shared prefix.</p>
     <p>The first original value is p[0] itself.</p>
   </>} />

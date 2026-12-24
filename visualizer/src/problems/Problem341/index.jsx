@@ -3,6 +3,7 @@ import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/s
 import authoredExamples from '../../config/examples/flatten-nested-list-iterator.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import FlattenNestedListScene from './FlattenNestedListScene';
+import OverviewVisual from './OverviewVisual';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap });
 
@@ -21,7 +22,7 @@ const definition = {
 };
 
 function FlattenNestedListVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <FlattenNestedListScene run={run} step={step} />} />;
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => <FlattenNestedListScene run={run} step={step} />} />;
 }
 
 export default FlattenNestedListVisualizer;

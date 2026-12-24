@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -47,7 +48,7 @@ const edgeCases = {
 }
 
 export default function MinimumOperationsToEqualizeSubarrays() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each operation moves a value by k, so values can meet only when they share a remainder mod k. Dividing by k turns each value into a level.</p>
     <p>The median level minimizes the total distance to a common level, so its sum of distances is the cost.</p>
   </>} />

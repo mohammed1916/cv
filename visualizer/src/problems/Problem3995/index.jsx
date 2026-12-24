@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import WindowDpView from './WindowDpView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '3995',
@@ -49,7 +50,7 @@ const edgeCases = {
 }
 
 export default function MinimumCostConvertString() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases}
     renderVisual={renderVisual}
     renderReasoning={({ step }) => <>
       <p>{step.message}</p>

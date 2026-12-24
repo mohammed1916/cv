@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -44,7 +45,7 @@ const edgeCases = {
 }
 
 export default function KthBitNthString() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition}
     renderVisual={renderVisual}
     renderReasoning={() => <>
       <p><strong>Structure:</strong> S(n) = S(n-1) + "1" + reverse(invert(S(n-1))). The center is always 1.</p>

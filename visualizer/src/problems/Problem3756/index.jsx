@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -54,7 +55,7 @@ const edgeCases = {
 }
 
 export default function ConcatenateNonZeroDigitsAndMultiplyBySumII() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Nonzero digits are read as one number, so a prefix can store the number built so far and each window can remove the older part by a power of ten.</p>
     <p>The digit sum and the nonzero count are prefix sums too, so every query costs constant work after the preparation.</p>
   </>} />

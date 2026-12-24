@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import BonusColumnView from './BonusColumnView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -37,7 +38,7 @@ const edgeCases = {
 }
 
 export default function CreateANewColumn() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>A pandas column behaves like one value: multiplying it by 2 multiplies each entry, without any explicit loop in your code.</p>
     <p>Assigning that result to a column name that does not exist yet adds it. pandas matches values by row label, so two employees sharing a name still keep their own bonus.</p>
   </>} />

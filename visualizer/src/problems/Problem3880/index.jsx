@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import NearestOppositeView from './NearestOppositeView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3880,
@@ -50,7 +51,7 @@ const edgeCases = {
 }
 
 export default function MinimumAbsoluteDifferenceBetweenTwoValues() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>A 1 and a 2 form a pair with the nearest opposite value seen before them, so only the latest index of each value needs to be remembered.</p>
     <p>Each index is checked once against the other value, giving a linear scan.</p>
   </>} />

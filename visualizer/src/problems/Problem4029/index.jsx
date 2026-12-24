@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import ElevatorShaftView from "./ElevatorShaftView";
 import { code, python, parseInput, buildTrace, phases } from "./algorithm.js";
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: "4029",
@@ -45,7 +46,7 @@ const edgeCases = {
 
 export default function Problem4029Visualizer() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition} edgeCases={edgeCases}
       renderVisual={renderVisual}
       renderReasoning={({ step }) => <p>{step.message} The table keeps, for each set of served requests and each last request, the earliest time that set can be finished.</p>}

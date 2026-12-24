@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -42,7 +43,7 @@ const edgeCases = {
 }
 
 export default function SameBst() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Only the order of values matters for a binary search tree. The first value of any sub-array is the root that the tree forces.</p>
     <p>Smaller and larger values can be interleaved in any way that keeps each side in order, which is the binomial coefficient C(size - 1, left size).</p>
   </>} />

@@ -4,6 +4,7 @@ import { buildTrace, parseInput, code, python, alternatives, bestTripleInfo } fr
 import { narrateRun } from './tutorial'
 import { template } from './templates'
 import { edgeCases as edgeCaseData } from './edgeCases'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3732,
@@ -134,7 +135,7 @@ function triplePositions(nums, at, value, triple) {
 }
 
 export default function MaximumProductAfterOneReplacement() {
-  return <GuidedProblemWorkspace definition={definition} template={template} alternatives={alternatives}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} template={template} alternatives={alternatives}
     traceNarration={narrateRun} edgeCases={edgeCases} renderVisual={({ run, step }) => {
       const { shown, info, picked } = replacedArray(run, step)
       return <>

@@ -3,6 +3,7 @@ import ZeroSwapView from './ZeroSwapView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '3936',
@@ -44,7 +45,7 @@ const edgeCases = {
 
 export default function Problem3936Visualizer() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition} edgeCases={edgeCases}
       renderVisual={renderTrace}
       renderReasoning={({ step }) => <p>{step.message}</p>}

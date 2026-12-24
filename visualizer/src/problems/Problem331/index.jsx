@@ -3,6 +3,7 @@ import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/s
 import authoredExamples from '../../config/examples/verify-preorder-serialization-tree.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import VerifyPreorderSerializationScene from './VerifyPreorderSerializationScene';
+import OverviewVisual from './OverviewVisual';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -21,7 +22,7 @@ const definition = {
 }
 
 function VerifyPreorderSerializationVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <VerifyPreorderSerializationScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => <VerifyPreorderSerializationScene run={run} step={step} />} />
 }
 
 export default VerifyPreorderSerializationVisualizer;

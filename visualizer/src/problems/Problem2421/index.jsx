@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -52,7 +53,7 @@ const edgeCases = {
 }
 
 export default function GoodPaths() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>A good path's ends share a value, and nothing on the path is larger than that value. Join nodes in order of their larger endpoint, so every path between two nodes is available once all values along it are at or below the level being joined.</p>
     <p>When two groups join at level v, each node of value v in one group pairs with each node of value v in the other, and each pair is a good path.</p>
   </>} />

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -54,7 +55,7 @@ const edgeCases = {
 }
 
 export default function SpecialPositions() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Tally first:</strong> a 1 is special only when its row and its column contain no other 1.</p>
     <p><strong>Then check:</strong> precomputed tallies make each cell a constant-time test.</p>
     <p><strong>Edge notes:</strong> an all-zero matrix has no special cell, a block of ones never has one, and a lone one on a diagonal is special.</p>

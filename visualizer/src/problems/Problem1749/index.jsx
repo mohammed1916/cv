@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import authoredExamples0 from '../../config/examples/collection--1749.js';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { renderSequenceVisual } from '../families/sequenceStories/SequenceStory';
@@ -22,7 +23,7 @@ const edgeCases = {
 
 export default function Visualizer() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       edgeCases={edgeCases}
       renderVisual={renderVisual}

@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function EvenOddRatioSubarrays() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Give each even number a score of b and each odd number a score of minus a. A subarray is valid exactly when its score change is at most 0 and it contains an odd number.</p>
     <p>Counting earlier prefix scores that are at least the current score gives every valid subarray that ends here.</p>
   </>} />

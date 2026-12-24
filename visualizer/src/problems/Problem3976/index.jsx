@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import OperationSweepView from './OperationSweepView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3976,
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function MaximumSubarraySumAfterMultiplier() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ run, step }) => (
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ run, step }) => (
     <p>The scored subarray can extend beyond the modified interval, so each interval contributes its modified sum plus the best unmodified extension on each side. {step.message} {run ? `Best sum: ${run.result}.` : ''}</p>
   )} />
 }

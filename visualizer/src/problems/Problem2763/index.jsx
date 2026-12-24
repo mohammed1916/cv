@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -92,7 +93,7 @@ const edgeCases = {
 }
 
 export default function SumImbalanceNumbersVisualizer() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={({ step }) => <>
     <p>l is the start of the subarray and r is its end. A subarray's imbalance counts the gaps between consecutive sorted distinct values, which equals distinct minus one minus the consecutive pairs already present.</p>
     <p>{step.message}</p>
   </>} />

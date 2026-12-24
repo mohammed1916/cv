@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import LinkedListLane from '../../components/shared/LinkedListLane'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -53,7 +54,7 @@ const edgeCases = {
 }
 
 export default function DoubleList() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Doubling is done from the least significant digit, so the carry flows toward the head of the list.</p>
     <p>The digits are written in reverse order and then reversed once to give the answer.</p>
   </>} />

@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3814,
@@ -66,7 +67,7 @@ const edgeCases = {
 }
 
 export default function MaximumCapacityWithinBudget() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>After sorting by cost, every machine cheaper than a given one forms a prefix. A partner that is affordable with the current machine is therefore any machine in that prefix.</p>
     <p>The best partner is the one with the largest capacity in that prefix, which the prefix maximum provides immediately.</p>
   </>} />

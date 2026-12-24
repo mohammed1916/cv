@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function MinimumAbsoluteDifferenceConstraint() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Only values at least x positions behind the current index are eligible partners, and they are added as the scan moves right.</p>
     <p>In a sorted set, the closest value to the current number is one of its two neighbours, so two checks per index are enough.</p>
   </>} />

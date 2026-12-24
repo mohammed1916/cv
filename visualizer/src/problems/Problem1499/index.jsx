@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function MaxValueOfEquation() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>For a fixed j, the value y_i minus x_i is the part of the equation that depends on the earlier point i.</p>
     <p>Candidates with a smaller or equal value and a later index are never better, so the deque keeps them in decreasing order.</p>
   </>} />

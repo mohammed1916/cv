@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -44,7 +45,7 @@ const edgeCases = {
 };
 
 export default function CountBadPairs() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A pair (i, j) is good exactly when nums[i] - i equals nums[j] - j, so good pairs are the pairs that share a key.</p>
     <p>Counting keys as the scan goes gives each index's good pairs in one lookup. The answer is all pairs minus the good ones.</p>
   </>} />

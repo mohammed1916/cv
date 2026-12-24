@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function TwoGroups() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>The first group is processed one point at a time, and a mask of the second group records which of its points already have an edge.</p>
     <p>Second-group points left uncovered at the end must still be reached, and the cheapest edge into each one is added at the end.</p>
   </>} />

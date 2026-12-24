@@ -1,0 +1,40 @@
+const css = `
+.ov1755-root { display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--text); }
+.ov1755-root svg { width: 100%; max-width: 400px; height: auto; overflow: visible; }
+.ov1755-c { fill: var(--surface2); stroke: var(--border); stroke-width: 1.2; }
+.ov1755-h { fill: var(--primary); fill-opacity: .25; stroke: var(--primary); stroke-width: 1.6; }
+.ov1755-d { opacity: .35; }
+.ov1755-lb { fill: var(--text-dim); font: 600 12px system-ui, sans-serif; text-anchor: middle; dominant-baseline: middle; }
+.ov1755-lbl { fill: var(--text-dim); font: 600 12px system-ui, sans-serif; text-anchor: end; dominant-baseline: middle; }
+.ov1755-tx { fill: var(--text); font: 600 13px system-ui, sans-serif; text-anchor: middle; dominant-baseline: middle; }
+.ov1755-ln { stroke: var(--border); stroke-width: 1.5; }
+.ov1755-cap { margin: 0; font-size: .9rem; color: var(--text-dim); text-align: center; }
+.ov1755-cap b { color: var(--text); }
+@media (prefers-reduced-motion: reduce) { .ov1755-root * { animation: none !important; } }
+@keyframes ov1755-f0 { 0%, 0.0% { opacity: .4; } 1.0%, 32.3% { opacity: 1; } 34.3%, 100% { opacity: .4; } }
+@keyframes ov1755-f1 { 0%, 32.3% { opacity: .4; } 34.3%, 65.7% { opacity: 1; } 67.7%, 100% { opacity: .4; } }
+@keyframes ov1755-f2 { 0%, 65.7% { opacity: .4; } 67.7%, 99.0% { opacity: 1; } 100.0%, 100% { opacity: .4; } }
+`
+
+export default function OverviewVisual() {
+  return (
+    <div className="ov1755-root" role="img" aria-label={"Subset sum closest to the goal."}>
+      <style>{css}</style>
+      <svg viewBox="0 0 360 120" aria-hidden="true">
+        <rect className={"ov1755-h"} x={17.0} y={40} width={99.3} height={60} rx={8} style={{ animation: "ov1755-f0 4.2s linear infinite" }} />
+        <text className={"ov1755-tx"} x={66.7} y={63.0} fontSize={11}>{"split the numbers"}</text>
+        <text className={"ov1755-tx"} x={66.7} y={77.0} fontSize={11}>{"in halves"}</text>
+        <line className={"ov1755-ln"} x1={118.3} y1={70.0} x2={128.3} y2={70.0} />
+        <rect className={"ov1755-h"} x={130.3} y={40} width={99.3} height={60} rx={8} style={{ animation: "ov1755-f1 4.2s linear infinite" }} />
+        <text className={"ov1755-tx"} x={180.0} y={63.0} fontSize={11}>{"list subset sums"}</text>
+        <text className={"ov1755-tx"} x={180.0} y={77.0} fontSize={11}>{"of each"}</text>
+        <line className={"ov1755-ln"} x1={231.7} y1={70.0} x2={241.7} y2={70.0} />
+        <rect className={"ov1755-h"} x={243.7} y={40} width={99.3} height={60} rx={8} style={{ animation: "ov1755-f2 4.2s linear infinite" }} />
+        <text className={"ov1755-tx"} x={293.3} y={63.0} fontSize={11}>{"pair sums with"}</text>
+        <text className={"ov1755-tx"} x={293.3} y={77.0} fontSize={11}>{"two pointers"}</text>
+      </svg>
+      <p className="ov1755-cap"><b>Goal:</b> {"Subset sum closest to the goal."}</p>
+      <p className="ov1755-cap"><b>Step:</b> {"Pair a left sum with the closest right sum."}</p>
+    </div>
+  )
+}

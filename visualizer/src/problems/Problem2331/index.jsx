@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
@@ -45,7 +46,7 @@ const edgeCases = {
 };
 
 export default function EvaluateBooleanTree() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each node's value depends only on its children, so evaluating the children first (post-order) gives every node its value once.</p>
     <p>OR is true when either child is true and AND needs both, so the root's value is found in one bottom-up pass.</p>
   </>} />

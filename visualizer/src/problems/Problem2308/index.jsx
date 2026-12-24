@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
@@ -73,5 +74,5 @@ const edgeCases = {
 };
 
 export default function SqlStageVisual() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <p>Users are numbered inside their gender group by user id, then the rows are read by that number, with the gender groups taken in a fixed order each round.</p>} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <p>Users are numbered inside their gender group by user id, then the rows are read by that number, with the gender groups taken in a fixed order each round.</p>} />
 }

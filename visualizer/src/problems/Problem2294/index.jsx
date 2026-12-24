@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -42,7 +43,7 @@ const edgeCases = {
 };
 
 export default function PartitionByDifference() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Sorted values let each group be a contiguous run, so the greedy choice is to extend the current group as far as k allows.</p>
     <p>A value that is more than k above the group start cannot join it, and starting a new group there is never worse.</p>
   </>} />

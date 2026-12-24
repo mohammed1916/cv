@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -42,7 +43,7 @@ const edgeCases = {
 }
 
 export default function CountPairsXorRange() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Counting pairs below a limit is easy once the earlier values sit in a trie: at each bit where the limit has a 1, every earlier value that matches the bit so far with a 0 xor is already smaller.</p>
     <p>Pairs with xor in [low, high] are those below high + 1 minus those below low.</p>
   </>} />

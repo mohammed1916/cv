@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
@@ -43,7 +44,7 @@ const edgeCases = {
 };
 
 export default function SellingPiecesOfWood() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Pieces cannot be rotated, and each cut runs from one edge of the board to the other, so every board splits into two smaller boards.</p>
     <p>A board is worth either its best single piece or the best sum of two smaller boards from one cut.</p>
   </>} />

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
@@ -42,7 +43,7 @@ const edgeCases = {
 };
 
 export default function MinimumPathCost() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A path takes one cell per row. Moving from a cell with value v into column c costs move_cost[v][c], and each visited cell adds its own value.</p>
     <p>Only the cheapest arrival into each cell matters for later rows, so the table keeps one number per cell.</p>
   </>} />

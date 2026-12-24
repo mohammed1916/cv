@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import CostCandidateView from './CostCandidateView'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -44,7 +45,7 @@ const edgeCases = {
 }
 
 export default function MinimumCostToAcquireRequiredItems() {
-  return <GuidedProblemWorkspace definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition}
     edgeCases={edgeCases} renderVisual={renderVisualStep}
     renderReasoning={() => <>
       <p>Each combined unit covers one unit of both requirements. Buying b combined units leaves max(0, need1 minus b) and max(0, need2 minus b) single units to buy.</p>

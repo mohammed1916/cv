@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -62,7 +63,7 @@ const edgeCases = {
 }
 
 export default function ConcatenatedBinary() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Width only changes at powers of two:</strong> a number has one more bit than the previous number exactly when it is a power of two.</p>
     <p><strong>Modulo at every step:</strong> shifting and adding before reducing gives the same remainder as reducing the full concatenation at the end.</p>
   </>} />

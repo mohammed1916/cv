@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3839,
@@ -48,7 +49,7 @@ const edgeCases = {
 }
 
 export default function NumberOfPrefixConnectedGroups() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Sharing the same first k letters is an equivalence: if a and b match, and b and c match, then a and c match.</p>
     <p>So each bucket is one connected group, and only buckets with two or more words count.</p>
   </>} />

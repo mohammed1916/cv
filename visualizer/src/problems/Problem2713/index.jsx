@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import * as model from './algorithm'
 
@@ -68,7 +69,7 @@ const edgeCases = {
 }
 
 export default function MaxIncreasingCells() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A path may jump to any cell in the same row or column, so the best smaller value in each row and each column is all a cell needs.</p>
     <p>Cells with the same value cannot follow each other, so a whole group of equal values is finished before the row and column bests are raised.</p>
   </>} />

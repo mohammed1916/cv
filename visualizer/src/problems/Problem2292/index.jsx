@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
@@ -65,5 +66,5 @@ const edgeCases = {
 };
 
 export default function SqlStageVisual() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <p>Orders are counted per product and year, years with at least three orders are kept, and a product qualifies when one kept year is directly followed by another. Quantity is not used.</p>} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <p>Orders are counted per product and year, years with at least three orders are kept, and a product qualifies when one kept year is directly followed by another. Quantity is not used.</p>} />
 }

@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -45,7 +46,7 @@ const edgeCases = {
 }
 
 export default function MaxSubarrays() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Each subarray scores its bitwise AND, and the total score is minimised first. If the AND of the whole array is nonzero, no split can lower the total below that value, so one subarray is optimal.</p>
     <p>If the whole AND is zero, closing a subarray each time its running AND reaches zero gives a total of zero with the most subarrays.</p>
   </>} />

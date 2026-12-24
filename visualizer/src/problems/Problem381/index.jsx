@@ -3,6 +3,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import { renderSequenceVisual } from '../families/sequenceStories/SequenceStory';
 import { definitions } from '../families/collectionStories/definitionGroups/earlyCanonicalBatch.js';
 import edgeCaseData from './edgeCaseData.json';
+import OverviewVisual from './OverviewVisual';
 
 const definition = { ...definitions[381], examples: authoredExamples0 };
 
@@ -22,6 +23,6 @@ const edgeCases = {
 }
 
 export default function Problem381Visualizer() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} renderVisual={renderVisual}
     renderReasoning={({ step }) => <><p>{step.message}</p><p>{"Keep a dense array and a value-to-index map. A removal swaps the last element into the freed slot, so only the affected index sets change."}</p></>} />
 }

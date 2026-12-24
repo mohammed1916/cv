@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
 
@@ -70,7 +71,7 @@ const edgeCases = {
 }
 
 export default function CountKSubsequencesMaximumBeauty() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>A k-subsequence with distinct letters has a beauty equal to the sum of the letter counts it uses, so the best choice takes the k largest counts.</p>
     <p>Letters that tie with the k-th count are interchangeable. Choose how many of them are needed, then one index from each chosen letter.</p>
   </>} />

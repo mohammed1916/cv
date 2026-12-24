@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import ShiftQueueView from './ShiftQueueView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const phases = [
   { id: 'start', label: 'Start', description: 'Begin at the first task.' },
@@ -55,7 +56,7 @@ const edgeCases = {
 
 export default function CountOfUnfinishedTasks() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition} edgeCases={edgeCases}
       renderVisual={renderVisual}
       renderReasoning={({ run, step }) => (

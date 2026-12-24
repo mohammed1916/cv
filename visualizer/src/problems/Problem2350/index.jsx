@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -42,7 +43,7 @@ const edgeCases = {
 };
 
 export default function ShortestImpossibleRolls() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Every sequence of length blocks+1 that uses each face in turn must skip some face in the last incomplete block, so the answer is one more than the number of complete blocks.</p>
     <p>Cutting greedily at the earliest point where all faces have appeared gives the most blocks, which is what makes the bound tight.</p>
   </>} />

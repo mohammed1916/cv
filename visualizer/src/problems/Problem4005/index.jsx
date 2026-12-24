@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import TargetCostView from './TargetCostView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases, parse: parseInput, build: buildTrace, code, python,
@@ -41,7 +42,7 @@ const edgeCases = {
 }
 
 export default function MinimumOperationsToMakeArrayEqualIII() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p>One operation jumps straight to any multiple or any divisor above 1, however far. So getting x to a target T costs 0 if they are equal, 1 if one divides the other, and otherwise 2: go through a common divisor above 1, or up to their least common multiple and back down.</p>
     <p>A least common multiple of the whole array costs at most one per element, so the answer never exceeds n. To beat it, a target must save more through exact matches than it loses on elements two operations away. With a target outside the array nothing matches exactly, so only values in the array can beat n.</p>
     <p>The cost for target v is therefore 2n minus the elements related to v minus the copies of v. Listing each value's divisors finds all related pairs without comparing every pair.</p>

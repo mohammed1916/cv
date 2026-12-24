@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import SqlStageStrip from './SqlStageStrip'
@@ -80,7 +81,7 @@ const edgeCases = {
 }
 
 export default function FriendlyMovies() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A movie qualifies only when both its content flags match and at least one airing falls between June 1 and June 30, 2020.</p>
     <p>Each kept airing is joined to its title, and repeated titles collapse to one row in the final list.</p>
   </>} />

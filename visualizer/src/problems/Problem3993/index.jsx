@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import ZigzagView from './ZigzagView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '3993',
@@ -47,7 +48,7 @@ const edgeCases = {
 }
 
 export default function MaximumAlternatingValue() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases}
     renderVisual={renderVisual}
     renderReasoning={({ step }) => <>
       <p>{step.message}</p>

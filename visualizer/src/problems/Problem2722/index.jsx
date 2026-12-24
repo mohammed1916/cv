@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import HashMapView from '../../components/shared/HashMapView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -44,7 +45,7 @@ const edgeCases = {
 }
 
 export default function JoinById() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Indexing by id turns each merge into one lookup. An arr2 object with an existing id overwrites the matching fields and keeps the rest.</p>
     <p>Ids that appear in only one array are kept as they are, and the output is sorted by id.</p>
   </>} />

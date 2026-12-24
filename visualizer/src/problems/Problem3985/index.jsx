@@ -3,6 +3,7 @@ import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, alternatives } from './algorithm'
 import { template } from './templates'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -46,7 +47,7 @@ const edgeCases = {
 
 export default function PalindromicSubarraySum() {
   return <>
-  <GuidedProblemWorkspace edgeCases={edgeCases} template={template} alternatives={alternatives} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} template={template} alternatives={alternatives} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Every palindrome has a center, and it stays a palindrome while its outer ends keep matching.</p>
     <p>Walking outward from each center visits every palindromic subarray, and prefix sums give each one's sum directly.</p>
   </>} />

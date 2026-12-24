@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import edgeCaseData from './edgeCaseData.json'
 import WaiverGraphView from './WaiverGraphView'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -40,7 +41,7 @@ const edgeCases = {
 }
 
 export default function MinimumDistanceExcludingOneMaximumWeightedEdge() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ run, step }) => <>
     <p>{step.message}</p>
     <p>Each node has two states: the path so far has not waived an edge, or it has waived exactly one. Waiving an edge costs nothing, so the answer is the cheapest finished state at the last node.</p>
     {run ? <p>Final answer: {run.result}.</p> : null}

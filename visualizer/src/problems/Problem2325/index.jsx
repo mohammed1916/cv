@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import HashMapView from '../../components/shared/HashMapView'
@@ -43,7 +44,7 @@ const edgeCases = {
 };
 
 export default function DecodeMessage() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The key is a substitution alphabet. Spaces in the key are only separators, so they are skipped when the table is built.</p>
     <p>Each message letter is one table lookup, and spaces pass through unchanged.</p>
   </>} />

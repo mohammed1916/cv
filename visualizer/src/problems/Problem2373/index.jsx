@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
@@ -46,7 +47,7 @@ const edgeCases = {
 };
 
 export default function LargestLocalValues() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each answer entry is the maximum of the 3 by 3 block whose top-left corner is at the same position, so the answer is one row and one column smaller than the grid.</p>
     <p>The highlighted center cell marks the middle of the current window.</p>
   </>} />

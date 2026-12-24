@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -44,7 +45,7 @@ const edgeCases = {
 };
 
 export default function IdealArrays() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each element is a multiple of the one before it, so the array is a divisor chain of distinct values with repeats.</p>
     <p>A chain of k distinct values stretched to length n can be formed in choose(n - 1, k - 1) ways.</p>
   </>} />

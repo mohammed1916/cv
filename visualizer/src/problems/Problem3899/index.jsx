@@ -3,6 +3,7 @@ import authoredExamples0 from '../../config/examples/local--3899.js';
 
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, trianglePoints, python, pythonLineMap } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 const definition = {
   parse: parseInput, build: buildTrace, code, python, pythonLineMap, inputLabel: 'Three side lengths (JSON array)',
   url: 'https://leetcode.com/problems/angles-of-a-triangle/',
@@ -35,7 +36,7 @@ function TriangleDiagram({ sides, active }) {
 }
 
 function TriangleAngles() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Sorted sides a, b, c" length={3} active={step.index} valueAt={i => run.sides[i]} roleAt={i => `opposite ${'ABC'[i]}`} />
     {step.phase !== 'start' && (run.valid ? <TriangleDiagram sides={run.sides} active={step.index} /> : <p role="status">No positive-area triangle: {run.sides[0]} + {run.sides[1]} ≤ {run.sides[2]}.</p>)}
     <table><caption>Opposite-side / angle mapping</caption><thead><tr><th>Vertex</th><th>Opposite side</th><th>Angle (degrees)</th></tr></thead><tbody>

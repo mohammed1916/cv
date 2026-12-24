@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import DistanceMatrixView from '../../components/shared/DistanceMatrixView'
 import MatrixGrid from '../../components/shared/MatrixGrid'
@@ -52,7 +53,7 @@ const edgeCases = {
 }
 
 export default function SafestPath() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>A path is only as safe as its closest cell to a thief, so each step keeps the smaller of the current safeness and the next cell’s distance. Expanding the largest value first finds the best achievable bottleneck.</p>
   </>} />

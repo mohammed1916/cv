@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { meta } from './meta'
@@ -74,7 +75,7 @@ const edgeCases = {
 }
 
 export default function GrandSlamVisual() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <p>The four tournament columns are stacked into one list of winner ids, so every win counts once no matter which tournament it came from. Players who never appear in that list drop out of the join.</p>} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <p>The four tournament columns are stacked into one list of winner ids, so every win counts once no matter which tournament it came from. Players who never appear in that list drop out of the join.</p>} />
 }
 
 // Number of championship years already stacked at this step, so the matching row can be highlighted.

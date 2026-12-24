@@ -3,6 +3,7 @@ import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
 import { template } from './templates'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3925,
@@ -49,7 +50,7 @@ const edgeCases = {
 }
 
 export default function ConcatenateWithReverse() {
-  return <GuidedProblemWorkspace definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>The first n answers copy nums, and the next n answers read nums backward.</p>
     <p>A single pass for the copy and a single pass backward for the reverse build the whole answer in linear time.</p>
   </>} />

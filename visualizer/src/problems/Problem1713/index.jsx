@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -53,7 +54,7 @@ const edgeCases = {
 }
 
 export default function MinimumOperationsSubsequence() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Only values that appear in target matter, and they must keep their target order to form a subsequence.</p>
     <p>The longest strictly increasing run of target positions is the most of target that can already be kept, so the rest must be inserted.</p>
   </>} />

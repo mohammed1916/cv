@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -53,7 +54,7 @@ const edgeCases = {
 }
 
 export default function LcmSubarrays() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>If a value does not divide k, no subarray containing it can have LCM k, since the LCM would then be a multiple of that value and cannot equal k.</p>
     <p>Otherwise every LCM along the way divides k, so grow the subarray and compare its LCM with k.</p>
   </>} />

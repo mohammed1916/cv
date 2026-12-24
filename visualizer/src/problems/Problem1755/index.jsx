@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -53,7 +54,7 @@ const edgeCases = {
 }
 
 export default function ClosestSubsequenceSum() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Every subsequence is a left choice plus a right choice, so the sums of each half are enough. Sorting the right sums lets a binary search find the one closest to goal minus each left sum.</p>
     <p>The answer is the smallest difference between the goal and any combined sum.</p>
   </>} />

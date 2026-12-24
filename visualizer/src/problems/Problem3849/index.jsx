@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -43,7 +44,7 @@ const edgeCases = {
 }
 
 export default function MaximumBitwiseXorAfterRearrangement() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The leftmost bit matters most, so each position is decided from left to right and makes that bit a one whenever a suitable digit remains.</p>
     <p>Every choice keeps the counts of ones and zeros of t consistent, so the greedy choice never blocks a later position.</p>
   </>} />

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, sql, phases } from './algorithm'
@@ -67,7 +68,7 @@ const edgeCases = {
 }
 
 export default function Problem1633() {
-  return <GuidedProblemWorkspace definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition}
     renderVisual={renderVisualStep} edgeCases={edgeCases}
     renderReasoning={() => <>{REASONING.map(text => <p key={text}>{text}</p>)}</>} />
 }

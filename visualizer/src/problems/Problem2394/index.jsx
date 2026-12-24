@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
@@ -69,7 +70,7 @@ const edgeCases = {
 };
 
 export default function EmployeesWithDeductions() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each session is rounded up to whole minutes, then the minutes of each employee are added. An employee with no logs has a total of zero.</p>
     <p>An employee stays only when the total is strictly below the required minutes, so an exact match is dropped.</p>
   </>} />

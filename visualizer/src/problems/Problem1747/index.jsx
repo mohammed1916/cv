@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { meta } from './meta'
@@ -74,5 +75,5 @@ const edgeCases = {
 }
 
 export default function BannedAccountsVisual() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <p>Each pair of sessions on different IP addresses is checked with the two overlap comparisons. Touching endpoints count, so a logout at minute 5 and a login at minute 5 flag the account.</p>} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <p>Each pair of sessions on different IP addresses is checked with the two overlap comparisons. Touching endpoints count, so a logout at minute 5 and a login at minute 5 flag the account.</p>} />
 }

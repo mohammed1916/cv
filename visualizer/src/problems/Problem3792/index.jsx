@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import edgeCaseData from './edgeCaseData.json'
 import BlockProductView from './BlockProductView'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -39,7 +40,7 @@ const edgeCases = {
 }
 
 export default function SumOfIncreasingProductBlocks() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ run, step }) => <>
     <p>{step.message}</p>
     <p>Products are reduced modulo 1000000007 after every multiplication, so the running values stay small.</p>
     {run ? <p>Final answer: {run.result}.</p> : null}

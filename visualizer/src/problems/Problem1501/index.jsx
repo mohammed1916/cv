@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import SqlStageStrip from './SqlStageStrip'
@@ -79,7 +80,7 @@ const edgeCases = {
 }
 
 export default function CountriesToInvest() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A call adds its duration once for each resident on it, so a call between two residents of one country counts twice for that country. The overall average is taken over all calls, and the comparison is made without rounding.</p>
     <p>Each stage is a table: residents, then the call sides, then one average per country, then the filtered and sorted list.</p>
   </>} />

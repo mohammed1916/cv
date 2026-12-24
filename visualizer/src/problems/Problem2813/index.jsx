@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -52,7 +53,7 @@ const edgeCases = {
 }
 
 export default function MaximumElegance() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Elegance is total profit plus the square of the distinct categories. Start with the k most profitable items, then trade a duplicate for an unused category whenever that raises the score.</p>
     <p>Each trade gives up the least profitable duplicate, because the chosen items are sorted and that one costs the least.</p>
   </>} />

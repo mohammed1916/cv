@@ -3,6 +3,7 @@ import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/s
 import authoredExamples from '../../config/examples/coin-change.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap, MAX_VISUAL_AMOUNT, MAX_VISUAL_COINS } from './algorithm';
 import CoinChangeScene from './CoinChangeScene';
+import OverviewVisual from './OverviewVisual';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -24,7 +25,7 @@ const definition = {
 }
 
 function CoinChangeVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <CoinChangeScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => <CoinChangeScene run={run} step={step} />} />
 }
 
 export default CoinChangeVisualizer;

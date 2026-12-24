@@ -3,6 +3,7 @@ import TaskTreeView from './TaskTreeView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
 import { template } from './templates'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3965,
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function FinishTimeOfTasksI() {
-  return <GuidedProblemWorkspace definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ run, step }) => (
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ run, step }) => (
     <p>{step.message} {run ? `Root finish time: ${run.result}.` : ''}</p>
   )} />
 }

@@ -3,6 +3,7 @@ import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/s
 import authoredExamples from '../../config/examples/perfect-squares.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import PerfectSquaresScene from './PerfectSquaresScene';
+import OverviewVisual from './OverviewVisual';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -22,7 +23,7 @@ const definition = {
 }
 
 function PerfectSquaresVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <PerfectSquaresScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => <PerfectSquaresScene run={run} step={step} />} />
 }
 
 export default PerfectSquaresVisualizer;

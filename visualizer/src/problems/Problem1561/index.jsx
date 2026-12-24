@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -54,7 +55,7 @@ const edgeCases = {
 }
 
 export default function MaximumCoins() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Key idea:</strong> in each round Bob takes the smallest pile of the group, so you should always pair with Alice's largest and the next largest pile, which Bob cannot take.</p>
     <p><strong>Why the top three:</strong> taking the three largest remaining piles each round gives you the second of each group, and sorting makes this one scan.</p>
   </>} />

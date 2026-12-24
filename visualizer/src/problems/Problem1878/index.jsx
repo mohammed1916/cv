@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import MatrixGrid from '../../components/shared/MatrixGrid'
@@ -42,7 +43,7 @@ const edgeCases = {
 }
 
 export default function BiggestRhombusSums() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A rhombus is the border of a diamond around a center cell. Radius 0 is the center cell alone, and each larger radius adds one ring of four edges.</p>
     <p>Only distinct sums count, so the list keeps the three largest values seen so far.</p>
   </>} />

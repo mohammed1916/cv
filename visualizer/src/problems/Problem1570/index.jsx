@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -49,7 +50,7 @@ const edgeCases = {
 }
 
 export default function SparseDotProduct() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Store only what matters:</strong> a zero in a never contributes, so the table keeps only the nonzero entries of a.</p>
     <p><strong>Walk b once:</strong> each nonzero b entry is looked up in the table; a hit adds one product.</p>
   </>} />

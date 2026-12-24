@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import DistanceMatrixView from '../../components/shared/DistanceMatrixView'
@@ -47,7 +48,7 @@ const edgeCases = {
 }
 
 export default function MinimumEffortPath() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Effort is a maximum rather than a sum, but it still never decreases along a path. Expanding the cell with the least effort so far is therefore exact, the same argument as Dijkstra.</p>
   </>} />

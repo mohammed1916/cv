@@ -1,5 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual';
 
 const definition = {
   phases: [
@@ -47,7 +48,7 @@ function KeypadGrid({ path, blocked }) {
 }
 
 export default function UnlockPatterns() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => <>
     <KeypadGrid path={step.path} blocked={step.blocked} />
     <output aria-label="Pattern state">{`${step.path.length ? `pattern ${step.path.join(' - ')}` : 'no pattern yet'} · counted ${step.total} of ${run.input.n} max length`}</output>
   </>} renderReasoning={({ step }) => <>

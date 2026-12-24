@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -41,7 +42,7 @@ const edgeCases = {
 };
 
 export default function FillCups() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Filling the two largest remaining amounts every second is optimal. Either the largest cup finishes first, or every second reduces the total by two.</p>
     <p>That makes the answer the larger of the largest cup and the ceiling of half the total.</p>
   </>} />

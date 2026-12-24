@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, phases, code, python } from './algorithm'
@@ -65,7 +66,7 @@ const edgeCases = {
 }
 
 export default function MinDifferenceThreeMoves() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Three changes remove at most three values.</strong> Changing a value to any other is best when it moves an extreme value inward, so only the smallest and largest values matter.</p>
     <p><strong>Four splits.</strong> Remove a smallest and 3 - a largest, for a from 0 to 3. The kept values are one contiguous window of the sorted list.</p>
   </>} />

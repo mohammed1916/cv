@@ -3,6 +3,7 @@ import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
 import { template } from './templates'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3861,
@@ -51,7 +52,7 @@ const edgeCases = {
 }
 
 export default function MinimumCapacityBox() {
-  return <GuidedProblemWorkspace definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Only boxes with capacity at least the item size can be used, and among those the smallest capacity wastes the least room.</p>
     <p>Keeping the earliest box on ties is achieved by replacing the best only on a strictly smaller capacity.</p>
   </>} />

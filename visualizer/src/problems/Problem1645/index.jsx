@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { meta } from './meta'
@@ -59,7 +60,7 @@ const edgeCases = {
 }
 
 export default function HopperCompanyQueriesII() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>For every month of 2020, the query counts the drivers who had joined by that month's last day, and the distinct drivers with an accepted ride requested in that month.</p>
     <p>The working percentage is that second count divided by the first, times 100, rounded to two decimals. A month with no available drivers reports 0.</p>
   </>} />

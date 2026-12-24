@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import FrequencyComparison from '../../components/shared/FrequencyComparison'
@@ -45,7 +46,7 @@ const edgeCases = {
 }
 
 export default function MostFrequentEvenElement() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Odd values can never be the answer, so they are skipped before counting.</p>
     <p>Ties are broken by the smaller value, which is why candidates are compared on both count and value.</p>
   </>} />

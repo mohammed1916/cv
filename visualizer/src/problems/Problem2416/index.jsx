@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import TrieStateDiagram from '../../components/shared/TrieStateDiagram'
@@ -38,7 +39,7 @@ const edgeCases = {
 }
 
 export default function SumOfPrefixScores() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A prefix shared by several words is one trie node, and its pass count is how many words go through it.</p>
     <p>The score of a word is the sum of pass counts along its path, so the work is proportional to the total length of the words.</p>
   </>} />

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -49,7 +50,7 @@ const edgeCases = {
 }
 
 export default function EqualEndsVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Remember the first copy:</strong> for each letter only its earliest position matters, because the widest gap for that letter always starts there.</p>
     <p><strong>Measure at each repeat:</strong> the letters strictly between two copies number their distance minus one.</p>
     <p><strong>Edge notes:</strong> a letter that appears once gives no gap, adjacent equal letters give an empty gap, and the widest gap may sit inside the string rather than at the ends.</p>

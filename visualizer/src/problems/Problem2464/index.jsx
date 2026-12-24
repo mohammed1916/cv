@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import PrefixPieceView from "./PrefixPieceView";
 import { buildTrace, code, parseInput, phases, python } from "./algorithm.js";
@@ -41,7 +42,7 @@ const edgeCases = {
 
 export default function MinimumSubarraysValidSplit() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       edgeCases={edgeCases}
       renderVisual={renderVisualStep}

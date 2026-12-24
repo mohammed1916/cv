@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import { serverTutorial } from './tutorial';
 
 import { useMemo, useState } from 'react';
@@ -165,7 +166,7 @@ export default function BusiestServers() {
     <div className="bs-page">
       <TabSwitch label="Choose solution" value={approach} onChange={setApproach}
         options={[{value:'bisect',label:'Solution 1 · Binary search'},{value:'virtual',label:'Solution 2 · Virtual keys'}]} />
-      <GuidedProblemWorkspace
+      <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
         key={approach}
         definition={definition}
         edgeCases={edgeCases}

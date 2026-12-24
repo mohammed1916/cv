@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import { EXAMPLE_LIST } from './learningSteps.js'
@@ -51,7 +52,7 @@ const edgeCases = {
 }
 
 export default function FairArray() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Parity flips:</strong> removing one value shifts every later value by one position. Later even positions become odd, and later odd positions become even.</p>
     <p><strong>Prefix plus suffix:</strong> the new even sum is the earlier even sum plus the later odd sum, and the new odd sum is the earlier odd sum plus the later even sum. Totals minus prefixes give the suffixes in constant time per index.</p>
   </>} />

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import SqlStages from './SqlStages'
@@ -49,5 +50,5 @@ const edgeCases = {
 }
 
 export default function FriendPageRecommendationsVisual() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <p>Each friendship is read in both directions. A friend's liked page becomes a candidate only when the user has not liked it, and the number of distinct friends behind each candidate is its count.</p>} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <p>Each friendship is read in both directions. A friend's liked page becomes a candidate only when the user has not liked it, and the number of distinct friends behind each candidate is its count.</p>} />
 }

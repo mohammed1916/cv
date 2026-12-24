@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -51,7 +52,7 @@ const edgeCases = {
 }
 
 export default function MinIncrements() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Layer view:</strong> each operation adds one layer to a stretch of the line, so a rise of r above the previous height must start r new layers.</p>
     <p><strong>Why drops cost nothing:</strong> when a height falls or stays level, the layers already placed can simply stop earlier, so only rises are paid for.</p>
   </>} />

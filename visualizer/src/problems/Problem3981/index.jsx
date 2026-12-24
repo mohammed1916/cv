@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -44,7 +45,7 @@ const edgeCases = {
 }
 
 export default function CountDistinctWaysTwoStrings() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p>A way is decided by which word supplies each target character and at which index, and within one word the indices must rise.</p>
     <p>Only the next free index in each word matters for the future, so the table keyed by those two positions counts every way exactly once.</p>
   </>} />

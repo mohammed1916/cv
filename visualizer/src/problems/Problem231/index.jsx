@@ -4,6 +4,7 @@ import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/s
 import authoredExamples from '../../config/examples/power-of-two.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import PowerOfTwoScene from './PowerOfTwoScene';
+import OverviewVisual from './OverviewVisual';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap });
 
@@ -36,7 +37,7 @@ const edgeCases = {
 }
 
 function PowerOfTwoVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} />
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} renderVisual={renderVisual} />
 }
 
 export default PowerOfTwoVisualizer;

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import SqlStageStrip from './SqlStageStrip'
@@ -54,7 +55,7 @@ const edgeCases = {
 }
 
 export default function PatientsWithCondition() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A teaching version with invented sample tables.</p>
     <p>Each condition text is split into codes. A patient matches when some code begins with DIAB1, so a code such as XDIAB1 does not count.</p>
   </>} />

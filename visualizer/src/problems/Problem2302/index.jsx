@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -53,7 +54,7 @@ const edgeCases = {
 }
 
 export default function LowScoreSubarrays() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>The score grows with each element, so for every right end r the windows that score below k form a block that starts at some l and ends at r.</p>
     <p>Move l right while the window is too big. Since values are positive, l never moves back, and each window ending at r adds r - l + 1 to the answer.</p>
   </>} />

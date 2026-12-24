@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, sql, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -74,7 +75,7 @@ const edgeCases = {
 }
 
 export default function SalesByDayOfTheWeek() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Sample tables are invented for this walkthrough.</p>
     <p>Each order gets a weekday from its date. Quantities are then summed per category and per weekday, so every category has seven columns even when a day is empty.</p>
   </>} />

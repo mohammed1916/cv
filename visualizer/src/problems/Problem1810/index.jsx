@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm'
 import Problem1810Scene from './Problem1810Scene'
@@ -27,7 +28,7 @@ const definition = {
 }
 
 export default function Problem1810Visualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <Problem1810Scene run={run} step={step} />} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <Problem1810Scene run={run} step={step} />} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>The robot learns costs only by stepping, so exploration comes first. Dijkstra then settles the cheapest known cell each time.</p>
   </>} />

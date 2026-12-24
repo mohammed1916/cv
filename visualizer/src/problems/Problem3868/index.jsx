@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3868,
@@ -57,7 +58,7 @@ const edgeCases = {
 }
 
 export default function MinimumCostToEqualizeArraysUsingSwaps() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Swaps inside one array are free, so positions do not matter. Only how many copies of each value sit in each array matters.</p>
     <p>A paid swap moves one copy across, so the answer is the total of the surpluses that must cross, provided every value has an even total.</p>
   </>} />

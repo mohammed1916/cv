@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import WeightedGraphView from '../../components/shared/WeightedGraphView'
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function MaximumProbabilityPath() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <WeightedGraphView {...wgraphState({
       labels: Array.from({ length: run.input.n }, (_, i) => String(i)),
       edges: run.input.edges, dist: step.best, settled: step.settled, active: step.node,

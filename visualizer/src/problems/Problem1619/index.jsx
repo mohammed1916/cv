@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -60,7 +61,7 @@ const edgeCases = {
 }
 
 export default function TrimmedMeanVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Sort first:</strong> the smallest and largest values are exactly the ones at the two ends of the sorted list, so removing them is just slicing.</p>
     <p><strong>Average what is left:</strong> divide the sum of the kept values by how many were kept, not by the original length.</p>
     <p><strong>Edge notes:</strong> identical values give the same mean whatever is trimmed, duplicates at the trim boundary are counted by position, and unsorted input is sorted before trimming.</p>

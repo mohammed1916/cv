@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import OperationLog from '../../components/shared/OperationLog'
@@ -89,7 +90,7 @@ const edgeCases = {
 }
 
 export default function DesignAFileSharingSystem() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Freed ids are reused, so the next join always takes the smallest id that no user is holding.</p>
     <p>A request reports every owner of the chunk, the requester included, and only then records the chunk for the requester when another owner exists.</p>
   </>} />

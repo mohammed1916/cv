@@ -3,6 +3,7 @@ import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/s
 import authoredExamples from '../../config/examples/minimum-height-trees.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import MinimumHeightTreesScene from './MinimumHeightTreesScene';
+import OverviewVisual from './OverviewVisual';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -25,7 +26,7 @@ const definition = {
 }
 
 function MinimumHeightTreesVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <MinimumHeightTreesScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => <MinimumHeightTreesScene run={run} step={step} />} />
 }
 
 export default MinimumHeightTreesVisualizer;

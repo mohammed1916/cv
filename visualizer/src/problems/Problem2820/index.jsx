@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import SqlStageBoard from './SqlStageBoard'
 import { buildTrace, parseInput, code, sql, python, phases, sample } from './algorithm'
@@ -49,7 +50,7 @@ const edgeCases = {
 }
 
 export default function ElectionResults() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Walkthrough of the query with invented sample tables.</p>
     <p>Each voter spends one vote, split across their distinct candidates.</p>
     <p>Empty choices are dropped before counting, so they never take a share.</p>

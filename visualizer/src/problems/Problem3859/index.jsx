@@ -3,6 +3,7 @@ import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
 import { template } from './templates'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3859,
@@ -50,7 +51,7 @@ const edgeCases = {
 }
 
 export default function CountSubarraysWithKDistinctIntegers() {
-  return <GuidedProblemWorkspace definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>For each start, the window grows to the right and the program keeps a count for every value inside it.</p>
     <p>A window scores when its distinct count reaches k and none of those values shows up fewer than m times.</p>
   </>} />

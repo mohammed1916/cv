@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -51,7 +52,7 @@ const edgeCases = {
 }
 
 export default function MinimumOperations() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Two kinds of move:</strong> adding one to a single element costs one step for each set bit; doubling every element at once costs one step no matter how many elements there are.</p>
     <p><strong>Why the largest value decides doublings:</strong> doubling shifts every bit left, so the largest value needs the most shifts. Each shift is one doubling, and the increments can be placed between them.</p>
   </>} />

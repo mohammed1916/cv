@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -58,7 +59,7 @@ const edgeCases = {
 }
 
 export default function DeliveringBoxes() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Boxes must be delivered in order, so every trip carries a consecutive block of boxes.</p>
     <p>A trip costs 2 for the trip from and back to storage, plus one for each change of port between neighbouring boxes in the block.</p>
     <p>The table value for prefix i is the cheapest of these costs over every legal starting box.</p>

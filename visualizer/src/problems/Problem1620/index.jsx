@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import MatrixGrid from '../../components/shared/MatrixGrid'
@@ -44,7 +45,7 @@ const edgeCases = {
 }
 
 export default function NetworkQuality() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>The best point must be an integer coordinate, and a point beyond the largest tower coordinate only gets farther from every tower.</p>
     <p>Each tower adds floor(quality / (1 + distance)) when it is within the radius, and ties keep the first point in lexicographic order.</p>
   </>} />

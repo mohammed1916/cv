@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -64,7 +65,7 @@ const edgeCases = {
 };
 
 export default function BuildMatrixWithConditions() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Row conditions only involve the row positions, and column conditions only involve the column positions. Each value gets its row from one order and its column from the other.</p>
     <p>A value is placed only after everything that must sit above it has been ordered. If either set of conditions forms a cycle, no ordering exists and the answer is empty.</p>
   </>} />

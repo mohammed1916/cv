@@ -3,6 +3,7 @@ import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, pythonLineMap, alternatives } from './algorithm'
 import { template } from './templates'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -51,7 +52,7 @@ const edgeCases = {
 
 export default function SubsequenceAfterOneReplacement() {
   return <>
-  <GuidedProblemWorkspace edgeCases={edgeCases} template={template} alternatives={alternatives} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} template={template} alternatives={alternatives} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The suffix pass matches s from the right and records where each suffix can start in t.</p>
     <p>The main loop keeps the greedy prefix end in target_index. A replaced letter at i works when at least one position of t lies strictly between that prefix end and suffix[i + 1].</p>
   </>} />

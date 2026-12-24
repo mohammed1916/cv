@@ -3,6 +3,7 @@ import edgeCaseData from './edgeCaseData.json'
 import RepairThresholdView from './RepairThresholdView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -41,7 +42,7 @@ const edgeCases = {
 }
 
 export default function MinimumCostToRepairEdgesToTraverseAGraph() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ run, step }) => <>
     <p>{step.message}</p>
     <p>A larger threshold repairs more edges, so whether a path of at most k edges exists only gets easier. That monotone property lets a binary search find the smallest workable threshold.</p>
     {run ? <p>Final answer: {run.result}.</p> : null}

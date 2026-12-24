@@ -3,6 +3,7 @@ import authoredExamples0 from '../../config/examples/local--3895.js';
 
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, pythonLineMap } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 const definition = {
   parse: parseInput, build: buildTrace, code, python, pythonLineMap, inputLabel: 'Numbers and target digit (JSON object)',
   url: 'https://leetcode.com/problems/count-digit-appearances/',
@@ -21,7 +22,7 @@ const definition = {
   examples: authoredExamples0,
 }
 function CountDigitAppearances() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const digits = step.index < 0 ? '' : String(run.input[step.index])
     const active = step.phase === 'extract' ? digits.length - 1 - step.position : -1
     return <>

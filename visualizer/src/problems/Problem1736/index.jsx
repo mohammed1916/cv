@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases, examples, complexity } from './algorithm.js'
 import View from './View'
@@ -37,7 +38,7 @@ const definition = {
 }
 
 export default function Problem1736Visualizer() {
-  return <GuidedProblemWorkspace
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
     definition={definition}
     edgeCases={edgeCases}
     renderVisual={renderVisual}

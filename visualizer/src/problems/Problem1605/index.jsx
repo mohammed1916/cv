@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -54,7 +55,7 @@ const edgeCases = {
 }
 
 export default function FillMatrix() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
     renderReasoning={() => <>
       <p><strong>Smaller demand first:</strong> placing the smaller of the two remaining demands satisfies at least one row or column exactly.</p>
       <p><strong>Totals stay equal:</strong> the remaining row total always equals the remaining column total, so the walk never gets stuck.</p>

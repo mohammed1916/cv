@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -44,7 +45,7 @@ const edgeCases = {
 }
 
 export default function HappyStudents() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>If k students are selected, a selected student is happy only when its value is below k, and an unselected one only when its value is above k. So the selected set is forced: every student with a value below k.</p>
     <p>A size k works exactly when that forced set has k students and no student has the value k. Each valid k is one distinct way.</p>
   </>} />

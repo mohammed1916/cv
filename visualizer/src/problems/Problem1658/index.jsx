@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -56,7 +57,7 @@ const edgeCases = {
 }
 
 export default function MinimumOperations() {
-  return <GuidedProblemWorkspace definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition}
     edgeCases={edgeCases} renderVisual={renderVisual}
     renderReasoning={() => <>
       <p><strong>Complement view:</strong> removing a prefix and a suffix leaves one contiguous middle block. Keeping the longest such block minimises removals.</p>

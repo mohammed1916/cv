@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -55,7 +56,7 @@ const edgeCases = {
 };
 
 export default function ClosestSharedNode() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => (
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => (
     <>
       <p>With one outgoing edge per node, the nodes reached from a start form a single path, so each distance is found by one walk.</p>
       <p>A shared node is judged by the larger of its two distances, because the meeting point must be reachable from both starts in that many steps.</p>

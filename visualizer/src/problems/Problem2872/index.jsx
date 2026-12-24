@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RootedTreeDiagram from '../../components/shared/RootedTreeDiagram'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -53,7 +54,7 @@ const edgeCases = {
 }
 
 export default function MaximumKDivisibleComponents() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Each component must sum to a multiple of k. Processing children first lets every subtree decide locally whether its total can be cut away.</p>
     <p>A subtree whose total is divisible by k is cut off, so it contributes nothing to its parent; otherwise its total is carried upward.</p>
   </>} />

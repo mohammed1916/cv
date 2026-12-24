@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -41,7 +42,7 @@ const edgeCases = {
 };
 
 export default function ShiftingLetters() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A shift over a range only needs two marks in a difference array, so m shifts cost O(m) work rather than O(n m).</p>
     <p>The running sum at each position is the net shift that letter receives, wrapping around the alphabet.</p>
   </>} />

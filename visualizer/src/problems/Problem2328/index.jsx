@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
@@ -50,7 +51,7 @@ const edgeCases = {
 };
 
 export default function IncreasingPathsInGrid() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A path may only step to a neighbour with a strictly larger value, so the paths starting at a cell depend only on that cell.</p>
     <p>Each cell's count is stored once. Every cell is also a path by itself, which is why each count starts at one.</p>
   </>} />

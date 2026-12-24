@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import DeepFilterView from './DeepFilterView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function DeepObjectFilter() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Only plain values face the predicate. A container is judged afterwards, by whether any child survived, so the recursion has to finish the children first.</p>
     <p>That order lets removal cascade upward: a value disappears, its array empties, and the array then disappears from its own parent.</p>
     <p>Returning a distinct "nothing" keeps a legitimate null value separate from a removed one.</p>

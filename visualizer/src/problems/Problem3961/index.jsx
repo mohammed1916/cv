@@ -4,6 +4,7 @@ import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
 import { template } from './templates'
 import { meta } from './meta'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: meta.number,
@@ -42,7 +43,7 @@ const edgeCases = {
 }
 
 export default function MaximizeSumOfDeviceRatings() {
-  return <GuidedProblemWorkspace definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>A device's rating only rises when its lowest unit leaves, and one send can remove only one unit, so the best a device can ever rate is its second-lowest.</p>
     <p>Every unit that leaves has to land somewhere, and receiving can only lower a rating. So send them all to one device and accept one bad rating instead of many.</p>
     <p>That sink ends up rating the lowest unit overall, whether it received it or held it all along. Its loss is its second-lowest minus that value, so the device with the smallest second-lowest gives up the least.</p>

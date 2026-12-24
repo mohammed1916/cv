@@ -3,6 +3,7 @@ import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/s
 import authoredExamples from '../../config/examples/rearrange-string-k-distance-apart.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import RearrangeSpacedScene from './Problem358Scene';
+import OverviewVisual from './OverviewVisual';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -21,7 +22,7 @@ const definition = {
 }
 
 function RearrangeStringVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <RearrangeSpacedScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => <RearrangeSpacedScene run={run} step={step} />} />
 }
 
 export default RearrangeStringVisualizer;

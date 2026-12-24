@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import TradeTimelineView from "./TradeTimelineView";
 import { code, python, parseInput, buildTrace, phases } from "./algorithm.js";
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: "4069",
@@ -45,7 +46,7 @@ const edgeCases = {
 
 export default function Problem4069Visualizer() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition} edgeCases={edgeCases}
       renderVisual={renderVisual}
       renderReasoning={({ step }) => <p>{step.message} Each sale day keeps the best profit so far that finished early enough for a purchase to start, so the cooldown is a single lookback.</p>}

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import PointerLedgerView from './PointerLedgerView'
 import CloneTreeView from './CloneTreeView'
@@ -41,7 +42,7 @@ const edgeCases = {
 
 export default function Problem1485Visualizer() {
   return (
-    <GuidedProblemWorkspace edgeCases={edgeCases}
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases}
       definition={definition}
       renderVisual={renderVisualStep}
       renderReasoning={({ step }) => <p>{step.message}</p>}

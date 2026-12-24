@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -47,7 +48,7 @@ const edgeCases = {
 }
 
 export default function MinimumOperationsEqual() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Key idea:</strong> the values are the first n odd numbers, so their average is n. Each operation moves one unit, so the lower half's total deficit to n is the answer.</p>
     <p>The upper half needs the same amount lowered, so counting one half is enough.</p>
   </>} />

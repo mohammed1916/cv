@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
@@ -42,7 +43,7 @@ const edgeCases = {
 };
 
 export default function SpiralMatrixIV() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The spiral is just the outer ring, then the next ring inward, each walked clockwise.</p>
     <p>Each ring is four edges with shrinking boundaries, so the list fills the matrix in one pass.</p>
   </>} />

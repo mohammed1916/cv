@@ -3,6 +3,7 @@ import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/s
 import authoredExamples from '../../config/examples/is-subsequence.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import SubsequenceScene from './SubsequenceScene';
+import OverviewVisual from './OverviewVisual';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -22,7 +23,7 @@ const definition = {
 }
 
 function SubsequenceVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <SubsequenceScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => <SubsequenceScene run={run} step={step} />} />
 }
 
 export default SubsequenceVisualizer;

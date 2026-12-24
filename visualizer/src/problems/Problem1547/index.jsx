@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -71,7 +72,7 @@ const edgeCases = {
 }
 
 export default function MinimumCostToCutStick() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each cut splits a stretch into two smaller stretches, and the cost of that cut is the length of the stretch being cut. The first cut made in a stretch decides the two sub-problems.</p>
     <p>Stretches are solved from short to long, so the best cost for each piece is ready before any larger stretch uses it.</p>
   </>} />

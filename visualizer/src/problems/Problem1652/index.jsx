@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -47,7 +48,7 @@ const edgeCases = {
 }
 
 export default function DefuseTheBomb() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Read the original:</strong> every position reads only from the input values, never from already written output.</p>
     <p><strong>Circular neighbours:</strong> indices wrap around the ends, so forward and backward windows use modular positions.</p>
     <p><strong>Edge notes:</strong> a zero shift replaces every value with zero, a one-element ring has no neighbours, and a window longer than the ring wraps past the end.</p>

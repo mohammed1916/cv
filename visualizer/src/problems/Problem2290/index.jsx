@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import DistanceMatrixView from '../../components/shared/DistanceMatrixView'
@@ -43,7 +44,7 @@ const edgeCases = {
 }
 
 export default function MinObstacleRemoval() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Removing an obstacle and walking through empty cells are not the same cost, so BFS by steps is wrong. The deque keeps cells in order of obstacles removed: empty steps go to the front, obstacle steps to the back.</p>
   </>} />

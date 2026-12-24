@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3826,
@@ -57,7 +58,7 @@ const edgeCases = {
 }
 
 export default function MinimumPartitionScore() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A block with sum s costs s(s+1)/2, and prefix sums give any block sum at once.</p>
     <p>Each row only depends on the row before it, so the table is filled one block count at a time and the last cell holds the answer.</p>
     <p>On a cell, l and r mark the last block being priced; the cut is the column that the best previous row ends at.</p>

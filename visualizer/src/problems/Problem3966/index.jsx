@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3966,
@@ -45,7 +46,7 @@ const edgeCases = {
 }
 
 export default function CountGoodIntegers() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Counting the good numbers up to a bound is a digit walk: the only thing the future depends on is the previous digit, the tight flag, and whether a digit has started.</p>
     <p>Subtracting the count up to l - 1 from the count up to r leaves the good numbers in the range.</p>
   </>} />

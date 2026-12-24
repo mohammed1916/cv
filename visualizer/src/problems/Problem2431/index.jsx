@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import CouponTableView from './CouponTableView'
@@ -39,7 +40,7 @@ const edgeCases = {
 }
 
 export default function MaximizeTotalTastiness() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Each fruit is either skipped, bought at full price, or bought with its one allowed coupon. The table stores the best total for each pair of coupons used and money spent.</p>
   </>} />

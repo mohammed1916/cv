@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -49,7 +50,7 @@ const edgeCases = {
 }
 
 export default function MaximumScore() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => (
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => (
     <>
       <p>Between shared values a path must stay on one list, so the score is a choice of list for each gap between shared values.</p>
       <p>At each shared value the best choice is the list with the larger running sum, because the future is the same from either side.</p>

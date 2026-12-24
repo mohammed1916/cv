@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -65,7 +66,7 @@ const edgeCases = {
 }
 
 export default function SplitPalindromeVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Two pointers from the outside:</strong> a palindrome built from a prefix of one string and a suffix of the other has matching characters at mirrored positions, so matching from both ends first is forced.</p>
     <p><strong>Only the middle is free:</strong> once the ends meet or disagree, the leftover middle must be a palindrome on its own, which is checked with a single scan.</p>
     <p><strong>Edge notes:</strong> a single character on each side always works, and a string that is already a palindrome keeps its mirror match.</p>

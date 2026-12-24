@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -46,7 +47,7 @@ const edgeCases = {
 };
 
 export default function MaximumSegmentSum() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => (
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => (
     <>
       <p>Removing values one by one only breaks segments, so reading the queries backwards turns the problem into adding values, which only merges segments.</p>
       <p>Each answer is the largest segment sum before the value added for the next query is restored, so it can be read off as the running maximum.</p>

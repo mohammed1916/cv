@@ -3,6 +3,7 @@ import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/s
 import authoredExamples from '../../config/examples/282.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import ExpressionOperatorsScene from './ExpressionOperatorsScene';
+import OverviewVisual from './OverviewVisual';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -22,7 +23,7 @@ const definition = {
 }
 
 function ExpressionOperatorsVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <ExpressionOperatorsScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => <ExpressionOperatorsScene run={run} step={step} />} />
 }
 
 export default ExpressionOperatorsVisualizer;

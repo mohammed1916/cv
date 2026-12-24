@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import edgeCaseData from './edgeCaseData.json'
 import LinkedListLane from "../../components/shared/LinkedListLane";
@@ -58,7 +59,7 @@ const edgeCases = {
 
 export default function SwappingNodesVisualizer() {
   return (
-    <GuidedProblemWorkspace edgeCases={edgeCases}
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases}
       definition={definition}
       renderVisual={renderVisualStep}
       renderReasoning={({ step }) => <p>{`Values at this step: [${step.values.join(", ")}]`}</p>}

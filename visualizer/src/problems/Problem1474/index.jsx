@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import ChainBlocksView from './ChainBlocksView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm.js'
@@ -40,7 +41,7 @@ const edgeCases = {
 
 export default function Problem1474Visualizer() {
   return (
-    <GuidedProblemWorkspace edgeCases={edgeCases}
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases}
       definition={definition}
       renderVisual={renderVisualStep}
       renderReasoning={({ step }) => <p>{step.message}</p>}

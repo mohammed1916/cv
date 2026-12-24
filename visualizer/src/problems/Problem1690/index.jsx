@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -69,7 +70,7 @@ const edgeCases = {
 }
 
 export default function StoneGameVII() {
-  return <GuidedProblemWorkspace definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition}
     edgeCases={edgeCases} renderVisual={renderVisual}
     renderReasoning={({ run }) => <>
       <p><strong>Key idea:</strong> whatever a player removes, the opponent then plays the remaining row. So each choice scores the remaining sum minus the opponent's best difference on that smaller row.</p>

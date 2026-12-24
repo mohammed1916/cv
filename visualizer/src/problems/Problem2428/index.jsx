@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import MatrixGrid from '../../components/shared/MatrixGrid'
@@ -44,7 +45,7 @@ const edgeCases = {
 }
 
 export default function MaxHourglassSum() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>An hourglass is a 3 by 3 block without its two middle-row corners. Summing all nine cells and subtracting those two corners gives the same total.</p>
     <p>Checking each top-left position once covers every hourglass that fits in the grid.</p>
   </>} />

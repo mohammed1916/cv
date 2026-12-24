@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3943,
@@ -47,7 +48,7 @@ const edgeCases = {
 }
 
 export default function NumberOfPairsAfterIncrement() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Each type 2 query needs the count of nums2 values equal to tot minus each nums1 value, so a frequency table answers it with one lookup per nums1 entry.</p>
     <p>Type 1 queries change nums2 directly, which keeps the frequency table current for the next query.</p>
   </>} />

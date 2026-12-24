@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
@@ -73,5 +74,5 @@ const edgeCases = {
 };
 
 export default function SqlStageVisual() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <p>Each sale is priced, totals are added per user and product, and each user keeps every product that matches the top total for that user.</p>} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <p>Each sale is priced, totals are added per user and product, and each user keeps every product that matches the top total for that user.</p>} />
 }

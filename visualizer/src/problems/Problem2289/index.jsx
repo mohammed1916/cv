@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -47,7 +48,7 @@ const edgeCases = {
 };
 
 export default function StepsToMakeNonDecreasing() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>An element is removed in the round after its nearest surviving larger-or-equal predecessor, so its step count is one more than the best of the elements it pops.</p>
     <p>A monotonic stack keeps the candidates for that predecessor, so each index is pushed and popped once.</p>
   </>} />

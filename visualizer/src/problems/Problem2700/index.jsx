@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { parseInput, buildTrace, code } from './algorithm'
@@ -51,5 +52,5 @@ const edgeCases = {
 }
 
 export default function DifferencesBetweenTwoObjects() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={({ step }) => <p>{step.message ?? 'Keys present on only one side are compared against undefined.'}</p>} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={({ step }) => <p>{step.message ?? 'Keys present on only one side are compared against undefined.'}</p>} />
 }

@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import edgeCaseData from './edgeCaseData.json'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases, examples, complexity, inputLabel } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: meta.number,
@@ -43,5 +44,5 @@ const edgeCases = {
 }
 
 export default function MostCommonCoursePairs() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <p>Each step shows the rows the query holds at that moment: load, keep qualifying users, order each user by date, count consecutive name pairs, then sort the report.</p>} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <p>Each step shows the rows the query holds at that moment: load, keep qualifying users, order each user by date, count consecutive name pairs, then sort the report.</p>} />
 }

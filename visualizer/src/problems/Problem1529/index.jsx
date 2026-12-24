@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -42,7 +43,7 @@ const edgeCases = {
 }
 
 export default function MinSuffixFlips() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Track one value:</strong> after some flips, the value at the current position is known. Only a change from that value needs a new flip.</p>
     <p><strong>Why it is minimal:</strong> every change between neighbouring target bits (starting from 0) forces a flip boundary there, and each flip creates at most one boundary.</p>
   </>} />

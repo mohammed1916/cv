@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { parseInput, buildTrace, code } from './algorithm'
 
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function ArrayWrapper() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>JavaScript calls a conversion hook when an object meets an arithmetic or string operator. The class supplies the hook; the stored array never changes.</p>
   </>} />
 }

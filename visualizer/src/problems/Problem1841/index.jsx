@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import SqlStages from './SqlStages'
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function LeagueStatisticsVisual() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Every match is written twice, once from each side, so each team collects its own points and goals with the same grouping.</p>
     <p>A team with no matches still appears: the left join from Teams fills its totals with zero, so it shows at the bottom of the ranking.</p>
   </>} />

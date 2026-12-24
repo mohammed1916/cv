@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import edgeCaseData from './edgeCaseData.json'
 import EndMergeView from "./EndMergeView";
@@ -40,7 +41,7 @@ const edgeCases = {
 
 export default function MergeOperationsPalindrome() {
   return (
-    <GuidedProblemWorkspace edgeCases={edgeCases}
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases}
       definition={definition}
       renderVisual={renderVisualStep}
       renderReasoning={({ run, step }) => (

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import RootedTreeDiagram from '../../components/shared/RootedTreeDiagram'
@@ -49,7 +50,7 @@ const edgeCases = {
 }
 
 export default function TreeOfCoprimes() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A depth-first walk keeps the ancestors of the current node on a stack, nearest last.</p>
     <p>Scanning that stack from the top finds the nearest ancestor that shares no factor with the current value.</p>
   </>} />

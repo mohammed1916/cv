@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -67,7 +68,7 @@ const edgeCases = {
 }
 
 export default function CyclicallyShiftGrid() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p>The row shifts run first and change each row in place. The column shifts then read from the rotated rows, so their order matters.</p>
     <p>A left shift by s takes the element at index j + s, and an upward shift takes the element at row i + s.</p>
   </>} />

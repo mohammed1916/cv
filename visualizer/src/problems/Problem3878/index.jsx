@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3878,
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function CountGoodSubarrays() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>A subarray is good when its OR is one of its own elements. The OR only gains bits as the window grows, so every window is checked against its current OR.</p>
     <p>Each window is checked directly here, which keeps the logic easy to follow on small inputs.</p>
   </>} />

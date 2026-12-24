@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import MoveSubtreeView from './MoveSubtreeView'
@@ -48,7 +49,7 @@ const edgeCases = {
 }
 
 export default function MoveSubtreeNAryTree() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>When q lies below p, moving p first would cut q off from the tree. Lifting q into p's old slot keeps every node reachable before p is appended under q.</p>
   </>} />

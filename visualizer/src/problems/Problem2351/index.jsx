@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import HashMapView from '../../components/shared/HashMapView'
@@ -44,7 +45,7 @@ const edgeCases = {
 };
 
 export default function FirstRepeatedLetter() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Scanning left to right, the first letter that is already in the seen set is the one whose second copy comes earliest in the string.</p>
     <p>The set answers “seen before?” in one step, so no letter is compared with every other letter.</p>
   </>} />

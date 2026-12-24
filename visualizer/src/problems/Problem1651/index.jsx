@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { meta } from './meta'
@@ -61,7 +62,7 @@ const edgeCases = {
 }
 
 export default function HopperCompanyQueriesIII() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Each three-month window is built from monthly totals. The query sums the distance and duration of every accepted 2020 ride requested in those months, then divides each sum by 3.</p>
     <p>Months with no accepted rides count as 0, so an empty window still produces a row with zero averages.</p>
   </>} />

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -69,7 +70,7 @@ const edgeCases = {
 }
 
 export default function NetworkRank() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Degrees first:</strong> a city's degree is the number of roads attached to it.</p>
     <p><strong>Shared road once:</strong> a direct road between two cities is in both degrees, so it is subtracted exactly once.</p>
     <p><strong>Edge notes:</strong> with no roads every rank is zero, a direct road is counted once, and a hub with many roads ranks high against any city.</p>

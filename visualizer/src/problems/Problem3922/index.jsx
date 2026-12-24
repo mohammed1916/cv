@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3922,
@@ -48,7 +49,7 @@ const edgeCases = {
 }
 
 export default function MinimumFlipsCoherent() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>A string avoids 011 and 110 as subsequences exactly when neither pattern is completed by greedy matching, so the matching progress is a complete summary of the prefix.</p>
     <p>Only the cheapest flip count per progress pair matters, which keeps the table tiny.</p>
   </>} />

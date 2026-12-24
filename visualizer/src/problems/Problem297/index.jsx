@@ -3,6 +3,7 @@ import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/s
 import authoredExamples from '../../config/examples/serialize-deserialize.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import SerializeDeserializeScene from './SerializeDeserializeScene';
+import OverviewVisual from './OverviewVisual';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -21,7 +22,7 @@ const definition = {
 }
 
 function SerializeDeserializeVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <SerializeDeserializeScene run={run} step={step} />} renderReasoning={({ step }) => <p>{step.why ?? step.message}</p>} />
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => <SerializeDeserializeScene run={run} step={step} />} renderReasoning={({ step }) => <p>{step.why ?? step.message}</p>} />
 }
 
 export default SerializeDeserializeVisualizer;

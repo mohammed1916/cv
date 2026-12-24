@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3918,
@@ -51,7 +52,7 @@ const edgeCases = {
 }
 
 export default function SumPrimesReverse() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>The reverse of n is computed once, and the range is the span between n and its reverse, in either order.</p>
     <p>The range never exceeds 1000 under the constraints, so testing each number for primality is fast enough.</p>
   </>} />

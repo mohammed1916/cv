@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -48,7 +49,7 @@ const edgeCases = {
 }
 
 export default function RepeatingIntegers() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Values are processed one at a time, because each distinct value can serve each customer at most once.</p>
     <p>A value with count c can serve a set of customers exactly when their total demand is at most c, so the table records which served sets are achievable.</p>
   </>} />

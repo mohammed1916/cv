@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import HashMapView from '../../components/shared/HashMapView'
@@ -41,7 +42,7 @@ const edgeCases = {
 };
 
 export default function MergeSimilarItems() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Items with the same value are the same kind of item, so their weights add. A hash map keyed by value does this in one pass over both lists.</p>
     <p>The totals are then read out in increasing value order, which is the required output order.</p>
   </>} />

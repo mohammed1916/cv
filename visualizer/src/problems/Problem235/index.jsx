@@ -4,6 +4,7 @@ import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/s
 import authoredExamples from '../../config/examples/lcabst.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import LCABSTScene from './LCABSTScene';
+import OverviewVisual from './OverviewVisual';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap });
 
@@ -40,7 +41,7 @@ const edgeCases = {
 }
 
 function LCABSTVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={renderReasoning} />
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={renderReasoning} />
 }
 
 export default LCABSTVisualizer;

@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import SplitLadderView from './SplitLadderView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const phases = [
   { id: 'start', label: 'Base', description: 'One is already a single one.' },
@@ -53,7 +54,7 @@ const edgeCases = {
 
 export default function MinimumCostToSplitIntoOnesII() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition} edgeCases={edgeCases}
       renderVisual={renderTrace}
       renderReasoning={({ run, step }) => (

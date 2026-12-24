@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import FrequencyCountTable from '../../components/shared/FrequencyCountTable'
@@ -47,7 +48,7 @@ const edgeCases = {
 }
 
 export default function OddStringDifference() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Two words are alike when every adjacent pair of letters moves by the same amount. The difference pattern captures that movement, and it does not depend on the starting letter.</p>
     <p>Count each pattern in a map. Exactly one word has a pattern that appears once, and that word is the answer.</p>
   </>} />

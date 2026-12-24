@@ -3,6 +3,7 @@ import edgeCaseData from './edgeCaseData.json'
 import KeyboardTripView from './KeyboardTripView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import IndexedSequence from '../../components/shared/IndexedSequence'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -39,7 +40,7 @@ const edgeCases = {
 }
 
 export default function TotalDistanceToTypeAStringUsingOneFinger() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ run, step }) => <>
     <p>{step.message}</p>
     <p>Each key has a fixed row and column, so the distance between two letters is the Manhattan distance of their coordinates. The finger's position after each letter is the next letter's key.</p>
     {run ? <p>Final answer: {run.result}.</p> : null}

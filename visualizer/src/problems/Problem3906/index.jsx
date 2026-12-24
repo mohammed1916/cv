@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, routeIndices } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3906,
@@ -60,7 +61,7 @@ const edgeCases = {
 }
 
 export default function CountGoodIntegersOnAGridPath() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>The seven route cells are visited in increasing index order, so the rule is that their digits never decrease along the route.</p>
     <p>A digit DP counts 16-digit strings up to a bound, remembering whether the prefix is still tight and the last route digit.</p>
   </>} />

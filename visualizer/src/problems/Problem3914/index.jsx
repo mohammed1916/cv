@@ -3,6 +3,7 @@ import authoredExamples0 from '../../config/examples/local--3914.js';
 
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, valueAtStep, code, python, pythonLineMap } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '3914',
@@ -38,5 +39,5 @@ const renderReasoning = ({ run, step }) => <>
   </>
 
 export default function MinimumIncrementCost() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} />
 }

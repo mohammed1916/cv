@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
@@ -44,7 +45,7 @@ const edgeCases = {
 };
 
 export default function XMatrix() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>An X-matrix has nonzero values exactly on its two diagonals, so each cell is tested against whether it lies on a diagonal.</p>
     <p>The first cell that breaks the pattern settles the answer.</p>
   </>} />

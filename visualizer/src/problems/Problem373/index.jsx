@@ -3,6 +3,7 @@ import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/s
 import authoredExamples from '../../config/examples/find-k-pairs-with-smallest-sums.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import KSmallestPairsScene from './Problem373Scene';
+import OverviewVisual from './OverviewVisual';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -21,7 +22,7 @@ const definition = {
 }
 
 function KSmallestPairsVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <KSmallestPairsScene run={run} step={step} />} renderReasoning={({ step }) => <p>{step.why}</p>} />
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => <KSmallestPairsScene run={run} step={step} />} renderReasoning={({ step }) => <p>{step.why}</p>} />
 }
 
 export default KSmallestPairsVisualizer;

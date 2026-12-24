@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import Problem3947View from './Problem3947View'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function Problem3947Visualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <Problem3947View run={run} step={step} />} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <Problem3947View run={run} step={step} />} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>A type that can grant d times contributes two per copy up to d copies and one per copy after that, so a knapsack over the budget picks the best mix.</p>
   </>} />

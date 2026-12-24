@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import { EXAMPLES } from './learningSteps'
@@ -41,7 +42,7 @@ const edgeCases = {
 }
 
 export default function MaximumRepeatingSubstring() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Largest first:</strong> a count larger than the sequence length divided by the word length can never fit, so counting down from that bound finds the best count first.</p>
     <p><strong>Stop early:</strong> the first count that appears is the maximum, so the search ends there.</p>
   </>} />

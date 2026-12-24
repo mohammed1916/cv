@@ -3,6 +3,7 @@ import edgeCaseData from './edgeCaseData.json'
 import DigitWindowView from './DigitWindowView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import IndexedSequence from '../../components/shared/IndexedSequence'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -40,7 +41,7 @@ const edgeCases = {
 }
 
 export default function GoodIndicesInADigitString() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ run, step }) => <>
     <p>{step.message}</p>
     <p>Index i is checked by reading only the characters that would end at position i, with the same length as its decimal text.</p>
     {run ? <p>Final answer: {run.result.length ? run.result.join(', ') : 'no good indices'}.</p> : null}

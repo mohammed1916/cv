@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -45,7 +46,7 @@ const edgeCases = {
 }
 
 export default function DivisibleOneNegationII() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p>For every remainder, the tables keep the earliest start of a subarray with that remainder, with no negation and with exactly one negation.</p>
     <p>A subarray is valid when either table has remainder 0 for it, and an earlier start always gives a longer window.</p>
   </>} />

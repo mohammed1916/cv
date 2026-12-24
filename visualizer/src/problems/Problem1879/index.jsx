@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import authoredExamples0 from '../../config/examples/collection--1879.js';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { teachingDefinition } from './teaching';
@@ -22,7 +23,7 @@ const edgeCases = {
 };
 
 export default function Problem1879Visualizer() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
     renderReasoning={() => <>
       <p>A mask lists the second-array positions already paired. Its bit count is how many first-array values are assigned, so the next first-array value is fixed by the mask.</p>
       <p>Each unused second-array position is one candidate pair. The candidate cost is the old cost for the mask plus that pair's XOR. The enlarged mask keeps the cheapest candidate it has received.</p>

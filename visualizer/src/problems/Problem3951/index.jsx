@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import BrightnessTimelineView from './BrightnessTimelineView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3951,
@@ -45,7 +46,7 @@ const edgeCases = {
 }
 
 export default function MinimumEnergyToMaintainBrightness() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ run, step }) => (
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ run, step }) => (
     <p>
       {step.message} Every covered time unit costs the same number of active bulbs, so the answer is that cost times the number of distinct covered times.
       {run ? ` Final energy: ${run.result}.` : ''}

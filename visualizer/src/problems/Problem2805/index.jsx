@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -67,7 +68,7 @@ const edgeCases = {
 }
 
 export default function CustomInterval() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>A fixed-period timer cannot express this schedule, because the wait before each call grows by one period. Each call schedules the next one, and the wait for call k is delay + period * (k - 1) after the previous call.</p>
     <p>Clearing the interval cancels the one pending timer, so no later call runs.</p>
   </>} />

@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -72,7 +73,7 @@ const edgeCases = {
 }
 
 export default function CountSteppingNumbers() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>A stepping number changes by exactly one between neighbouring digits, so the only information needed while walking the digits is the previous digit.</p>
     <p>Memoising on (position, previous digit, tight, started) means each state is solved once, and the same counts answer both bounds.</p>
   </>} />

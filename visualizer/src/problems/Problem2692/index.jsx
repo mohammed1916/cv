@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { parseInput, buildTrace, code, python, phases } from './algorithm'
 
@@ -41,7 +42,7 @@ const edgeCases = {
 }
 
 export default function MakeObjectImmutable() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases}
     definition={definition}
     renderVisual={renderVisual}
     renderReasoning={({ step }) => <p>{step.message}</p>}

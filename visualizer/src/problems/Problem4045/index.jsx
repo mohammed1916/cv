@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import RobotLineView from "./RobotLineView";
 import { code, python, parseInput, buildTrace, phases } from "./algorithm.js";
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: "4045",
@@ -45,7 +46,7 @@ const edgeCases = {
 
 export default function Problem4045Visualizer() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition} edgeCases={edgeCases}
       renderVisual={renderVisual}
       renderReasoning={({ step }) => <p>{step.message} A merged group moves with the speed of its rightmost robot, so the next merge is computed from that robot only.</p>}

@@ -3,6 +3,7 @@ import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/s
 import authoredExamples from '../../config/examples/reverse-vowels.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import ReverseVowelsScene from './ReverseVowelsScene';
+import OverviewVisual from './OverviewVisual';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -21,7 +22,7 @@ const definition = {
 }
 
 function ReverseVowelsVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <ReverseVowelsScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => <ReverseVowelsScene run={run} step={step} />} />
 }
 
 export default ReverseVowelsVisualizer;

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -66,7 +67,7 @@ const edgeCases = {
 }
 
 export default function CatAndMouse() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A state is a mouse cell, a cat cell and whose turn it is. Work backwards from finished states: a mouse-turn state is won by the mouse if some move reaches a mouse win, and a cat-turn state is won by the mouse only if every cat move does.</p>
     <p>Any state still undecided at the end is a draw, which counts as a cat win.</p>
   </>} />

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -55,7 +56,7 @@ const edgeCases = {
 }
 
 export default function WordsWithinTwoEdits() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A query belongs in the answer when some dictionary word matches it in at most two positions. Words are the same length, so compare position by position.</p>
     <p>As soon as one dictionary word works, the query is kept and the remaining words are skipped.</p>
   </>} />

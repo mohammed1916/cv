@@ -4,6 +4,7 @@ import authoredExamples0 from '../../config/examples/local--3905.js';
 import PagedGrid from '../../components/shared/PagedGrid'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, cellAtStep, python, pythonLineMap } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '3905',
@@ -39,5 +40,5 @@ const renderReasoning = ({ step }) => <>
   </>
 
 export default function MultiSourceFloodFill() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} />
 }

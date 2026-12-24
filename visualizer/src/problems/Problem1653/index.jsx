@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -61,7 +62,7 @@ const edgeCases = {
 }
 
 export default function MinimumDeletionsBalancedString() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
     renderReasoning={() => <>
       <p><strong>Two choices for each a:</strong> delete this a, or delete every earlier b so that all remaining a characters come first.</p>
       <p><strong>One running minimum:</strong> the cheapest cost for the prefix is enough; no full table is needed.</p>

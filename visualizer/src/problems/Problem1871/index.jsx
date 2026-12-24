@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import authoredExamples0 from '../../config/examples/collection--1871.js';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { teachingDefinition } from './teaching';
@@ -22,7 +23,7 @@ const edgeCases = {
 };
 
 export default function Problem1871Visualizer() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
     renderReasoning={() => <>
       <p>Position i can be reached from any earlier position j with minJump &lt;= i - j &lt;= maxJump. The legal window for i is therefore [i-maxJump, i-minJump].</p>
       <p>The window slides right by one each step. The position entering on the right may add a reachable contributor; the position leaving on the left may remove one.</p>

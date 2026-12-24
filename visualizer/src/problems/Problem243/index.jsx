@@ -4,6 +4,7 @@ import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/s
 import authoredExamples from '../../config/examples/shortest-word-distance.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import ShortestWordDistanceScene from './ShortestWordDistanceScene';
+import OverviewVisual from './OverviewVisual';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -41,7 +42,7 @@ const edgeCases = {
 }
 
 function ShortestWordDistanceVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={renderReasoning} />
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={renderReasoning} />
 }
 
 export default ShortestWordDistanceVisualizer;

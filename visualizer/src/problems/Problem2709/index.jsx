@@ -1,5 +1,6 @@
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -53,7 +54,7 @@ const edgeCases = {
 }
 
 export default function GcdTraversal() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Two values can be linked when they share a prime factor, and a path may pass through other values. Each prime remembers the first index that owns it, so later indices with that prime join the same group.</p>
     <p>All indices can be traversed exactly when they end in one group. A value 1 has no prime, so it is cut off whenever there is more than one number.</p>
   </>} />

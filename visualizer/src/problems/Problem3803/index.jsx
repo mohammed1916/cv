@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3803,
@@ -44,7 +45,7 @@ const edgeCases = {
 }
 
 export default function CountResiduePrefixes() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A prefix is a residue when its number of distinct letters equals its length modulo 3.</p>
     <p>Each prefix differs from the previous one by a single appended letter, so one set of seen letters can be extended rather than rebuilt.</p>
   </>} />

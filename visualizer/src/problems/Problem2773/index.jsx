@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import SpecialTreeHeightView from './SpecialTreeHeightView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -44,7 +45,7 @@ const edgeCases = {
 
 export default function HeightOfSpecialBinaryTree() {
   return (
-    <GuidedProblemWorkspace edgeCases={edgeCases}
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases}
       definition={definition}
       renderVisual={renderVisual}
       renderReasoning={({ step }) => (

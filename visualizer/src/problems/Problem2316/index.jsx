@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import DisjointSetView from '../../components/shared/DisjointSetView'
@@ -44,7 +45,7 @@ const edgeCases = {
 };
 
 export default function CountUnreachablePairs() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Two nodes can reach each other exactly when they share a component. Union-find merges components as edges arrive.</p>
     <p>Each pair of nodes in different components is unreachable, so the answer counts pairs across the components, one component at a time.</p>
   </>} />

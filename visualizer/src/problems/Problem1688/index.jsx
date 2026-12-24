@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -58,7 +59,7 @@ const edgeCases = {
 }
 
 export default function CountOfMatches() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={({ run }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={({ run }) => <>
     <p><strong>Key idea:</strong> each match removes exactly one team, so every tournament needs one fewer match than it has teams.</p>
     <p><strong>Simulation check:</strong> the round-by-round count with byes reaches the same total for {run.input} teams.</p>
   </>} />

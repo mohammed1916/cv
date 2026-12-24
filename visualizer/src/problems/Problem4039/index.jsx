@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import DecodeSplitView from "./DecodeSplitView";
 import { code, python, parseInput, buildTrace, pythonLineMap, phases } from "./algorithm.js";
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: "4039",
@@ -45,7 +46,7 @@ const edgeCases = {
 
 export default function Problem4039Visualizer() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition} edgeCases={edgeCases}
       renderVisual={renderVisual}
       renderReasoning={({ run, step }) => (

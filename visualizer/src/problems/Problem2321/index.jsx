@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -50,7 +51,7 @@ const edgeCases = {
 };
 
 export default function SplicedArrays() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Swapping a subarray changes sum(nums1) by the sum of (nums2 - nums1) over that subarray, and changes sum(nums2) by the opposite. The score is the larger final sum.</p>
     <p>So the best score is the larger of two options: nums1's total plus its best subarray gain, or nums2's total plus its best gain. Each best gain is a maximum subarray sum, found with a running sum that restarts when it turns negative.</p>
   </>} />

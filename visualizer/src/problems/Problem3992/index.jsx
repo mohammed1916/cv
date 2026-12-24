@@ -3,6 +3,7 @@ import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, alternatives } from './algorithm'
 import { template } from './templates'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -44,7 +45,7 @@ const edgeCases = {
 
 export default function RearrangeAvoidPair() {
   return <>
-    <GuidedProblemWorkspace edgeCases={edgeCases} template={template} alternatives={alternatives} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} template={template} alternatives={alternatives} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
       <p>Putting every y in front of all other letters makes every y come before every x.</p>
       <p>The other letters keep their order, so the result uses exactly the same characters as s.</p>
     </>} />

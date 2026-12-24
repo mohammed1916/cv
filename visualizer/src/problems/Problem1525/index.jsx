@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -56,7 +57,7 @@ const edgeCases = {
 }
 
 export default function GoodSplits() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Two scans:</strong> one pass from the left and one from the right give the distinct-letter count for every prefix and suffix.</p>
     <p><strong>Split rule:</strong> a split after position i is good when the prefix through i and the suffix from i + 1 have the same distinct count.</p>
   </>} />

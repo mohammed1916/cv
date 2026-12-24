@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -41,7 +42,7 @@ const edgeCases = {
 }
 
 export default function CountOfIntegers() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Counting integers up to a bound is a digit walk: at each position, a smaller digit leaves every completion free, and those completions are read from the digit-sum table.</p>
     <p>The count for the range is the count up to num2 minus the count up to num1, plus num1 itself when its digit sum fits.</p>
   </>} />

@@ -3,6 +3,7 @@ import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/s
 import authoredExamples from '../../config/examples/shortest-word-distance-iii.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import ShortestWordDistanceIiiScene from './ShortestWordDistanceIiiScene';
+import OverviewVisual from './OverviewVisual';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -23,7 +24,7 @@ const definition = {
 }
 
 function ShortestWordDistanceIiiVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <ShortestWordDistanceIiiScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => <ShortestWordDistanceIiiScene run={run} step={step} />} />
 }
 
 export default ShortestWordDistanceIiiVisualizer;

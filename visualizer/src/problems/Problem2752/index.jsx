@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, sql, python, phases, sample } from './algorithm'
 import { meta } from './meta'
@@ -54,7 +55,7 @@ const edgeCases = {
 }
 
 export default function ConsecutiveDays() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Each customer's distinct transaction days are grouped into runs of consecutive dates. The sample table is invented.</p>
     <p>Duplicate transactions on one day are collapsed first, so a day counts once.</p>
     <p>Subtracting the row number from the date keeps consecutive days on one shared key.</p>

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -52,7 +53,7 @@ const edgeCases = {
 }
 
 export default function StringCompressionII() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each character is either deleted, using one of the budget, or kept. Keeping it either extends the current run or starts a new one.</p>
     <p>The cost of the rest depends only on the position, the current run letter and length, and the deletions left, so each such state is computed once.</p>
   </>} />

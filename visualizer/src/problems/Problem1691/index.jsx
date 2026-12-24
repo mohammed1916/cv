@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import { examples } from './learningSteps.js'
@@ -65,7 +66,7 @@ const edgeCases = {
 }
 
 export default function StackingCuboids() {
-  return <GuidedProblemWorkspace definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition}
     edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={({ step }) => <>
     <p><strong>Key idea:</strong> a box can sit on another only if, once both are sorted, every side fits. Boxes can be turned, so sorting each box removes the choice of orientation for that test.</p>
     <p><strong>Chain:</strong> {step.snapshot.chain ? step.snapshot.chain.map(b => b.join(' x ')).join(' then ') : 'the chain is built as the boxes are processed'}.</p>

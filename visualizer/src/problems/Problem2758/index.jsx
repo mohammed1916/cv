@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import NextDayView from './NextDayView'
 import { meta } from './meta'
@@ -28,7 +29,7 @@ const edgeCases = {
 }
 
 export default function NextDay() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Adding a day is one small step with a carry. Most days only the day field changes. On the last day of a month the day wraps to 1 and the month goes up, and on 31 December the month wraps too and the year goes up.</p>
     <p>The only thing that varies is where a month ends, and only February depends on the year. A year is a leap year when it divides by 4, unless it is a century year that does not also divide by 400. So 2028 and 2000 are leap years, and 2100 is not.</p>
     <p>The task itself is written in JavaScript, where the Date object already does this carrying. The method adds one to a copy, so the date it was called on stays the same. It uses the UTC day because a date written as YYYY-MM-DD means midnight UTC, and toISOString also reads UTC, so the local time zone cannot shift the answer:</p>

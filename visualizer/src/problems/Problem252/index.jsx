@@ -3,6 +3,7 @@ import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/s
 import authoredExamples from '../../config/examples/252.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import MeetingRoomsScene from './MeetingRoomsScene';
+import OverviewVisual from './OverviewVisual';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -21,7 +22,7 @@ const definition = {
 }
 
 function MeetingRoomsVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <MeetingRoomsScene run={run} step={step} />} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => <MeetingRoomsScene run={run} step={step} />} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Meetings are sorted by start, so an overlap can only show up between neighbours. Checking each pair with the previous one is enough.</p>
   </>} />

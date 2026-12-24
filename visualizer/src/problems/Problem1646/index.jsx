@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -60,7 +61,7 @@ const edgeCases = {
 }
 
 export default function GetMaximumInGeneratedArray() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Built in order:</strong> an even index copies its half, and an odd index sums the two values around its half, so every dependency is already filled.</p>
     <p><strong>Track the maximum:</strong> only the largest value written so far is needed, so no second pass is required.</p>
     <p><strong>Edge notes:</strong> zero and one are the base lengths, and the upper bound still needs only one fill pass.</p>

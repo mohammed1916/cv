@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import edgeCaseData from './edgeCaseData.json'
 import TreeDiameterView from './TreeDiameterView'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -40,7 +41,7 @@ const edgeCases = {
 }
 
 export default function FindDiameterEndpointsOfATree() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ run, step }) => <>
     <p>{step.message}</p>
     <p>Two breadth-first searches suffice: the farthest node from any start is an endpoint of some diameter, and the farthest node from that endpoint closes it.</p>
     {run ? <p>Final answer: {run.result.join(' and ')}.</p> : null}

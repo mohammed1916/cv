@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3836,
@@ -58,7 +59,7 @@ const edgeCases = {
 }
 
 export default function MaximumScoreExactlyKPairs() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A chain of pairs with increasing indices in both lists can be built from smaller chains: either a list has no more pairs to use, or the last pair ends exactly at the current indices.</p>
     <p>The layer for t pairs depends only on the layer for t - 1, so each layer is one sweep over the grid.</p>
   </>} />

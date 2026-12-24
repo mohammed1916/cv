@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -45,7 +46,7 @@ const edgeCases = {
 }
 
 export default function MinimumOperationsTargetSum() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Each bit of the target is paid for from the lowest bit upward. A missing bit is produced by splitting the nearest larger power, and each split costs one operation.</p>
     <p>Taking the cheapest available power for each bit keeps the number of splits minimal.</p>
   </>} />

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -53,7 +54,7 @@ const edgeCases = {
 };
 
 export default function ExcellentPairs() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => (
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => (
     <>
       <p>For any two numbers, the bits set in their OR plus the bits set in their AND equal the bits set in each number added together.</p>
       <p>So a pair is excellent exactly when the two set-bit counts add up to at least k, and only the distinct values matter.</p>

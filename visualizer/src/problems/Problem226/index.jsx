@@ -4,6 +4,7 @@ import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/s
 import authoredExamples from '../../config/examples/invert-binary-tree.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import InvertTreeScene from './InvertTreeScene';
+import OverviewVisual from './OverviewVisual';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -37,7 +38,7 @@ const edgeCases = {
 }
 
 function InvertBinaryTreeVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} />
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} renderVisual={renderVisual} />
 }
 
 export default InvertBinaryTreeVisualizer;

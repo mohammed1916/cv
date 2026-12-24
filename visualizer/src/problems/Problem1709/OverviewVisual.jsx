@@ -1,0 +1,60 @@
+const css = `
+.ov1709-root { display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--text); }
+.ov1709-root svg { width: 100%; max-width: 400px; height: auto; overflow: visible; }
+.ov1709-c { fill: var(--surface2); stroke: var(--border); stroke-width: 1.2; }
+.ov1709-h { fill: var(--primary); fill-opacity: .25; stroke: var(--primary); stroke-width: 1.6; }
+.ov1709-d { opacity: .35; }
+.ov1709-lb { fill: var(--text-dim); font: 600 12px system-ui, sans-serif; text-anchor: middle; dominant-baseline: middle; }
+.ov1709-lbl { fill: var(--text-dim); font: 600 12px system-ui, sans-serif; text-anchor: end; dominant-baseline: middle; }
+.ov1709-tx { fill: var(--text); font: 600 13px system-ui, sans-serif; text-anchor: middle; dominant-baseline: middle; }
+.ov1709-ln { stroke: var(--border); stroke-width: 1.5; }
+.ov1709-cap { margin: 0; font-size: .9rem; color: var(--text-dim); text-align: center; }
+.ov1709-cap b { color: var(--text); }
+@media (prefers-reduced-motion: reduce) { .ov1709-root * { animation: none !important; } }
+@keyframes ov1709-fade { 0%, 25% { opacity: 0; } 40%, 100% { opacity: 1; } }
+`
+
+export default function OverviewVisual() {
+  return (
+    <div className="ov1709-root" role="img" aria-label={"Longest gap between a user visits."}>
+      <style>{css}</style>
+      <svg viewBox="0 0 360 116" aria-hidden="true">
+        <rect className={"ov1709-c"} x={8.0} y={14} width={79.0} height={22} />
+        <text className={"ov1709-tx"} x={47.5} y={25.0} fontSize={11}>{"user"}</text>
+        <rect className={"ov1709-c"} x={87.0} y={14} width={79.0} height={22} />
+        <text className={"ov1709-tx"} x={126.5} y={25.0} fontSize={11}>{"day"}</text>
+        <g>
+          <rect className={"ov1709-c"} x={8.0} y={36} width={79.0} height={22} />
+          <text className={"ov1709-tx"} x={47.5} y={47.0} fontSize={11}>{"u1"}</text>
+          <rect className={"ov1709-c"} x={87.0} y={36} width={79.0} height={22} />
+          <text className={"ov1709-tx"} x={126.5} y={47.0} fontSize={11}>{"3"}</text>
+        </g>
+        <g>
+          <rect className={"ov1709-c"} x={8.0} y={58} width={79.0} height={22} />
+          <text className={"ov1709-tx"} x={47.5} y={69.0} fontSize={11}>{"u1"}</text>
+          <rect className={"ov1709-c"} x={87.0} y={58} width={79.0} height={22} />
+          <text className={"ov1709-tx"} x={126.5} y={69.0} fontSize={11}>{"9"}</text>
+        </g>
+        <g>
+          <rect className={"ov1709-c"} x={8.0} y={80} width={79.0} height={22} />
+          <text className={"ov1709-tx"} x={47.5} y={91.0} fontSize={11}>{"u1"}</text>
+          <rect className={"ov1709-c"} x={87.0} y={80} width={79.0} height={22} />
+          <text className={"ov1709-tx"} x={126.5} y={91.0} fontSize={11}>{"10"}</text>
+        </g>
+        <text className={"ov1709-lb"} x={180} y={70}>{"->"}</text>
+        <rect className={"ov1709-c"} x={194.0} y={14} width={79.0} height={22} />
+        <text className={"ov1709-tx"} x={233.5} y={25.0} fontSize={11}>{"user"}</text>
+        <rect className={"ov1709-c"} x={273.0} y={14} width={79.0} height={22} />
+        <text className={"ov1709-tx"} x={312.5} y={25.0} fontSize={11}>{"longest gap"}</text>
+        <g style={{ animation: "ov1709-fade 4s ease-in-out 0.6s infinite both" }}>
+          <rect className={"ov1709-c"} x={194.0} y={36} width={79.0} height={22} />
+          <text className={"ov1709-tx"} x={233.5} y={47.0} fontSize={11}>{"u1"}</text>
+          <rect className={"ov1709-c"} x={273.0} y={36} width={79.0} height={22} />
+          <text className={"ov1709-tx"} x={312.5} y={47.0} fontSize={11}>{"6"}</text>
+        </g>
+      </svg>
+      <p className="ov1709-cap"><b>Goal:</b> {"Longest gap between a user visits."}</p>
+      <p className="ov1709-cap"><b>Step:</b> {"Measure differences between consecutive visit days."}</p>
+    </div>
+  )
+}

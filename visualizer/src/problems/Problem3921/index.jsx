@@ -3,6 +3,7 @@ import ScoreboardView from './ScoreboardView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
 import { template } from './templates'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '3921',
@@ -44,7 +45,7 @@ const edgeCases = {
 
 export default function Problem3921Visualizer() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition} template={template} edgeCases={edgeCases}
       renderVisual={renderTrace}
       renderReasoning={({ step }) => <p>{step.message}</p>}

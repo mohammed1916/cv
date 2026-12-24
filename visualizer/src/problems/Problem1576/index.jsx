@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -70,7 +71,7 @@ const edgeCases = {
 }
 
 export default function AvoidConsecutiveRepeats() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Greedy from the left:</strong> the left neighbour is already final, so each ? only has to differ from it and from its right neighbour as it stands.</p>
     <p><strong>Why three letters are enough:</strong> two neighbours block at most two letters, so one of a, b, c always remains.</p>
     <p><strong>Edge notes:</strong> a lone ? has no neighbours, a run of question marks is filled left to right, and a ? between two equal fixed letters must take the third letter.</p>

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import SqlStageStrip from './SqlStageStrip'
@@ -55,7 +56,7 @@ const edgeCases = {
 }
 
 export default function MostRecentThreeOrders() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A teaching version with invented sample tables.</p>
     <p>Each customer is ranked on its own, newest first, and only the top three rows stay. The final list is ordered by customer name, customer id, then date with the newest first.</p>
   </>} />

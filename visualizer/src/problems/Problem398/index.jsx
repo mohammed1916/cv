@@ -3,6 +3,7 @@ import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/s
 import authoredExamples from '../../config/examples/random-pick-index.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import RandomPickScene from './RandomPickScene';
+import OverviewVisual from './OverviewVisual';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -28,7 +29,7 @@ const definition = {
 }
 
 function RandomPickVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <RandomPickScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => <RandomPickScene run={run} step={step} />} />
 }
 
 export default RandomPickVisualizer;

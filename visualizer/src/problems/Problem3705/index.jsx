@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import { meta } from './meta'
 import { phases, sql, code, python, parseInput, buildTrace } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const inputLabel = 'Object with an orders list of [order_id, customer_id, hour_of_day] rows'
 const complexity = 'O(n) time for n order rows, plus a sort of the distinct customers in the result. The visualization caps rows at 12.'
@@ -63,5 +64,5 @@ const edgeCases = {
 }
 
 export default function GoldenHourCustomers() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

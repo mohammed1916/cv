@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3953,
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function MaxScoreCoPrime() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Every other element that shares a factor with the chosen value must be changed, and changing it to 1 is always enough because 1 is co-prime with everything.</p>
     <p>So the score of an index and value is the value minus the count of blockers, and the best one wins.</p>
   </>} />

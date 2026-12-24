@@ -3,6 +3,7 @@ import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
 import { template } from './templates'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3864,
@@ -48,7 +49,7 @@ const edgeCases = {
 }
 
 export default function MinimumCostToPartitionABinaryString() {
-  return <GuidedProblemWorkspace definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>A segment with no sensitive element costs one flat charge. Otherwise it costs its length times its sensitive count times the encoding cost.</p>
     <p>An even segment can be split into equal halves, and each half is priced by the same rule, so the best cost of a segment is the smaller of keeping it whole and the best cost of its halves.</p>
   </>} />

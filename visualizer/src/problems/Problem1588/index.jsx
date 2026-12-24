@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -70,7 +71,7 @@ const edgeCases = {
 }
 
 export default function OddLengthSum() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Count per position:</strong> a position is covered by left x right subarrays. About half of them, rounded up, have odd length.</p>
     <p><strong>Why it works:</strong> the total is the sum of each value multiplied by its coverage, so one pass is enough.</p>
     <p><strong>Edge notes:</strong> a single value is its own odd subarray, repeated and negative values are weighted the same way, and an even-length whole array is excluded.</p>

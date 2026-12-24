@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3932,
@@ -47,7 +48,7 @@ const edgeCases = {
 }
 
 export default function CountKthRoots() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Powers of a non-negative base grow, so the loop can stop as soon as a power exceeds r.</p>
     <p>Only the non-negative bases are needed: a negative base gives the same power for even k, and a negative power for odd k cannot lie in a range starting at 0.</p>
   </>} />

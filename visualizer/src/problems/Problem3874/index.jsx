@@ -3,6 +3,7 @@ import Problem3874View from './Problem3874View'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3874,
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function Problem3874Visualizer() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>A subarray with exactly one peak must sit between the peaks on either side of it, so each peak's count depends only on its neighbours.</p>
   </>} />

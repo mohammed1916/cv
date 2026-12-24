@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -42,7 +43,7 @@ const edgeCases = {
 }
 
 export default function TotalDistance() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Every five liters burned in the main tank earns a liter from the auxiliary tank, if one is left. The loop runs once per five liters, so the transfer rule is applied at the right moments.</p>
     <p>Whatever is left in the main tank afterwards is driven at 10 km per liter.</p>
   </>} />

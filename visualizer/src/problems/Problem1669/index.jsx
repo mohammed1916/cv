@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import LinkedListLane from '../../components/shared/LinkedListLane'
@@ -43,7 +44,7 @@ const edgeCases = {
 }
 
 export default function MergeLinkedLists() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>The merge touches only two nodes of list1 and the tail of list2. Everything between index a and index b falls away when left points at list2.</p>
     <p>Keeping the node after b in a separate pointer before relinking means the rest of list1 is never lost.</p>
   </>} />

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import SqlStageStrip from './SqlStageStrip'
@@ -94,7 +95,7 @@ const edgeCases = {
 }
 
 export default function CustomerOrderFrequency() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Spending is price times quantity, summed per month. Orders outside June and July are ignored, and both months must reach 100 for the customer to qualify.</p>
     <p>Every stage is a table: customers, then monthly totals, then the filter on both months, then the sorted result.</p>
   </>} />

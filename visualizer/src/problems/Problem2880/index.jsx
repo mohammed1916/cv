@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import SelectionView from './SelectionView'
 import { buildTrace, parseInput, code, python, phases, inputLabel, complexity, examples, url } from './algorithm'
 import { meta } from './meta'
@@ -18,7 +19,7 @@ const edgeCases = {
 }
 
 export default function SelectData() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition}
     renderVisual={renderStep}
     renderReasoning={() => <>
       <p>{meta.description}</p>

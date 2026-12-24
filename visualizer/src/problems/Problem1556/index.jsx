@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -40,7 +41,7 @@ const edgeCases = {
 }
 
 export default function ThousandSeparator() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition}
     renderVisual={renderVisual} renderReasoning={() => <>
       <p><strong>Key idea:</strong> the dots depend on positions counted from the right, so building the string from the right keeps the groups aligned with no special cases.</p>
       <p>A dot is added only when more digits remain to the left, so the output never starts or ends with a dot.</p>

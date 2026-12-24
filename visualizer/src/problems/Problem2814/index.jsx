@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import FloodRouteView from './FloodRouteView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -39,7 +40,7 @@ const edgeCases = {
 }
 
 export default function Problem2814Visualizer() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition}
     renderVisual={renderVisual}
     renderReasoning={({ run, step }) => <>
       <p>Water spreads first each minute, then the traveler steps. A cell is usable to leave at minute m only if its flood time is greater than m.</p>

@@ -3,6 +3,7 @@ import RecordStateTable from '../../components/shared/RecordStateTable'
 import CircleFlowView from './CircleFlowView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases,
@@ -47,7 +48,7 @@ const edgeCases = {
 }
 
 export default function MinimumMovesCircularII() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p>A unit that walks d steps costs d moves, so this is about choosing which spare unit serves which shortage. Only the number of units crossing each edge matters, and the total cost is the sum of those counts.</p>
     <p>Always shipping along the currently cheapest route gives the minimum, as long as an earlier choice can be taken back. Pushing against units already crossing an edge removes a move, so that step costs -1. A later round can therefore shorten an earlier shipment instead of adding to it. Spare units never have to be used up, so only shortages drive the loop.</p>
   </>} />

@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import MaxRangeView from './MaxRangeView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -37,7 +38,7 @@ const edgeCases = {
 }
 
 export default function Problem2832Visualizer() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition}
     renderVisual={renderStep}
     renderReasoning={({ run, step }) => <>
       <p>An index is the maximum of every range that stops just before the nearest strictly greater value on each side. Equal values do not stop the range.</p>

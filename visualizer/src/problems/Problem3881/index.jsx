@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3881,
@@ -75,7 +76,7 @@ const edgeCases = {
 }
 
 export default function DirectionAssignmentsWithExactlyKVisiblePeople() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Only people on the left of pos who pick L and people on the right who pick R are visible. So the visible count is a split between the two sides.</p>
     <p>Each split is counted with binomial coefficients, and the free person at pos doubles the total.</p>
   </>} />

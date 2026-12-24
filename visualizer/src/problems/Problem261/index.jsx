@@ -4,6 +4,7 @@ import authoredExamples from '../../config/examples/261.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import edgeCaseData from './edgeCaseData.json';
 import GraphValidTreeScene from './GraphValidTreeScene';
+import OverviewVisual from './OverviewVisual';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -36,6 +37,6 @@ const edgeCases = {
 }
 
 export default function GraphValidTreeVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} renderVisual={renderVisual}
     renderReasoning={({ step }) => <><p>{step.message}</p><p>{"A graph with n nodes is a tree exactly when it has n - 1 edges and no cycle, so both facts are checked with one merge pass."}</p></>} />
 }

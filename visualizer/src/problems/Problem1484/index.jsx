@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import SqlStageStrip from './SqlStageStrip'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -75,7 +76,7 @@ const edgeCases = {
 }
 
 export default function GroupSoldProducts() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each date is handled as its own group. Repeated product rows on one day are removed first, so the count is the number of distinct products.</p>
     <p>The product names for a date are sorted and joined with commas, which gives the output text.</p>
   </>} />

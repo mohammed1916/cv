@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -47,7 +48,7 @@ const edgeCases = {
 }
 
 export default function RestrictedPairSums() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p>A window is valid when no three distinct positions have nums[i] + nums[j] = nums[k]. Making a window longer never removes a conflict, so the window only moves forward.</p>
     <p>Each new element is checked against the window: it may be the sum, or one addend whose partner is already present.</p>
   </>} />

@@ -3,6 +3,7 @@ import IndexedSequence from '../../components/shared/IndexedSequence'
 import edgeCaseData from './edgeCaseData.json'
 import { createDefinition } from '../families/stableIndex/definition'
 import { valueAtStep, parseInput, buildTrace } from '../families/stableIndex/algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const base = createDefinition({ maxLength: 100, slug: 'smallest-stable-index-i' })
 const definition = {
@@ -41,7 +42,7 @@ const edgeCases = {
 }
 
 export default function SmallestStableIndexI() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={({ run, step }) => <>
     <p>Threshold k = {run.k}. A position is stable when its prefix maximum minus its suffix minimum is at most k, and equality passes.</p>
     {step.phase === 'check' && <table><caption>Inclusive ranges at index {step.index}</caption><tbody>
       <tr><th>Prefix [0..{step.index}]</th><td>Maximum {run.prefix[step.index]} at [{step.maxIndex}]</td></tr>

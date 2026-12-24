@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import EmailDedupeView from './EmailDedupeView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import { meta } from './meta'
@@ -42,7 +43,7 @@ const edgeCases = {
 }
 
 export default function DropDuplicateRows() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Only the email decides whether two rows are duplicates. Names and ids can differ and the later row is still removed.</p>
     <p>Reading from the top means the first row with an email reaches the map before any repeat, so a map hit always marks a later row. Rows are never reordered.</p>
     <p>In pandas the whole scan is one call: <code>customers.drop_duplicates(subset=["email"])</code>, whose default is to keep the first row.</p>

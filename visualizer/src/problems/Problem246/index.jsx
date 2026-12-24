@@ -3,6 +3,7 @@ import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/s
 import authoredExamples from '../../config/examples/strobogrammatic-number.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import StrobogrammaticNumberScene from './StrobogrammaticNumberScene';
+import OverviewVisual from './OverviewVisual';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -23,7 +24,7 @@ const definition = {
 }
 
 function StrobogrammaticNumberVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <StrobogrammaticNumberScene run={run} step={step} />} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => <StrobogrammaticNumberScene run={run} step={step} />} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Each pair must rotate into its mirror partner, so a single mismatch settles the answer.</p>
   </>} />

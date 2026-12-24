@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import HashMapView from '../../components/shared/HashMapView'
@@ -42,7 +43,7 @@ const edgeCases = {
 };
 
 export default function NamingCompany() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Swapping first letters only changes two names, and only the suffix set of each group matters. Two groups contribute the suffixes that appear in one group but not the other.</p>
     <p>A pair is counted in both orders, so each unordered letter pair adds twice its product of unique suffix counts.</p>
   </>} />

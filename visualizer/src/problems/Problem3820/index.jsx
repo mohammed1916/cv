@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3820,
@@ -93,7 +94,7 @@ const edgeCases = {
 }
 
 export default function PythagoreanDistanceNodes() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each target contributes one breadth-first search, which gives the exact distance from every node to that target.</p>
     <p>Sorting the three distances puts the candidate legs first and the candidate hypotenuse last, so one squared comparison decides each node. A zero distance is allowed.</p>
   </>} />

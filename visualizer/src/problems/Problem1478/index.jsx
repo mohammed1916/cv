@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
@@ -51,7 +52,7 @@ const edgeCases = {
 }
 
 export default function Mailboxes() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>One mailbox serving a run of neighbouring houses is cheapest at the median house of that run.</p>
     <p>The layered table adds one mailbox at a time: the last run starts after some prefix that the earlier mailboxes already cover.</p>
   </>} />

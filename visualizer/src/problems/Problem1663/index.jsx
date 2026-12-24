@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -54,7 +55,7 @@ const edgeCases = {
 }
 
 export default function SmallestString() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Work from the end:</strong> a late position can absorb the largest value because earlier positions only need one unit each. Pushing value toward the end leaves the earliest letters as small as possible.</p>
     <p><strong>Feasibility:</strong> the remaining budget is always at least the number of earlier positions and at most 26 for each remaining position, so every step stays valid.</p>
   </>} />

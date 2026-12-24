@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import edgeCaseData from './edgeCaseData.json'
 import GraphTraversalView from "../../components/shared/GraphTraversalView";
@@ -101,7 +102,7 @@ const edgeCases = {
 
 export default function StrangePrinterIIVisualizer() {
   return (
-    <GuidedProblemWorkspace edgeCases={edgeCases}
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases}
       definition={definition}
       renderVisual={renderVisualStep}
       renderReasoning={({ run }) => <p>{`Colors: ${run.colors.join(", ")}. The grid is printable exactly when this graph has no cycle.`}</p>}

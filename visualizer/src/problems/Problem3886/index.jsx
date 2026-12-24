@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3886,
@@ -37,7 +38,7 @@ const renderTrace = ({ run, step }) => {
         valueAt={index => run.input.nums[index]}
         roleAt={index => !step.k ? '' : inBlock(index) ? (index === step.start ? 'l' : index === step.start + step.k - 1 ? 'r' : 'in block') : ''} />
       {step.want && <IndexedSequence label={`Sorted target for this block (positions ${step.start}–${step.start + step.k - 1})`} length={step.want.length}
-        valueAt={offset => step.want[offset]} roleAt={offset => step.rotation >= 0 ? `rotate ${step.rotation}` : 'no match'} />}
+        valueAt={offset => step.want[offset]} roleAt={() => step.rotation >= 0 ? `rotate ${step.rotation}` : 'no match'} />}
       <output aria-label="Sum so far">{`Total ${step.total}. ${step.message}`}</output>
     </>
   }
@@ -55,7 +56,7 @@ const edgeCases = {
 }
 
 export default function SumOfSortableIntegers() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Sorting the whole array means every block must hold exactly the sorted values for its positions, and it must be a rotation of them.</p>
     <p>A divisor counts only when every block works, and the answer sums those divisors.</p>
   </>} />

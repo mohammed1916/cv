@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3840,
@@ -49,7 +50,7 @@ const edgeCases = {
 }
 
 export default function HouseRobberV() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Only adjacent pairs with the same colour are restricted. Robbing a house is allowed after a skipped neighbour, or after a neighbour of a different colour.</p>
     <p>Two running totals capture everything needed: one for houses where the latest one was skipped, and one where it was robbed.</p>
   </>} />

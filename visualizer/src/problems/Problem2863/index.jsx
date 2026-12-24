@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import OverviewVisual from './OverviewVisual'
 import SemiDecreasingView from "./SemiDecreasingView";
 import { code, python, parseInput, buildTrace, pythonLineMap, phases } from "./algorithm.js";
 import edgeCaseData from './edgeCaseData.json'
@@ -43,7 +44,7 @@ const edgeCases = {
 
 export default function Problem2863Visualizer() {
   return (
-    <GuidedProblemWorkspace edgeCases={edgeCases}
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases}
       definition={definition}
       renderVisual={renderStep}
       renderReasoning={({ run, step }) => (

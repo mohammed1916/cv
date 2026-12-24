@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3900,
@@ -48,7 +49,7 @@ const edgeCases = {
 }
 
 export default function LongestBalancedSubstringAfterOneSwap() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>A single swap changes the balance by at most two, so a window is fixable when it is already balanced, or it is two characters off and the matching character sits outside the window.</p>
     <p>The window count is then the answer, and the swap is only used when it is needed.</p>
   </>} />

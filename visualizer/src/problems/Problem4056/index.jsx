@@ -3,6 +3,7 @@ import IntervalView from '../../components/shared/IntervalView'
 import { intervalView } from '../../components/shared/intervalModel.js'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -61,7 +62,7 @@ const edgeCases = {
 }
 
 export default function IntersectingIntervalPairsI() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Two closed intervals intersect exactly when the larger start is at most the smaller end.</p>
     <p>Touching at one endpoint counts, so the comparison uses at most.</p>
   </>} />

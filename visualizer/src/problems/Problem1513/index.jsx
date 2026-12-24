@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -63,7 +64,7 @@ const edgeCases = {
 }
 
 export default function OnesSubstrings() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Ending here:</strong> a block of length L contributes L substrings that end at the current 1, namely the ones that start at each position of the block.</p>
     <p><strong>Breaking the block:</strong> a 0 cannot be part of any all-ones substring, so the block length resets.</p>
   </>} />

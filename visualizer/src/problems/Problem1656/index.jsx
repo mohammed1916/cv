@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -57,7 +58,7 @@ const edgeCases = {
 }
 
 export default function DesignOrderedStream() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Store by id:</strong> a value waits in its own slot until every earlier id has been released.</p>
     <p><strong>Release a run:</strong> after each insertion, the pointer moves forward only while the next slot is filled.</p>
     <p><strong>Edge notes:</strong> nothing releases while an early id is missing, the first id releases at once, and the last missing id releases the whole stream.</p>

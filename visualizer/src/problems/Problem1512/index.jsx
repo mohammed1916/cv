@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, phases, code, python } from './algorithm'
@@ -55,7 +56,7 @@ const edgeCases = {
 }
 
 export default function NumberOfGoodPairs() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition}
     renderVisual={renderVisual}
     renderReasoning={() => <>
       <p><strong>Count before storing.</strong> Each earlier equal value forms one pair with the current index. Reading the count before incrementing keeps an index from pairing with itself.</p>

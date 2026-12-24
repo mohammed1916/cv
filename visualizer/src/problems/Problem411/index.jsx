@@ -3,6 +3,7 @@ import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/s
 import authoredExamples from '../../config/examples/local--411.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import AbbreviationSearchScene from './AbbreviationSearchScene';
+import OverviewVisual from './OverviewVisual';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -24,7 +25,7 @@ const definition = {
 }
 
 function MinUniqueAbbreviationVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <AbbreviationSearchScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => <AbbreviationSearchScene run={run} step={step} />} />
 }
 
 export default MinUniqueAbbreviationVisualizer;

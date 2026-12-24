@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import SqlStages from './SqlStages'
@@ -49,5 +50,5 @@ const edgeCases = {
 }
 
 export default function OrdersAboveAverageVisual() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <p>Each order is first summarised by its average and maximum item quantity. The threshold is the largest average across all orders, and an order qualifies when its maximum is strictly above that threshold.</p>} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <p>Each order is first summarised by its average and maximum item quantity. The threshold is the largest average across all orders, and an order qualifies when its maximum is strictly above that threshold.</p>} />
 }

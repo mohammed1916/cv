@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, sql, python } from './algorithm'
@@ -75,7 +76,7 @@ const edgeCases = {
 }
 
 export default function NumberOfCallsBetweenTwoPersons() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Calls from 1 to 2 and calls from 2 to 1 belong to the same pair, so each call is first put in a canonical order, the smaller id first.</p>
     <p>The totals per pair are then a single grouping: count the rows and add their durations.</p>
   </>} />

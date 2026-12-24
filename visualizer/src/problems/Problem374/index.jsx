@@ -3,6 +3,7 @@ import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/s
 import authoredExamples from '../../config/examples/guess-number-higher-or-lower.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import GuessNumberScene from './Problem374Scene';
+import OverviewVisual from './OverviewVisual';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -21,7 +22,7 @@ const definition = {
 }
 
 function GuessNumberVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <GuessNumberScene run={run} step={step} />} renderReasoning={({ step }) => <p>{step.why}</p>} />
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => <GuessNumberScene run={run} step={step} />} renderReasoning={({ step }) => <p>{step.why}</p>} />
 }
 
 export default GuessNumberVisualizer;

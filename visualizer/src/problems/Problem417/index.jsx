@@ -4,6 +4,7 @@ import authoredExamples0 from "../../config/examples/local--417.js";
 import ParticleFlowView from "./ParticleFlowView";
 import { code, python, parseInput, buildTrace, pythonLineMap, phases } from "./algorithm.js";
 import { template } from "./templates";
+import OverviewVisual from './OverviewVisual';
 
 const definition = {
   number: "417",
@@ -40,7 +41,7 @@ const edgeCases = {
 export default function Problem417Visualizer() {
   return (
     <GuidedProblemWorkspace edgeCases={edgeCases}
-      definition={definition}
+      definition={definition} renderOverview={() => <OverviewVisual />}
       template={template}
       renderVisual={renderVisualStep}
       renderReasoning={({ run, step }) => (

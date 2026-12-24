@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function EvenOddTree() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Depth 0 is even, so the root must be odd. Each level alternates parity: even depths odd values, odd depths even values.</p>
     <p>Values must strictly increase left to right on even depths and strictly decrease on odd depths.</p>
   </>} />

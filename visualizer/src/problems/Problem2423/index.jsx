@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import FrequencyComparison from '../../components/shared/FrequencyComparison'
@@ -42,7 +43,7 @@ const edgeCases = {
 }
 
 export default function RemoveLetterToEqualizeFrequency() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Removing one letter only changes that letter&apos;s count by one, so trying each distinct letter once is enough.</p>
     <p>Letters whose count drops to zero are no longer present, so they are ignored when comparing.</p>
   </>} />

@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import RopeTreeView from './RopeTreeView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -42,7 +43,7 @@ const edgeCases = {
 }
 
 export default function ExtractKthCharacterFromRopeTree() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual}
     renderReasoning={() => <>
       <p>A rope node stores the total length of its subtree. The left child's length says how many positions lie to the left, so one comparison picks the side.</p>
       <p>When the index moves right, the left length is subtracted first so the index is relative to the right child.</p>

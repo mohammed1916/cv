@@ -3,6 +3,7 @@ import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import storyguide from './storyguide.json'
 import LearningScenes, { getLearningSteps } from './LearningScenes'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -32,7 +33,7 @@ const definition = {
 }
 
 export default function FirstMatchingFromEnds() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
     renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ run, step }) => <>
       <IndexedSequence label="Characters" length={run.input.s.length} valueAt={i => run.input.s[i]} active={step.index}

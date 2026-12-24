@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IntervalView from '../../components/shared/IntervalView'
@@ -57,7 +58,7 @@ const edgeCases = {
 }
 
 export default function CountDaysTogether() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Converting each date to its day of the year turns the question into comparing two intervals of integers.</p>
     <p>The shared days run from the later arrival to the earlier departure, so the count is that difference plus one, or zero when it is negative.</p>
   </>} />

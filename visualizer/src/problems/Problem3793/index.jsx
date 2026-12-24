@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import edgeCaseData from './edgeCaseData.json'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases, examples, complexity, inputLabel } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: meta.number,
@@ -43,5 +44,5 @@ const edgeCases = {
 }
 
 export default function HighTokenUsers() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <p>Each user is checked once: count the prompts, compare the largest token count with the exact average, keep the qualifying users, then sort by the rounded average.</p>} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <p>Each user is checked once: count the prompts, compare the largest token count with the exact average, keep the qualifying users, then sort by the rounded average.</p>} />
 }

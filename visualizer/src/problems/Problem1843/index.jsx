@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import SqlStages from './SqlStages'
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function SuspiciousBankAccountsVisual() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Only incoming credits count, and a month is over the line only when its total is strictly greater than max_income.</p>
     <p>Two over-limit months must be adjacent in the calendar. Account 2 is over in January and March, which is not enough.</p>
   </>} />

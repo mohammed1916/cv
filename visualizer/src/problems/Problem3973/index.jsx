@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import GateTreeView from './GateTreeView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '3973', phases, parse: parseInput, build: buildTrace, code, python,
@@ -39,7 +40,7 @@ const edgeCases = {
 }
 
 export default function DistinctGatePathsToLca() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Only two things matter during a climb: the node and the card held. Leaving a node is therefore a 2 by 2 matrix: how many gates take each card to each card. A climb is the product of those matrices along the path.</p>
     <p>Walking every path per query would be too slow on a long chain, and some matrices cannot be inverted, so prefix products cannot be divided out. Storing products for jumps of 1, 2, 4 and so on lets any distance be assembled from its binary digits.</p>
     <p>The climbs share nothing, so Alice's count times Bob's count is the number of ways for that query. A person already at the LCA uses no gate and contributes exactly 1.</p>

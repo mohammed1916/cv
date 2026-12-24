@@ -3,6 +3,7 @@ import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
 import { template } from './templates'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3901,
@@ -54,7 +55,7 @@ const edgeCases = {
 }
 
 export default function GoodSubsequenceQueries() {
-  return <GuidedProblemWorkspace definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Only multiples of p can take part in a subset whose gcd is p, so other values are skipped.</p>
     <p>For each gcd value, keeping the smallest subset size is enough, because a smaller subset is always allowed when size is the only other condition.</p>
   </>} />

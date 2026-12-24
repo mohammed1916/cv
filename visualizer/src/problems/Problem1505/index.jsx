@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -49,7 +50,7 @@ const edgeCases = {
 }
 
 export default function MinimumIntegerAfterSwaps() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The smallest digit reachable within the remaining budget is brought to the front, then the same idea applies to the next position.</p>
     <p>Taking the earliest copy of a tied digit keeps the cost as low as possible, which leaves the most budget for later positions.</p>
   </>} />

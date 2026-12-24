@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import { EDGE_EXAMPLE_LIST } from './learningSteps.js'
@@ -51,7 +52,7 @@ const edgeCases = {
 }
 
 export default function CloseStrings() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Two reversible moves:</strong> swapping positions never changes the letters or their counts. Exchanging every copy of two letters only relabels them, so the letter set is kept and the counts move between letters.</p>
     <p><strong>Two invariants:</strong> the same distinct letters must appear, and the multiset of counts must match. Matching both is enough because counts can be assigned to any letter set member.</p>
   </>} />

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import HeapView from '../../components/shared/HeapView'
@@ -41,7 +42,7 @@ const edgeCases = {
 }
 
 export default function NumberOfOrdersBacklog() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A buy matches the cheapest sell it can afford, and a sell matches the highest buy it can meet. Each match removes the smaller of the two amounts.</p>
     <p>Whatever cannot match waits in its heap, so the top of each heap is always the order that the next arrival would meet first.</p>
   </>} />

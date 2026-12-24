@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import HashMapView from '../../components/shared/HashMapView'
@@ -45,7 +46,7 @@ const edgeCases = {
 }
 
 export default function SameLetterDistances() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Only the first copy’s index needs to be remembered. When the second copy arrives, the number of letters between them is a single subtraction.</p>
     <p>Letters that do not appear are not checked, so their distance entries are ignored.</p>
   </>} />

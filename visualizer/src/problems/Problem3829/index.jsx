@@ -3,6 +3,7 @@ import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import OperationLog from '../../components/shared/OperationLog'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3829,
@@ -54,7 +55,7 @@ const edgeCases = {
 }
 
 export default function DesignRideSharingSystem() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Both waiting groups are first-in first-out queues, so the earliest driver and earliest rider are always at the front.</p>
     <p>A cancellation only touches the rider queue, and it has no effect once that rider has been matched.</p>
   </>} />

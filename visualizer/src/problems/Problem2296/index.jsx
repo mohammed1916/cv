@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import OperationLog from '../../components/shared/OperationLog'
@@ -43,7 +44,7 @@ const edgeCases = {
 };
 
 export default function TextEditor() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Two stacks hold the text on each side of the cursor, so moving the cursor by k letters is k pops and pushes.</p>
     <p>The answer only needs the last 10 letters left of the cursor, which is a slice of the left side.</p>
   </>} />

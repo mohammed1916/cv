@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import SqlStages from './SqlStages'
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function MaximumTransactionEachDayVisual() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Time of day is ignored: the calendar date is the grouping key, so 09:00 and 18:00 on the same day compete for one maximum.</p>
     <p>Ties matter. Every transaction that equals its day maximum is kept, which is why 2020-11-03 contributes two rows.</p>
   </>} />

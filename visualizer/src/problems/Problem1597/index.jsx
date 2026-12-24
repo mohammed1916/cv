@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import ExpressionTreeView from './ExpressionTreeView'
@@ -49,7 +50,7 @@ const edgeCases = {
 }
 
 export default function BuildExpressionTree() {
-  return <GuidedProblemWorkspace
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
     definition={definition}
     renderVisual={renderVisualStep} edgeCases={edgeCases}
     renderReasoning={({ step }) => <>

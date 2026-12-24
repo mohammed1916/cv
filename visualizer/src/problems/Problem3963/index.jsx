@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import PathGridView from './PathGridView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3963,
@@ -45,7 +46,7 @@ const edgeCases = {
 }
 
 export default function CreateGridWithExactlyOnePath() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ step }) => (
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ step }) => (
     <p>An L-shaped corridor along the top row and right column is the only open route, so every other cell stays an obstacle. {step.message}</p>
   )} />
 }

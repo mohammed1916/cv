@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -51,7 +52,7 @@ const edgeCases = {
 }
 
 export default function MostVisitedSector() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Key idea:</strong> the sectors on the clockwise stretch from the first round's sector to the last round's sector are the only busy ones; every other sector is passed fewer times.</p>
     <p><strong>Wrap case:</strong> if the finish sits before the start in numbering, the run passed sector n and returned to 1, so the answer splits into 1 to finish and start to n.</p>
   </>} />

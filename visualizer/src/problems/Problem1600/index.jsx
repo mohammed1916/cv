@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -60,7 +61,7 @@ const edgeCases = {
 }
 
 export default function ThroneInheritance() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Children are stored in birth order, so a walk from the king that visits children in that order is the inheritance order.</p>
     <p>A death only marks a person as not alive. Their children still inherit, so the tree itself is never cut.</p>
   </>} />

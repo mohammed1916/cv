@@ -3,6 +3,7 @@ import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/s
 import authoredExamples from '../../config/examples/local--379.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import PhoneDirectoryScene from './PhoneDirectoryScene';
+import OverviewVisual from './OverviewVisual';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -22,7 +23,7 @@ const definition = {
 }
 
 function PhoneDirectoryVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <PhoneDirectoryScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => <PhoneDirectoryScene run={run} step={step} />} />
 }
 
 export default PhoneDirectoryVisualizer;

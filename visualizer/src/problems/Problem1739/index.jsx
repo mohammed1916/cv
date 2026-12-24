@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -64,7 +65,7 @@ const edgeCases = {
 }
 
 export default function BuildingBoxes() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A full pyramid of height m stacks m(m+1)(m+2)/6 boxes and needs m(m+1)/2 floor boxes. The largest such pyramid that fits is taken first.</p>
     <p>Any leftover boxes need extra floor boxes: the k-th extra floor box can support k more boxes, so the loop adds floor boxes until the leftovers are placed.</p>
   </>} />

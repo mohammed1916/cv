@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import { buildTrace, parseInput, code, python, mirror } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
 import { template } from './templates'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3889,
@@ -72,7 +73,7 @@ const edgeCases = {
 }
 
 export default function MirrorFrequencyDistance() {
-  return <GuidedProblemWorkspace definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Every letter has a mirror in the alphabet and every digit has a mirror in 0 to 9. Each pair is counted once even though both members point at each other.</p>
     <p>The contribution of a pair is the gap between how often its two members appear.</p>
   </>} />

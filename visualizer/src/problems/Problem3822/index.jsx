@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import edgeCaseData from './edgeCaseData.json'
 import OperationLog from '../../components/shared/OperationLog'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3822,
@@ -65,7 +66,7 @@ const edgeCases = {
 }
 
 export default function DesignOrderManagementSystem() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Every order keeps its side, price and an active flag. Cancelling flips the flag rather than deleting the record, so the id stays reserved.</p>
     <p>The ladder groups active orders by price. A price query only counts orders whose flag is still active and whose side and price match.</p>
   </>} />

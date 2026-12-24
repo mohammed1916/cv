@@ -4,6 +4,7 @@ import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/s
 import authoredExamples from '../../config/examples/local--221.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import MaximalSquareScene from './MaximalSquareScene';
+import OverviewVisual from './OverviewVisual';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap });
 
@@ -40,7 +41,7 @@ const edgeCases = {
 }
 
 function MaximalSquareVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} />
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} renderVisual={renderVisual} />
 }
 
 export default MaximalSquareVisualizer;

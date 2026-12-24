@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { meta } from './meta'
@@ -78,5 +79,5 @@ const edgeCases = {
 }
 
 export default function MissingSubtasksVisual() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <p>The recursive part writes every numbered subtask of each task. The left join then keeps only the numbers that never appear in the execution log.</p>} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <p>The recursive part writes every numbered subtask of each task. The left join then keeps only the numbers that never appear in the execution log.</p>} />
 }

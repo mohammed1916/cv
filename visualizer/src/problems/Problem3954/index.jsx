@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3954,
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function SumCompatibleNumbers() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>The condition |n - x| at most k limits x to a window of width 2k + 1, so no larger range needs to be checked.</p>
     <p>A bitwise AND of n and x is zero exactly when they share no set bit.</p>
   </>} />

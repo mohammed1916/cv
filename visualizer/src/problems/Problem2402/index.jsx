@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -60,7 +61,7 @@ const edgeCases = {
 }
 
 export default function MeetingRoomsIII() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Meetings are handled in start order. A room that is free takes the meeting, with the lowest number preferred so the choice is fixed.</p>
     <p>When every room is busy, the meeting starts when the earliest room frees and keeps its duration, so the busy heap records that room’s new end time.</p>
   </>} />

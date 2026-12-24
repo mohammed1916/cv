@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import CoverageRowView from './CoverageRowView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3952,
@@ -43,7 +44,7 @@ const edgeCases = {
 }
 
 export default function MaximumTotalValueOfCoveredIndices() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ run, step }) => (
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ run, step }) => (
     <p>
       Each index can be claimed by the token there or by the token one step right, and a claimed index adds its value once. Two running totals keep whether the current slot is taken. {run ? `Best total: ${run.result}.` : ''} {step.message}
     </p>

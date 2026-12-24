@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import SqlStageStrip from './SqlStageStrip'
@@ -92,7 +93,7 @@ const edgeCases = {
 }
 
 export default function ValidMails() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The prefix must begin with a letter and use only letters, digits, underscore, period or hyphen. The domain must match exactly, so a mail with a different capitalisation of the domain is rejected.</p>
     <p>Users are checked one at a time; the output keeps the valid rows in user id order.</p>
   </>} />

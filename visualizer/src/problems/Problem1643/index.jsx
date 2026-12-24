@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -50,7 +51,7 @@ const edgeCases = {
 }
 
 export default function KthInstructions() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>The instructions are the paths in dictionary order, with H before V. The paths that start with H number C(h-1+v, v).</p>
     <p>If k fits within those, the next move is H. Otherwise skip them, subtract their count from k, and move V.</p>
   </>} />

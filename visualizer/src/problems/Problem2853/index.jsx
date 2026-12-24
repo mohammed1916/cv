@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
 import { meta } from './meta'
 import edgeCaseData from './edgeCaseData.json'
@@ -103,7 +104,7 @@ const edgeCases = {
 }
 
 export default function KnowledgeDerivedSqlProblem() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition}
     renderVisual={renderStep}
     renderReasoning={() => <>
       <p>{meta.description}</p>

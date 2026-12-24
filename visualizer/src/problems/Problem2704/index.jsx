@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { parseInput, buildTrace, code } from './algorithm'
 
@@ -44,7 +45,7 @@ const edgeCases = {
 }
 
 export default function ToBeOrNotToBe() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>The comparison is strict, so 5 and "5" are different. A failing check throws, which is how a test runner notices the failure.</p>
   </>} />
 }

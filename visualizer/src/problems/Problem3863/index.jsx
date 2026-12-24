@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3863,
@@ -61,7 +62,7 @@ const edgeCases = {
 }
 
 export default function MinimumOperationsToSortAString() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>A move re-sorts a stretch of letters, as long as that stretch is not the whole word. The search keeps every string reachable after the same number of operations and stops at the first level that contains the sorted string.</p>
     <p>Strings already seen are skipped, so each string is expanded once.</p>
   </>} />

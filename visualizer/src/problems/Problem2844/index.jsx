@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function MinimumOperationsSpecial() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>A number is divisible by 25 exactly when it ends in 00, 25, 50 or 75, or it is the single digit 0. Each ending is tested independently.</p>
     <p>For an ending ab, the digits kept are everything up to a, plus a and b, so the deletion count is n minus 2 minus the position of a. Choosing the last usable a gives the fewest deletions.</p>
   </>} />

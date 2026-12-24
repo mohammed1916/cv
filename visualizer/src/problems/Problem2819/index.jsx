@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import ChocolateSplitView from './ChocolateSplitView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -38,7 +39,7 @@ const edgeCases = {
 }
 
 export default function Problem2819Visualizer() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition}
     renderVisual={renderVisual}
     renderReasoning={({ run, step }) => <>
       <p>Bob&apos;s share per chocolate is min(price, k) and Alice&apos;s is the remainder. Their difference is independent for each chocolate, so the best m chocolates are the m smallest differences.</p>

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import SegmentView from './SegmentView'
@@ -41,7 +42,7 @@ const edgeCases = {
 }
 
 export default function MinimumSubarraysGcd() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Greedy from the left is optimal here: if a subarray has gcd above one, every shorter piece inside it does too, so making each piece as long as possible never costs an extra cut.</p>
   </>} />

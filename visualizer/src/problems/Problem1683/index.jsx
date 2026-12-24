@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { sql, code, python, phases, inputLabel, complexity, examples, buildTrace, parseInput } from './algorithm'
@@ -66,7 +67,7 @@ const edgeCases = {
 }
 
 export default function InvalidTweets() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Filter each row:</strong> the WHERE clause decides row by row, so the length of the content is the only thing that matters.</p>
     <p><strong>Boundary:</strong> the rule is a strict comparison, so content of exactly fifteen characters is dropped.</p>
   </>} />

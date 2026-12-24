@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import MatrixGrid from '../../components/shared/MatrixGrid'
@@ -49,7 +50,7 @@ const edgeCases = {
 }
 
 export default function MaxNonNegativeProduct() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Multiplying by a negative value swaps the roles of the largest and smallest products, so each cell keeps both.</p>
     <p>A product can end up non-negative from two negatives, so the smallest product is needed, not only the largest.</p>
   </>} />

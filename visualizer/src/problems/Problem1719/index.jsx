@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import RootedTreeDiagram from '../../components/shared/RootedTreeDiagram'
@@ -87,7 +88,7 @@ const edgeCases = {
 }
 
 export default function ReconstructTree() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>In a rooted tree, a value related to every other value must lie on the path from the root, so those values form a chain at the top.</p>
     <p>Removing that chain leaves groups that are unrelated to one another, and each group is solved the same way. Two or more values in one chain means the chain could be ordered two ways.</p>
   </>} />

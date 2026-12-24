@@ -3,6 +3,7 @@ import edgeCaseData from './edgeCaseData.json'
 import RunsView from './RunsView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import IndexedSequence from '../../components/shared/IndexedSequence'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -40,7 +41,7 @@ const edgeCases = {
 }
 
 export default function MaximumNumberOfEqualLengthRuns() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ run, step }) => <>
     <p>{step.message}</p>
     <p>Each maximal run is measured once, then runs are grouped by length. The answer is the largest group size, whatever character fills the runs.</p>
     {run ? <p>Final answer: {run.result}.</p> : null}

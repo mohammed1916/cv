@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
 
@@ -68,7 +69,7 @@ const edgeCases = {
 }
 
 export default function StringTransformation() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Each operation picks a suffix length from 1 to n minus 1, and the string after it is a rotation of s.</p>
     <p>From any state, the number of choices that land on t depends only on whether the state is t, so two counts are enough to track every sequence.</p>
   </>} />

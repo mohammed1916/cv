@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import { meta } from './meta'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const ev = (event_id, user_id, event_date, event_type, plan_name, monthly_amount) => ({ event_id, user_id, event_date, event_type, plan_name, monthly_amount })
 const input = rows => JSON.stringify({ subscription_events: rows })
@@ -78,5 +79,5 @@ const edgeCases = {
 }
 
 export default function FindChurnRiskCustomers() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

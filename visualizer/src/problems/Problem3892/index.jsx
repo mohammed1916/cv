@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3892,
@@ -59,7 +60,7 @@ const edgeCases = {
 }
 
 export default function MinimumOperationsToAchieveAtLeastKPeaks() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Two neighbours on the circle cannot both be strict peaks, so the peaks form a set of spaced positions around the ring.</p>
     <p>A chosen peak only needs to beat its larger neighbour, and raising other positions never helps it, so each set's cost is a plain sum.</p>
   </>} />

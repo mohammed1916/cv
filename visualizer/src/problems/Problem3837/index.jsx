@@ -3,6 +3,7 @@ import edgeCaseData from './edgeCaseData.json'
 import DelayedCountView from './DelayedCountView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import IndexedSequence from '../../components/shared/IndexedSequence'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -40,7 +41,7 @@ const edgeCases = {
 }
 
 export default function DelayedCountOfEqualElements() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ run, step }) => <>
     <p>{step.message}</p>
     <p>The valid indices for position i form a suffix starting at i plus k plus one. As i moves left that suffix only grows, so one tally updated by a single addition per step is enough.</p>
     {run ? <p>Final answer: {run.result.join(', ')}.</p> : null}

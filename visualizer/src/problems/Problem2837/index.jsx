@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import SqlStageBoard from './SqlStageBoard'
 import { buildTrace, parseInput, code, sql, python, phases, sample } from './algorithm'
 import { meta } from './meta'
@@ -47,7 +48,7 @@ const edgeCases = {
 }
 
 export default function TraveledDistance() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Walkthrough of the query with invented sample tables.</p>
     <p>A left join keeps users with no rides, and their empty sum becomes zero.</p>
     <p>Sorting by user id gives a stable output order.</p>

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { meta } from './meta'
@@ -73,7 +74,7 @@ const edgeCases = {
 }
 
 export default function AdFreeSessionsVisual() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A session is kept only when no ad from the same customer has a timestamp between its start and end, inclusive at both ends.</p>
     <p>Each check row shows the window test for one session, so you can see exactly which ad, if any, blocks it.</p>
   </>} />

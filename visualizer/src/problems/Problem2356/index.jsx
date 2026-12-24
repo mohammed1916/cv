@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import Problem2356Scene from './Problem2356Scene'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -24,7 +25,7 @@ const definition = {
 }
 
 export default function Problem2356Visualizer() {
-  return <GuidedProblemWorkspace definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition}
     renderVisual={({ run, step }) => <Problem2356Scene run={run} step={step} />}
     renderReasoning={({ step }) => <>
       <p>{step.message}</p>

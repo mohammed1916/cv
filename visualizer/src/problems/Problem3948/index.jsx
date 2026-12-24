@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import MexCutView from './MexCutView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3948,
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function LexicographicallyMaximumMexArray() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ run, step }) => (
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ run }) => (
     <p>
       The first segment should have the largest mex the whole remaining suffix can reach, and the shortest such segment leaves the most values for later cuts. {run ? `The answer has ${run.result.length} value${run.result.length === 1 ? '' : 's'}.` : ''}
     </p>

@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import GridBoard from '../../components/shared/GridBoard'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import { examples } from './presets.js'
+import OverviewVisual from './OverviewVisual';
 
 const phases = [
   { id: 'start', label: 'Start', description: 'The snake starts at the top-left cell.' },
@@ -47,7 +48,7 @@ const definition = {
 }
 
 export default function SnakeGame() {
-  return <GuidedProblemWorkspace definition={definition} narration="353" renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} narration="353" renderVisual={({ run, step }) => {
     const { width, height } = run.input
     const cellAt = (r, c) => {
       const isHead = step.body[0] && step.body[0][0] === r && step.body[0][1] === c

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import HashMapView from '../../components/shared/HashMapView'
@@ -42,7 +43,7 @@ const edgeCases = {
 };
 
 export default function ReplaceElements() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The position table turns “find where this value is” into one lookup, so each operation avoids scanning the array.</p>
     <p>Each replacement moves one table entry: the old value leaves, and the new value takes over the same index.</p>
   </>} />

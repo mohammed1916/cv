@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, sampleText } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -61,7 +62,7 @@ const edgeCases = {
 }
 
 export default function FindEmotionallyConsistentUsers() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Count how many times each user used each reaction, then the total and the largest count.</p>
     <p>A user stays only when the total is at least five and the largest count is at least three fifths of the total, which also rules out a tie for the dominant reaction.</p>
   </>} />

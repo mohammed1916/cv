@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3933,
@@ -47,7 +48,7 @@ const edgeCases = {
 }
 
 export default function LargestLocalValuesII() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>A cell's own value sets the size of its square, and the square's outer ring of corner cells is excluded.</p>
     <p>A cell is counted only if no cell in its square has a larger value, so one larger value anywhere in the square rules the cell out.</p>
   </>} />

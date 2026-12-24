@@ -3,6 +3,7 @@ import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
 import { template } from './templates'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3939,
@@ -48,7 +49,7 @@ const edgeCases = {
 }
 
 export default function NonAdjacentSubsetsTree() {
-  return <GuidedProblemWorkspace definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>A node and its parent cannot both be chosen, so each node keeps two tables: one for when it is chosen and one for when it is not.</p>
     <p>Children are always later in the index order than their parents, so a single pass from the last index to the root sees every child first.</p>
   </>} />

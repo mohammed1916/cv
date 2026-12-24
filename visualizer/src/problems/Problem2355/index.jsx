@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -57,7 +58,7 @@ const edgeCases = {
 }
 
 export default function MaxBooks() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Books taken from consecutive shelves must strictly rise from left to right. For a section ending at shelf r, take as many as possible at r, then go left taking one less than the shelf to its right, or the shelf's own count if that is smaller.</p>
     <p>The section stops when a shelf cannot give a positive count.</p>
   </>} />

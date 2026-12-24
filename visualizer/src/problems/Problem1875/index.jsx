@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import SqlStages from './SqlStages'
@@ -49,5 +50,5 @@ const edgeCases = {
 }
 
 export default function SharedSalaryTeamsVisual() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <p>First keep only salaries that occur at least twice. Each remaining salary gets the next team number in ascending order, and every employee on that salary inherits it.</p>} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <p>First keep only salaries that occur at least twice. Each remaining salary gets the next team number in ascending order, and every employee on that salary inherits it.</p>} />
 }

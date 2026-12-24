@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import HashMapView from '../../components/shared/HashMapView'
@@ -43,7 +44,7 @@ const edgeCases = {
 }
 
 export default function DistinctAfterReverse() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Every number contributes two integers: itself and its digits reversed. The set removes repeats, including reversals that match other numbers.</p>
     <p>Reversing a number drops leading zeros automatically, so 10 becomes 1.</p>
   </>} />

@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
 
@@ -60,7 +61,7 @@ const edgeCases = {
 }
 
 export default function BeautifulIntegers() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>A beautiful integer has as many even digits as odd digits and is divisible by k. Tracking the even-minus-odd difference and the remainder mod k as the digits are read captures both conditions.</p>
     <p>Each bound is counted once with memoised states, and the range is the difference of the two bounds.</p>
   </>} />

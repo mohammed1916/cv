@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -49,7 +50,7 @@ const edgeCases = {
 }
 
 export default function CountSequencesToK() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each element can be skipped, multiplied in or divided out. Instead of listing every sequence, the table keeps one row per exact value and how many sequences reach it.</p>
     <p>Fractions are reduced so that equal values, such as 2/4 and 1/2, land in the same row.</p>
   </>} />

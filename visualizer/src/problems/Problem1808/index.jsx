@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -40,7 +41,7 @@ const edgeCases = {
 }
 
 export default function NiceDivisors() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each prime's exponent in the nice number is at least one, so a divisor count of the product of parts a, b, c is a times b times c, with a plus b plus c equal to the budget.</p>
     <p>Parts of 3 give the largest product, with a 2 or a 4 to finish when the budget is not a multiple of 3.</p>
   </>} />

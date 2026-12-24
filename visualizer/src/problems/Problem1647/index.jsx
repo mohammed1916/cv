@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -58,7 +59,7 @@ const edgeCases = {
 }
 
 export default function MinimumDeletionsUniqueFrequencies() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Largest first:</strong> sorting from largest to smallest lets each letter take the highest positive value still free, which never blocks a later letter unnecessarily.</p>
     <p><strong>Zero is free:</strong> a letter lowered to zero disappears, so any number of letters can end at zero.</p>
     <p><strong>Edge notes:</strong> distinct counts need no deletions, a single letter keeps its count, and a count that drops to zero means that letter is fully removed.</p>

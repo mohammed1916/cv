@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -50,7 +51,7 @@ const edgeCases = {
 }
 
 export default function ArrayGameWinner() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Streak rule:</strong> the champion only needs wins in a row, so the simulation keeps a single streak counter instead of recording every duel.</p>
     <p><strong>Why it ends:</strong> the largest value never loses, so some champion always reaches k wins within a bounded number of duels.</p>
   </>} />

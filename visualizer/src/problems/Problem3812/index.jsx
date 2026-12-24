@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3812,
@@ -94,7 +95,7 @@ const edgeCases = {
 }
 
 export default function MinimumEdgeToggles() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Toggling an edge flips both endpoints, so each edge is useful at most once and the chosen set is fixed by the tree shape.</p>
     <p>Settling nodes from the leaves upward decides each parent edge exactly: a leaf that differs must use its parent edge, and nothing else can fix it.</p>
   </>} />

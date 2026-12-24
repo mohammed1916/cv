@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import SqlStageBoard from './SqlStageBoard'
 import { buildTrace, parseInput, code, sql, python, phases, sample } from './algorithm'
@@ -45,7 +46,7 @@ const edgeCases = {
 }
 
 export default function TicketStatus() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Walkthrough of the query with invented sample tables.</p>
     <p>Bookings are numbered in time order within each flight.</p>
     <p>A booking is confirmed when its arrival number is no more than the flight capacity.</p>

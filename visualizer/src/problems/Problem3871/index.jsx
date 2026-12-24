@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3871,
@@ -67,7 +68,7 @@ const edgeCases = {
 }
 
 export default function CountCommasInRangeII() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Every number at or above a thousand-group threshold gains one more comma, so each threshold contributes the count of numbers from it up to n.</p>
     <p>The totals can pass the range of ordinary integers in other languages, so the walkthrough uses exact integer arithmetic.</p>
   </>} />

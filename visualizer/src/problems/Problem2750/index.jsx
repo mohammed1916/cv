@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import * as model from './algorithm'
@@ -49,7 +50,7 @@ const edgeCases = {
 }
 
 export default function ProblemVisual() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition}
     renderVisual={renderVisual}
     renderReasoning={() => <p>A split ends a good subarray at position i; the subarray starts after an earlier prefix j. Only subarrays containing exactly one 1 are allowed, so each allowed start adds its own ways.</p>} />
 }

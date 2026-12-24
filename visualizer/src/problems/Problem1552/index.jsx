@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
@@ -49,7 +50,7 @@ const edgeCases = {
 }
 
 export default function MagneticBalls() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Key idea:</strong> if a gap works, every smaller gap works too. So the answer can be found by binary search over the gap, with a greedy check for each candidate.</p>
     <p>The greedy check places each ball at the first position far enough from the last one, which leaves the most room for the rest.</p>
   </>} />

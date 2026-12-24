@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import BinaryToggleTreeView from "./BinaryToggleTreeView";
 import { buildTrace, code, parseInput, phases, python } from "./algorithm.js";
@@ -39,7 +40,7 @@ const edgeCases = {
 
 export default function NumberNodesValueOne() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       edgeCases={edgeCases}
       renderVisual={renderVisualStep}

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -51,7 +52,7 @@ const edgeCases = {
 }
 
 export default function CountAllPossibleRoutes() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A route may pass through the finish and keep going, so every visit to the finish counts once.</p>
     <p>The number of routes from a city with some fuel does not depend on how the city was reached, so each (city, fuel) pair is computed once.</p>
   </>} />

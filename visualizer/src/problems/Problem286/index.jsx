@@ -4,6 +4,7 @@ import authoredExamples from '../../config/examples/286.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import edgeCaseData from './edgeCaseData.json';
 import WallsAndGatesScene from './WallsAndGatesScene';
+import OverviewVisual from './OverviewVisual';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -36,6 +37,6 @@ const edgeCases = {
 }
 
 export default function WallsAndGates() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} renderVisual={renderVisual}
     renderReasoning={({ step }) => <><p>{step.message}</p><p>{"A multi-source BFS starts from every gate at once, so each empty room receives the distance of its nearest gate."}</p></>} />
 }

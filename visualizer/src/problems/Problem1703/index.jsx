@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -55,7 +56,7 @@ const edgeCases = {
 }
 
 export default function MinimumAdjacentSwaps() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Only the relative order of the ones matters, so compare windows of k consecutive ones.</p>
     <p>Gathering k ones costs the sum of distances to a common block, and moving them to the median one is cheapest.</p>
   </>} />

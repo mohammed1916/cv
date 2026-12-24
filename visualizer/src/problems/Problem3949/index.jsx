@@ -3,6 +3,7 @@ import CooldownTreeView from './CooldownTreeView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
 import { template } from './templates'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3949,
@@ -41,7 +42,7 @@ const edgeCases = {
 }
 
 export default function SubtreeInversionSumII() {
-  return <GuidedProblemWorkspace definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Inversions cancel in pairs, so a node's sign depends only on whether an odd or even number of inverted nodes sit on its path from the root. Each subtree therefore needs an answer for both cases.</p>
     <p>The rule covers every pair, including nodes in different branches. Two branches meet at their lowest common node, and the closest pair across them is formed by each branch's nearest inverted node. So the table records that nearest distance, and only those two distances need checking at a merge.</p>
     <p>Inverting a node puts the nearest inverted node at distance 0, so everything below it must be at least k away. Any distance from k upward can never cause a conflict, so those share one column.</p>

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import KillOrderView from './KillOrderView'
@@ -40,7 +41,7 @@ const edgeCases = {
 }
 
 export default function MinimumTimeToKillAllMonsters() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>The growth rate depends only on how many monsters are already dead, not which ones, so a subset of killed monsters fully describes the state.</p>
   </>} />

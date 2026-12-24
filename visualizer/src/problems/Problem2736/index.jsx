@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -77,7 +78,7 @@ const edgeCases = {
 }
 
 export default function MaximumSumQueries() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Process the queries from the largest x down. Each point with nums1 at least x is added once. A point is kept only if no other kept point is at least as high in nums2 and at least as large in sum.</p>
     <p>The kept points form a staircase: the first one whose nums2 reaches the query's y has the best sum for that query.</p>
   </>} />

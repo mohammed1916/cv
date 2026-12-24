@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import SqlStageBoard from './SqlStageBoard'
 import { buildTrace, parseInput, code, sql, python, phases, sample } from './algorithm'
@@ -45,7 +46,7 @@ const edgeCases = {
 }
 
 export default function FlightOccupancy() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Walkthrough of the query with invented sample tables.</p>
     <p>A flight with no passengers still appears, because the join starts from the flights table.</p>
     <p>Booked seats are the smaller of the count and the capacity; the rest are waitlisted.</p>

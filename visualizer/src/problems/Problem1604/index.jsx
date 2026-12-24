@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -62,7 +63,7 @@ const edgeCases = {
 }
 
 export default function KeyCardAlerts() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Sorting a worker’s swipes puts any three swipes within an hour next to each other, so checking every run of three consecutive times is enough.</p>
     <p>The window is inclusive: swipes exactly sixty minutes apart still count as within one hour.</p>
   </>} />

@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import ProxyCallView from './ProxyCallView'
 import { meta } from './meta'
@@ -26,7 +27,7 @@ const edgeCases = {
 }
 
 export default function InfiniteMethodObject() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>There are endlessly many possible names, so no object can declare them all ahead of time. The answer has to be produced at the moment a name is read.</p>
     <p>A Proxy get trap runs on every property read and receives the name. It returns a closure, because the caller immediately adds parentheses, and the closure remembers the name to return.</p>
     <pre><code>{`function createInfiniteObject() {

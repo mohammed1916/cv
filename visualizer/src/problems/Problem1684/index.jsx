@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -74,7 +75,7 @@ const edgeCases = {
 }
 
 export default function ConsistentStrings() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={({ step }) => <>
     <p><strong>Set lookup:</strong> put the allowed letters in a set once, so each letter of each word is a constant-time check.</p>
     <p><strong>Stop early:</strong> one disallowed letter settles the word, so the rest of that word is not read.</p>
     {step.snapshot.word !== null && <p>Current word: {step.snapshot.word}</p>}

@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -43,7 +44,7 @@ const edgeCases = {
 }
 
 export default function CheckIfStringsCanBeMadeEqualWithOperationsII() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Each swap exchanges two letters of the same parity, so the multiset of letters at even positions and at odd positions never changes.</p>
     <p>When both parity classes match as multisets, the swaps can arrange the letters in the target order.</p>
   </>} />

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -77,7 +78,7 @@ const edgeCases = {
 }
 
 export default function TargetWays() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>The characters of the target are taken from increasing columns, so a cell can either skip the newest column or use it for the newest target letter.</p>
     <p>Each use multiplies by the number of words that have that letter in that column, since any such word can supply it.</p>
   </>} />

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, sql, python } from './algorithm'
@@ -92,7 +93,7 @@ const edgeCases = {
 }
 
 export default function BiggestWindowBetweenVisits() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Sorting each user's visits by date makes every window a difference between a visit and the next one, so the last visit is measured to the fixed end date.</p>
     <p>The biggest window for a user is the largest of their measured windows.</p>
   </>} />

@@ -4,6 +4,7 @@ import authoredExamples0 from '../../config/examples/local--3910.js';
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import InducedGraph from '../../components/shared/InducedGraph'
 import { buildTrace, parseInput, code, python, pythonLineMap } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '3910',
@@ -47,5 +48,5 @@ const renderReasoning = ({ step }) => <>
   </>
 
 export default function EvenConnectedSubgraphs() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} />
 }

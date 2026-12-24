@@ -3,6 +3,7 @@ import authoredExamples0 from '../../config/examples/local--3896.js';
 
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, pythonLineMap } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 const definition = {
   parse: parseInput, build: buildTrace, code, python, pythonLineMap, inputLabel: 'Array nums (JSON)',
   url: 'https://leetcode.com/problems/minimum-operations-to-transform-array-into-alternating-prime/',
@@ -21,7 +22,7 @@ const definition = {
   examples: authoredExamples0,
 }
 function AlternatingPrime() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const committed = i => step.phase === 'done' || i < step.index || i === step.index && step.phase === 'apply'
     return <>
       <IndexedSequence label="Input and required primality" length={run.input.length} active={step.index} valueAt={i => run.input[i]}

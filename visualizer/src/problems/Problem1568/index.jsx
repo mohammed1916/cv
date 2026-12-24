@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -54,7 +55,7 @@ const edgeCases = {
 }
 
 export default function DisconnectIsland() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A cell whose removal splits the island is a cut point. A DFS tree finds them: a child that cannot reach above its parent makes the parent a cut point.</p>
     <p>If the island has no cut point and more than one cell, two removals always work, so the answer is 2.</p>
   </>} />

@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3955,
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function ValidBinaryStringsCost() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Building one position at a time means a string can be abandoned as soon as it puts two 1s together or its cost already exceeds k.</p>
     <p>Placing a 1 at position i adds i to the cost, so that cost can be checked before the branch is explored.</p>
   </>} />

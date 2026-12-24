@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import CoordinatePlane from '../../components/shared/CoordinatePlane'
@@ -57,7 +58,7 @@ const edgeCases = {
 }
 
 export default function MaxVisiblePoints() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>From the viewer, each point is one direction. A view of a given width covers a contiguous arc of directions.</p>
     <p>Sorting the directions and sliding a window of that width finds the arc with the most points; points at the viewer always count.</p>
   </>} />

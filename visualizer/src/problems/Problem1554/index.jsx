@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import DifferByOneView from './DifferByOneView'
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function StringsDifferByOne() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Two words differ in exactly one position precisely when replacing that position with a wildcard gives the same key for both, so one set lookup per position finds the pair.</p>
   </>} />

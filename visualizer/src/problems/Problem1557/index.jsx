@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -71,7 +72,7 @@ const edgeCases = {
 }
 
 export default function MinimumStartingVertices() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Key idea:</strong> a vertex with an incoming arrow can be reached from its predecessor, so only vertices with no arrows in must be chosen.</p>
     <p><strong>Why it suffices:</strong> in a directed acyclic graph, following arrows backwards from any vertex must stop at a vertex with no arrows in, so those sources reach everything.</p>
   </>} />

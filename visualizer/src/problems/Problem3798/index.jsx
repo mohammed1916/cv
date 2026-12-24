@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3798,
@@ -43,7 +44,7 @@ const edgeCases = {
 }
 
 export default function LargestEvenNumber() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>An integer is even exactly when its last digit is even. Here the only even digit available is 2.</p>
     <p>Keeping the longest possible prefix that ends at the last 2 gives the greatest length, and no other valid subsequence can be longer with the same ending.</p>
   </>} />

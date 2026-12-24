@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -54,7 +55,7 @@ const edgeCases = {
 }
 
 export default function SmallestMaxOrSubarrays() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition}
     renderVisual={renderVisual} renderReasoning={() => <>
     <p>The maximum OR of any subarray starting at i is the OR of everything from i to the end. The shortest subarray that reaches it must extend as far as the last position that supplies each bit.</p>
     <p>Keep, for each bit, the nearest index at or after i that has that bit set. The farthest of these indices gives the answer for i.</p>

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -62,7 +63,7 @@ const edgeCases = {
 }
 
 export default function ConvertTheTemperature() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Kelvin is Celsius shifted by 273.15. Fahrenheit is Celsius multiplied by 1.80 and then shifted by 32.</p>
     <p>Each conversion is a single formula, so the answer is computed directly.</p>
   </>} />

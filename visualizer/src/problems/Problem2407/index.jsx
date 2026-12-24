@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import SegtreeView from '../../components/shared/SegtreeView'
@@ -44,7 +45,7 @@ const edgeCases = {
 }
 
 export default function LongestIncreasingSubsequenceII() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The run ending at x can extend any earlier run that ended at a value between x minus k and x minus one.</p>
     <p>A segment tree over values answers that range maximum and absorbs each new run length.</p>
   </>} />

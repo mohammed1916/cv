@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { parseInput, buildTrace, code, python, phases } from './algorithm'
@@ -77,7 +78,7 @@ const edgeCases = {
 }
 
 export default function RangeSumSortedSubarraySums() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition}
     renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Enumerate, then rank.</strong> Each start index extends to the right with a running sum. Every contiguous subarray appears exactly once.</p>
     <p><strong>Sort, then add the window.</strong> Ranks are 1-based. The requested ranks form a contiguous block in sorted order.</p>

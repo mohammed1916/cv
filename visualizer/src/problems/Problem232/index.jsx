@@ -4,6 +4,7 @@ import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/s
 import authoredExamples from '../../config/examples/implement-queue-using-stacks.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import ImplementQueueUsingStacksScene from './ImplementQueueUsingStacksScene';
+import OverviewVisual from './OverviewVisual';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap });
 
@@ -36,7 +37,7 @@ const edgeCases = {
 }
 
 function ImplementQueueUsingStacksVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} />
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} renderVisual={renderVisual} />
 }
 
 export default ImplementQueueUsingStacksVisualizer;

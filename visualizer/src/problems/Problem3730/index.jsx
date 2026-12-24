@@ -3,6 +3,7 @@ import JumpZigzagView from './JumpZigzagView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases,
@@ -46,6 +47,6 @@ const edgeCases = {
 
 export default function Problem3730Visualizer() {
   return (
-    <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
   )
 }

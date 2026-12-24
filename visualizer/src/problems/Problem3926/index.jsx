@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3926,
@@ -50,7 +51,7 @@ const edgeCases = {
 }
 
 export default function CountValidWordOccurrences() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>A word is a maximal run of letters and joiner hyphens. A hyphen is a joiner only when letters sit on both sides of it.</p>
     <p>Counting the words once in a table lets every query be answered with a single lookup.</p>
   </>} />

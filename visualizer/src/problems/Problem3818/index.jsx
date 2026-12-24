@@ -3,6 +3,7 @@ import edgeCaseData from './edgeCaseData.json'
 import PrefixRemovalView from './PrefixRemovalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import IndexedSequence from '../../components/shared/IndexedSequence'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -42,7 +43,7 @@ const edgeCases = {
 }
 
 export default function MinimumPrefixRemoval() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The retained suffix must be strictly increasing. Starting at the end and moving left, the suffix grows while each pair is strictly increasing: nums[k-1] &lt; nums[k].</p>
     <p>The first pair that is not strictly increasing (including equal values) stops the scan. Its right side becomes the suffix start, and everything before it is the removed prefix. Before the scan finishes, that count is provisional.</p>
   </>} />

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function GridHappiness() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Only the cell above and the cell to the left can touch a new person, so the state is the last n cells plus how many of each type are placed.</p>
     <p>Every new neighbour pair adds the effect on both people: introverts lose 30 and extroverts gain 20 for each neighbour.</p>
   </>} />

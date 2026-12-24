@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import edgeCaseData from './edgeCaseData.json'
 import BulbBoard from './BulbBoard'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -38,7 +39,7 @@ const edgeCases = {
 }
 
 export default function ToggleLightBulbs() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each entry flips exactly one bulb. A bulb that is flipped an even number of times ends off, and an odd number of times ends on.</p>
     <p>Keeping one boolean per bulb makes each flip a constant-time update.</p>
   </>} />

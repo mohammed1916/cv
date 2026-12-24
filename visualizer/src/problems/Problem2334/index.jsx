@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -51,7 +52,7 @@ const edgeCases = {
 }
 
 export default function VaryingThreshold() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>A subarray of length k works when every element in it exceeds threshold / k. Take the smallest element of the subarray: its condition implies the others.</p>
     <p>For each element, its widest stretch where it stays the smallest is found with a stack. If element times that stretch length exceeds the threshold, the stretch length is the answer.</p>
   </>} />

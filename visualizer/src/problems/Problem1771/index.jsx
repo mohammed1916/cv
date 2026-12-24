@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -48,7 +49,7 @@ const edgeCases = {
 }
 
 export default function MaximizePalindromeLength() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A palindrome built from a subsequence of each word has matching outer letters, one from word1 and one from word2, around a palindrome of the letters between them.</p>
     <p>The table gives the inner palindrome length for every span, so each cross pair is scored in constant time.</p>
   </>} />

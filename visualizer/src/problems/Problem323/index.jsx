@@ -3,6 +3,7 @@ import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/s
 import authoredExamples from '../../config/examples/connected-components-undirected.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap, MAX_VISUAL_NODES } from './algorithm';
 import ConnectedComponentsScene from './ConnectedComponentsScene';
+import OverviewVisual from './OverviewVisual';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -24,7 +25,7 @@ const definition = {
 }
 
 function ConnectedComponentsVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <ConnectedComponentsScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => <ConnectedComponentsScene run={run} step={step} />} />
 }
 
 export default ConnectedComponentsVisualizer;

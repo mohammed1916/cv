@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -67,7 +68,7 @@ const edgeCases = {
 }
 
 export default function ClosestToTarget() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Taking AND over a longer subarray can only clear bits, so the value falls as r grows. Binary search finds the first r where it is at most the target.</p>
     <p>The sparse table answers any AND range in constant time, because the two overlapping power-of-two blocks cover the range and AND is idempotent.</p>
   </>} />

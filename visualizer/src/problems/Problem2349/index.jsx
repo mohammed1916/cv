@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import HashMapView from '../../components/shared/HashMapView'
@@ -42,7 +43,7 @@ const edgeCases = {
 };
 
 export default function NumberContainers() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each index is stored under its current number, and each number keeps the set of indices holding it. A change only moves one index between two sets.</p>
     <p>Find reads the set for its number and returns the smallest index; the set is small here, so the minimum is taken directly.</p>
   </>} />

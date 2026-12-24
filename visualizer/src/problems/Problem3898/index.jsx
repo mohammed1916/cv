@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3898,
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function FindDegreeOfEachVertex() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Each edge touches exactly two rows, and a row's ones are exactly the edges at that vertex, so the degree is the row sum.</p>
     <p>Because the matrix is symmetric, reading one triangle would count each edge once, but a row sum already counts it for both endpoints.</p>
   </>} />

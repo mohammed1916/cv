@@ -5,6 +5,7 @@ import authoredExamples from '../../config/examples/contains-duplicate.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import { template } from './templates';
 import ContainsDuplicateScene from './ContainsDuplicateScene';
+import OverviewVisual from './OverviewVisual';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -35,6 +36,6 @@ const edgeCases = {
 }
 
 export default function ContainsDuplicateVisualizer() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} template={template}
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderOverview={() => <OverviewVisual />} template={template}
     renderVisual={renderVisualStep} />
 }

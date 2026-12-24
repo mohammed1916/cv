@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import HashMapView from '../../components/shared/HashMapView'
@@ -43,7 +44,7 @@ const edgeCases = {
 }
 
 export default function SquareProductWays() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each pair from one list is multiplied once and counted in a table. A square from the other list then needs only one lookup, so the pairs are never compared with the squares directly.</p>
     <p>The count runs in both directions, because the condition can use either list for the square.</p>
   </>} />

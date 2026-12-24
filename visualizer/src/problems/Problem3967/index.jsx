@@ -3,6 +3,7 @@ import TaskTreeView from './TaskTreeView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
 import { template } from './templates'
+import OverviewVisual from './OverviewVisual'
 
 const phases = [
   { id: 'start', label: 'Setup', description: 'Build the adjacency lists.' },
@@ -54,7 +55,7 @@ const edgeCases = {
 
 export default function FinishTimeOfTasksII() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition} template={template} edgeCases={edgeCases}
       renderVisual={renderTrace}
       renderReasoning={({ run, step }) => (

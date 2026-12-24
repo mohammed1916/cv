@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import FrequencyCountTable from '../../components/shared/FrequencyCountTable'
@@ -47,7 +48,7 @@ const edgeCases = {
 }
 
 export default function DestroySequentialTargets() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Two targets are destroyed by the same seed when they leave the same remainder modulo space. Each remainder is one group, and the seed that works for the largest group is the answer.</p>
     <p>Among tied groups, the smallest value in the group is the smallest seed, so each group only needs its minimum.</p>
   </>} />

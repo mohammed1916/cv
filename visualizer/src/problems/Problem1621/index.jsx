@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
@@ -42,7 +43,7 @@ const edgeCases = {
 }
 
 export default function NonOverlapping() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>A set of k segments on n points is a choice of 2k endpoints with repetition allowed only where segments touch, which turns into C(n + k - 1, 2k).</p>
     <p>Pascal’s triangle gives the binomial coefficient without large factorials, and the table shows each step.</p>
   </>} />

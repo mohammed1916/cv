@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -55,7 +56,7 @@ const edgeCases = {
 }
 
 export default function ShiftMoves() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Same residue, same lane:</strong> a character that needs shift d can use move d, d + 26, d + 52, and so on.</p>
     <p><strong>Greedy assignment:</strong> give the j-th character of the same shift the j-th lane. If that lane is above k, no assignment can succeed.</p>
   </>} />

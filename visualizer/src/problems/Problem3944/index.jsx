@@ -3,6 +3,7 @@ import Problem3944View from './Problem3944View'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
 import { template } from './templates'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3944,
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function Problem3944Visualizer() {
-  return <GuidedProblemWorkspace definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>A value moves to the nearest number in its target residue class, which costs the shorter way around the mod-k cycle.</p>
   </>} />

@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import DispatchView from './DispatchView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases,
@@ -41,7 +42,7 @@ const edgeCases = {
 }
 
 export default function MinimumPossibleMaximumWaitingTime() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Each car has two choices, so listing every plan could take 2ⁿ steps. Many plans look identical to the cars still to come, though. Those cars only care about fuel left in each dispenser and how long each stays busy, counted from the moment the current car became allowed.</p>
     <p>So process one car at a time and keep each distinct state once, with the smallest longest wait that reaches it. A plan with a longer wait to the same state can never finish better, because the future is the same.</p>
     <p>Serving the most cars comes first, and the layers handle that without extra work. A layer exists only if some plan served that many cars, so the last non-empty layer holds exactly the plans that serve the most. Its smallest value is the answer.</p>

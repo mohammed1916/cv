@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import MaskFilterView from './MaskFilterView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -37,7 +38,7 @@ const edgeCases = {
 }
 
 export default function DropMissingData() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Only the name column decides. A boolean mask gives one True or False per row, and indexing the table with that mask keeps the True rows in their original order.</p>
     <p>Missing means null. An empty string is a real value, so its row stays. Surviving rows keep their index labels, which is why the result can show gaps such as 0, 2, 4.</p>
   </>} />

@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import HeroSearchView from './HeroSearchView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -36,7 +37,7 @@ const edgeCases = {
 }
 
 export default function Problem2838Visualizer() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition}
     renderVisual={renderStep}
     renderReasoning={({ run, step }) => <>
       <p>Sorting the monsters lets each hero&apos;s beatable set be a prefix. Prefix sums turn that prefix into a coin total, and a binary search finds its length.</p>

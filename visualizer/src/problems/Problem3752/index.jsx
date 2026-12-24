@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -44,7 +45,7 @@ const edgeCases = {
 }
 
 export default function LexicographicallySmallestNegatedPermutation() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Negating a set N of values gives a total of (sum of 1 to n) minus twice the sum of N. So the target is reachable exactly when some subset of the still-unused values has the right sum.</p>
     <p>Filling positions left to right with the smallest feasible value gives the lexicographically smallest array.</p>
   </>} />

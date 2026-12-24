@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import HashMapView from '../../components/shared/HashMapView'
@@ -44,7 +45,7 @@ const edgeCases = {
 };
 
 export default function ArithmeticTriplets() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Because the values are strictly increasing, each value can only be the first, middle, or last of a triplet with a given difference. Checking the two values above each x is enough.</p>
     <p>The set answers both membership questions in constant time, so the whole count is linear.</p>
   </>} />

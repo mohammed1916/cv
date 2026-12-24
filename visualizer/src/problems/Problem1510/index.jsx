@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import DPDependencyView from '../../components/shared/DPDependencyView'
@@ -67,7 +68,7 @@ const edgeCases = {
 }
 
 export default function StoneGameIV() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Positions in order.</strong> A stone count is a win when some square move leaves a losing count. Each count depends only on smaller counts, so a table filled from 0 upward is enough.</p>
     <p><strong>Stop early.</strong> Once a winning move is found, the remaining squares do not change the answer.</p>
   </>} />

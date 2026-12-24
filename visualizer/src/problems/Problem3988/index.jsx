@@ -3,6 +3,7 @@ import edgeCaseData from './edgeCaseData.json'
 import KPathsGridView from './KPathsGridView'
 import { buildTrace, parseInput, code, python, phases, alternatives } from './algorithm'
 import { template } from './templates'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases, parse: parseInput, build: buildTrace, code, python,
@@ -39,7 +40,7 @@ const edgeCases = {
 
 export default function CreateGridWithExactlyKPathsI() {
   return <>
-  <GuidedProblemWorkspace edgeCases={edgeCases} template={template} alternatives={alternatives} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} template={template} alternatives={alternatives} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Blocking a cell can only remove routes, so a free grid sets the ceiling. It holds one route for each way to arrange the downward steps among all the moves. If k is above that number, no grid exists.</p>
     <p>Two building blocks reach every k up to 4 below the ceiling. Routes add when a strip offers k separate places to step across, and they multiply when two diamonds sit in a row, so 2 × 2 gives 4 in a grid too short for a strip of 4.</p>
     <p>Everything else stays blocked so no extra route sneaks in. Counting routes cell by cell then confirms the construction: each free cell adds what arrives from above and from the left.</p>

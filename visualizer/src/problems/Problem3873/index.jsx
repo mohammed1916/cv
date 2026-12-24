@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3873,
@@ -73,7 +74,7 @@ const edgeCases = {
 }
 
 export default function MaximumPointsActivatedWithOneAddition() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Two points on the same vertical or horizontal line pass activation along, so any chain of such links ends up in one cluster. In the picture, a point is an edge and a cluster is a connected set of edges.</p>
     <p>Adding a point at a chosen x and y links two groups, and the activated total is their sizes plus the new point, so the best choice uses the two largest groups.</p>
   </>} />

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import DisjointSetView from '../../components/shared/DisjointSetView'
@@ -50,7 +51,7 @@ const edgeCases = {
 }
 
 export default function DetectCyclesGrid() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => (
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => (
     <>
       <p>Two neighbouring cells that already belong to one set are linked by a second route of equal letters, and that route plus the new edge forms a cycle.</p>
       <p>Joining neighbours only when they hold the same letter keeps each set a connected region of one letter, so the first closing join decides the answer.</p>

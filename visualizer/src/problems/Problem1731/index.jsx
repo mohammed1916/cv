@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, sql, python } from './algorithm'
@@ -78,7 +79,7 @@ const edgeCases = {
 }
 
 export default function NumberOfEmployeesWhichReportToEachEmployee() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each employee joins to their manager. An average of 20.5 rounds half up to 21, which is why the trace uses floor(x + 0.5) rather than the default banker's rounding.</p>
   </>} />
 }

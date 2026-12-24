@@ -3,6 +3,7 @@ import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/s
 import authoredExamples from '../../config/examples/design-tic-tac-toe.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import TicTacToeScene from './TicTacToeScene';
+import OverviewVisual from './OverviewVisual';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -24,7 +25,7 @@ const definition = {
 }
 
 function DesignTicTacToeVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <TicTacToeScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => <TicTacToeScene run={run} step={step} />} />
 }
 
 export default DesignTicTacToeVisualizer;

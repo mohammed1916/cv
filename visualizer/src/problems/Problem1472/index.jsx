@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import LinkedListLane from '../../components/shared/LinkedListLane'
 import { buildTrace, parseInput, code, python, pythonLineMap } from './algorithm'
@@ -47,7 +48,7 @@ const edgeCases = {
 }
 
 export default function DesignBrowserHistory() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep}
     renderReasoning={({ step }) => <>
       <p>{step.message}</p>
       {step.results.length > 0 && <p>Outputs so far: {step.results.map(value => value === null ? 'null' : `"${value}"`).join(', ')}</p>}

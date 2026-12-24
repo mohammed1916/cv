@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import ServerQueueVisual from './ServerQueueVisual';
 import edgeCaseData from './edgeCaseData.json';
@@ -18,6 +19,6 @@ const edgeCases = {
 };
 
 export default function Visualizer() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
     renderReasoning={() => <><p>Two orders matter: tasks wait by arrival index; idle servers compete by weight, then server index.</p><p>When every server is busy, jump to the earliest finish and release all servers finishing by that time before choosing. Several queued tasks can start at the same clock time.</p></>} />;
 }

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
@@ -49,7 +50,7 @@ const edgeCases = {
 }
 
 export default function MinimumDegreeTrio() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each edge that leaves a trio adds one to the trio degree. The three internal edges are counted twice in the degree sum, so six is subtracted.</p>
     <p>Checking every triple of nodes is small enough here because the visualization caps the graph at 10 nodes.</p>
   </>} />

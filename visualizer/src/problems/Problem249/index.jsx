@@ -3,6 +3,7 @@ import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/s
 import authoredExamples from '../../config/examples/group-shifted-strings.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import GroupShiftedStringsScene from './GroupShiftedStringsScene';
+import OverviewVisual from './OverviewVisual';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -22,7 +23,7 @@ const definition = {
 }
 
 function GroupShiftedStringsVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <GroupShiftedStringsScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => <GroupShiftedStringsScene run={run} step={step} />} />
 }
 
 export default GroupShiftedStringsVisualizer;

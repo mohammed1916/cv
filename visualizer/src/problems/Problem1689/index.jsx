@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -68,7 +69,7 @@ const edgeCases = {
 }
 
 export default function DeciBinary() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={({ run }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={({ run }) => <>
     <p><strong>Key idea:</strong> a deci-binary number has only 0 and 1 digits, so at each place value one of them contributes at most 1. Covering a digit d needs d such numbers.</p>
     <p><strong>Answer:</strong> the largest digit of {run.input}. The layers shown above add back up to the original number.</p>
   </>} />

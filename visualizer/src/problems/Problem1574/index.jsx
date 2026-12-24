@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -62,7 +63,7 @@ const edgeCases = {
 }
 
 export default function ShortestRemovalToSort() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Two sorted ends:</strong> the kept part is a sorted prefix plus a sorted suffix, and the two must join in order.</p>
     <p><strong>Join rule:</strong> a value from the kept prefix may sit directly before a value from the kept suffix only when it is no larger.</p>
     <p><strong>Two pointers:</strong> moving the prefix end right never needs the suffix start to go left, so one forward scan finds the best join.</p>

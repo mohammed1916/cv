@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import WordingBoardView from './WordingBoardView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -37,7 +38,7 @@ const edgeCases = {
 }
 
 export default function Problem2868Visualizer() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition}
     renderVisual={renderStep}
     renderReasoning={({ run, step }) => <>
       <p>Each state is the last word played and who moves. A player wins a state when some legal word leaves the other player in a losing state.</p>

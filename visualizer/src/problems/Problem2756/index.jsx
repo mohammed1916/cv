@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -48,5 +49,5 @@ const edgeCases = {
 }
 
 export default function QueryBatchingPractice() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} tutorial={batchTutorial} renderVisual={renderVisualStep} renderReasoning={() => <p>Each batch is closed when it reaches k items, so its sum is complete before the next batch starts.</p>} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} tutorial={batchTutorial} renderVisual={renderVisualStep} renderReasoning={() => <p>Each batch is closed when it reaches k items, so its sum is complete before the next batch starts.</p>} />
 }

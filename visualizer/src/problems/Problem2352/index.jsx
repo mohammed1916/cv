@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
@@ -45,7 +46,7 @@ const edgeCases = {
 };
 
 export default function EqualRowColumnPairs() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A row and a column form a pair when they hold the same values in the same order. Storing each column as one key lets every row be matched with a single lookup.</p>
     <p>A column that repeats adds one pair for every matching row, which the count handles directly.</p>
   </>} />

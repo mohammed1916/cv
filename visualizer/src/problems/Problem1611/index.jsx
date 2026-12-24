@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -59,7 +60,7 @@ const edgeCases = {
 }
 
 export default function MinimumOneBitOperations() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>The answer is the XOR of n and all of its right shifts. Each operation changes one bit in a fixed order, so the minimum count is the inverse Gray code of n.</p>
     <p>The loop folds each shifted value into the result, which reproduces that XOR bit by bit from the top.</p>
   </>} />

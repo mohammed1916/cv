@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
@@ -52,7 +53,7 @@ const edgeCases = {
 }
 
 export default function CreateComponentsWithSameValue() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>If the tree splits into k components of equal sum, the total must be k times that sum, so only divisors of the total are candidates.</p>
     <p>Each candidate is checked bottom-up: a subtree whose remaining sum equals the target is cut, and one above the target rejects the split.</p>
   </>} />

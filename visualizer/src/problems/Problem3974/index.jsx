@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3974,
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function MaximumTotalSumKSelected() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Every chosen element is either added or multiplied by the current multiplier, so a larger value should meet a larger factor.</p>
     <p>The factors fall by one per step and are never below 1 when used, so the best plan takes the k largest values in sorted order.</p>
   </>} />

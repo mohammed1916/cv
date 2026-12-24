@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import MatrixGrid from '../../components/shared/MatrixGrid'
@@ -42,7 +43,7 @@ const edgeCases = {
 }
 
 export default function PathsDivisibleByK() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Only the remainder of a sum mod k matters for divisibility, so each cell keeps one count per remainder instead of every path.</p>
     <p>A path into a cell comes from above or from the left, and adding the cell's value shifts every remainder the same way.</p>
   </>} />

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import authoredExamples from '../../config/examples/collection--1834.js';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import SingleCpuScheduleView from '../../components/shared/SingleCpuScheduleView';
@@ -29,6 +30,6 @@ const edgeCases = {
 };
 
 export default function Problem1834Visualizer() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
     renderReasoning={() => <><p>One CPU never preempts. When it is free, every task that has arrived joins the ready set; the shortest duration runs next, and equal durations go to the smaller original index.</p><p>If nothing is ready, the clock jumps to the next arrival. The final answer is the processing order, and the last bar ends when the last task finishes.</p></>} />;
 }

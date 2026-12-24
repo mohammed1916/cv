@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -60,7 +61,7 @@ const edgeCases = {
 }
 
 export default function ArrayStrings() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Only the spelled text matters:</strong> chunk boundaries can fall anywhere, so the comparison walks characters, not chunks.</p>
     <p><strong>Two cursors:</strong> advancing one character on each side and stopping at the first difference or the first end detects equivalence in one pass.</p>
   </>} />

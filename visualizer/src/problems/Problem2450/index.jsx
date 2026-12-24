@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import WindowFlipView from './WindowFlipView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -39,7 +40,7 @@ const edgeCases = {
 }
 
 export default function DistinctBinaryStrings() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Flipping a window is XOR with a fixed 0/1 pattern. Window starts have distinct leading positions, so no combination of them cancels to nothing, and each window doubles the set of strings.</p>
   </>} />

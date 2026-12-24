@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -75,7 +76,7 @@ const edgeCases = {
 }
 
 export default function ColourfulRope() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Groups:</strong> only neighbours with the same colour conflict, so each run is handled on its own.</p>
     <p><strong>Within a run:</strong> keep the most expensive balloon and remove the rest, which costs the run total minus that maximum.</p>
     <p><strong>Edge notes:</strong> with no equal neighbours nothing is removed, a single balloon costs nothing, and a long run of one colour keeps only its costliest balloon.</p>

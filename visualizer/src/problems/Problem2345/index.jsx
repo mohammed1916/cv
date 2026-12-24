@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import MountainView from './MountainView'
@@ -42,7 +43,7 @@ const edgeCases = {
 }
 
 export default function FindingVisibleMountains() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>A mountain is covered when another ground interval contains its interval, so the peak sits under that slope or on its boundary. Two identical peaks cover each other, so neither counts.</p>
   </>} />

@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, gapKey } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3805,
@@ -47,7 +48,7 @@ const edgeCases = {
 }
 
 export default function CountCaesarCipherPairs() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Shifting every letter by the same amount keeps the differences between neighbouring letters, and the gaps from the first letter, unchanged.</p>
     <p>Two words are similar exactly when their gap signatures match, so a counter of earlier signatures gives each new word its pair count directly.</p>
   </>} />

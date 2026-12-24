@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -77,7 +78,7 @@ const edgeCases = {
 }
 
 export default function ServiceCentre() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The total distance is convex, so any local improvement points toward the single minimum, the geometric median.</p>
     <p>Weiszfeld's update moves to the average of the points weighted by inverse distance, which lowers the total at each step.</p>
   </>} />

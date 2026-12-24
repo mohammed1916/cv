@@ -3,6 +3,7 @@ import edgeCaseData from './edgeCaseData.json'
 import DivisibleGameView from './DivisibleGameView'
 import { buildTrace, parseInput, code, python, alternatives } from './algorithm'
 import { template } from './templates'
+import OverviewVisual from './OverviewVisual'
 
 const phases = [
   { id: 'start', label: 'Setup', description: 'Prepare the best score and divisor.' },
@@ -52,7 +53,7 @@ const edgeCases = {
 export default function DivisibleGame() {
   return (
     <>
-      <GuidedProblemWorkspace edgeCases={edgeCases} template={template} alternatives={alternatives}
+      <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} template={template} alternatives={alternatives}
         definition={definition}
         renderVisual={renderVisualStep}
         renderReasoning={({ run, step }) => (

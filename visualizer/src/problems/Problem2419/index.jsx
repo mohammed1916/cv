@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -52,7 +53,7 @@ const edgeCases = {
 }
 
 export default function LongestMaxAndSubarray() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition}
     renderVisual={renderVisual} renderReasoning={() => <>
     <p>A subarray's AND is never larger than its smallest element, and a single element achieves its own value. So the largest possible AND is the largest value in the array.</p>
     <p>A subarray reaches that AND only when every element equals the largest value, so the answer is the longest run of that value.</p>

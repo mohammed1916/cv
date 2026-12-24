@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { phases, parseInput, buildTrace, code, python } from './algorithm'
@@ -41,7 +42,7 @@ const edgeCases = {
 }
 
 export default function GraphConnectivityWithThreshold() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={({ step }) => <>
     <p>{step.answers?.length ? `Answers so far: ${step.answers.map(v => (v ? 'connected' : 'separate')).join(', ')}.` : 'Each query only compares two group roots after all links are made.'}</p>
     <p>Cities a and b are connected when they share a divisor above the threshold. Linking each such divisor with its multiples covers every shared divisor, so one group per component is enough.</p>
     <p><strong>Edge notes:</strong> a threshold at or above n removes every link, a threshold of zero links everything, and a city is always connected to itself.</p>

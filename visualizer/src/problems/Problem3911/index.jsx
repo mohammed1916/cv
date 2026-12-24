@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3911,
@@ -52,7 +53,7 @@ const edgeCases = {
 }
 
 export default function KthSmallestRemainingEven() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Without removals the k-th even is 2k. Each removed even that is at or below the running answer pushes the answer up by one even.</p>
     <p>The numbers are sorted, so the removed evens come in increasing order, and a single left-to-right pass is enough.</p>
   </>} />

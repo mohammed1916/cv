@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
@@ -46,7 +47,7 @@ const edgeCases = {
 };
 
 export default function ReachableNodes() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Restricted nodes simply cannot be entered, so they cut the tree; everything beyond a cut is unreachable from node 0.</p>
     <p>A tree has no cycles, so each unrestricted node is reached exactly once and the count is the size of node 0's piece.</p>
   </>} />

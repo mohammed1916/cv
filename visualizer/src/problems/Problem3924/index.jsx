@@ -3,6 +3,7 @@ import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
 import { template } from './templates'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3924,
@@ -49,7 +50,7 @@ const edgeCases = {
 }
 
 export default function MinimumThresholdPath() {
-  return <GuidedProblemWorkspace definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>The answer is always one of the edge weights or zero, so only those thresholds need to be tried, smallest first.</p>
     <p>For a fixed threshold, the number of heavy edges on a path is a 0-1 cost, so a 0-1 search gives the fewest heavy edges to every node.</p>
   </>} />

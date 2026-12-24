@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -62,7 +63,7 @@ const edgeCases = {
 }
 
 export default function MinimumCostToSplitIntoOnes() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Splitting x into parts a and b costs a times b, and each part can be split further at its own best cost.</p>
     <p>Each pair of unit pieces is separated exactly once over all splits, so the total is the same for every order, and the table confirms it.</p>
   </>} />

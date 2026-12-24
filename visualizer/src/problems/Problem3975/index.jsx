@@ -3,6 +3,7 @@ import IntervalView from '../../components/shared/IntervalView'
 import { intervalView } from '../../components/shared/intervalModel.js'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3975,
@@ -63,7 +64,7 @@ const edgeCases = {
 }
 
 export default function FilterOccupiedIntervals() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Sorting by start lets each interval be compared only with the last merged block.</p>
     <p>After merging, the free window can split a block into at most two pieces, one on each side.</p>
   </>} />

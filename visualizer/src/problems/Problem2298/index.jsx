@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
@@ -65,5 +66,5 @@ const edgeCases = {
 };
 
 export default function SqlStageVisual() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <p>Each submission date is mapped to its weekday. Saturday and Sunday add to the weekend count, and Monday to Friday add to the working count.</p>} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <p>Each submission date is mapped to its weekday. Saturday and Sunday add to the weekend count, and Monday to Friday add to the working count.</p>} />
 }

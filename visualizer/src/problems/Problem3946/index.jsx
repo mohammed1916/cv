@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import BudgetRowView from './BudgetRowView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '3946',
@@ -28,7 +29,7 @@ const definition = {
 
 export default function Problem3946Visualizer() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={({ run, step }) => <BudgetRowView run={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.message}</p>}

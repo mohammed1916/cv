@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -45,7 +46,7 @@ const edgeCases = {
 }
 
 export default function TotalScoreOfDungeonRuns() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each starting room is a separate run, so the simulation restarts health at hp and walks forward through the rooms that follow.</p>
     <p>A room earns a point only when the health left after its damage is still at least its requirement. Health can go negative, and the run continues anyway.</p>
   </>} />

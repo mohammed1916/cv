@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import RemotenessGridView from './RemotenessGridView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -36,7 +37,7 @@ const edgeCases = {
 }
 
 export default function Problem2852Visualizer() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition}
     renderVisual={renderStep}
     renderReasoning={({ run, step }) => <>
       <p>Cells reachable from each other have identical remoteness, so one flood fill per component is enough. Each component adds its cell count times the value of everything outside it.</p>

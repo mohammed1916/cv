@@ -3,6 +3,7 @@ import OperationLog from '../../components/shared/OperationLog'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
 import { template } from './templates'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3885,
@@ -64,7 +65,7 @@ const edgeCases = {
 }
 
 export default function DesignEventManager() {
-  return <GuidedProblemWorkspace definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>An event is active until a poll removes it. Updates change only active events, so the map of current priorities is the whole state.</p>
     <p>A poll picks the largest priority and breaks ties with the smallest id, which is the first row of the ranking shown.</p>
   </>} />

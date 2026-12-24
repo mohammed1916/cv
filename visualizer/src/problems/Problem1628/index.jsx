@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { parseInput, buildTrace, code, python } from './algorithm'
@@ -62,7 +63,7 @@ const edgeCases = {
 }
 
 export default function DesignAnExpressionTreeWithEvaluateFunction() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Each operator's two operands are the two most recent subtrees, which is why a stack builds the tree bottom up.</p>
     <p>Evaluating while combining gives the same value as evaluating the finished tree, and it needs no extra pass.</p>
   </>} />

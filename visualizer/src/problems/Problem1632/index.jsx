@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import MatrixGrid from '../../components/shared/MatrixGrid'
@@ -47,7 +48,7 @@ const edgeCases = {
 }
 
 export default function RankTransform() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => (
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => (
     <>
       <p>Cells in one row or column keep their order, so a cell must be ranked above every smaller cell that shares its row or column.</p>
       <p>Equal values that are linked through a shared row or column must share one rank, which is why they are joined before ranking.</p>

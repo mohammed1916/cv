@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import SummaryRangesScene from './SummaryRangesScene';
+import OverviewVisual from './OverviewVisual';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -25,7 +26,7 @@ const definition = {
 }
 
 function DataStreamIntervals() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <SummaryRangesScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => <SummaryRangesScene run={run} step={step} />} />
 }
 
 export default DataStreamIntervals;

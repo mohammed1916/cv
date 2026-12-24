@@ -3,6 +3,7 @@ import authoredExamples0 from '../../config/examples/local--3908.js';
 
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, pythonLineMap } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 const definition = {
   number: '3908',
   parse: parseInput, build: buildTrace, code, python, pythonLineMap, inputLabel: 'Number n and digit x (JSON object)',
@@ -37,5 +38,5 @@ const renderReasoning = () => <>
   </>
 
 export default function ValidDigitNumber() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} />
 }

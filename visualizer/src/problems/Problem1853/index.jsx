@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import SqlStages from './SqlStages'
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function ConvertDateFormatVisual() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each date is split into its parts: the weekday comes from the calendar, the month name from a fixed list, and the day is written without a leading zero.</p>
     <p>The sample includes 2000-02-29 to show a leap day, which still falls on a Tuesday.</p>
   </>} />

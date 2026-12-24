@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
@@ -73,5 +74,5 @@ const edgeCases = {
 };
 
 export default function PreviousValueFill() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <p>The query reads rows in id order. A null drink takes the closest earlier non-null drink, so the view keeps the latest drink seen and fills each gap with it.</p>} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <p>The query reads rows in id order. A null drink takes the closest earlier non-null drink, so the view keeps the latest drink seen and fills each gap with it.</p>} />
 }

@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import CircularGeneratorView from './CircularGeneratorView'
 import { meta } from './meta'
@@ -39,7 +40,7 @@ const edgeCases = {
 }
 
 export default function GenerateCircularArrayValues() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Treating the array as a ring means only the remainder of a jump matters: going around n positions returns to the same index, so a huge jump costs no more than a small one.</p>
     <p>A generator fits because it pauses at each yield with its index still in place, and the value passed to the next call arrives as the result of that yield.</p>
     <p>In JavaScript the remainder of a negative sum is negative, so the reduction needs an extra step: ((i + jump) % n + n) % n. Python's % already returns a value from 0 to n - 1.</p>

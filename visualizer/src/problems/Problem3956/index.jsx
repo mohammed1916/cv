@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3956,
@@ -74,7 +75,7 @@ const edgeCases = {
 }
 
 export default function MaxSumNonOverlappingI() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Each cell asks whether the current value is skipped or ends a subarray whose length is between l and r.</p>
     <p>Tracking the number of subarrays used keeps the at-most-m limit exact, and at least one subarray is required by taking j from 1.</p>
     <p>The l and r pointers mark the subarray that the row's best count chose to end at the current value.</p>

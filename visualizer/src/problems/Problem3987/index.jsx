@@ -3,6 +3,7 @@ import edgeCaseData from './edgeCaseData.json'
 import TankView from './TankView'
 import { buildTrace, parseInput, code, python, alternatives } from './algorithm'
 import { template } from './templates'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '3987',
@@ -44,7 +45,7 @@ const edgeCases = {
 
 export default function MinimumTotalCost() {
   return <>
-    <GuidedProblemWorkspace edgeCases={edgeCases} template={template} alternatives={alternatives} definition={definition}
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} template={template} alternatives={alternatives} definition={definition}
       renderVisual={renderVisualStep}
       renderReasoning={({ step }) => <>
         <p>{step.message}</p>

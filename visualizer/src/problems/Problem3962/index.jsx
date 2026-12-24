@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import SwapWindowView from './SwapWindowView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3962,
@@ -45,7 +46,7 @@ const edgeCases = {
 }
 
 export default function MaximumSubarraySumAfterAtMostKSwaps() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ run, step }) => (
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ run, step }) => (
     <p>
       Swaps only help when a large value from outside the window replaces a small value inside it, so each window pairs its smallest values with the largest outside values. {step.message} {run ? `Best sum: ${run.result}.` : ''}
     </p>

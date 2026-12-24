@@ -3,6 +3,7 @@ import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/s
 import authoredExamples from '../../config/examples/generalized-abbreviation.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap, MAX_VISUAL_LENGTH } from './algorithm';
 import GeneralizedAbbreviationScene from './GeneralizedAbbreviationScene';
+import OverviewVisual from './OverviewVisual';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -21,7 +22,7 @@ const definition = {
 }
 
 function GeneralizedAbbreviationVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <GeneralizedAbbreviationScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => <GeneralizedAbbreviationScene run={run} step={step} />} />
 }
 
 export default GeneralizedAbbreviationVisualizer;

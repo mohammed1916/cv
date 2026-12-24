@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { renderSequenceVisual } from '../families/sequenceStories/SequenceStory';
 import authoredExamples0 from '../../config/examples/collection--1851.js';
@@ -10,7 +11,7 @@ const renderVisual = ({ step }) => renderSequenceVisual(step, definition);
 
 export default function Problem1851Visualizer() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={renderVisual}
       renderReasoning={() => (

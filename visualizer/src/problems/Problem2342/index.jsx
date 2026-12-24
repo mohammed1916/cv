@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import HashMapView from '../../components/shared/HashMapView'
@@ -42,7 +43,7 @@ const edgeCases = {
 };
 
 export default function MaxDigitSumPair() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Two numbers can only pair when their digit sums match, so the table is keyed by digit sum.</p>
     <p>For each digit sum, only the largest number matters: any other partner with that sum gives a smaller pair.</p>
   </>} />

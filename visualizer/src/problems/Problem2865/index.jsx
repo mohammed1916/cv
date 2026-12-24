@@ -1,5 +1,6 @@
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -77,7 +78,7 @@ const edgeCases = {
 }
 
 export default function BeautifulTowersI() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>A mountain has one peak. Going left from the peak, each tower may be lowered but never raised, so the stack of smaller towers gives the cheapest cap for each side.</p>
     <p>For each peak, the left sum and the right sum are computed once from the previous smaller tower, and the best total is kept.</p>
   </>} />

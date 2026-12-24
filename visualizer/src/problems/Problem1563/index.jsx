@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
@@ -47,7 +48,7 @@ const edgeCases = {
 }
 
 export default function StoneGameV() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Bob always throws away the larger part, so Alice scores the smaller part and continues in it.</p>
     <p>A segment's best score is the best split: the smaller side's sum plus the best score of the side that is kept. A tie lets Alice pick the better side.</p>
   </>} />

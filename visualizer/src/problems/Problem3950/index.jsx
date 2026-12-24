@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3950,
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function ExactlyOneConsecutiveSetBits() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Two neighbouring positions are both set exactly when the bit and the one before it are both 1.</p>
     <p>Counting those positions and checking for exactly one answers the question in one pass over the bits.</p>
   </>} />

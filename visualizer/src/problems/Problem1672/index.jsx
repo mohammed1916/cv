@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import storyGuide from './storyGuide.json'
@@ -51,7 +52,7 @@ const edgeCases = {
 }
 
 export default function RichestCustomer() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyGuide} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} storyguide={storyGuide} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Two steps per customer:</strong> add the balances of one customer, then compare that customer total with the best total so far.</p>
     <p><strong>Customers, not banks:</strong> the answer is a row total, so individual balances never decide the winner.</p>
   </>} />

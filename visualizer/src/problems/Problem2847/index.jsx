@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import DigitPeelView from './DigitPeelView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -37,7 +38,7 @@ const edgeCases = {
 }
 
 export default function Problem2847Visualizer() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition}
     renderVisual={renderStep}
     renderReasoning={({ run, step }) => <>
       <p>Using the largest digits first makes the fewest digits possible, and sorting those digits ascending gives the smallest number with that many digits.</p>

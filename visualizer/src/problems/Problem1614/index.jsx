@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -47,7 +48,7 @@ const edgeCases = {
 }
 
 export default function NestingDepth() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Depth is a running count:</strong> an opening parenthesis adds one level and a closing parenthesis removes one.</p>
     <p><strong>Record the peak:</strong> only the largest value reached while scanning matters, so every opening updates the best value.</p>
     <p><strong>Edge notes:</strong> with no parentheses the depth is zero, sibling groups do not add together, and an empty pair still counts as one level.</p>

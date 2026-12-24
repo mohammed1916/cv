@@ -3,6 +3,7 @@ import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/s
 import authoredExamples from '../../config/examples/local--408.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import AbbreviationMatchScene from './AbbreviationMatchScene';
+import OverviewVisual from './OverviewVisual';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -21,7 +22,7 @@ const definition = {
 }
 
 function AbbreviationMatchVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <AbbreviationMatchScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => <AbbreviationMatchScene run={run} step={step} />} />
 }
 
 export default AbbreviationMatchVisualizer;

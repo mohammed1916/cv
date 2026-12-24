@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
@@ -43,7 +44,7 @@ const edgeCases = {
 }
 
 export default function MinimizeMaximumOfArray() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Moves only shift value to the left. The final first element is at least the average of the prefix, so every prefix average is a lower bound on the maximum.</p>
     <p>The prefix averages are also achievable, so the answer is the largest prefix average rounded up, and a limit passes exactly when every prefix fits.</p>
   </>} />

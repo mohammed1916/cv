@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, phases, python } from './algorithm'
@@ -50,7 +51,7 @@ const edgeCases = {
 }
 
 export default function MaxNonOverlapping() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition}
     renderVisual={renderVisual} renderReasoning={() => <>
       <p><strong>Why greedy works:</strong> among subarrays that sum to the target, always take the one that ends earliest. That leaves the largest possible suffix for later choices.</p>
       <p>Taking the target from the current prefix finds a start point. Forgetting earlier prefixes after each cut is what keeps the chosen subarrays disjoint.</p>

@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { parseInput, buildTrace, code, python, phases } from './algorithm'
 
@@ -40,7 +41,7 @@ const edgeCases = {
 }
 
 export default function ImmutabilityHelper() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases}
     definition={definition}
     renderVisual={renderVisual}
     renderReasoning={({ step }) => <p>{step.message} Only the objects on the path to each change are copied; the rest of the structure is shared.</p>}

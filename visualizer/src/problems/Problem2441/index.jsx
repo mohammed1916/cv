@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import HashMapView from '../../components/shared/HashMapView'
@@ -47,7 +48,7 @@ const edgeCases = {
 }
 
 export default function PositiveWithNegative() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The set turns “is -k present?” into a single lookup, so each positive number is checked without scanning the list.</p>
     <p>Only positive numbers are candidates, and the answer is the largest of them that has a partner.</p>
   </>} />

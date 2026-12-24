@@ -1,0 +1,11 @@
+export default function OverviewVisual() {
+  return (
+    <figure className="ov-3975" aria-label={"Overview of problem 3975: Free gaps left in the window"}>
+      <style>{".ov-3975{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3975 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3975 .ov3975-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3975 .ov3975-hl{fill:var(--primary);opacity:.25}\n.ov-3975 .ov3975-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3975 .ov3975-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3975 .ov3975-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3975 .ov3975-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3975 .ov3975-bar{fill:var(--primary);opacity:.8}\n.ov-3975 .ov3975-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3975 .ov3975-edge,.ov-3975 .ov3975-axis,.ov-3975 .ov3975-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3975 .ov3975-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3975 .ov3975-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3975 .ov3975-n0,.ov-3975 .ov3975-n1,.ov-3975 .ov3975-n2,.ov-3975 .ov3975-n3,.ov-3975 .ov3975-n4,.ov-3975 .ov3975-n5,.ov-3975 .ov3975-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3975 *{animation:none!important}}\n@keyframes ov3975-sweep{0%{transform:translateX(0)}100%{transform:translateX(280px)}}.ov3975-cursor{animation:ov3975-sweep 6s linear infinite}"}</style>
+      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
+        <line x1="20" y1="120" x2="300" y2="120" className="ov3975-axis"/><rect x="48" y="34" width="56" height="14" rx="6" className="ov3975-cell ov3975-span"/><rect x="76" y="54" width="84" height="14" rx="6" className="ov3975-cell ov3975-span"/><rect x="216" y="74" width="28" height="14" rx="6" className="ov3975-cell ov3975-span"/><line x1="20" y1="24" x2="20" y2="118" className="ov3975-cursor"/><text x="160" y="140" className="ov3975-cap">{"remove busy spans"}</text>
+      </svg>
+      <figcaption>{"Free gaps left in the window"}</figcaption>
+    </figure>
+  )
+}

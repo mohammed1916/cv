@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, sql, python, phases, sample } from './algorithm'
 import { meta } from './meta'
@@ -54,7 +55,7 @@ const edgeCases = {
 }
 
 export default function CountOccurrences() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>A file counts for a word only when the word has a space on both sides, so “bulls”, “bullish” and a word followed by a period do not match.</p>
     <p>Each word is counted once per file that contains it, so the result is the number of files, not the number of matches inside a file.</p>
     <p>Both target words are returned, so a word that never appears still gets a zero row. The sample table is invented.</p>

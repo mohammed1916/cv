@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import edgeCaseData from './edgeCaseData.json'
 import View3800 from './View3800'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -42,7 +43,7 @@ const edgeCases = {
 }
 
 export default function MinimumCostToMakeTwoBinaryStringsEqual() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Only indices where the bits disagree matter. Type A has s 0 and t 1; type B has s 1 and t 0. Positions are classified only as the scan reaches them.</p>
     <p>A mixed pair (one A with one B) is fixed by one within-string swap or by two flips. A same-type pair is fixed by two flips or by a cross swap plus a within-string swap. A lone leftover mismatch needs one flip.</p>
     <p>Try every number of mixed pairs, price the leftovers, and keep the cheapest total. The winning breakdown stays visible at the result.</p>

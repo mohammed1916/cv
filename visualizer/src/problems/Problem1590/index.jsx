@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
@@ -40,7 +41,7 @@ const edgeCases = {
 }
 
 export default function SumDivisibleVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={({ step }) => <>
     <p><strong>Prefix remainders:</strong> a subarray removal fixes the total when its remainder equals the total remainder, so a map from earlier prefix remainders finds the shortest one.</p>
     <p>{step.message}</p>
     <p><strong>Edge notes:</strong> when the total is already divisible nothing is removed, and a removal that would have to empty the whole array does not count as a proper subarray.</p>

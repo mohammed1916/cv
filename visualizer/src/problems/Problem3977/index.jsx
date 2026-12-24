@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import PowerStateView from './PowerStateView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3977,
@@ -45,7 +46,7 @@ const edgeCases = {
 }
 
 export default function MinimumTimeToReachTargetWithLimitedPower() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ run, step }) => (
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ run, step }) => (
     <p>Time and remaining power form the state, so the fastest arrival is found by Dijkstra on those states and ties are broken by power left. {step.message} {run ? `Answer: [${run.result.join(', ')}].` : ''}</p>
   )} />
 }

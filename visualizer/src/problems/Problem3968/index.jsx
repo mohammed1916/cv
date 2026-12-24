@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import MoveWalkView from './MoveWalkView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3968,
@@ -44,7 +45,7 @@ const edgeCases = {
 }
 
 export default function MaximumManhattanDistanceAfterAllMoves() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ step }) => (
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ step }) => (
     <p>Every underscore can add one to the distance from the origin, but only if it moves away from zero. Replaying with the chosen direction keeps every blank useful. {step.message}</p>
   )} />
 }

@@ -3,6 +3,7 @@ import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/s
 import authoredExamples from '../../config/examples/253.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import MeetingRoomsIIScene from './MeetingRoomsIIScene';
+import OverviewVisual from './OverviewVisual';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -21,7 +22,7 @@ const definition = {
 }
 
 function MeetingRoomsIIVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <MeetingRoomsIIScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => <MeetingRoomsIIScene run={run} step={step} />} />
 }
 
 export default MeetingRoomsIIVisualizer;

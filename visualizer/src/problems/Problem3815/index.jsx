@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: 3815,
@@ -48,7 +49,7 @@ const edgeCases = {
 }
 
 export default function DesignAuctionSystem() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A map keyed by user makes a replacement, update or removal one step, because one user has at most one bid per item.</p>
     <p>The highest bidder is the largest amount, with ties going to the larger user id, which is exactly the order of the sorted bid list shown.</p>
   </>} />

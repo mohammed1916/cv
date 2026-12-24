@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import storyGuide from './storyGuide.json'
@@ -76,7 +77,7 @@ const edgeCases = {
 }
 
 export default function StoneGameVI() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyGuide} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} storyguide={storyGuide} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Key idea:</strong> the stone with the largest combined value is worth the most to whoever takes it, because taking it also denies the opponent.</p>
     <p><strong>Greedy order:</strong> sort by combined value and alternate picks. Alice gets the even positions, Bob the odd ones.</p>
   </>} />

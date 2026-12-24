@@ -3,6 +3,7 @@ import authoredExamples0 from '../../config/examples/local--3909.js';
 
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, pythonLineMap } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '3909',
@@ -48,5 +49,5 @@ const renderReasoning = ({ run, step }) => <>
   </>
 
 export default function CompareBitonicSums() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} />
 }
