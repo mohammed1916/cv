@@ -1,32 +1,51 @@
-const steps = ["Empty","Push","Flush"]
-
 const css = `
-.ov2375 { display: grid; gap: 10px; padding: 12px; color: var(--text); }
-.ov2375 .ov2375-title { font-size: 0.9rem; color: var(--text-dim); }
-.ov2375 .ov2375-track { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.ov2375 .ov2375-chip { padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface2); font-size: 0.85rem; animation: ov2375-pulse 2.4s ease-in-out infinite; }
-.ov2375 .ov2375-arrow { color: var(--text-dim); animation: ov2375-slide 2.4s ease-in-out infinite; }
-.ov2375 .ov2375-badge { font-size: 1.6rem; animation: ov2375-bob 3s ease-in-out infinite; }
-@keyframes ov2375-pulse { 0%, 100% { border-color: var(--border); } 40% { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 25%, transparent); } }
-@keyframes ov2375-slide { 0%, 100% { opacity: 0.4; transform: translateX(0); } 50% { opacity: 1; transform: translateX(3px); } }
-@keyframes ov2375-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-@media (prefers-reduced-motion: reduce) { .ov2375 * { animation: none !important; } }
+.ov2375{display:grid;gap:8px;padding:12px;color:var(--text)}
+.ov2375-title{font-size:0.9rem;color:var(--text-dim)}
+.ov2375-stage{display:grid}
+.ov2375-s{grid-area:1/1;display:grid;gap:6px;animation-duration:9s;animation-iteration-count:infinite}
+.ov2375-svg{width:100%;height:auto;max-height:190px}
+.ov2375-b{fill:var(--surface2);stroke:var(--border);stroke-width:1.5}
+.ov2375-h{fill:color-mix(in srgb,var(--primary) 30%,var(--surface2));stroke:var(--primary);stroke-width:2}
+.ov2375-t{fill:var(--text);font-size:13px;text-anchor:middle}
+.ov2375-d{fill:var(--text-dim);font-size:11px;text-anchor:middle}
+.ov2375-l{fill:none;stroke:var(--border);stroke-width:1.5}
+.ov2375-a{fill:none;stroke:var(--primary);stroke-width:2.5}
+.ov2375-f{fill:var(--primary)}
+.ov2375-p{transform-box:fill-box;transform-origin:center;animation:ov2375-pulse 1.6s ease-in-out infinite}
+.ov2375-m{animation:ov2375-mv 2s ease-in-out infinite}
+.ov2375-cap{font-size:0.85rem;color:var(--text);text-align:center;min-height:1.3em}
+.ov2375-goal{font-size:0.82rem;color:var(--text-dim);border-top:1px solid var(--border);padding-top:6px}
+@keyframes ov2375-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes ov2375-mv{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+@keyframes ov2375-k0{0%{opacity:1}28.33%{opacity:1}33.33%{opacity:0}100%{opacity:0}}
+.ov2375-s0{animation-name:ov2375-k0}
+@keyframes ov2375-k1{0%{opacity:0}33.33%{opacity:0}38.33%{opacity:1}61.67%{opacity:1}66.67%{opacity:0}100%{opacity:0}}
+.ov2375-s1{animation-name:ov2375-k1}
+@keyframes ov2375-k2{0%{opacity:0}66.67%{opacity:0}71.67%{opacity:1}95.00%{opacity:1}100.00%{opacity:0}100%{opacity:0}}
+.ov2375-s2{animation-name:ov2375-k2}
+@media (prefers-reduced-motion: reduce){.ov2375-s{animation:none!important;opacity:0}.ov2375-s2{animation:none!important;opacity:1}.ov2375-m,.ov2375-p{animation:none!important}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2375" role="img" aria-label={`Construct Smallest Number From DI String: ${steps.join(', then ')}`}>
+    <div className="ov2375" role="img" aria-label="Construct Smallest Number From DI String: push digits onto a stack and pop a run only when the pattern says increase, giving the smallest permutation that fits">
       <style>{css}</style>
       <div className="ov2375-title">Construct Smallest Number From DI String</div>
-      <div className="ov2375-track">
-        {steps.map((label, i) => (
-          <span key={label} style={{ display: 'contents' }}>
-            <span className="ov2375-chip" style={{ animationDelay: `${i * 0.6}s` }}>{label}</span>
-            {i < steps.length - 1 && <span className="ov2375-arrow" style={{ animationDelay: `${i * 0.6 + 0.3}s` }}>→</span>}
-          </span>
-        ))}
+      <div className="ov2375-stage">
+        <div className="ov2375-s ov2375-s0">
+          <svg viewBox="0 0 340 170" className="ov2375-svg" role="presentation"><rect x="110" y="50" width="50" height="40" rx="6" className="ov2375-b"/><text x="135.0" y="75.0" className="ov2375-t">D</text><rect x="166" y="50" width="50" height="40" rx="6" className="ov2375-b"/><text x="191.0" y="75.0" className="ov2375-t">I</text><rect x="222" y="50" width="50" height="40" rx="6" className="ov2375-b"/><text x="247.0" y="75.0" className="ov2375-t">D</text></svg>
+          <div className="ov2375-cap">Pattern D I D: D means the next digit is smaller</div>
+        </div>
+        <div className="ov2375-s ov2375-s1">
+          <svg viewBox="0 0 340 170" className="ov2375-svg" role="presentation"><rect x="110" y="50" width="50" height="40" rx="6" className="ov2375-h"/><text x="135.0" y="75.0" className="ov2375-t">1</text><rect x="166" y="50" width="50" height="40" rx="6" className="ov2375-h"/><text x="191.0" y="75.0" className="ov2375-t">2</text><text x="170" y="130" className="ov2375-d">stack: 1 2</text></svg>
+          <div className="ov2375-cap">Push 1; D keeps it waiting on the stack; push 2</div>
+        </div>
+        <div className="ov2375-s ov2375-s2">
+          <svg viewBox="0 0 340 170" className="ov2375-svg" role="presentation"><rect x="60" y="50" width="50" height="40" rx="6" className="ov2375-h"/><text x="85.0" y="75.0" className="ov2375-t">2</text><rect x="116" y="50" width="50" height="40" rx="6" className="ov2375-h"/><text x="141.0" y="75.0" className="ov2375-t">1</text><rect x="172" y="50" width="50" height="40" rx="6" className="ov2375-b"/><text x="197.0" y="75.0" className="ov2375-t">3</text><rect x="228" y="50" width="50" height="40" rx="6" className="ov2375-b"/><text x="253.0" y="75.0" className="ov2375-t">4</text><text x="170" y="160" className="ov2375-t">answer 2 1 4 3</text></svg>
+          <div className="ov2375-cap">I pops the stack: output 2 1 3 4 ... smallest that fits</div>
+        </div>
       </div>
-      <div className="ov2375-badge" aria-hidden="true">📚</div>
+      <div className="ov2375-goal">Goal: push digits onto a stack and pop a run only when the pattern says increase, giving the smallest permutation that fits</div>
     </div>
   )
 }

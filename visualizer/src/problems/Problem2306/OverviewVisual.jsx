@@ -1,32 +1,57 @@
-const steps = ["Start","Group","Compare letters","Total"]
-
 const css = `
-.ov2306 { display: grid; gap: 10px; padding: 12px; color: var(--text); }
-.ov2306 .ov2306-title { font-size: 0.9rem; color: var(--text-dim); }
-.ov2306 .ov2306-track { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.ov2306 .ov2306-chip { padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface2); font-size: 0.85rem; animation: ov2306-pulse 2.4s ease-in-out infinite; }
-.ov2306 .ov2306-arrow { color: var(--text-dim); animation: ov2306-slide 2.4s ease-in-out infinite; }
-.ov2306 .ov2306-badge { font-size: 1.6rem; animation: ov2306-bob 3s ease-in-out infinite; }
-@keyframes ov2306-pulse { 0%, 100% { border-color: var(--border); } 40% { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 25%, transparent); } }
-@keyframes ov2306-slide { 0%, 100% { opacity: 0.4; transform: translateX(0); } 50% { opacity: 1; transform: translateX(3px); } }
-@keyframes ov2306-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-@media (prefers-reduced-motion: reduce) { .ov2306 * { animation: none !important; } }
+.ov2306{display:grid;gap:8px;padding:12px;color:var(--text)}
+.ov2306-title{font-size:0.9rem;color:var(--text-dim)}
+.ov2306-stage{display:grid}
+.ov2306-s{grid-area:1/1;display:grid;gap:6px;animation-duration:12s;animation-iteration-count:infinite}
+.ov2306-svg{width:100%;height:auto;max-height:190px}
+.ov2306-b{fill:var(--surface2);stroke:var(--border);stroke-width:1.5}
+.ov2306-h{fill:color-mix(in srgb,var(--primary) 30%,var(--surface2));stroke:var(--primary);stroke-width:2}
+.ov2306-t{fill:var(--text);font-size:13px;text-anchor:middle}
+.ov2306-d{fill:var(--text-dim);font-size:11px;text-anchor:middle}
+.ov2306-l{fill:none;stroke:var(--border);stroke-width:1.5}
+.ov2306-a{fill:none;stroke:var(--primary);stroke-width:2.5}
+.ov2306-f{fill:var(--primary)}
+.ov2306-p{transform-box:fill-box;transform-origin:center;animation:ov2306-pulse 1.6s ease-in-out infinite}
+.ov2306-m{animation:ov2306-mv 2s ease-in-out infinite}
+.ov2306-cap{font-size:0.85rem;color:var(--text);text-align:center;min-height:1.3em}
+.ov2306-goal{font-size:0.82rem;color:var(--text-dim);border-top:1px solid var(--border);padding-top:6px}
+@keyframes ov2306-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes ov2306-mv{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+@keyframes ov2306-k0{0%{opacity:1}21.25%{opacity:1}25.00%{opacity:0}100%{opacity:0}}
+.ov2306-s0{animation-name:ov2306-k0}
+@keyframes ov2306-k1{0%{opacity:0}25.00%{opacity:0}28.75%{opacity:1}46.25%{opacity:1}50.00%{opacity:0}100%{opacity:0}}
+.ov2306-s1{animation-name:ov2306-k1}
+@keyframes ov2306-k2{0%{opacity:0}50.00%{opacity:0}53.75%{opacity:1}71.25%{opacity:1}75.00%{opacity:0}100%{opacity:0}}
+.ov2306-s2{animation-name:ov2306-k2}
+@keyframes ov2306-k3{0%{opacity:0}75.00%{opacity:0}78.75%{opacity:1}96.25%{opacity:1}100.00%{opacity:0}100%{opacity:0}}
+.ov2306-s3{animation-name:ov2306-k3}
+@media (prefers-reduced-motion: reduce){.ov2306-s{animation:none!important;opacity:0}.ov2306-s3{animation:none!important;opacity:1}.ov2306-m,.ov2306-p{animation:none!important}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2306" role="img" aria-label={`Naming a Company: ${steps.join(', then ')}`}>
+    <div className="ov2306" role="img" aria-label="Naming a Company: swap the first letters of two ideas; the swap is valid only when neither new name is already an idea">
       <style>{css}</style>
       <div className="ov2306-title">Naming a Company</div>
-      <div className="ov2306-track">
-        {steps.map((label, i) => (
-          <span key={label} style={{ display: 'contents' }}>
-            <span className="ov2306-chip" style={{ animationDelay: `${i * 0.6}s` }}>{label}</span>
-            {i < steps.length - 1 && <span className="ov2306-arrow" style={{ animationDelay: `${i * 0.6 + 0.3}s` }}>→</span>}
-          </span>
-        ))}
+      <div className="ov2306-stage">
+        <div className="ov2306-s ov2306-s0">
+          <svg viewBox="0 0 340 170" className="ov2306-svg" role="presentation"><text x="90" y="40" className="ov2306-t">c group: coffee</text><text x="250" y="40" className="ov2306-t">d group: donuts</text></svg>
+          <div className="ov2306-cap">Ideas: coffee and donuts. Group them by first letter</div>
+        </div>
+        <div className="ov2306-s ov2306-s1">
+          <svg viewBox="0 0 340 170" className="ov2306-svg" role="presentation"><rect x="40" y="50" width="44" height="40" rx="6" className="ov2306-h"/><text x="62.0" y="75.0" className="ov2306-t">d</text><rect x="90" y="50" width="44" height="40" rx="6" className="ov2306-h"/><text x="112.0" y="75.0" className="ov2306-t">offee</text><rect x="200" y="70" width="44" height="40" rx="6" className="ov2306-h"/><text x="222.0" y="95.0" className="ov2306-t">c</text><rect x="250" y="70" width="44" height="40" rx="6" className="ov2306-h"/><text x="272.0" y="95.0" className="ov2306-t">onuts</text></svg>
+          <div className="ov2306-cap">Swap the first letters: doffee and conuts</div>
+        </div>
+        <div className="ov2306-s ov2306-s2">
+          <svg viewBox="0 0 340 170" className="ov2306-svg" role="presentation"><text x="170" y="40" className="ov2306-t">doffee and conuts are not ideas</text><text x="170" y="120" className="ov2306-d">so the pair forms a company name</text></svg>
+          <div className="ov2306-cap">Check both new names are not in the original list</div>
+        </div>
+        <div className="ov2306-s ov2306-s3">
+          <svg viewBox="0 0 340 170" className="ov2306-svg" role="presentation"><text x="170" y="110" className="ov2306-t">each valid pair counts 2</text></svg>
+          <div className="ov2306-cap">Count each valid swap once for every pair of groups</div>
+        </div>
       </div>
-      <div className="ov2306-badge" aria-hidden="true">🧭</div>
+      <div className="ov2306-goal">Goal: swap the first letters of two ideas; the swap is valid only when neither new name is already an idea</div>
     </div>
   )
 }
