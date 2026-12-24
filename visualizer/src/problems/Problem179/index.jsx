@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/largest-number.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import LargestNumberScene from './LargestNumberScene';
@@ -26,4 +24,4 @@ function LargestNumberVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <LargestNumberScene run={run} step={step} />} />
 }
 
-export default withProblemStory(LargestNumberVisualizer, storyGuide);
+export default LargestNumberVisualizer;

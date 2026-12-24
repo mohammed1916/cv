@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/repeated-dna-sequences.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import RepeatedDnaScene from './RepeatedDnaScene';
@@ -28,4 +26,4 @@ function RepeatedDnaSequencesVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <RepeatedDnaScene run={run} step={step} />} />
 }
 
-export default withProblemStory(RepeatedDnaSequencesVisualizer, storyGuide);
+export default RepeatedDnaSequencesVisualizer;

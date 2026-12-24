@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/best-time-buy-sell-stock-iv.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import BestTimeBuySellStockIVScene from './BestTimeBuySellStockIVScene';
@@ -27,4 +25,4 @@ function BestTimeBuySellStockIVVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <BestTimeBuySellStockIVScene run={run} step={step} />} />
 }
 
-export default withProblemStory(BestTimeBuySellStockIVVisualizer, storyGuide);
+export default BestTimeBuySellStockIVVisualizer;

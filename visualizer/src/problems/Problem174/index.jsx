@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/dungeon-game.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import DungeonGameScene from './DungeonGameScene';
@@ -26,4 +24,4 @@ function DungeonGameVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <DungeonGameScene run={run} step={step} />} />
 }
 
-export default withProblemStory(DungeonGameVisualizer, storyGuide);
+export default DungeonGameVisualizer;

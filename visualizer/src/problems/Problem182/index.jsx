@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/duplicate-emails.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import DuplicateEmailsScene from './DuplicateEmailsScene';
@@ -26,4 +24,4 @@ function DuplicateEmailsVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <DuplicateEmailsScene run={run} step={step} />} />
 }
 
-export default withProblemStory(DuplicateEmailsVisualizer, storyGuide);
+export default DuplicateEmailsVisualizer;

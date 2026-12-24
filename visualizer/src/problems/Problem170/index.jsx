@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/two-sum-iii.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import TwoSumIIIScene from './TwoSumIIIScene';
@@ -27,4 +25,4 @@ function TwoSumIIIVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <TwoSumIIIScene run={run} step={step} />} />
 }
 
-export default withProblemStory(TwoSumIIIVisualizer, storyGuide);
+export default TwoSumIIIVisualizer;

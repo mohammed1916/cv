@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/reverse-words-in-string-ii.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import ReverseWordsScene from './ReverseWordsScene';
@@ -28,4 +26,4 @@ function ReverseWordsInAStringIiVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <ReverseWordsScene run={run} step={step} />} />
 }
 
-export default withProblemStory(ReverseWordsInAStringIiVisualizer, storyGuide);
+export default ReverseWordsInAStringIiVisualizer;

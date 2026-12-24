@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/consecutive-numbers.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import ConsecutiveNumbersScene from './ConsecutiveNumbersScene';
@@ -26,4 +24,4 @@ function ConsecutiveNumbersVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <ConsecutiveNumbersScene run={run} step={step} />} />
 }
 
-export default withProblemStory(ConsecutiveNumbersVisualizer, storyGuide);
+export default ConsecutiveNumbersVisualizer;

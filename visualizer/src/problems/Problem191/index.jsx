@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/number-of1-bits.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import NumberOf1BitsScene from './NumberOf1BitsScene';
@@ -27,4 +25,4 @@ function NumberOf1BitsVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <NumberOf1BitsScene run={run} step={step} />} />
 }
 
-export default withProblemStory(NumberOf1BitsVisualizer, storyGuide);
+export default NumberOf1BitsVisualizer;

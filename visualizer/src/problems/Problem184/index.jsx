@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/department-highest-salary.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import DepartmentHighestSalaryScene from './DepartmentHighestSalaryScene';
@@ -30,4 +28,4 @@ function DepartmentHighestSalaryVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <DepartmentHighestSalaryScene run={run} step={step} />} />
 }
 
-export default withProblemStory(DepartmentHighestSalaryVisualizer, storyGuide);
+export default DepartmentHighestSalaryVisualizer;

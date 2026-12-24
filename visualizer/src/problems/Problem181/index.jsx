@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/employees-earning-more.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import EmployeesEarningMoreScene from './EmployeesEarningMoreScene';
@@ -26,4 +24,4 @@ function EmployeesEarningMoreVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <EmployeesEarningMoreScene run={run} step={step} />} />
 }
 
-export default withProblemStory(EmployeesEarningMoreVisualizer, storyGuide);
+export default EmployeesEarningMoreVisualizer;

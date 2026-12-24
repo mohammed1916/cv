@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/rotate-array.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import RotateArrayScene from './RotateArrayScene';
@@ -28,4 +26,4 @@ function RotateArrayVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <RotateArrayScene run={run} step={step} />} />
 }
 
-export default withProblemStory(RotateArrayVisualizer, storyGuide);
+export default RotateArrayVisualizer;

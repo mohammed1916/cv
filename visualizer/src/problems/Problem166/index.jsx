@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/fraction-to-recurring-decimal.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import FractionToRecurringDecimalScene from './FractionToRecurringDecimalScene';
@@ -29,4 +27,4 @@ function FractionToRecurringDecimalVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <FractionToRecurringDecimalScene run={run} step={step} />} />
 }
 
-export default withProblemStory(FractionToRecurringDecimalVisualizer, storyGuide);
+export default FractionToRecurringDecimalVisualizer;

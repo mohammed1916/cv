@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/department-top-three-salaries.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import DepartmentTopThreeSalariesScene from './DepartmentTopThreeSalariesScene';
@@ -31,4 +29,4 @@ function DepartmentTopThreeSalariesVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <DepartmentTopThreeSalariesScene run={run} step={step} />} />
 }
 
-export default withProblemStory(DepartmentTopThreeSalariesVisualizer, storyGuide);
+export default DepartmentTopThreeSalariesVisualizer;

@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/combine-two-tables.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import CombineTwoTablesScene from './CombineTwoTablesScene';
@@ -26,4 +24,4 @@ function CombineTwoTablesVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <CombineTwoTablesScene run={run} step={step} />} />
 }
 
-export default withProblemStory(CombineTwoTablesVisualizer, storyGuide);
+export default CombineTwoTablesVisualizer;
