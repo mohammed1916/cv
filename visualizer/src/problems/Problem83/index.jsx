@@ -1,7 +1,6 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
+import edgeCaseData from './edgeCaseData.json'
 import authoredExamples from '../../config/examples/local--83.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap, VISUAL_LIMIT } from './algorithm';
 import RemoveDuplicatesSortedListScene from './RemoveDuplicatesSortedListScene';
@@ -22,8 +21,22 @@ const definition = {
   ],
 }
 
-function RemoveDuplicatesSortedListVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <RemoveDuplicatesSortedListScene run={run} step={step} />} />
+const renderVisual = ({ run, step }) => <RemoveDuplicatesSortedListScene run={run} step={step} />
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
 }
 
-export default withProblemStory(RemoveDuplicatesSortedListVisualizer, storyGuide);
+function RemoveDuplicatesSortedListVisualizer() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} />
+}
+
+export default RemoveDuplicatesSortedListVisualizer;

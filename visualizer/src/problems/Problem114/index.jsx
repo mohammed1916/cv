@@ -1,7 +1,6 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
+import edgeCaseData from './edgeCaseData.json'
 import authoredExamples from '../../config/examples/flatten-binary-tree-to-linked-list.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import FlattenTreeScene from './FlattenTreeScene';
@@ -23,8 +22,22 @@ const definition = {
   ],
 }
 
-function FlattenVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <FlattenTreeScene run={run} step={step} />} />
+const renderVisual = ({ run, step }) => <FlattenTreeScene run={run} step={step} />
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
 }
 
-export default withProblemStory(FlattenVisualizer, storyGuide);
+function FlattenVisualizer() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} />
+}
+
+export default FlattenVisualizer;
