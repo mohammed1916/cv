@@ -180,6 +180,7 @@ function HelpMenu({ onTutorial, onAbout, onProgress, onQuest }) {
           Help &amp; Tutorial
         </button>
         {onQuest && <button type="button" role="menuitem" onClick={() => choose(onQuest)}>Mastery quest</button>}
+        <button type="button" role="menuitem" onClick={() => choose(() => { window.location.href = '/studio/index.html'; })}>Local visualization studio</button>
         <button type="button" role="menuitem" onClick={() => choose(onProgress)}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M4 20V10" />

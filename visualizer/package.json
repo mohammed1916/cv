@@ -42,7 +42,11 @@
     "eval:views": "node src/components/component_v3/eval/run-llm.mjs",
     "gen:problem-data": "node scripts/build-problem-data.mjs",
     "gen:catalog": "npm run build:definition-groups && node scripts/build-problem-catalog.mjs",
-    "gen:seo": "npm run build:seo"
+    "gen:seo": "npm run build:seo",
+    "prepare:studio": "node scripts/prepare-studio.mjs",
+    "predev": "npm run prepare:studio",
+    "prebuild": "npm run prepare:studio",
+    "prebuild:firebase": "npm run prepare:studio"
   },
   "dependencies": {
     "@ai-sdk/react": "^4.0.69",
@@ -51,6 +55,7 @@
     "@monaco-editor/react": "^4.7.0",
     "@tanstack/react-virtual": "^3.14.26",
     "@vercel/analytics": "^2.0.1",
+    "@visualizer/local-studio": "file:vendor/visualizer-local-studio-0.1.0.tgz",
     "ai": "^7.0.66",
     "firebase": "^12.19.0",
     "firebase-functions": "^7.4.0",
