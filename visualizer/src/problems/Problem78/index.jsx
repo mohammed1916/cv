@@ -1,7 +1,7 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
+import { StoryGuideContext } from '../../components/shared/StoryGuideContext';
 import authoredExamples from '../../config/examples/subsets.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import SubsetsScene from './SubsetsScene';
@@ -27,4 +27,6 @@ function SubsetsVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <SubsetsScene run={run} step={step} />} />
 }
 
-export default withProblemStory(SubsetsVisualizer, storyGuide);
+export default function WithStoryGuide() {
+  return <StoryGuideContext.Provider value={storyGuide}><SubsetsVisualizer /></StoryGuideContext.Provider>
+}

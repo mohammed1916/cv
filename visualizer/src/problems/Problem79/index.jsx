@@ -1,7 +1,7 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
+import { StoryGuideContext } from '../../components/shared/StoryGuideContext';
 import authoredExamples from '../../config/examples/word-search.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import WordSearchScene from './WordSearchScene';
@@ -26,4 +26,6 @@ function WordSearchVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <WordSearchScene run={run} step={step} />} />
 }
 
-export default withProblemStory(WordSearchVisualizer, storyGuide);
+export default function WithStoryGuide() {
+  return <StoryGuideContext.Provider value={storyGuide}><WordSearchVisualizer /></StoryGuideContext.Provider>
+}

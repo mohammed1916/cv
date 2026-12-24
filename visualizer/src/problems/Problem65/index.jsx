@@ -1,7 +1,7 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
+import { StoryGuideContext } from '../../components/shared/StoryGuideContext';
 import authoredExamples from '../../config/examples/local--65.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import ValidNumberScene from './ValidNumberScene';
@@ -26,4 +26,6 @@ function ValidNumberVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <ValidNumberScene run={run} step={step} />} />
 }
 
-export default withProblemStory(ValidNumberVisualizer, storyGuide);
+export default function WithStoryGuide() {
+  return <StoryGuideContext.Provider value={storyGuide}><ValidNumberVisualizer /></StoryGuideContext.Provider>
+}

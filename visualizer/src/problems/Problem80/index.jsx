@@ -1,7 +1,7 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
+import { StoryGuideContext } from '../../components/shared/StoryGuideContext';
 import authoredExamples from '../../config/examples/local--80.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap, VISUAL_LIMIT } from './algorithm';
 import RemoveDuplicatesIIScene from './RemoveDuplicatesIIScene';
@@ -29,4 +29,6 @@ function RemoveDuplicatesIIVisualizer() {
   </>} />
 }
 
-export default withProblemStory(RemoveDuplicatesIIVisualizer, storyGuide);
+export default function WithStoryGuide() {
+  return <StoryGuideContext.Provider value={storyGuide}><RemoveDuplicatesIIVisualizer /></StoryGuideContext.Provider>
+}

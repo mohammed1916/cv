@@ -1,7 +1,7 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
+import { StoryGuideContext } from '../../components/shared/StoryGuideContext';
 import authoredExamples from '../../config/examples/edit-distance.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import EditDistanceScene from './EditDistanceScene';
@@ -26,4 +26,6 @@ function EditDistanceVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <EditDistanceScene run={run} step={step} />} />
 }
 
-export default withProblemStory(EditDistanceVisualizer, storyGuide);
+export default function WithStoryGuide() {
+  return <StoryGuideContext.Provider value={storyGuide}><EditDistanceVisualizer /></StoryGuideContext.Provider>
+}

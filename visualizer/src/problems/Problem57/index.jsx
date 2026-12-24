@@ -1,7 +1,7 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
+import { StoryGuideContext } from '../../components/shared/StoryGuideContext';
 import authoredExamples from '../../config/examples/insert-interval.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import InsertIntervalScene from './InsertIntervalScene';
@@ -26,4 +26,6 @@ function InsertIntervalVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <InsertIntervalScene run={run} step={step} />} />
 }
 
-export default withProblemStory(InsertIntervalVisualizer, storyGuide);
+export default function WithStoryGuide() {
+  return <StoryGuideContext.Provider value={storyGuide}><InsertIntervalVisualizer /></StoryGuideContext.Provider>
+}

@@ -1,7 +1,7 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
+import { StoryGuideContext } from '../../components/shared/StoryGuideContext';
 import authoredExamples from '../../config/examples/sqrtx.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import SqrtxScene from './SqrtxScene';
@@ -26,4 +26,6 @@ function SqrtxVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <SqrtxScene run={run} step={step} />} />
 }
 
-export default withProblemStory(SqrtxVisualizer, storyGuide);
+export default function WithStoryGuide() {
+  return <StoryGuideContext.Provider value={storyGuide}><SqrtxVisualizer /></StoryGuideContext.Provider>
+}

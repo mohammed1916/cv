@@ -1,7 +1,7 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
+import { StoryGuideContext } from '../../components/shared/StoryGuideContext';
 import authoredExamples from '../../config/examples/sort-colors.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import SortColorsScene from './SortColorsScene';
@@ -27,4 +27,6 @@ function SortColorsVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <SortColorsScene run={run} step={step} />} />
 }
 
-export default withProblemStory(SortColorsVisualizer, storyGuide);
+export default function WithStoryGuide() {
+  return <StoryGuideContext.Provider value={storyGuide}><SortColorsVisualizer /></StoryGuideContext.Provider>
+}

@@ -1,7 +1,7 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
+import { StoryGuideContext } from '../../components/shared/StoryGuideContext';
 import authoredExamples from '../../config/examples/search-a-2d-matrix.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import SearchMatrixScene from './SearchMatrixScene';
@@ -26,4 +26,6 @@ function SearchA2DMatrixVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <SearchMatrixScene run={run} step={step} />} />
 }
 
-export default withProblemStory(SearchA2DMatrixVisualizer, storyGuide);
+export default function WithStoryGuide() {
+  return <StoryGuideContext.Provider value={storyGuide}><SearchA2DMatrixVisualizer /></StoryGuideContext.Provider>
+}

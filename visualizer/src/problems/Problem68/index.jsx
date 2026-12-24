@@ -1,7 +1,7 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
+import { StoryGuideContext } from '../../components/shared/StoryGuideContext';
 import authoredExamples from '../../config/examples/local--68.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import TextJustificationScene from './TextJustificationScene';
@@ -29,4 +29,6 @@ function TextJustificationVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <TextJustificationScene run={run} step={step} />} />
 }
 
-export default withProblemStory(TextJustificationVisualizer, storyGuide);
+export default function WithStoryGuide() {
+  return <StoryGuideContext.Provider value={storyGuide}><TextJustificationVisualizer /></StoryGuideContext.Provider>
+}

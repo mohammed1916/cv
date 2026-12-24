@@ -1,7 +1,7 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
+import { StoryGuideContext } from '../../components/shared/StoryGuideContext';
 import authoredExamples from '../../config/examples/unique-paths.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import UniquePathsScene from './UniquePathsScene';
@@ -26,4 +26,6 @@ function UniquePathsVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <UniquePathsScene run={run} step={step} />} />
 }
 
-export default withProblemStory(UniquePathsVisualizer, storyGuide);
+export default function WithStoryGuide() {
+  return <StoryGuideContext.Provider value={storyGuide}><UniquePathsVisualizer /></StoryGuideContext.Provider>
+}
