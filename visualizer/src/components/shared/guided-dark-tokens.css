@@ -1,0 +1,20 @@
+/* Dark-theme palette shared by every guided surface (stage bar, lesson, template comparison).
+   Defined once here; components use the variables instead of repeating hex values. */
+:root[data-theme="dark"] {
+  /* Deep sea-teal palette: surfaces are dark teal-navy, the accent is teal, matches are emerald. */
+  --gl-card: #0b1d24;
+  --gl-card-raised: #102a32;
+  --gl-line: rgb(94 234 212 / .14);
+  --gl-line-strong: rgb(94 234 212 / .28);
+  --gl-accent: #5eead4;
+  --gl-accent-soft: rgb(45 212 191 / .13);
+  --gl-ok: #6ee7b7;
+  --gl-ok-soft: rgb(16 185 129 / .16);
+  --gl-warn: #fda4af;
+  --gl-warn-soft: rgb(251 113 133 / .14);
+  --gl-shadow: 0 10px 28px rgb(0 0 0 / .38), 0 1px 0 rgb(255 255 255 / .04) inset;
+  /* Status tints for diff rows and boxes (changed = amber, same = emerald, other = slate). */
+  --gl-warn-tint: rgb(251 191 36 / .08);
+  --gl-ok-tint: rgb(52 211 153 / .08);
+  --gl-neutral-tint: rgb(148 163 184 / .08);
+}

@@ -1240,7 +1240,8 @@
 }
 
 /* Text-only steps: no empty visual column; the lesson spans the full width. */
-.guided-learning--split>.guided-learning__scene:empty {
+.guided-learning--split>.guided-learning__scene:empty,
+.guided-learning__scene[data-empty="true"] {
   display: none;
 }
 
@@ -3169,4 +3170,163 @@
 
 .guided-learning--split>.guided-learning__pipeline {
   grid-area: chain;
+}
+
+/* Dark theme: the stage dots, tags, popovers and decision line below were light-only hex values, so on the dark page
+   unvisited stages showed as pale circles with faint icons. Give them dark surfaces and light ink. */
+:root[data-theme="dark"] .guided-learning__step[data-state=todo] .guided-learning__dot {
+  border-color: rgb(255 255 255 / .18);
+  background: rgb(255 255 255 / .08);
+  color: #cbd5e1;
+}
+:root[data-theme="dark"] .guided-learning__step[data-state=done] .guided-learning__dot { color: #6ee7b7; }
+:root[data-theme="dark"] .guided-learning__chain-title { background: var(--surface2); color: #cbd5e1; }
+:root[data-theme="dark"] .guided-learning--split .guided-decision { border-color: #475569; background: #1e1e3f; color: #e2e8f0; }
+:root[data-theme="dark"] .guided-learning--split .guided-decision[data-status="match"] { border-color: #818cf8; background: rgb(99 102 241 / .18); color: #e0e7ff; }
+:root[data-theme="dark"] .guided-learning--split .guided-decision[data-status="mismatch"] { border-color: #fb7185; background: rgb(225 29 72 / .16); color: #fecdd3; }
+:root[data-theme="dark"] .guided-notice button:hover { background: rgb(255 255 255 / .1); }
+:root[data-theme="dark"] .guided-notice button { color: #cbd5e1; }
+:root[data-theme="dark"] .guided-learning .guided-stage-tag,
+:root[data-theme="dark"] .guided-learning .guided-stage-tag--approach { background: #1e1e3f; color: #cbd5e1; border-color: #3b3b63; }
+:root[data-theme="dark"] .guided-stage-tag--approach { color: #94a3b8; }
+:root[data-theme="dark"] .guided-stage-tag--scope { color: #cbd5e1; background: #17172e; }
+:root[data-theme="dark"] .guided-approach-menu__head { color: #94a3b8; }
+:root[data-theme="dark"] .guided-approach-menu__head:hover { color: #c7d2fe; }
+:root[data-theme="dark"] .guided-approach-menu__index,
+:root[data-theme="dark"] .guided-approach-menu__check { color: #94a3b8; }
+:root[data-theme="dark"] .guided-approach-menu__check { color: #c7d2fe; }
+:root[data-theme="dark"] .guided-approach-menu__row.is-active { background: rgb(255 255 255 / .08); }
+:root[data-theme="dark"] .guided-approach-menu__row.is-selected { background: rgb(99 102 241 / .2); }
+:root[data-theme="dark"] .guided-drum { background: var(--surface); }
+:root[data-theme="dark"] .guided-drum__bracket svg { color: #94a3b8; }
+
+/* Dark theme "lesson cards": every block of the guided section sits in its own enclosure with consistent padding,
+   margin, a hairline border, a soft shadow and one indigo accent. Light theme keeps its own rules. */
+/* Palette tokens (--gl-*) live in guided-dark-tokens.css. */
+/* Tighter rhythm: the playback bar floats, so the page only needs a modest bottom reserve. */
+:root[data-theme="dark"] .guided-learning--split {
+  row-gap: 10px;
+  --split-pad-top: 14px;
+  padding: 14px 24px calc(var(--guided-controls-h, 96px) * .5 + 24px + env(safe-area-inset-bottom));
+}
+:root[data-theme="dark"] .guided-learning--split>.guided-learning__caption {
+  margin-top: 0;
+}
+:root[data-theme="dark"] .guided-learning--split>h2 {
+  margin: 4px 0 0;
+}
+:root[data-theme="dark"] .guided-learning--split>.guided-learning__pipeline {
+  gap: 0;
+}
+:root[data-theme="dark"] .guided-learning__chain-title,
+:root[data-theme="dark"] .guided-learning--split .guided-decision {
+  margin-block: 0;
+}
+/* Stage bar: one enclosed card with room around the stages. */
+:root[data-theme="dark"] .guided-learning--split>.guided-learning__chain,
+:root[data-theme="dark"] .guided-learning__pipeline .guided-stage-bar {
+  background: var(--gl-card);
+  border: 1px solid var(--gl-line);
+  border-radius: 16px;
+  padding: 12px 16px;
+  box-shadow: var(--gl-shadow);
+}
+:root[data-theme="dark"] .guided-stage-stack .guided-stage-bar {
+  box-shadow: none;
+}
+:root[data-theme="dark"] .guided-learning__chain-title {
+  border: 1px solid var(--gl-line);
+  background: var(--gl-card-raised);
+  color: #cbd5e1;
+}
+/* Lesson caption: a raised card with a clear accent edge. */
+:root[data-theme="dark"] .guided-learning--split>.guided-learning__caption,
+:root[data-theme="dark"] .guided-learning__caption {
+  background: var(--gl-card);
+  border: 1px solid var(--gl-line);
+  border-left: 3px solid var(--gl-accent);
+  border-radius: 16px;
+  padding: 20px 24px;
+  box-shadow: var(--gl-shadow);
+  color: #e2e8f0;
+}
+:root[data-theme="dark"] .guided-learning__caption strong {
+  display: block;
+  margin-bottom: 6px;
+  color: #f8fafc;
+  font-size: 1rem;
+}
+:root[data-theme="dark"] .guided-learning__caption p {
+  margin: 0;
+  color: #cbd5e1;
+}
+/* Scene: the visual is framed by its own card with padding and a quiet accent glow. */
+:root[data-theme="dark"] .guided-learning__scene[data-execution=false] {
+  background: radial-gradient(ellipse at top, var(--gl-accent-soft), transparent 70%), var(--gl-card);
+  border: 1px solid var(--gl-line);
+  border-radius: 16px;
+  padding: 20px;
+  margin-block: 12px;
+  box-shadow: var(--gl-shadow);
+}
+/* Playback controls: a single floating bar with even spacing and rounded ends. */
+:root[data-theme="dark"] .guided-learning__controls {
+  background: var(--gl-card-raised);
+  border: 1px solid var(--gl-line);
+  border-radius: 14px;
+  padding: 10px 14px;
+  margin-block: 10px;
+  box-shadow: var(--gl-shadow);
+}
+/* Decision line: a clear status component instead of a bare sentence. */
+:root[data-theme="dark"] .guided-learning--split .guided-decision {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  border: 1px solid var(--gl-line-strong);
+  border-left: 4px solid var(--gl-accent);
+  border-radius: 12px;
+  background: var(--gl-accent-soft);
+  color: #ccfbf1;
+  font-size: 14px;
+  line-height: 1.5;
+  box-shadow: 0 4px 14px rgb(0 0 0 / .22);
+}
+:root[data-theme="dark"] .guided-learning--split .guided-decision[data-status="match"] {
+  border-left-color: var(--gl-ok);
+  background: var(--gl-ok-soft);
+  color: #d1fae5;
+}
+:root[data-theme="dark"] .guided-learning--split .guided-decision[data-status="mismatch"] {
+  border-left-color: var(--gl-warn);
+  background: var(--gl-warn-soft);
+  color: #ffe4e6;
+}
+/* Notice and stage-scene buttons: soft enclosure and consistent radius. */
+:root[data-theme="dark"] .guided-notice {
+  background: var(--gl-card-raised);
+  border: 1px solid var(--gl-line-strong);
+  border-radius: 12px;
+  padding: 10px 14px;
+  box-shadow: var(--gl-shadow);
+  color: #e2e8f0;
+}
+:root[data-theme="dark"] .guided-learning__scenes {
+  gap: 8px;
+  margin-block: 4px;
+}
+:root[data-theme="dark"] .guided-learning__scenes button {
+  border: 1px solid var(--gl-line);
+  background: var(--gl-card-raised);
+  color: #e2e8f0;
+  border-radius: 999px;
+  padding: 7px 14px;
+  box-shadow: 0 2px 6px rgb(0 0 0 / .25);
+}
+:root[data-theme="dark"] .guided-learning__scenes button[aria-current="step"] {
+  border-color: var(--gl-accent);
+  background: var(--gl-accent-soft);
+  color: #f0fdfa;
 }

@@ -7,6 +7,7 @@ import { onAuthStateChanged } from 'firebase/auth';
 import { doc, getDoc, getFirestore, runTransaction, serverTimestamp } from 'firebase/firestore';
 import { auth, firebaseApp } from '../../access/firebase';
 import { entryFor, fromRemoteDoc, lessonPercent, mergeProgress, toRemoteDoc } from './guidedProgress';
+import './guided-dark-tokens.css';
 import './GuidedLearningJourney.css';
 // Imported after its stylesheet so the stage bar's own CSS comes later and wins ties.
 import GuidedStageBar from './GuidedStageBar';
@@ -113,6 +114,15 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
   // undefined until the layout effect below looks for #guided-stage-slot; null when the page has none.
   const [stageSlot, setStageSlot] = useState(undefined);
   useLayoutEffect(() => { setStageSlot(document.getElementById('guided-stage-slot')); }, []);
+  // The scene box is kept only when the stage draws something. A text-only step renders an empty wrapper, which
+  // :empty cannot match, so the box is marked data-empty and hidden by CSS.
+  const sceneRef = useRef(null);
+  useLayoutEffect(() => {
+    const el = sceneRef.current;
+    if (!el) return;
+    const visual = el.textContent.trim() !== '' || el.querySelector('svg, canvas, img, table, pre, button, input, select, textarea, [data-visual]');
+    el.dataset.empty = visual ? 'false' : 'true';
+  });
   // Split layout: the Learning input dialog is portalled to document.body so no page header can clip it.
   const [inputOpen, setInputOpen] = useState(false);
   // Split layout: true once the stage bar has scrolled out of view. It only highlights the bar's Minimize button.
@@ -361,7 +371,7 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
     ? <button type="button" className="guided-transport__next-stage" onClick={() => jump(stageIndex + 1)}>Next: {stages[stageIndex + 1].label || stages[stageIndex + 1].title}<Glyph name="arrow" /></button>
     : <button disabled={index === count - 1} aria-label="Next" title="Next" onClick={() => seek(index + 1)}><Glyph name="forward" /><span className="guided-transport__label guided-transport__label--text">Next</span></button>}</div>{index !== count - 1 && <button type="button" className="guided-stage-arrow guided-transport__next-stage" aria-label="Next stage" title="Next stage" disabled={stageIndex === stages.length - 1} onClick={() => jump(stageIndex + 1)}><Glyph name="stageForward" /></button>}<button type="button" className="guided-narration" aria-pressed={narrationOn} onClick={() => toggleNarration(!narrationOn)}><SpeakerIcon on={narrationOn} />Narration: {narrationOn ? 'On' : 'Off'}</button><span className="guided-step-count"><span className="guided-step-count__word">Learning step </span>{index + 1} / {count}</span><button type="button" className="guided-transport__info" aria-pressed={labelsOn} aria-label="Show what each button does" title="Show what each button does" onClick={() => setLabelsOn(on => !on)}>ⓘ</button></>}</div>}
     {!execution && !BARE_HEADING_STAGES.has(stage.id) && !NO_SCENE_NAV_STAGES.has(stage.id) && <nav className="guided-learning__scenes" aria-label="Stage concepts">{stage.scenes.map((scene, i) => <button key={scene.id || scene} aria-current={scene.id === current?.scene.id ? 'step' : undefined} onClick={() => seek(steps.findIndex(step => step.scene.id === scene.id))}>{scene.title || scene}</button>)}</nav>}
-    <div key={execution ? stage.id : current?.scene.id} className="guided-learning__scene" data-execution={execution}>{execution ? null : <>{renderScene({ stage, scene: current.scene, index, beat: current, run, onExit, approach: chosenApproach, seekBeat: match => { const i = steps.findIndex(match); if (i >= 0) seek(i); } })}{guide.layout === 'split' && current?.step?.decision && <div role="status" className="guided-decision" data-status={current.step.decision.status}>{current.step.decision.text}</div>}</>}</div>
+    <div ref={sceneRef} key={execution ? stage.id : current?.scene.id} className="guided-learning__scene" data-execution={execution}>{execution ? null : <>{renderScene({ stage, scene: current.scene, index, beat: current, run, onExit, approach: chosenApproach, seekBeat: match => { const i = steps.findIndex(match); if (i >= 0) seek(i); } })}{guide.layout === 'split' && current?.step?.decision && <div role="status" className="guided-decision" data-status={current.step.decision.status}>{current.step.decision.text}</div>}</>}</div>
     {!execution && !current?.info && <div className="guided-learning__caption" role="status"><strong>{current?.title}</strong><p>{spoken}</p></div>}
     {execution && !playbackOpen ? <footer className="local-dock-restore"><button type="button" className="local-dock-shelf" aria-expanded={false} onClick={() => setPlaybackOpen(true)}><Glyph name="up" />Playback</button></footer>
       : execution ? <div className="guided-float" data-open={playbackOpen} aria-label="Walkthrough playback">

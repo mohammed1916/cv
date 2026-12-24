@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import './guided-dark-tokens.css';
 import './TemplateStage.css';
 import { useProblemLinks, hasSolutionCode, problemLink, problemPath } from './problemLinks';
 import { loadProblemData } from '../../problemData/loadProblemData';

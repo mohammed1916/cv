@@ -48,3 +48,39 @@
   .prerequisite-drawer-surface { width: 100vw; height: 92dvh; border-radius: 18px 18px 0 0; }
   .try-problem-bar { font-size: 13px; padding: 10px 16px; }
 }
+
+/* Home page entry for learning prerequisites while the Settings switch is off. */
+.home-prereq-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 16px auto;
+  max-width: 960px;
+  padding: 18px 22px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgb(15 23 42 / .06);
+  color: var(--text);
+}
+.home-prereq-entry__text { min-width: 0; }
+.home-prereq-entry h2 { margin: 0 0 4px; font-size: 16px; font-weight: 700; color: var(--text); }
+.home-prereq-entry p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--text-muted); }
+.home-prereq-entry__action {
+  flex: 0 0 auto;
+  padding: 9px 16px;
+  border: 1px solid var(--primary, #6366f1);
+  border-radius: 10px;
+  background: var(--primary, #6366f1);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgb(99 102 241 / .25);
+}
+.home-prereq-entry__action:hover { filter: brightness(1.06); }
+.home-prereq-entry__action:focus-visible { outline: 2px solid var(--primary, #6366f1); outline-offset: 3px; }
+:root[data-theme="dark"] .home-prereq-entry { box-shadow: 0 8px 24px rgb(0 0 0 / .35); }

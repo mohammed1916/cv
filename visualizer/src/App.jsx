@@ -2,7 +2,7 @@ import DesktopSignIn, { desktopRequestId } from './access/DesktopSignIn';
 import ProblemNavigation from "./components/ProblemNavigation";
 import { ProblemNotesProvider } from "./components/ProblemNotes";
 import ViewMenu from './components/ViewMenu';
-import { usePrerequisitesEnabled, prerequisitesEnabled } from './config/featureFlags.js';
+import { usePrerequisitesEnabled, prerequisitesEnabled, setPrerequisitesEnabled } from './config/featureFlags.js';
 import { ALL_PROBLEMS, PROBLEM_CATALOG_READY_EVENT, loadProblemBySlug } from './data/problemRoutes.js';
 import ProblemSkeleton from './components/shared/ProblemSkeleton';
 import { createPortal } from 'react-dom';
@@ -461,9 +461,18 @@ function HomePage({
           )
         }
       />
-      {prerequisitesOn && <Suspense fallback={<p className="prerequisite-loading">Loading prerequisite map…</p>}>
+      {prerequisitesOn ? <Suspense fallback={<p className="prerequisite-loading">Loading prerequisite map…</p>}>
         <PrerequisiteMap onSelect={onSelect} pro={pro} toolbar={utilityControls} onDockChange={onNavDock} />
-      </Suspense>}
+      </Suspense> : (
+        // Entry point while the switch is off: one explicit click turns prerequisites on. Nothing is loaded before that.
+        <section className="home-prereq-entry" aria-labelledby="home-prereq-title">
+          <div className="home-prereq-entry__text">
+            <h2 id="home-prereq-title">Learning prerequisites</h2>
+            <p>See how the patterns in this catalogue build on one another. The map loads only when you turn it on.</p>
+          </div>
+          <button type="button" className="home-prereq-entry__action" onClick={() => setPrerequisitesEnabled(true)}>Show prerequisite map</button>
+        </section>
+      )}
     </Shell>
   );
 }
@@ -679,8 +688,13 @@ export default function App() {
   }, []);
   const closePrerequisites = () => {
     setShowPrerequisites(false);
+    setCatalogOpen(false);
     if (window.location.hash === '#prerequisites') window.history.replaceState({}, '', window.location.pathname + window.location.search);
   };
+  // The home page's track bar opens the catalogue popup even while prerequisites are off; with the switch on it also
+  // opens the prerequisites view, as before.
+  const [catalogOpen, setCatalogOpen] = useState(false);
+  const openCatalog = () => { setCatalogOpen(true); openPrerequisites(); };
 
   // My progress is a full page like the playground, not an overlay: an open problem's header and
   // learning-mode switch would otherwise paint over it, so the problem is unmounted while it is shown.
@@ -945,7 +959,7 @@ export default function App() {
       <DesktopSignIn access={access}/>
       <ZoomProvider>
         {/* The 'Try any LeetCode problem' bar belongs to the home page, not problem pages. */}
-        {prerequisitesOn && (!active || showPrerequisites) && !showProgress && <PrerequisiteDrawer open={showPrerequisites} onOpen={openPrerequisites} onClose={closePrerequisites} tracks={drawerTracks} signedIn={Boolean(access.user)} onSelect={selectProblem} pro={access.pro} />}
+        {(!active || showPrerequisites) && !showProgress && <PrerequisiteDrawer open={showPrerequisites || catalogOpen} onOpen={openCatalog} onClose={closePrerequisites} tracks={drawerTracks} signedIn={Boolean(access.user)} onSelect={selectProblem} pro={access.pro} />}
         <div className={`app layout-${layoutWidth}`}>
           <PrivacyPreferences />
           <AboutDialog open={aboutOpen} onClose={() => setAboutOpen(false)} />
