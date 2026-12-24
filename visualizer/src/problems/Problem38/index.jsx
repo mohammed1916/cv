@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/count-and-say.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import CountAndSayScene from './CountAndSayScene';
@@ -26,4 +24,4 @@ function CountAndSayVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <CountAndSayScene run={run} step={step} />} />
 }
 
-export default withProblemStory(CountAndSayVisualizer, storyGuide);
+export default CountAndSayVisualizer;

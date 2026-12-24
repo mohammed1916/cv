@@ -1,4 +1,3 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
@@ -33,4 +32,4 @@ function SearchInRotatedSortedArrayVisualizer() {
     renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} definition={definition} renderVisual={({ run, step }) => <SearchInRotatedSortedArrayScene run={run} step={step} />} />
 }
 
-export default withProblemStory(SearchInRotatedSortedArrayVisualizer, storyGuide);
+export default SearchInRotatedSortedArrayVisualizer;

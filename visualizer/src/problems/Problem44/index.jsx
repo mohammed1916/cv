@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/wildcard-matching.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import WildcardMatchingScene from './WildcardMatchingScene';
@@ -27,4 +25,4 @@ function WildcardMatchingVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <WildcardMatchingScene run={run} step={step} />} />
 }
 
-export default withProblemStory(WildcardMatchingVisualizer, storyGuide);
+export default WildcardMatchingVisualizer;

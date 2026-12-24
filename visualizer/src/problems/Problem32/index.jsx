@@ -1,4 +1,3 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
@@ -30,4 +29,4 @@ function LongestValidParenthesesVisualizer() {
     renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} definition={definition} renderVisual={({ run, step }) => <LongestValidParenthesesScene run={run} step={step} />} />
 }
 
-export default withProblemStory(LongestValidParenthesesVisualizer, storyGuide);
+export default LongestValidParenthesesVisualizer;

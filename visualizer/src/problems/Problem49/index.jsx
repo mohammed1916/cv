@@ -1,4 +1,3 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/group-anagrams.js';
@@ -33,4 +32,4 @@ function GroupAnagramsVisualizer() {
   </>} />;
 }
 
-export default withProblemStory(GroupAnagramsVisualizer, storyGuide);
+export default GroupAnagramsVisualizer;

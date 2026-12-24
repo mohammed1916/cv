@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/multiply-strings.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import MultiplyStringsScene from './MultiplyStringsScene';
@@ -29,4 +27,4 @@ function MultiplyStringsVisualizer() {
   </>} />
 }
 
-export default withProblemStory(MultiplyStringsVisualizer, storyGuide);
+export default MultiplyStringsVisualizer;

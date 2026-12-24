@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/maximum-subarray.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap, VISUAL_MAX_LENGTH } from './algorithm';
 import MaxSubarrayScene from './MaxSubarrayScene';
@@ -26,4 +24,4 @@ function MaximumSubarrayVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <MaxSubarrayScene run={run} step={step} />} />
 }
 
-export default withProblemStory(MaximumSubarrayVisualizer, storyGuide);
+export default MaximumSubarrayVisualizer;

@@ -1,4 +1,3 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
@@ -32,4 +31,4 @@ function FirstMissingPositiveVisualizer() {
   </>} />
 }
 
-export default withProblemStory(FirstMissingPositiveVisualizer, storyGuide);
+export default FirstMissingPositiveVisualizer;

@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/jump-game-ii.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import JumpGameIIScene from './JumpGameIIScene';
@@ -26,4 +24,4 @@ function JumpGameIIVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <JumpGameIIScene run={run} step={step} />} />
 }
 
-export default withProblemStory(JumpGameIIVisualizer, storyGuide);
+export default JumpGameIIVisualizer;

@@ -1,4 +1,3 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
@@ -32,4 +31,4 @@ function PermutationsIIVisualizer() {
     renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} definition={definition} renderVisual={({ run, step }) => <PermutationsIIScene run={run} step={step} />} />
 }
 
-export default withProblemStory(PermutationsIIVisualizer, storyGuide);
+export default PermutationsIIVisualizer;

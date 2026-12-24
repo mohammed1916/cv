@@ -1,4 +1,3 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
@@ -29,4 +28,4 @@ function FindFirstLastPositionVisualizer() {
     renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} definition={definition} renderVisual={({ run, step }) => <FindFirstLastPositionScene run={run} step={step} />} />
 }
 
-export default withProblemStory(FindFirstLastPositionVisualizer, storyGuide);
+export default FindFirstLastPositionVisualizer;

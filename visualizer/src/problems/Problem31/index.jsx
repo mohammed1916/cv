@@ -1,4 +1,3 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
@@ -29,4 +28,4 @@ function NextPermutationVisualizer() {
     renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} definition={definition} renderVisual={({ run, step }) => <NextPermutationScene run={run} step={step} />} />
 }
 
-export default withProblemStory(NextPermutationVisualizer, storyGuide);
+export default NextPermutationVisualizer;

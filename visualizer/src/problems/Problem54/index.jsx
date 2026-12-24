@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/spiral-matrix.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import SpiralMatrixScene from './SpiralMatrixScene';
@@ -26,4 +24,4 @@ function SpiralMatrixVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <SpiralMatrixScene run={run} step={step} />} renderReasoning={({ step }) => <p>{step.message}</p>} />
 }
 
-export default withProblemStory(SpiralMatrixVisualizer, storyGuide);
+export default SpiralMatrixVisualizer;

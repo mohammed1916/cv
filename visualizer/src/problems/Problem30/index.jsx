@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/substring-concatenation.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import SubstringConcatenationScene from './SubstringConcatenationScene';
@@ -30,4 +28,4 @@ function SubstringConcatenationVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <SubstringConcatenationScene run={run} step={step} />} />
 }
 
-export default withProblemStory(SubstringConcatenationVisualizer, storyGuide);
+export default SubstringConcatenationVisualizer;
