@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/rising-temperature.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import RisingTemperatureScene from './RisingTemperatureScene';
@@ -27,4 +25,4 @@ function RisingTemperatureVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <RisingTemperatureScene run={run} step={step} />} />;
 }
 
-export default withProblemStory(RisingTemperatureVisualizer, storyGuide);
+export default RisingTemperatureVisualizer;

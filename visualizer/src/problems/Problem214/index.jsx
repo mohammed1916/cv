@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/shortest-palindrome.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import ShortestPalindromeScene from './ShortestPalindromeScene';
@@ -27,4 +25,4 @@ function ShortestPalindromeVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <ShortestPalindromeScene run={run} step={step} />} />
 }
 
-export default withProblemStory(ShortestPalindromeVisualizer, storyGuide);
+export default ShortestPalindromeVisualizer;

@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/minimum-size-subarray-sum.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import Problem209Scene from './Problem209Scene';
@@ -26,4 +24,4 @@ function Problem209Visualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <Problem209Scene run={run} step={step} />} />
 }
 
-export default withProblemStory(Problem209Visualizer, storyGuide);
+export default Problem209Visualizer;

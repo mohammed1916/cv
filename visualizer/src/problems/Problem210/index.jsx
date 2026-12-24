@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/course-schedule-ii.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
@@ -23,7 +23,7 @@ const definition = {
 }
 
 function Problem210Visualizer() {
-  return <AlgorithmWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
     renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ run, step }) => <Problem210Scene run={run} step={step} />}
     renderReasoning={() => <p><strong>Kahn's method:</strong> count unfinished prerequisites, take ready courses from a queue, and release their dependents. If fewer courses are taken than exist, a cycle blocks the rest.</p>} />

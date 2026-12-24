@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/tenth-line.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import TenthLineScene from './TenthLineScene';
@@ -26,4 +24,4 @@ function TenthLineVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <TenthLineScene run={run} step={step} />} />;
 }
 
-export default withProblemStory(TenthLineVisualizer, storyGuide);
+export default TenthLineVisualizer;

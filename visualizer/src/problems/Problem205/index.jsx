@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--205.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import IsomorphicStringsScene from './IsomorphicStringsScene';
@@ -27,4 +25,4 @@ function IsomorphicStringsVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <IsomorphicStringsScene run={run} step={step} />} />
 }
 
-export default withProblemStory(IsomorphicStringsVisualizer, storyGuide);
+export default IsomorphicStringsVisualizer;

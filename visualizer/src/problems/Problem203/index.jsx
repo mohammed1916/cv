@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--203.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import RemoveLinkedListScene from './RemoveLinkedListScene';
@@ -26,4 +24,4 @@ function RemoveLinkedListVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <RemoveLinkedListScene run={run} step={step} />} />
 }
 
-export default withProblemStory(RemoveLinkedListVisualizer, storyGuide);
+export default RemoveLinkedListVisualizer;

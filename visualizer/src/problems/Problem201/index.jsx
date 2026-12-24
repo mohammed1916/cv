@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/bitwise-and-of-numbers-range.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import BitRangeScene from './BitRangeScene';
@@ -26,4 +24,4 @@ function BitwiseAndRangeVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <BitRangeScene run={run} step={step} />} />
 }
 
-export default withProblemStory(BitwiseAndRangeVisualizer, storyGuide);
+export default BitwiseAndRangeVisualizer;

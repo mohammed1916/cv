@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/valid-phone-numbers.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import ValidPhoneNumbersScene from './ValidPhoneNumbersScene';
@@ -27,4 +25,4 @@ function ValidPhoneNumbersVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <ValidPhoneNumbersScene run={run} step={step} />} />;
 }
 
-export default withProblemStory(ValidPhoneNumbersVisualizer, storyGuide);
+export default ValidPhoneNumbersVisualizer;

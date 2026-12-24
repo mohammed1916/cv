@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--216.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import CombinationSumIIIScene from './CombinationSumIIIScene';
@@ -29,4 +27,4 @@ function CombinationSumIIIVisualizer() {
   </>} />
 }
 
-export default withProblemStory(CombinationSumIIIVisualizer, storyGuide);
+export default CombinationSumIIIVisualizer;

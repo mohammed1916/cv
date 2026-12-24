@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/kth-largest-element.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import KthLargestElementScene from './KthLargestElementScene';
@@ -27,4 +25,4 @@ function KthLargestElementVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <KthLargestElementScene run={run} step={step} />} />
 }
 
-export default withProblemStory(KthLargestElementVisualizer, storyGuide);
+export default KthLargestElementVisualizer;

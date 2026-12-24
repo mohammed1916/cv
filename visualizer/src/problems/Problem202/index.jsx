@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/happy-number.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import HappyChainScene from './HappyChainScene';
@@ -26,4 +24,4 @@ function HappyNumberVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <HappyChainScene run={run} step={step} />} />
 }
 
-export default withProblemStory(HappyNumberVisualizer, storyGuide);
+export default HappyNumberVisualizer;

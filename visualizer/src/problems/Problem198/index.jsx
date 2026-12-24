@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/house-robber.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import RobberStreetScene from './RobberStreetScene';
@@ -26,4 +24,4 @@ function HouseRobberVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <RobberStreetScene run={run} step={step} />} />
 }
 
-export default withProblemStory(HouseRobberVisualizer, storyGuide);
+export default HouseRobberVisualizer;

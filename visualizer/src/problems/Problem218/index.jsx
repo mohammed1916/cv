@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/skyline-problem.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import SkylineProblemScene from './SkylineProblemScene';
@@ -26,4 +24,4 @@ function SkylineProblemVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <SkylineProblemScene run={run} step={step} />} />
 }
 
-export default withProblemStory(SkylineProblemVisualizer, storyGuide);
+export default SkylineProblemVisualizer;

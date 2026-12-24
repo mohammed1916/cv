@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--208.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import ImplementTrieScene from './ImplementTrieScene';
@@ -37,4 +35,4 @@ function ImplementTrieVisualizer() {
   </>} />
 }
 
-export default withProblemStory(ImplementTrieVisualizer, storyGuide);
+export default ImplementTrieVisualizer;

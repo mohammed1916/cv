@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/transpose-file.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import TransposeFileScene from './TransposeFileScene';
@@ -27,4 +25,4 @@ function TransposeFileVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <TransposeFileScene run={run} step={step} />} />;
 }
 
-export default withProblemStory(TransposeFileVisualizer, storyGuide);
+export default TransposeFileVisualizer;

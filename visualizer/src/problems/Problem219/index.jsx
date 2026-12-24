@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--217.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import ContainsDuplicateIIScene from './ContainsDuplicateIIScene';
@@ -30,4 +28,4 @@ function ContainsDuplicateIIVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <ContainsDuplicateIIScene run={run} step={step} />} />
 }
 
-export default withProblemStory(ContainsDuplicateIIVisualizer, storyGuide);
+export default ContainsDuplicateIIVisualizer;

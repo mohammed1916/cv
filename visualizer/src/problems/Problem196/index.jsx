@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/delete-duplicate-emails.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import DeleteDuplicateEmailsScene from './DeleteDuplicateEmailsScene';
@@ -27,4 +25,4 @@ function DeleteDuplicateEmailsVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <DeleteDuplicateEmailsScene run={run} step={step} />} />;
 }
 
-export default withProblemStory(DeleteDuplicateEmailsVisualizer, storyGuide);
+export default DeleteDuplicateEmailsVisualizer;

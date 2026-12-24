@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/word-frequency.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import WordFrequencyScene from './WordFrequencyScene';
@@ -26,4 +24,4 @@ function WordFrequencyVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <WordFrequencyScene run={run} step={step} />} />
 }
 
-export default withProblemStory(WordFrequencyVisualizer, storyGuide);
+export default WordFrequencyVisualizer;
