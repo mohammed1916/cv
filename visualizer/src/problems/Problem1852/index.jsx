@@ -1,10 +1,24 @@
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
+import { renderSequenceVisual } from '../families/sequenceStories/SequenceStory';
 import authoredExamples0 from '../../config/examples/collection--1852.js';
-
-import SequenceGuidedWorkspace from '../families/sequenceStories/SequenceGuidedWorkspace';
 import { definitions } from '../families/collectionStories/definitionGroups/range.js';
-import withProblemStory from '../../components/shared/withProblemStory';
-import storyGuide from './storyGuide.json';
 
 const definition = { ...definitions[1852], examples: authoredExamples0 };
-function Visualizer() { return <SequenceGuidedWorkspace definition={definition} />; }
-export default withProblemStory(Visualizer, storyGuide);
+
+// The same picture the sequence family draws for each recorded frame.
+const renderVisual = ({ step }) => renderSequenceVisual(step, definition);
+
+export default function Problem1852Visualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition}
+      renderVisual={renderVisual}
+      renderReasoning={() => (
+        <>
+          <h3>What this achieves</h3>
+          <p>{definition.strategy}</p>
+        </>
+      )}
+    />
+  );
+}
