@@ -1,21 +1,48 @@
-// Overview visual: Three moves to narrow the range. Own wording; loops gently and stops under reduced motion.
-const CSS = `.p1509-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px;color:var(--text);font-size:13px;min-height:150px;justify-content:center}
-.p1509-row{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
-.p1509-cell{min-width:34px;padding:5px 7px;border:1px solid var(--border);border-radius:6px;text-align:center;font-family:monospace;background:var(--surface2);color:var(--text)}
-.p1509-hi{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 18%,transparent);animation:p1509-pulse 2.4s ease-in-out infinite}
-.p1509-cap{color:var(--text-dim);font-size:12px;text-align:center}
-.p1509-arrow{font-size:14px;color:var(--primary)}
-@keyframes p1509-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-@media (prefers-reduced-motion: reduce){.p1509-wrap *{animation:none!important}}`
+// Overview visual for 1509: after sorting, three moves trim three ends, so keep the narrowest window of n - 3 values.
+const CSS = `.p1509-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px;color:var(--text);font-size:13px}
+.p1509-cap{position:relative;width:100%;min-height:22px;text-align:center}
+.p1509-cap span{position:absolute;left:0;right:0;top:0;opacity:0}
+.p1509-goal{color:var(--text-dim);font-size:12px;text-align:center}
+.p1509-a{opacity:1;animation:p1509-ka 9s infinite}
+.p1509-b{opacity:0;animation:p1509-kb 9s infinite}
+.p1509-c{opacity:0;animation:p1509-kc 9s infinite}
+.p1509-win{opacity:0}
+.p1509-win.p1509-a{opacity:1}
+@keyframes p1509-ka{0%,30%{opacity:1}34%,100%{opacity:0}}
+@keyframes p1509-kb{0%,32%{opacity:0}36%,64%{opacity:1}68%,100%{opacity:0}}
+@keyframes p1509-kc{0%,66%{opacity:0}70%,98%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.p1509-wrap *{animation:none!important}.p1509-b,.p1509-c{opacity:0!important}}`
+
+// sorted values; trimming 3 values leaves a window of 3 middle values
+const sorted = [1, 4, 7, 9, 12, 20]
 
 export default function OverviewVisual() {
   return (
     <>
       <style>{CSS}</style>
       <div className="p1509-wrap">
-  <div className="p1509-row">{[1,5,6,14,15].map((v,i)=><div key={i} className={'p1509-cell'+(i>=2&&i<=3?'':' p1509-hi')}>{v}</div>)}</div>
-  <div className="p1509-cap">Change up to three values; the best choice trims the ends of the sorted list</div>
-</div>
+        <svg viewBox="0 0 330 130" width="100%" style={{ maxWidth: 340 }} role="img" aria-label="Sorted values with windows of three values; the narrowest has range 5">
+          {sorted.map((v, i) => (
+            <g key={i}>
+              <rect x={20 + i * 50} y="40" width="40" height="30" rx="5" fill="var(--surface2)" stroke="var(--border)" />
+              <text x={40 + i * 50} y="60" textAnchor="middle" fill="var(--text)" fontSize="12">{v}</text>
+            </g>
+          ))}
+          <rect className="p1509-win p1509-a" x="16" y="30" width="146" height="50" rx="8" fill="none" stroke="#dc2626" strokeWidth="2" />
+          <rect className="p1509-win p1509-b" x="66" y="30" width="146" height="50" rx="8" fill="none" stroke="var(--primary)" strokeWidth="2" />
+          <rect className="p1509-win p1509-c" x="116" y="30" width="146" height="50" rx="8" fill="none" stroke="#16a34a" strokeWidth="2" />
+          <text className="p1509-a" x="20" y="104" fill="var(--text)" fontSize="11">Keep 1, 4, 7: range 6</text>
+          <text className="p1509-b" x="20" y="104" fill="var(--text)" fontSize="11">Keep 4, 7, 9: range 5</text>
+          <text className="p1509-c" x="20" y="104" fill="var(--text)" fontSize="11">Keep 7, 9, 12: range 5, the narrowest</text>
+          <text x="20" y="122" fill="var(--text-dim)" fontSize="10">Each window is the middle 3 values after trimming 3 ends.</text>
+        </svg>
+        <div className="p1509-cap">
+          <span className="p1509-a">Sorted values; trimming three ends leaves a window of three</span>
+          <span className="p1509-b">Slide the window: each choice of trims gives one range</span>
+          <span className="p1509-c">Keep the narrowest range seen so far</span>
+        </div>
+        <div className="p1509-goal">Goal: the smallest possible difference between largest and smallest after three moves.</div>
+      </div>
     </>
   )
 }

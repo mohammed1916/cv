@@ -1,21 +1,49 @@
-// Overview visual: Ones in runs. Own wording; loops gently and stops under reduced motion.
-const CSS = `.p1513-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px;color:var(--text);font-size:13px;min-height:150px;justify-content:center}
-.p1513-row{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
-.p1513-cell{min-width:34px;padding:5px 7px;border:1px solid var(--border);border-radius:6px;text-align:center;font-family:monospace;background:var(--surface2);color:var(--text)}
-.p1513-hi{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 18%,transparent);animation:p1513-pulse 2.4s ease-in-out infinite}
-.p1513-cap{color:var(--text-dim);font-size:12px;text-align:center}
-.p1513-arrow{font-size:14px;color:var(--primary)}
-@keyframes p1513-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-@media (prefers-reduced-motion: reduce){.p1513-wrap *{animation:none!important}}`
+// Overview visual: all-ones substrings in "0110111". A run of ones of length k adds k substrings ending here.
+const CSS = `.p1513-g{opacity:0;animation:p1513-win 12s infinite}
+.p1513-a{animation-delay:0s}.p1513-b{animation-delay:3s}.p1513-c{animation-delay:6s}.p1513-d{animation-delay:9s}
+@keyframes p1513-win{0%{opacity:0}2%,22%{opacity:1}25%,100%{opacity:0}}
+.p1513-cell{fill:var(--surface2);stroke:var(--border)}
+.p1513-ch{fill:var(--text);font:600 15px monospace;text-anchor:middle}
+.p1513-cap{fill:var(--text);font:600 12px system-ui;text-anchor:middle}
+.p1513-tbl{fill:var(--text-dim);font:12px monospace;text-anchor:middle}
+.p1513-goal{fill:var(--primary);font:600 12px system-ui}
+@media (prefers-reduced-motion: reduce){.p1513-g{animation:none!important;opacity:0}.p1513-final{opacity:1!important}}`
+
+const S = '0110111'
+const X = i => 10 + i * 36
 
 export default function OverviewVisual() {
   return (
     <>
       <style>{CSS}</style>
-      <div className="p1513-wrap">
-  <div className="p1513-row">{[1,1,1,0,1,1].map((v,i)=><div key={i} className="p1513-cell" style={{background:v?'color-mix(in srgb,var(--primary) 25%,transparent)':undefined}}>{v}</div>)}</div>
-  <div className="p1513-cap">A run of L ones contains L times (L + 1) over 2 substrings</div>
-</div>
+      <svg viewBox="0 0 280 170" width="100%" role="img" aria-label="Counting all-ones substrings in 0110111">
+        {[...S].map((c, i) => (
+          <g key={i}>
+            <rect className="p1513-cell" x={X(i)} y={20} width={30} height={30} rx={5} />
+            <text className="p1513-ch" x={X(i) + 15} y={41}>{c}</text>
+          </g>
+        ))}
+        <g className="p1513-g p1513-a">
+          <text className="p1513-cap" x={140} y={80}>Start: current run of ones is 0, total 0</text>
+          <text className="p1513-tbl" x={140} y={104}>run 0   total 0</text>
+        </g>
+        <g className="p1513-g p1513-b">
+          <rect x={X(1)} y={16} width={30} height={38} rx={6} fill="none" stroke="var(--primary)" strokeWidth={2} />
+          <text className="p1513-cap" x={140} y={80}>Index 1 is a 1: run 1 adds 1 substring ending here</text>
+          <text className="p1513-tbl" x={140} y={104}>run 1   total 1</text>
+        </g>
+        <g className="p1513-g p1513-c">
+          <rect x={X(2)} y={16} width={66} height={38} rx={6} fill="none" stroke="var(--primary)" strokeWidth={2} />
+          <text className="p1513-cap" x={140} y={80}>Index 2 is a 1: run 2 adds 2 (ending here)</text>
+          <text className="p1513-tbl" x={140} y={104}>run 2   total 1 + 2 = 3</text>
+        </g>
+        <g className="p1513-g p1513-d p1513-final">
+          <rect x={X(4)} y={16} width={102} height={38} rx={6} fill="none" stroke="var(--primary)" strokeWidth={2} />
+          <text className="p1513-cap" x={140} y={80}>A 0 resets the run; the next run 1,2,3 adds 1+2+3</text>
+          <text className="p1513-tbl" x={140} y={104}>final total 3 + 6 = 9</text>
+        </g>
+        <text className="p1513-goal" x={140} y={150} textAnchor="middle">Goal: sum the current run length at every 1</text>
+      </svg>
     </>
   )
 }
