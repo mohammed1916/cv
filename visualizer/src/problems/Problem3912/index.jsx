@@ -1,12 +1,11 @@
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import authoredExamples0 from '../../config/examples/local--3912.js';
 
-import withProblemStory from '../../components/shared/withProblemStory';
-import storyGuide from './storyGuide.json';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, pythonLineMap } from './algorithm'
 
 const definition = {
+  number: '3912',
   parse: parseInput, build: buildTrace, code, python, pythonLineMap, inputLabel: 'Array nums (JSON)',
   url: 'https://leetcode.com/problems/valid-elements-in-an-array/',
   complexity: 'O(n) time and O(n) space. Two exclusive maxima scans avoid repeatedly searching each side.',
@@ -24,8 +23,7 @@ const definition = {
   examples: authoredExamples0,
 }
 
-function ValidElements() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const leftKnown = i => ['right', 'select', 'done'].includes(step.phase) || step.phase === 'left' && i <= step.index
     const rightKnown = i => ['select', 'done'].includes(step.phase) || step.phase === 'right' && i >= step.index
     const decided = i => step.phase === 'done' || step.phase === 'select' && i <= step.index
@@ -38,7 +36,9 @@ function ValidElements() {
         valueAt={i => rightKnown(i) ? run.right[i] || 'empty' : '?'} />
       {['select', 'done'].includes(step.phase) && <output aria-label="Valid elements">{JSON.stringify(run.input.filter((_, i) => decided(i) && run.selected[i]))}</output>}
     </>
-  }} renderReasoning={({ run, step }) => <>
+  }
+
+const renderReasoning = ({ run, step }) => <>
     <p>Qualification uses <strong>strictly greater</strong> and <strong>OR</strong>. Equal neighbors can block an interior value; endpoints always have one empty side.</p>
     {step.phase === 'select' && <table><caption>Decision at index {step.index}</caption>
       <thead><tr><th>Condition</th><th>Result</th></tr></thead><tbody>
@@ -46,7 +46,8 @@ function ValidElements() {
         <tr><th>{run.input[step.index]} &gt; right maximum {run.right[step.index] || '(empty)'}</th><td>{String(run.input[step.index] > run.right[step.index])}</td></tr>
       </tbody></table>}
     <p>The current element is excluded from both maxima. Zero represents an empty side because every allowed input value is positive.</p>
-  </>} />
-}
+  </>
 
-export default withProblemStory(ValidElements, storyGuide);
+export default function ValidElements() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} />
+}

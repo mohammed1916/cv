@@ -1,14 +1,13 @@
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import authoredExamples0 from '../../config/examples/local--3915.js';
 
-import withProblemStory from '../../components/shared/withProblemStory';
-import storyGuide from './storyGuide.json';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import FenwickView from '../../components/shared/FenwickView'
 import SubsequencePath from '../../components/shared/SubsequencePath'
 import { buildTrace, parseInput, code, python, pythonLineMap } from './algorithm'
 
 const definition = {
+  number: '3915',
   parse: parseInput, build: buildTrace, code, python, pythonLineMap, inputLabel: 'nums and k (JSON object)',
   url: 'https://leetcode.com/problems/maximum-sum-of-alternating-subsequence-with-distance-at-least-k/',
   complexity: 'O(n log U + U) time and O(n + U) space, U = max(nums). Two Fenwick prefix-maximum trees enforce strict value comparisons; delayed insertion enforces distance. Trace storage is O(n).',
@@ -26,8 +25,7 @@ const definition = {
   examples: authoredExamples0,
 }
 
-function AlternatingSubsequence() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const known = (index, direction) => step.phase === 'done' || index < step.index || index === step.index && (step.phase === 'fall' || direction === 'up' && step.phase === 'rise')
     return <>
       {(step.trees ?? []).map(tree => <FenwickView key={tree.title} {...tree} />)}
@@ -40,7 +38,9 @@ function AlternatingSubsequence() {
       <output aria-label="Maximum alternating sum">{step.phase === 'done' ? 'Maximum sum' : 'Best completed sum'}: {step.result}</output>
       {step.phase === 'done' && <SubsequencePath values={run.input} indices={run.path} minGap={run.k} />}
     </>
-  }} renderReasoning={({ run, step }) => <>
+  }
+
+const renderReasoning = ({ run, step }) => <>
     <p>UP[i] = nums[i] + best DOWN[j] with j ≤ i − k and nums[j] &lt; nums[i]. DOWN swaps the direction and uses nums[j] &gt; nums[i].</p>
     <p>Zero query results start singletons; equal values cannot extend either state. The score is the sum of values, not an alternating-sign sum.</p>
     {['rise', 'fall'].includes(step.phase) && <table><caption>Current DP transition</caption><tbody>
@@ -50,7 +50,8 @@ function AlternatingSubsequence() {
       <tr><th>Transition sum</th><td>{step.candidateScore} + {run.input[step.index]} = {step.score}</td></tr>
     </tbody></table>}
     <p>Fenwick trees summarize the best endpoint over value ranges. Reversing value coordinates turns a greater-than query into another prefix query. Each endpoint is inserted only when it becomes far enough away.</p>
-  </>} />
-}
+  </>
 
-export default withProblemStory(AlternatingSubsequence, storyGuide);
+export default function AlternatingSubsequence() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} />
+}

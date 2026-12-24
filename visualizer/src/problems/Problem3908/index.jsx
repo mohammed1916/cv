@@ -1,11 +1,10 @@
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import authoredExamples0 from '../../config/examples/local--3908.js';
 
-import withProblemStory from '../../components/shared/withProblemStory';
-import storyGuide from './storyGuide.json';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, pythonLineMap } from './algorithm'
 const definition = {
+  number: '3908',
   parse: parseInput, build: buildTrace, code, python, pythonLineMap, inputLabel: 'Number n and digit x (JSON object)',
   url: 'https://leetcode.com/problems/valid-digit-number/',
   complexity: 'O(d) time and space for d decimal digits. The official input has at most six digits.',
@@ -21,8 +20,7 @@ const definition = {
   ],
   examples: authoredExamples0,
 }
-function ValidDigitNumber() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <p>Target digit: {run.target}. Index 0 is the leading digit.</p>
     <IndexedSequence label="Decimal digits" length={run.input.length} active={step.index} valueAt={i => run.input[i]}
       roleAt={i => step.phase === 'start' || step.phase === 'scan' && i > step.index ? 'unscanned' : run.input[i] === run.target ? 'match' : 'different'} />
@@ -31,10 +29,13 @@ function ValidDigitNumber() {
       <tr><th>First digit differs</th><td>{step.leading === null ? 'Not checked' : String(step.leading)}</td></tr>
     </tbody></table>
     {step.phase === 'done' && <output aria-label="Valid digit result">Valid: {String(run.result)}</output>}
-  </>} renderReasoning={() => <>
+  </>
+
+const renderReasoning = () => <>
     <p>A later occurrence cannot repair a leading match. Conversely, a different first digit is not enough if the target never appears.</p>
     <p>For n = 0 and x = 0, the target is present but it is also the leading digit, so the answer is false.</p>
-  </>} />
-}
+  </>
 
-export default withProblemStory(ValidDigitNumber, storyGuide);
+export default function ValidDigitNumber() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} />
+}
