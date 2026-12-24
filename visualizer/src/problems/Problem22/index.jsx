@@ -1,11 +1,9 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
+import { StoryGuideContext } from '../../components/shared/StoryGuideContext';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import GenerateParenthesesScene from './GenerateParenthesesScene';
-import LearningScenes from './LearningScenes';
-import { getLearningSteps } from './learningSteps';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap });
 
@@ -30,9 +28,10 @@ const definition = {
 };
 
 function GenerateParenthesesVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+  return <GuidedProblemWorkspace definition={definition}
     renderVisual={({ run, step }) => <GenerateParenthesesScene run={run} step={step} />} />;
 }
 
-export default withProblemStory(GenerateParenthesesVisualizer, storyGuide);
+export default function WithStoryGuide() {
+  return <StoryGuideContext.Provider value={storyGuide}><GenerateParenthesesVisualizer /></StoryGuideContext.Provider>
+}

@@ -1,7 +1,7 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
+import { StoryGuideContext } from '../../components/shared/StoryGuideContext';
 import authoredExamples from '../../config/examples/find-first-occurrence.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import FindFirstOccurrenceScene from './FindFirstOccurrenceScene';
@@ -26,4 +26,6 @@ function FindFirstOccurrenceVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <FindFirstOccurrenceScene run={run} step={step} />} />
 }
 
-export default withProblemStory(FindFirstOccurrenceVisualizer, storyGuide);
+export default function WithStoryGuide() {
+  return <StoryGuideContext.Provider value={storyGuide}><FindFirstOccurrenceVisualizer /></StoryGuideContext.Provider>
+}

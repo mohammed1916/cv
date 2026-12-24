@@ -1,12 +1,10 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
+import { StoryGuideContext } from '../../components/shared/StoryGuideContext';
 import authoredExamples from '../../config/examples/longest-substring-without-repeating.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import LongestSubstringScene from './LongestSubstringScene';
-import LearningScenes from './LearningScenes';
-import { getLearningSteps } from './learningSteps';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -25,9 +23,10 @@ const definition = {
 }
 
 function LongestSubstringWithoutRepeating() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+  return <GuidedProblemWorkspace definition={definition}
     renderVisual={({ run, step }) => <LongestSubstringScene run={run} step={step} />} />
 }
 
-export default withProblemStory(LongestSubstringWithoutRepeating, storyGuide);
+export default function WithStoryGuide() {
+  return <StoryGuideContext.Provider value={storyGuide}><LongestSubstringWithoutRepeating /></StoryGuideContext.Provider>
+}

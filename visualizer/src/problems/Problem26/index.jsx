@@ -1,7 +1,7 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
+import { StoryGuideContext } from '../../components/shared/StoryGuideContext';
 import authoredExamples from '../../config/examples/remove-duplicates.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import RemoveDuplicatesScene from './RemoveDuplicatesScene';
@@ -26,4 +26,6 @@ function RemoveDuplicatesVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <RemoveDuplicatesScene run={run} step={step} />} />
 }
 
-export default withProblemStory(RemoveDuplicatesVisualizer, storyGuide);
+export default function WithStoryGuide() {
+  return <StoryGuideContext.Provider value={storyGuide}><RemoveDuplicatesVisualizer /></StoryGuideContext.Provider>
+}

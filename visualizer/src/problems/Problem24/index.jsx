@@ -1,7 +1,7 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
+import { StoryGuideContext } from '../../components/shared/StoryGuideContext';
 import authoredExamples from '../../config/examples/local--24.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import SwapNodesInPairsScene from './SwapNodesInPairsScene';
@@ -26,4 +26,6 @@ function SwapNodesInPairsVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <SwapNodesInPairsScene run={run} step={step} />} />
 }
 
-export default withProblemStory(SwapNodesInPairsVisualizer, storyGuide);
+export default function WithStoryGuide() {
+  return <StoryGuideContext.Provider value={storyGuide}><SwapNodesInPairsVisualizer /></StoryGuideContext.Provider>
+}

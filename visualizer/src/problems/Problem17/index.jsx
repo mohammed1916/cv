@@ -1,11 +1,10 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
+import { StoryGuideContext } from '../../components/shared/StoryGuideContext';
 import authoredExamples from '../../config/examples/letter-combinations.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import LetterCombinationsScene from './LetterCombinationsScene';
-import LearningScenes, { getLearningSteps } from './LearningScenes';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -24,9 +23,10 @@ const definition = {
 }
 
 function LetterCombinationsVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+  return <GuidedProblemWorkspace definition={definition}
     renderVisual={({ run, step }) => <LetterCombinationsScene run={run} step={step} />} />
 }
 
-export default withProblemStory(LetterCombinationsVisualizer, storyGuide);
+export default function WithStoryGuide() {
+  return <StoryGuideContext.Provider value={storyGuide}><LetterCombinationsVisualizer /></StoryGuideContext.Provider>
+}

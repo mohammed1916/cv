@@ -1,12 +1,10 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
+import { StoryGuideContext } from '../../components/shared/StoryGuideContext';
 import authoredExamples from '../../config/examples/zigzag-conversion.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import ZigzagScene from './ZigzagScene';
-import { getLearningSteps } from './learningSteps';
-import LearningScenes from './LearningScenes';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -25,9 +23,10 @@ const definition = {
 }
 
 function ZigzagConversionVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+  return <GuidedProblemWorkspace definition={definition}
     renderVisual={({ run, step }) => <ZigzagScene run={run} step={step} />} />
 }
 
-export default withProblemStory(ZigzagConversionVisualizer, storyGuide);
+export default function WithStoryGuide() {
+  return <StoryGuideContext.Provider value={storyGuide}><ZigzagConversionVisualizer /></StoryGuideContext.Provider>
+}

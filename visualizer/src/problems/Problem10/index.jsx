@@ -1,11 +1,10 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
+import { StoryGuideContext } from '../../components/shared/StoryGuideContext';
 import authoredExamples from '../../config/examples/regular-expression-matching.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import RegexMatchScene from './RegexMatchScene';
-import LearningScenes, { getLearningSteps } from './LearningScenes';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap });
 
@@ -27,12 +26,13 @@ const definition = {
 };
 
 function RegularExpressionMatchingVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+  return <GuidedProblemWorkspace definition={definition}
     renderVisual={({ run, step }) => <RegexMatchScene run={run} step={step} />} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Each cell reuses earlier answers, so the table is filled once from top to bottom.</p>
   </>} />;
 }
 
-export default withProblemStory(RegularExpressionMatchingVisualizer, storyGuide);
+export default function WithStoryGuide() {
+  return <StoryGuideContext.Provider value={storyGuide}><RegularExpressionMatchingVisualizer /></StoryGuideContext.Provider>
+}

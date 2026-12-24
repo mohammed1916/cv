@@ -1,7 +1,7 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
+import { StoryGuideContext } from '../../components/shared/StoryGuideContext';
 import authoredExamples from '../../config/examples/merge-ksorted-lists.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import MergeKSortedListsScene from './MergeKSortedListsScene';
@@ -27,4 +27,6 @@ function MergeKSortedListsVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <MergeKSortedListsScene run={run} step={step} />} />;
 }
 
-export default withProblemStory(MergeKSortedListsVisualizer, storyGuide);
+export default function WithStoryGuide() {
+  return <StoryGuideContext.Provider value={storyGuide}><MergeKSortedListsVisualizer /></StoryGuideContext.Provider>
+}

@@ -1,10 +1,9 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
+import { StoryGuideContext } from '../../components/shared/StoryGuideContext';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import ReverseIntegerScene from './ReverseIntegerScene';
-import LearningScenes, { getLearningSteps } from './LearningScenes';
 
 // Independently authored walkthrough and boundary-case inputs for this page.
 const authoredExamples = [
@@ -32,9 +31,10 @@ const definition = {
 }
 
 function ReverseIntegerVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+  return <GuidedProblemWorkspace definition={definition}
     renderVisual={({ run, step }) => <ReverseIntegerScene run={run} step={step} />} />
 }
 
-export default withProblemStory(ReverseIntegerVisualizer, storyGuide);
+export default function WithStoryGuide() {
+  return <StoryGuideContext.Provider value={storyGuide}><ReverseIntegerVisualizer /></StoryGuideContext.Provider>
+}

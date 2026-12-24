@@ -1,12 +1,10 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
+import { StoryGuideContext } from '../../components/shared/StoryGuideContext';
 import authoredExamples from '../../config/examples/valid-parentheses.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import ValidParenthesesScene from './ValidParenthesesScene';
-import { getLearningSteps } from './learningSteps';
-import LearningScenes from './LearningScenes';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap });
 
@@ -27,9 +25,6 @@ const definition = {
 
 function ValidParenthesesVisualizer() {
   return <GuidedProblemWorkspace definition={definition}
-    storyguide={storyGuide}
-    getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ run, step }) => <ValidParenthesesScene run={run} step={step} />}
     renderReasoning={({ step }) => <>
       <p>{step.message}</p>
@@ -37,4 +32,6 @@ function ValidParenthesesVisualizer() {
     </>} />;
 }
 
-export default withProblemStory(ValidParenthesesVisualizer, storyGuide);
+export default function WithStoryGuide() {
+  return <StoryGuideContext.Provider value={storyGuide}><ValidParenthesesVisualizer /></StoryGuideContext.Provider>
+}
