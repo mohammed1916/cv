@@ -22,7 +22,7 @@
 .beta-signin-card { width:min(100%,460px); margin:20px auto; padding:32px; text-align:left; }
 .beta-signin-card::before, .access-dialog-glass::before, .glass-signin-button::before {
   content:''; position:absolute; inset:0; padding:1px; border-radius:inherit; pointer-events:none;
-  background:conic-gradient(from var(--signin-angle),#67e8f933,#8b9fff99,#c4b5fdcc,#ffffff33,#5eead4aa,#67e8f933);
+  background:conic-gradient(from var(--signin-angle),#7aa7ff33,#8b9fff99,#c4b5fdcc,#ffffff33,#93b8ffaa,#7aa7ff33);
   -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
   -webkit-mask-composite:xor; mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0); mask-composite:exclude;
   animation:signin-edge 9s linear infinite;
@@ -35,11 +35,11 @@
 .access-signin .glass-signin-button {
   position:relative; isolation:isolate; display:flex; justify-content:center; align-items:center; gap:12px;
   width:100%; min-height:50px; padding:12px 18px; border:0; border-radius:14px; color:var(--text);
-  background:linear-gradient(110deg,#8295ff18,#55dccc14); box-shadow:inset 0 1px 0 #ffffff12;
+  background:linear-gradient(110deg,#8295ff18,#6f9cff14); box-shadow:inset 0 1px 0 #ffffff12;
   font-size:14px; font-weight:600; cursor:pointer; transition:background 180ms ease,box-shadow 180ms ease;
 }
-.glass-signin-button::before { background:conic-gradient(from var(--signin-angle),#5eead455,#818cf8,#c4b5fd,#f0ce9266,#5eead4,#5eead455); animation-duration:5s; }
-.access-signin .glass-signin-button:hover:not(:disabled) { background:linear-gradient(110deg,#8295ff2a,#55dccc26); box-shadow:0 0 18px #70b9ff18; }
+.glass-signin-button::before { background:conic-gradient(from var(--signin-angle),#93b8ff55,#818cf8,#c4b5fd,#f0ce9266,#93b8ff,#93b8ff55); animation-duration:5s; }
+.access-signin .glass-signin-button:hover:not(:disabled) { background:linear-gradient(110deg,#8295ff2a,#6f9cff26); box-shadow:0 0 18px #70b9ff18; }
 .access-signin .glass-signin-button:focus-visible { outline:2px solid var(--primary); outline-offset:4px; }
 .access-signin .glass-signin-button:disabled { opacity:.6; cursor:wait; }
 .access-dialog.access-dialog-glass { width:min(460px,calc(100vw - 32px)); overflow:visible; }

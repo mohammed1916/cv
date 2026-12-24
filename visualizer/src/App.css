@@ -371,7 +371,7 @@ body.chat-select-mode .trie-state svg g:hover {
   border: 1px solid rgba(99, 102, 241, 0.22);
   background:
     radial-gradient(circle at top left, rgba(59, 130, 246, 0.14), transparent 34%),
-    radial-gradient(circle at bottom right, rgba(16, 185, 129, 0.12), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(96, 142, 235, 0.12), transparent 28%),
     linear-gradient(135deg, rgba(12, 18, 34, 0.96), rgba(15, 23, 42, 0.88));
   display: grid;
   gap: 1rem;
@@ -497,7 +497,7 @@ body.chat-select-mode .trie-state svg g:hover {
   padding: 0.48rem 0.9rem;
   border: 1px solid rgba(52, 211, 153, 0.36);
   border-radius: 999px;
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(14, 165, 233, 0.16));
+  background: linear-gradient(135deg, rgba(96, 142, 235, 0.2), rgba(14, 165, 233, 0.16));
   color: var(--text);
   font-size: 0.76rem;
   font-weight: 750;
@@ -507,7 +507,7 @@ body.chat-select-mode .trie-state svg g:hover {
 }
 
 .playground-launch-btn span {
-  color: #6ee7b7;
+  color: #93b8ff;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-weight: 850;
 }
@@ -515,7 +515,7 @@ body.chat-select-mode .trie-state svg g:hover {
 .playground-launch-btn:hover {
   transform: translateY(-1px);
   border-color: rgba(52, 211, 153, 0.62);
-  box-shadow: 0 10px 28px rgba(16, 185, 129, 0.12);
+  box-shadow: 0 10px 28px rgba(96, 142, 235, 0.12);
 }
 
 .playground-launch-btn:focus-visible {

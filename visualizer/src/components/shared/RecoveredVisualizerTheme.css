@@ -95,9 +95,9 @@
   --recovered-ink-fff: #656565;
   --recovered-surface-2563eb: color-mix(in srgb, #2563eb 12%, var(--surface));
   --recovered-surface-f59e0b: color-mix(in srgb, #f59e0b 12%, var(--surface));
-  --recovered-surface-99f6e4: color-mix(in srgb, #99f6e4 12%, var(--surface));
-  --recovered-surface-5eead4: color-mix(in srgb, #5eead4 12%, var(--surface));
-  --recovered-surface-0f766e: color-mix(in srgb, #0f766e 12%, var(--surface));
+  --recovered-surface-99f6e4: color-mix(in srgb, #8fd3ff 12%, var(--surface));
+  --recovered-surface-5eead4: color-mix(in srgb, #93b8ff 12%, var(--surface));
+  --recovered-surface-0f766e: color-mix(in srgb, #2952a8 12%, var(--surface));
   --recovered-ink-94a3b8: #606a77;
   --recovered-ink-dc2626: #c22222;
   --recovered-ink-7e8297: #626576;

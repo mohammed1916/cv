@@ -3179,7 +3179,7 @@
   background: rgb(255 255 255 / .08);
   color: #cbd5e1;
 }
-:root[data-theme="dark"] .guided-learning__step[data-state=done] .guided-learning__dot { color: #6ee7b7; }
+:root[data-theme="dark"] .guided-learning__step[data-state=done] .guided-learning__dot { color: #93b8ff; }
 :root[data-theme="dark"] .guided-learning__chain-title { background: var(--surface2); color: #cbd5e1; }
 :root[data-theme="dark"] .guided-learning--split .guided-decision { border-color: #475569; background: #1e1e3f; color: #e2e8f0; }
 :root[data-theme="dark"] .guided-learning--split .guided-decision[data-status="match"] { border-color: #818cf8; background: rgb(99 102 241 / .18); color: #e0e7ff; }

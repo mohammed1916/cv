@@ -1,20 +1,39 @@
 /* Dark-theme palette shared by every guided surface (stage bar, lesson, template comparison).
    Defined once here; components use the variables instead of repeating hex values. */
 :root[data-theme="dark"] {
-  /* Deep sea-teal palette: surfaces are dark teal-navy, the accent is teal, matches are emerald. */
-  --gl-card: #0b1d24;
-  --gl-card-raised: #102a32;
-  --gl-line: rgb(94 234 212 / .14);
-  --gl-line-strong: rgb(94 234 212 / .28);
-  --gl-accent: #5eead4;
-  --gl-accent-soft: rgb(45 212 191 / .13);
-  --gl-ok: #6ee7b7;
-  --gl-ok-soft: rgb(16 185 129 / .16);
-  --gl-warn: #fda4af;
-  --gl-warn-soft: rgb(251 113 133 / .14);
+  /* Deep navy-blue palette (seed 1D356D): surfaces are dark navy, the accent is light blue, warnings are raspberry-rose. */
+  --gl-card: #0b1830;
+  --gl-card-raised: #13274a;
+  --gl-line: rgb(147 184 255 / .16);
+  --gl-line-strong: rgb(147 184 255 / .32);
+  --gl-accent: #93b8ff;
+  --gl-accent-soft: rgb(96 142 235 / .15);
+  --gl-ok: #8fd3ff;
+  --gl-ok-soft: rgb(143 211 255 / .16);
+  --gl-warn: #f58ab0;
+  --gl-warn-soft: rgb(194 62 115 / .18);
   --gl-shadow: 0 10px 28px rgb(0 0 0 / .38), 0 1px 0 rgb(255 255 255 / .04) inset;
-  /* Status tints for diff rows and boxes (changed = amber, same = emerald, other = slate). */
+  /* Status tints for diff rows and boxes (changed = amber, same = sky blue, other = slate). */
   --gl-warn-tint: rgb(251 191 36 / .08);
-  --gl-ok-tint: rgb(52 211 153 / .08);
+  --gl-ok-tint: rgb(143 211 255 / .08);
   --gl-neutral-tint: rgb(148 163 184 / .08);
+}
+
+/* Light-theme palette (same blue family): light blue-tinted surfaces, navy/blue text accents,
+   raspberry C23E73 for warnings. Accents are darkened so text stays AA on the light surfaces. */
+:root:not([data-theme="dark"]) {
+  --gl-card: #f4f7fd;
+  --gl-card-raised: #e8eefa;
+  --gl-line: rgb(29 53 109 / .16);
+  --gl-line-strong: rgb(29 53 109 / .32);
+  --gl-accent: #2952a8;
+  --gl-accent-soft: rgb(41 82 168 / .10);
+  --gl-ok: #1d6fa3;
+  --gl-ok-soft: rgb(29 111 163 / .12);
+  --gl-warn: #c23e73;
+  --gl-warn-soft: rgb(194 62 115 / .10);
+  --gl-shadow: 0 10px 28px rgb(29 53 109 / .12), 0 1px 0 rgb(255 255 255 / .8) inset;
+  --gl-warn-tint: rgb(194 62 115 / .06);
+  --gl-ok-tint: rgb(29 111 163 / .06);
+  --gl-neutral-tint: rgb(29 53 109 / .05);
 }
