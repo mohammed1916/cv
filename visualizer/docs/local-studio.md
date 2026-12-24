@@ -6,7 +6,7 @@ Local visualization studio. It uses pinned, dependency-free
 visualizers or AI provider clients. Existing website access checks are unchanged;
 no premium catalogue content was copied into this preview.
 
-Package source: `packages/studio` in the extension checkout, commit `bea45b0`,
+Package source: `packages/studio` in the extension checkout, commit `09513cb`,
 SDK/package 0.1.0. The inspectable tarball is committed in `vendor/`, with integrity
 in `package-lock.json`. Source and installed asset hashes were compared locally.
 `scripts/prepare-studio.mjs` copies five allowlisted assets to ignored
@@ -56,3 +56,7 @@ Website dependency audit reports 31 vulnerabilities in its dependency tree. The
 new runtime has no transitive dependencies; no unrelated upgrade was attempted.
 No deployment, production configuration, sign-in, subscription policy or billing
 configuration was changed.
+
+Repository housekeeping: `git submodule status` reports a missing mapping for the
+existing `codeplayground-webmcp` gitlink in the parent repository. This unrelated
+metadata issue was observed and left unchanged.
