@@ -1,10 +1,9 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
-import { StoryGuideContext } from '../../components/shared/StoryGuideContext';
 import authoredExamples from '../../config/examples/local--63.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import UniquePathsIIScene from './UniquePathsIIScene';
+import edgeCaseData from './edgeCaseData.json';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -22,13 +21,24 @@ const definition = {
   ],
 }
 
-function UniquePathsIIVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <UniquePathsIIScene run={run} step={step} />} renderReasoning={({ step }) => <>
+const renderVisual = ({ run, step }) => <UniquePathsIIScene run={run} step={step} />
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function UniquePathsIIVisualizer() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Each open cell only needs the counts from its top and left neighbours. A blocked cell is 0, so it adds nothing to the cells after it.</p>
   </>} />
 }
 
-export default function WithStoryGuide() {
-  return <StoryGuideContext.Provider value={storyGuide}><UniquePathsIIVisualizer /></StoryGuideContext.Provider>
-}
