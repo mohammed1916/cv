@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/find-all-numbers-disappeared-in-an-array.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import DisappearedScene from './DisappearedScene';
@@ -28,4 +26,4 @@ function DisappearedVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <DisappearedScene run={run} step={step} />} />
 }
 
-export default withProblemStory(DisappearedVisualizer, storyGuide);
+export default DisappearedVisualizer;

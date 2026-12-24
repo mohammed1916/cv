@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/number-of-segments-in-a-string.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import SegmentScanScene from './Problem434Scene';
@@ -26,4 +24,4 @@ function NumberOfSegmentsVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <SegmentScanScene run={run} step={step} />} />
 }
 
-export default withProblemStory(NumberOfSegmentsVisualizer, storyGuide);
+export default NumberOfSegmentsVisualizer;

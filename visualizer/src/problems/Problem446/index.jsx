@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/arithmetic-slices-ii.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import ArithmeticSlicesIIScene from './ArithmeticSlicesIIScene';
@@ -27,4 +25,4 @@ function ArithmeticSlicesIIVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <ArithmeticSlicesIIScene run={run} step={step} />} />
 }
 
-export default withProblemStory(ArithmeticSlicesIIVisualizer, storyGuide);
+export default ArithmeticSlicesIIVisualizer;

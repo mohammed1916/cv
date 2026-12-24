@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/add-two-numbers-ii.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import AddTwoNumbersScene from './AddTwoNumbersScene';
@@ -27,4 +25,4 @@ function AddTwoNumbersVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <AddTwoNumbersScene run={run} step={step} />} />
 }
 
-export default withProblemStory(AddTwoNumbersVisualizer, storyGuide);
+export default AddTwoNumbersVisualizer;

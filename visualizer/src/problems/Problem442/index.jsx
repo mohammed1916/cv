@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/find-all-duplicates-in-array.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import DuplicatesInArrayScene from './DuplicatesInArrayScene';
@@ -27,4 +25,4 @@ function DuplicatesInArrayVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <DuplicatesInArrayScene run={run} step={step} />} />
 }
 
-export default withProblemStory(DuplicatesInArrayVisualizer, storyGuide);
+export default DuplicatesInArrayVisualizer;

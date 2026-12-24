@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/all-o1-data-structure.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import AllOneScene from './Problem432Scene';
@@ -26,4 +24,4 @@ function AllOneVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <AllOneScene run={run} step={step} />} />
 }
 
-export default withProblemStory(AllOneVisualizer, storyGuide);
+export default AllOneVisualizer;

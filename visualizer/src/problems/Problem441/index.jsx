@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/arranging-coins.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import ArrangingCoinsScene from './ArrangingCoinsScene';
@@ -27,4 +25,4 @@ function ArrangingCoinsVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <ArrangingCoinsScene run={run} step={step} />} />
 }
 
-export default withProblemStory(ArrangingCoinsVisualizer, storyGuide);
+export default ArrangingCoinsVisualizer;

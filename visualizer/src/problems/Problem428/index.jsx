@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/serialize-deserialize-nary-tree.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import SerializeNaryScene from './SerializeNaryScene';
@@ -26,4 +24,4 @@ function SerializeNaryVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <SerializeNaryScene run={run} step={step} />} />
 }
 
-export default withProblemStory(SerializeNaryVisualizer, storyGuide);
+export default SerializeNaryVisualizer;
