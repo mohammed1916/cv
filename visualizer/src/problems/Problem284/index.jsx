@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/284.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import PeekingIteratorScene from './PeekingIteratorScene';
@@ -27,4 +25,4 @@ function PeekingIteratorVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <PeekingIteratorScene run={run} step={step} />} />
 }
 
-export default withProblemStory(PeekingIteratorVisualizer, storyGuide);
+export default PeekingIteratorVisualizer;

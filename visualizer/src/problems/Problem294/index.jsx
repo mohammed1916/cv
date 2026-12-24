@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/294.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import FlipGameIIScene from './FlipGameIIScene';
@@ -27,4 +25,4 @@ function FlipGameIIVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <FlipGameIIScene run={run} step={step} />} />
 }
 
-export default withProblemStory(FlipGameIIVisualizer, storyGuide);
+export default FlipGameIIVisualizer;

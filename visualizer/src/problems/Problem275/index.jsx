@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/275.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import HIndexIIScene from './HIndexIIScene';
@@ -27,4 +25,4 @@ function HIndexIIVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <HIndexIIScene run={run} step={step} />} />
 }
 
-export default withProblemStory(HIndexIIVisualizer, storyGuide);
+export default HIndexIIVisualizer;

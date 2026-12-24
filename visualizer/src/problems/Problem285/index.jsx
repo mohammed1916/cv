@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/285.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import InorderSuccessorScene from './InorderSuccessorScene';
@@ -27,4 +25,4 @@ function InorderSuccessor() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <InorderSuccessorScene run={run} step={step} />} />
 }
 
-export default withProblemStory(InorderSuccessor, storyGuide);
+export default InorderSuccessor;

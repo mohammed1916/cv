@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/encode-decode-strings.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import EncodeDecodeScene from './EncodeDecodeScene';
@@ -26,4 +24,4 @@ function EncodeDecodeVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <EncodeDecodeScene run={run} step={step} />} />
 }
 
-export default withProblemStory(EncodeDecodeVisualizer, storyGuide);
+export default EncodeDecodeVisualizer;

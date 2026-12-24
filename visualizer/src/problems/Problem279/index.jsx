@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/perfect-squares.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import PerfectSquaresScene from './PerfectSquaresScene';
@@ -27,4 +25,4 @@ function PerfectSquaresVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <PerfectSquaresScene run={run} step={step} />} />
 }
 
-export default withProblemStory(PerfectSquaresVisualizer, storyGuide);
+export default PerfectSquaresVisualizer;

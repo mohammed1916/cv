@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/find-duplicate.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import FindDuplicateScene from './FindDuplicateScene';
@@ -27,4 +25,4 @@ function FindDuplicate() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <FindDuplicateScene run={run} step={step} />} />
 }
 
-export default withProblemStory(FindDuplicate, storyGuide);
+export default FindDuplicate;

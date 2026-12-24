@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/277.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import CelebrityScene from './CelebrityScene';
@@ -26,4 +24,4 @@ function CelebrityVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <CelebrityScene run={run} step={step} />} />
 }
 
-export default withProblemStory(CelebrityVisualizer, storyGuide);
+export default CelebrityVisualizer;

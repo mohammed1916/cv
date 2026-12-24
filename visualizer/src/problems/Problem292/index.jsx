@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/292.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import NimGameScene from './NimGameScene';
@@ -27,4 +25,4 @@ function NimGameVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <NimGameScene run={run} step={step} />} />
 }
 
-export default withProblemStory(NimGameVisualizer, storyGuide);
+export default NimGameVisualizer;

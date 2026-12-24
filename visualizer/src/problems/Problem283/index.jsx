@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/move-zeroes.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import MoveZeroesScene from './MoveZeroesScene';
@@ -26,4 +24,4 @@ function MoveZeroesVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <MoveZeroesScene run={run} step={step} />} />
 }
 
-export default withProblemStory(MoveZeroesVisualizer, storyGuide);
+export default MoveZeroesVisualizer;

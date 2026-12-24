@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/282.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import ExpressionOperatorsScene from './ExpressionOperatorsScene';
@@ -27,4 +25,4 @@ function ExpressionOperatorsVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <ExpressionOperatorsScene run={run} step={step} />} />
 }
 
-export default withProblemStory(ExpressionOperatorsVisualizer, storyGuide);
+export default ExpressionOperatorsVisualizer;
