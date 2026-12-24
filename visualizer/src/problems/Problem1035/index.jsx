@@ -1,5 +1,3 @@
-import withProblemStory from '../../components/shared/withProblemStory';
-import storyGuide from './storyGuide.json';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases } from './algorithm'
@@ -47,4 +45,4 @@ function UncrossedLines() {
   </>} />
 }
 
-export default withProblemStory(UncrossedLines, storyGuide);
+export default UncrossedLines;

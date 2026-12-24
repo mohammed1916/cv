@@ -1,5 +1,3 @@
-import withProblemStory from '../../components/shared/withProblemStory';
-import storyGuide from './storyGuide.json';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases } from './algorithm'
 
@@ -48,4 +46,4 @@ function CellsByDistance() {
   </>} />
 }
 
-export default withProblemStory(CellsByDistance, storyGuide);
+export default CellsByDistance;
