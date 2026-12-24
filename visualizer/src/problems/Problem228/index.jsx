@@ -1,7 +1,6 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
+import edgeCaseData from './edgeCaseData.json';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/summary-ranges.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import RunsScene from './RunsScene';
@@ -22,8 +21,23 @@ const definition = {
   ],
 }
 
-function SummaryRangesVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <RunsScene run={run} step={step} />} />
+const renderVisual = ({ run, step }) => <RunsScene run={run} step={step} />
+
+// Edge cases whose example input builds a valid trace with this folder's parser; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { assertWorkspaceRun(algorithm, buildTrace(parseInput(item.inputExample))); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
 }
 
-export default withProblemStory(SummaryRangesVisualizer, storyGuide);
+function SummaryRangesVisualizer() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} />
+}
+
+export default SummaryRangesVisualizer;
+
