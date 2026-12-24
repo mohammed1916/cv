@@ -1,4 +1,4 @@
-import withProblemStory from '../../components/shared/withProblemStory';
+import { StoryGuideContext } from '../../components/shared/StoryGuideContext';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
@@ -30,4 +30,6 @@ function LRUCacheVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <LRUCacheScene run={run} step={step} />} />
 }
 
-export default withProblemStory(LRUCacheVisualizer, storyGuide);
+export default function WithStoryGuide() {
+  return <StoryGuideContext.Provider value={storyGuide}><LRUCacheVisualizer /></StoryGuideContext.Provider>
+}

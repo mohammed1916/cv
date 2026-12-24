@@ -1,4 +1,4 @@
-import withProblemStory from '../../components/shared/withProblemStory';
+import { StoryGuideContext } from '../../components/shared/StoryGuideContext';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
@@ -30,4 +30,6 @@ function WordLadderVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <WordLadderScene run={run} step={step} />} />
 }
 
-export default withProblemStory(WordLadderVisualizer, storyGuide);
+export default function WithStoryGuide() {
+  return <StoryGuideContext.Provider value={storyGuide}><WordLadderVisualizer /></StoryGuideContext.Provider>
+}

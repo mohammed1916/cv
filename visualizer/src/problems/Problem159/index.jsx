@@ -1,4 +1,4 @@
-import withProblemStory from '../../components/shared/withProblemStory';
+import { StoryGuideContext } from '../../components/shared/StoryGuideContext';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
@@ -26,4 +26,6 @@ function LongestSubstringVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <LongestSubstringScene run={run} step={step} />} renderReasoning={({ step }) => <p>{step.why}</p>} />
 }
 
-export default withProblemStory(LongestSubstringVisualizer, storyGuide);
+export default function WithStoryGuide() {
+  return <StoryGuideContext.Provider value={storyGuide}><LongestSubstringVisualizer /></StoryGuideContext.Provider>
+}

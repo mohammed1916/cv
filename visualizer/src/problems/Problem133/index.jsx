@@ -1,10 +1,11 @@
-import AlgorithmWorkspace from "../../components/shared/StepModeWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import CloneGraphStory from "./CloneGraphStory";
 import { code, python, parseInput, buildTrace, pythonLineMap } from "./algorithm";
 import "./CloneGraphVisualizer.css";
 
 const definition = {
+  number: "133",
   phases: [
     { id: "start", label: "Start", description: "Begin with the starting node." },
     { id: "check-null", label: "Null check", description: "An empty graph returns nothing to clone." },
@@ -39,7 +40,7 @@ const definition = {
 
 export default function CloneGraphVisualizer() {
   return (
-    <AlgorithmWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
       renderVisual={({ run, step }) => (
         <CloneGraphStory story={run} step={step} stepIndex={Math.max(0, run.frames.indexOf(step))} />

@@ -1,4 +1,4 @@
-import withProblemStory from '../../components/shared/withProblemStory';
+import { StoryGuideContext } from '../../components/shared/StoryGuideContext';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
@@ -26,4 +26,6 @@ function ReadNCharactersIIVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <ReadNCharactersIIScene run={run} step={step} />} />
 }
 
-export default withProblemStory(ReadNCharactersIIVisualizer, storyGuide);
+export default function WithStoryGuide() {
+  return <StoryGuideContext.Provider value={storyGuide}><ReadNCharactersIIVisualizer /></StoryGuideContext.Provider>
+}
