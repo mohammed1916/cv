@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/generalized-abbreviation.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap, MAX_VISUAL_LENGTH } from './algorithm';
 import GeneralizedAbbreviationScene from './GeneralizedAbbreviationScene';
@@ -26,4 +24,4 @@ function GeneralizedAbbreviationVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <GeneralizedAbbreviationScene run={run} step={step} />} />
 }
 
-export default withProblemStory(GeneralizedAbbreviationVisualizer, storyGuide);
+export default GeneralizedAbbreviationVisualizer;

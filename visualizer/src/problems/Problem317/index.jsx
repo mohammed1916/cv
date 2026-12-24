@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/shortest-distance-from-all-buildings.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import ShortestDistancefromAllBuildingsScene from './ShortestDistancefromAllBuildingsScene';
@@ -26,4 +24,4 @@ function ShortestDistancefromAllBuildingsVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <ShortestDistancefromAllBuildingsScene run={run} step={step} />} />
 }
 
-export default withProblemStory(ShortestDistancefromAllBuildingsVisualizer, storyGuide);
+export default ShortestDistancefromAllBuildingsVisualizer;

@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/remove-invalid-parentheses.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import RemoveInvalidParenthesesScene from './RemoveInvalidParenthesesScene';
@@ -26,4 +24,4 @@ function RemoveInvalidParenthesesVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <RemoveInvalidParenthesesScene run={run} step={step} />} />
 }
 
-export default withProblemStory(RemoveInvalidParenthesesVisualizer, storyGuide);
+export default RemoveInvalidParenthesesVisualizer;

@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/range-sum-query-2d-immutable.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import RangeSumQuery2DScene from './RangeSumQuery2DScene';
@@ -27,4 +25,4 @@ function RangeSumQuery2DVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <RangeSumQuery2DScene run={run} step={step} />} />
 }
 
-export default withProblemStory(RangeSumQuery2DVisualizer, storyGuide);
+export default RangeSumQuery2DVisualizer;

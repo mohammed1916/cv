@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/number-of-islands-ii.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import NumberOfIslandsIIScene from './NumberOfIslandsIIScene';
@@ -29,4 +27,4 @@ function NumberOfIslandsIIVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <NumberOfIslandsIIScene run={run} step={step} />} />
 }
 
-export default withProblemStory(NumberOfIslandsIIVisualizer, storyGuide);
+export default NumberOfIslandsIIVisualizer;

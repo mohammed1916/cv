@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--309.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import BestTimeBuySellStockCooldownScene from './BestTimeBuySellStockCooldownScene';
@@ -27,4 +25,4 @@ function BestTimeBuySellStockCooldownVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <BestTimeBuySellStockCooldownScene run={run} step={step} />} />
 }
 
-export default withProblemStory(BestTimeBuySellStockCooldownVisualizer, storyGuide);
+export default BestTimeBuySellStockCooldownVisualizer;

@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/296.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import BestMeetingPointScene from './BestMeetingPointScene';
@@ -30,4 +28,4 @@ function BestMeetingPointVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <BestMeetingPointScene run={run} step={step} />} />
 }
 
-export default withProblemStory(BestMeetingPointVisualizer, storyGuide);
+export default BestMeetingPointVisualizer;

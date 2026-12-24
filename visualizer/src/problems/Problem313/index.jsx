@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/super-ugly-number.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import SuperUglyNumberScene from './SuperUglyNumberScene';
@@ -28,4 +26,4 @@ function SuperUglyNumberVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <SuperUglyNumberScene run={run} step={step} />} />
 }
 
-export default withProblemStory(SuperUglyNumberVisualizer, storyGuide);
+export default SuperUglyNumberVisualizer;

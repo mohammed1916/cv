@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/serialize-deserialize.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import SerializeDeserializeScene from './SerializeDeserializeScene';
@@ -26,4 +24,4 @@ function SerializeDeserializeVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <SerializeDeserializeScene run={run} step={step} />} renderReasoning={({ step }) => <p>{step.why ?? step.message}</p>} />
 }
 
-export default withProblemStory(SerializeDeserializeVisualizer, storyGuide);
+export default SerializeDeserializeVisualizer;

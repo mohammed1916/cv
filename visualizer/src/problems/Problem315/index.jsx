@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/count-of-smaller-after-self.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import CountofSmallerNumbersAfterSelfScene from './CountofSmallerNumbersAfterSelfScene';
@@ -26,4 +24,4 @@ function CountofSmallerNumbersAfterSelfVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <CountofSmallerNumbersAfterSelfScene run={run} step={step} />} />
 }
 
-export default withProblemStory(CountofSmallerNumbersAfterSelfVisualizer, storyGuide);
+export default CountofSmallerNumbersAfterSelfVisualizer;

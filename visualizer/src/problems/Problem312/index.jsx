@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/burst-balloons.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import BurstBalloonsScene from './BurstBalloonsScene';
@@ -28,4 +26,4 @@ function BurstBalloonsVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <BurstBalloonsScene run={run} step={step} />} />
 }
 
-export default withProblemStory(BurstBalloonsVisualizer, storyGuide);
+export default BurstBalloonsVisualizer;
