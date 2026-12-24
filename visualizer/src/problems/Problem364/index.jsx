@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--364.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import Problem364Scene from './Problem364Scene';
@@ -26,4 +24,4 @@ function Problem364Visualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <Problem364Scene run={run} step={step} />} />
 }
 
-export default withProblemStory(Problem364Visualizer, storyGuide);
+export default Problem364Visualizer;

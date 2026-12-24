@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--356.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import LineReflectionScene from './LineReflectionScene';
@@ -29,4 +27,4 @@ function LineReflectionVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <LineReflectionScene run={run} step={step} />} />
 }
 
-export default withProblemStory(LineReflectionVisualizer, storyGuide);
+export default LineReflectionVisualizer;

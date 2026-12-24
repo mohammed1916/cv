@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/sum-of-two-integers.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import Problem371Scene from './Problem371Scene';
@@ -26,4 +24,4 @@ function Problem371Visualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <Problem371Scene run={run} step={step} />} renderReasoning={({ step }) => <p>{step.why}</p>} />
 }
 
-export default withProblemStory(Problem371Visualizer, storyGuide);
+export default Problem371Visualizer;

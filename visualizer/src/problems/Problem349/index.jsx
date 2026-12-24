@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/intersection-of-two-arrays.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import IntersectionScene from './IntersectionScene';
@@ -29,4 +27,4 @@ function IntersectionVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <IntersectionScene run={run} step={step} />} />
 }
 
-export default withProblemStory(IntersectionVisualizer, storyGuide);
+export default IntersectionVisualizer;

@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--361.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import BombEnemyScene from './Problem361Scene';
@@ -26,4 +24,4 @@ function BombEnemyVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <BombEnemyScene run={run} step={step} />} />
 }
 
-export default withProblemStory(BombEnemyVisualizer, storyGuide);
+export default BombEnemyVisualizer;

@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/top-kfrequent.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import TopKFrequentScene from './TopKFrequentScene';
@@ -29,4 +27,4 @@ function TopKFrequentVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <TopKFrequentScene run={run} step={step} />} />
 }
 
-export default withProblemStory(TopKFrequentVisualizer, storyGuide);
+export default TopKFrequentVisualizer;

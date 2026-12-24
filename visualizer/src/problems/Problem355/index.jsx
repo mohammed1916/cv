@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--355.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import DesignTwitterScene from './DesignTwitterScene';
@@ -36,4 +34,4 @@ function DesignTwitterVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <DesignTwitterScene run={run} step={step} />} />
 }
 
-export default withProblemStory(DesignTwitterVisualizer, storyGuide);
+export default DesignTwitterVisualizer;

@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/rearrange-string-k-distance-apart.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import RearrangeSpacedScene from './Problem358Scene';
@@ -26,4 +24,4 @@ function RearrangeStringVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <RearrangeSpacedScene run={run} step={step} />} />
 }
 
-export default withProblemStory(RearrangeStringVisualizer, storyGuide);
+export default RearrangeStringVisualizer;

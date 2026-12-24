@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/super-power.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import SuperPowScene from './Problem372Scene';
@@ -26,4 +24,4 @@ function SuperPowVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <SuperPowScene run={run} step={step} />} renderReasoning={({ step }) => <p>{step.why}</p>} />
 }
 
-export default withProblemStory(SuperPowVisualizer, storyGuide);
+export default SuperPowVisualizer;

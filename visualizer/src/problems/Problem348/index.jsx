@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/design-tic-tac-toe.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import TicTacToeScene from './TicTacToeScene';
@@ -29,4 +27,4 @@ function DesignTicTacToeVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <TicTacToeScene run={run} step={step} />} />
 }
 
-export default withProblemStory(DesignTicTacToeVisualizer, storyGuide);
+export default DesignTicTacToeVisualizer;
