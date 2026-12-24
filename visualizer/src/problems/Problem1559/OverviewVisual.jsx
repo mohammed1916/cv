@@ -1,23 +1,53 @@
-// Overview visual: Cycle of same letters. Own wording; loops gently and stops under reduced motion.
-const CSS = `.p1559-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px;color:var(--text);font-size:13px;min-height:150px;justify-content:center}
-.p1559-row{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
-.p1559-cell{min-width:34px;padding:5px 7px;border:1px solid var(--border);border-radius:6px;text-align:center;font-family:monospace;background:var(--surface2);color:var(--text)}
-.p1559-hi{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 18%,transparent);animation:p1559-pulse 2.4s ease-in-out infinite}
-.p1559-cap{color:var(--text-dim);font-size:12px;text-align:center}
-.p1559-arrow{font-size:14px;color:var(--primary)}
-@keyframes p1559-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-@media (prefers-reduced-motion: reduce){.p1559-wrap *{animation:none!important}}`
-
+// Overview visual: 2x2 letter grid, joins between equal neighbours, a join inside one set closes a cycle. Own grid.
+const P = 'p1559'
+const CSS = `.${P}-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px;color:var(--text);font-size:12px}
+.${P}-svg{width:100%;max-width:340px;height:auto}
+.${P}-stack{display:grid;width:100%;max-width:420px;text-align:center}
+.${P}-cap{grid-area:1/1;opacity:0;animation:${P}-cap 12s infinite}
+.${P}-hl{animation:${P}-hl 12s infinite;opacity:.25}
+.${P}-goal{color:var(--primary);font-weight:600;text-align:center}
+@keyframes ${P}-hl{0%{opacity:.25}2%,22%{opacity:1}25%,100%{opacity:.25}}
+@keyframes ${P}-cap{0%{opacity:0}2%,22%{opacity:1}25%,100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.${P}-wrap *{animation:none!important}.${P}-hl{opacity:1!important}.${P}-cap{opacity:0}.${P}-cap.${P}-first{opacity:1}}`
+const CELLS = [[60, 40], [160, 40], [60, 130], [160, 130]]
+const JOINS = [
+  { a: 0, b: 1, k: 1 },
+  { a: 0, b: 2, k: 2 },
+  { a: 1, b: 3, k: 3 },
+  { a: 2, b: 3, k: 3 },
+]
+const STEPS = [
+  'Every cell holds the letter a and starts as its own set.',
+  'Join the top-left cell with its right neighbour: both are a, so they share one set.',
+  'Join it with the cell below. The set now holds three cells.',
+  'The top-right and bottom-left cells are already in one set. Joining bottom-right closes a loop: cycle found.',
+]
+const at = k => ({ animationDelay: `${3 * k}s` })
 export default function OverviewVisual() {
   return (
     <>
       <style>{CSS}</style>
-      <div className="p1559-wrap">
-  <div className="p1559-grid" style={{display:'grid',gridTemplateColumns:'repeat(3,28px)',gap:3}}>
-    {['a','a','a','a','b','a','a','a','a'].map((c,i)=><div key={i} className="p1559-cell" style={{padding:'4px 0',animation:[0,1,2,5,8,7,6,3].includes(i)?'p1559-pulse 2.8s '+(i*0.15)+'s infinite':'none'}}>{c}</div>)}
-  </div>
-  <div className="p1559-cap">A loop of same-letter cells, without stepping back, marks a cycle</div>
-</div>
+      <div className={`${P}-wrap`}>
+        <svg className={`${P}-svg`} viewBox="0 0 240 180" role="img" aria-label="2 by 2 grid of letter a with joins forming a cycle">
+          {JOINS.map(j => {
+            const [x1, y1] = CELLS[j.a]
+            const [x2, y2] = CELLS[j.b]
+            return <line key={`${j.a}-${j.b}`} className={`${P}-hl`} style={at(j.k)} x1={x1} y1={y1} x2={x2} y2={y2} stroke="var(--primary)" strokeWidth="5" />
+          })}
+          {CELLS.map(([cx, cy], i) => (
+            <g key={i}>
+              <circle cx={cx} cy={cy} r="20" fill="var(--surface2)" stroke="var(--border)" />
+              <text x={cx} y={cy + 6} textAnchor="middle" fontSize="16" fill="var(--text)">a</text>
+            </g>
+          ))}
+        </svg>
+        <div className={`${P}-stack`}>
+          {STEPS.map((s, k) => (
+            <div key={k} className={`${P}-cap${k === 0 ? ` ${P}-first` : ''}`} style={at(k)}>{s}</div>
+          ))}
+        </div>
+        <div className={`${P}-goal`}>Goal: a join between two cells already in one set means a cycle.</div>
+      </div>
     </>
   )
 }

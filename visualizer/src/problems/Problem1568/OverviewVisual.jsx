@@ -1,24 +1,48 @@
-// Overview visual: Disconnect the land. Own wording; loops gently and stops under reduced motion.
-const CSS = `.p1568-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px;color:var(--text);font-size:13px;min-height:150px;justify-content:center}
-.p1568-row{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
-.p1568-cell{min-width:34px;padding:5px 7px;border:1px solid var(--border);border-radius:6px;text-align:center;font-family:monospace;background:var(--surface2);color:var(--text)}
-.p1568-hi{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 18%,transparent);animation:p1568-pulse 2.4s ease-in-out infinite}
-.p1568-cap{color:var(--text-dim);font-size:12px;text-align:center}
-.p1568-arrow{font-size:14px;color:var(--primary)}
-@keyframes p1568-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-@media (prefers-reduced-motion: reduce){.p1568-wrap *{animation:none!important}}
-@keyframes p1568-fade{0%,100%{opacity:.8}50%{opacity:.1}}`
-
+// Overview visual: a single island; one day suffices if some cell is a cut point, otherwise two days. Own grids.
+const P = 'p1568'
+const CSS = `.${P}-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px;color:var(--text);font-size:12px}
+.${P}-svg{width:100%;max-width:400px;height:auto}
+.${P}-stack{display:grid;width:100%;max-width:420px;text-align:center}
+.${P}-cap{grid-area:1/1;opacity:0;animation:${P}-cap 12s infinite}
+.${P}-hl{animation:${P}-hl 12s infinite;opacity:.25}
+.${P}-goal{color:var(--primary);font-weight:600;text-align:center}
+@keyframes ${P}-hl{0%{opacity:.25}2%,22%{opacity:1}25%,100%{opacity:.25}}
+@keyframes ${P}-cap{0%{opacity:0}2%,22%{opacity:1}25%,100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.${P}-wrap *{animation:none!important}.${P}-hl{opacity:1!important}.${P}-cap{opacity:0}.${P}-cap.${P}-first{opacity:1}}`
+const STEPS = [
+  'One island is connected. Ask: can flooding a single land cell split it? That cell would be a cut point.',
+  'Flooding an end cell of the chain leaves the rest connected, so the end is not a cut point.',
+  'Flooding the middle cell of the chain splits the island in two: the answer is 1 day.',
+  'A 2 by 2 block has no cut point, so flood one cell, then another: two days always suffice.',
+]
+const at = k => ({ animationDelay: `${3 * k}s` })
+const cell = (x, y, key, extra) => (
+  <rect key={key} x={x} y={y} width="30" height="30" rx="4" fill="var(--surface2)" stroke="var(--border)" {...extra} />
+)
 export default function OverviewVisual() {
   return (
     <>
       <style>{CSS}</style>
-      <div className="p1568-wrap">
-  <div className="p1568-grid" style={{display:'grid',gridTemplateColumns:'repeat(3,26px)',gap:3}}>
-    {[1,0,1,0,1,0,1,1,1].map((v,i)=><div key={i} className="p1568-cell" style={{padding:0,height:26,background:v?'var(--primary)':'var(--surface2)',opacity:v?0.7:0.4,animation:v&&i===4?'p1568-fade 2s infinite':'none'}}/>)}
-  </div>
-  <div className="p1568-cap">Turn land cells to water; find the fewest days that split the island in two</div>
-</div>
+      <div className={`${P}-wrap`}>
+        <svg className={`${P}-svg`} viewBox="0 0 380 150" role="img" aria-label="A chain of three land cells and a two by two block">
+          {cell(20, 40, 'a')}{cell(54, 40, 'b')}{cell(88, 40, 'c')}
+          <rect className={`${P}-hl`} style={at(1)} x="20" y="40" width="30" height="30" rx="4" fill="var(--primary)" />
+          <rect className={`${P}-hl`} style={at(2)} x="54" y="40" width="30" height="30" rx="4" fill="var(--primary)" />
+          <g className={`${P}-hl`} style={at(2)}>
+            <text x="54" y="90" textAnchor="middle" fontSize="10" fill="var(--text-dim)">middle</text>
+          </g>
+          {cell(200, 40, 'd')}{cell(234, 40, 'e')}{cell(200, 74, 'f')}{cell(234, 74, 'g')}
+          <rect className={`${P}-hl`} style={at(3)} x="200" y="40" width="30" height="30" rx="4" fill="var(--primary)" />
+          <rect className={`${P}-hl`} style={at(3)} x="234" y="74" width="30" height="30" rx="4" fill="var(--primary)" />
+          <text x="150" y="140" textAnchor="middle" fontSize="11" fill="var(--text-dim)">chain (left) and 2 by 2 block (right)</text>
+        </svg>
+        <div className={`${P}-stack`}>
+          {STEPS.map((s, k) => (
+            <div key={k} className={`${P}-cap${k === 0 ? ` ${P}-first` : ''}`} style={at(k)}>{s}</div>
+          ))}
+        </div>
+        <div className={`${P}-goal`}>Goal: the fewest days of flooding that leave no island.</div>
+      </div>
     </>
   )
 }
