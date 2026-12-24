@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--397.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import Problem397Scene from './Problem397Scene';
@@ -27,4 +25,4 @@ function Problem397Visualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <Problem397Scene run={run} step={step} />} />
 }
 
-export default withProblemStory(Problem397Visualizer, storyGuide);
+export default Problem397Visualizer;

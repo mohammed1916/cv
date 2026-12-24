@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/rotate-function.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import Problem396Scene from './Problem396Scene';
@@ -27,4 +25,4 @@ function Problem396Visualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <Problem396Scene run={run} step={step} />} />
 }
 
-export default withProblemStory(Problem396Visualizer, storyGuide);
+export default Problem396Visualizer;

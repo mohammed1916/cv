@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/find-k-pairs-with-smallest-sums.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import KSmallestPairsScene from './Problem373Scene';
@@ -26,4 +24,4 @@ function KSmallestPairsVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <KSmallestPairsScene run={run} step={step} />} renderReasoning={({ step }) => <p>{step.why}</p>} />
 }
 
-export default withProblemStory(KSmallestPairsVisualizer, storyGuide);
+export default KSmallestPairsVisualizer;

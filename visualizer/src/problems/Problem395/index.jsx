@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/longest-substring-k-repeating.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import Problem395Scene from './Problem395Scene';
@@ -27,4 +25,4 @@ function Problem395Visualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <Problem395Scene run={run} step={step} />} />
 }
 
-export default withProblemStory(Problem395Visualizer, storyGuide);
+export default Problem395Visualizer;

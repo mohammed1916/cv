@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--377.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import CombinationSumIVScene from './CombinationSumIVScene';
@@ -32,4 +30,4 @@ function CombinationSumIVVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <CombinationSumIVScene run={run} step={step} />} />
 }
 
-export default withProblemStory(CombinationSumIVVisualizer, storyGuide);
+export default CombinationSumIVVisualizer;

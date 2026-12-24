@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/is-subsequence.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import SubsequenceScene from './SubsequenceScene';
@@ -27,4 +25,4 @@ function SubsequenceVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <SubsequenceScene run={run} step={step} />} />
 }
 
-export default withProblemStory(SubsequenceVisualizer, storyGuide);
+export default SubsequenceVisualizer;

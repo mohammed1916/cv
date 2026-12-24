@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--376.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import WiggleSubsequenceScene from './Problem376Scene';
@@ -27,4 +25,4 @@ function WiggleSubsequenceVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <WiggleSubsequenceScene run={run} step={step} />} />
 }
 
-export default withProblemStory(WiggleSubsequenceVisualizer, storyGuide);
+export default WiggleSubsequenceVisualizer;

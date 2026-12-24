@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--382.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import RandomNodeScene from './RandomNodeScene';
@@ -31,4 +29,4 @@ function RandomNodeVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <RandomNodeScene run={run} step={step} />} />
 }
 
-export default withProblemStory(RandomNodeVisualizer, storyGuide);
+export default RandomNodeVisualizer;

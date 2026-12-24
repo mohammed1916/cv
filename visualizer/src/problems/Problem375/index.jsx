@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/guess-number-higher-or-lower-ii.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import GuessNumberIiScene from './Problem375Scene';
@@ -26,4 +24,4 @@ function GuessNumberIiVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <GuessNumberIiScene run={run} step={step} />} renderReasoning={({ step }) => <p>{step.why}</p>} />
 }
 
-export default withProblemStory(GuessNumberIiVisualizer, storyGuide);
+export default GuessNumberIiVisualizer;

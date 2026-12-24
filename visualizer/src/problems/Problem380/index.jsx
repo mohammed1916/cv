@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--380.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import RandomizedSetScene from './RandomizedSetScene';
@@ -27,4 +25,4 @@ function RandomizedSetVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <RandomizedSetScene run={run} step={step} />} />
 }
 
-export default withProblemStory(RandomizedSetVisualizer, storyGuide);
+export default RandomizedSetVisualizer;

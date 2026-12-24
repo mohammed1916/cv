@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/perfect-rectangles.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import RectangleCoverScene from './RectangleCoverScene';
@@ -27,4 +25,4 @@ function RectangleCoverVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <RectangleCoverScene run={run} step={step} />} />
 }
 
-export default withProblemStory(RectangleCoverVisualizer, storyGuide);
+export default RectangleCoverVisualizer;

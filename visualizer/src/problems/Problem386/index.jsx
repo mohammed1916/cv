@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--386.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import LexicographicalNumbersScene from './LexicographicalNumbersScene';
@@ -26,4 +24,4 @@ function LexicographicalNumbersVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <LexicographicalNumbersScene run={run} step={step} />} />
 }
 
-export default withProblemStory(LexicographicalNumbersVisualizer, storyGuide);
+export default LexicographicalNumbersVisualizer;

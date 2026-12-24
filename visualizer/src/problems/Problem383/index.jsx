@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--383.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import RansomNoteScene from './RansomNoteScene';
@@ -26,4 +24,4 @@ function RansomNoteVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <RansomNoteScene run={run} step={step} />} />
 }
 
-export default withProblemStory(RansomNoteVisualizer, storyGuide);
+export default RansomNoteVisualizer;
