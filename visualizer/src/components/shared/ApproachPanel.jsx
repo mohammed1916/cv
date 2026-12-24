@@ -10,7 +10,7 @@ export default function ApproachPanel({ approaches, index, onPick, onExplore }) 
         {approaches.map((item, k) => <option key={item.id} value={k}>{`${k + 1} of ${approaches.length} · ${item.label}`}</option>)}
       </select>
       {current?.complexity && <span className="approach-panel__pill">{current.complexity}</span>}
-      <button type="button" className="approach-panel__explore" onClick={onExplore}>Explore all {approaches.length} approaches</button>
+      {approaches.length > 1 && <button type="button" className="approach-panel__explore" onClick={onExplore}>Explore all {approaches.length} approaches</button>}
     </div>
   </section>;
 }

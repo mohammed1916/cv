@@ -25,7 +25,6 @@ export default function EdgeCasesPanel({ groups, tags, build, renderVisual, stra
 
   return <div className="ec">
     <div className="ec-head">
-      <div className="ec-head__title"><strong>Check the edge cases</strong></div>
       <div className="ec-filters" role="group" aria-label="Filter by pattern">
         {['All', ...tags].map(tag => <button key={tag} type="button" className="ec-filter" aria-pressed={filter === tag} data-active={filter === tag}
           onClick={() => setFilter(tag)}>{tag} ({tag === 'All' ? all.length : counts[tag]})</button>)}
@@ -48,7 +47,6 @@ export default function EdgeCasesPanel({ groups, tags, build, renderVisual, stra
     {active && run && <div className="ec-body">
       <article className="ec-explain" aria-live="polite">
         <div className="ec-trace">{active.origin === 'requirements' ? 'Requirement' : 'Strategy'} · {active.derivationTrace}</div>
-        <h3>{active.title}</h3>
         <p className="ec-io">Input: <code>{active.inputExample}</code> · Expected: <code>{String(run.result)}</code></p>
         <p>{active.description}</p>
         <div className="ec-criteria"><strong>Test criteria</strong><p>{active.testCriteria}</p></div>
