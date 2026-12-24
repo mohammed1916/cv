@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--506.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap, VISUAL_LIMIT } from './algorithm';
 import RelativeRanksScene from './RelativeRanksScene';
@@ -23,7 +21,7 @@ const definition = {
 }
 
 function RelativeRanksVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <RelativeRanksScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderReasoning={() => <p>{"Rank by score while writing labels back to original positions; the first three ranks have special medal labels."}</p>} renderVisual={({ run, step }) => <RelativeRanksScene run={run} step={step} />} />
 }
 
-export default withProblemStory(RelativeRanksVisualizer, storyGuide);
+export default RelativeRanksVisualizer;

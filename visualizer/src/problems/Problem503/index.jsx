@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/next-greater-element-ii.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap, VISUAL_LIMIT } from './algorithm';
 import NextGreaterElementIIScene from './NextGreaterElementIIScene';
@@ -24,7 +22,7 @@ const definition = {
 }
 
 function NextGreaterElementIIVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <NextGreaterElementIIScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderReasoning={() => <p>{"A circular second pass may resolve pending indices but must not append duplicate answer positions."}</p>} renderVisual={({ run, step }) => <NextGreaterElementIIScene run={run} step={step} />} />
 }
 
-export default withProblemStory(NextGreaterElementIIVisualizer, storyGuide);
+export default NextGreaterElementIIVisualizer;

@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/most-frequent-subtree-sum.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap, VISUAL_LIMIT } from './algorithm';
 import MostFrequentSubtreeSumScene from './MostFrequentSubtreeSumScene';
@@ -27,4 +25,4 @@ function MostFrequentSubtreeSumVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <MostFrequentSubtreeSumScene run={run} step={step} />} />
 }
 
-export default withProblemStory(MostFrequentSubtreeSumVisualizer, storyGuide);
+export default MostFrequentSubtreeSumVisualizer;

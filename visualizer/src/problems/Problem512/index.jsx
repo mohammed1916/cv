@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/game-play-analysis-ii.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import GamePlayAnalysisIIScene from './GamePlayAnalysisIIScene';
@@ -24,7 +22,7 @@ const definition = {
 }
 
 function GamePlayAnalysisIIVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <GamePlayAnalysisIIScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderReasoning={() => <p>{"The device must come from the same record as the player’s earliest login date, not an independently chosen minimum device ID."}</p>} renderVisual={({ run, step }) => <GamePlayAnalysisIIScene run={run} step={step} />} />
 }
 
-export default withProblemStory(GamePlayAnalysisIIVisualizer, storyGuide);
+export default GamePlayAnalysisIIVisualizer;

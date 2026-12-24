@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/coin-change-2.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import CoinChange2Scene from './CoinChange2Scene';
@@ -25,7 +23,7 @@ const definition = {
 }
 
 function CoinChange2Visualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <CoinChange2Scene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderReasoning={() => <p>{"Count combinations rather than permutations by fixing coin order; amount zero has one empty combination."}</p>} renderVisual={({ run, step }) => <CoinChange2Scene run={run} step={step} />} />
 }
 
-export default withProblemStory(CoinChange2Visualizer, storyGuide);
+export default CoinChange2Visualizer;

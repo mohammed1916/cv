@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/base-7.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import Base7Scene from './Base7Scene';
@@ -27,4 +25,4 @@ function Base7Visualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <Base7Scene run={run} step={step} />} />
 }
 
-export default withProblemStory(Base7Visualizer, storyGuide);
+export default Base7Visualizer;

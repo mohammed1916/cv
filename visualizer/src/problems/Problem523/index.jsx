@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/continuous-subarray-sum.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import ContinuousSubarraySumScene from './ContinuousSubarraySumScene';
@@ -26,4 +24,4 @@ function ContinuousSubarraySumVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <ContinuousSubarraySumScene run={run} step={step} />} />
 }
 
-export default withProblemStory(ContinuousSubarraySumVisualizer, storyGuide);
+export default ContinuousSubarraySumVisualizer;

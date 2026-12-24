@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/game-play-analysis-i.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import GamePlayAnalysisIScene from './GamePlayAnalysisIScene';
@@ -24,7 +22,7 @@ const definition = {
 }
 
 function GamePlayAnalysisIVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <GamePlayAnalysisIScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderReasoning={() => <p>{"Choose the earliest event date independently for each player, regardless of device or number of later sessions."}</p>} renderVisual={({ run, step }) => <GamePlayAnalysisIScene run={run} step={step} />} />
 }
 
-export default withProblemStory(GamePlayAnalysisIVisualizer, storyGuide);
+export default GamePlayAnalysisIVisualizer;

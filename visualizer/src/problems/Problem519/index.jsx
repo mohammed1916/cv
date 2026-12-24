@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/random-flip-matrix.js';
 import { phases, parseInput, buildTrace, drawsForCells, code, python, pythonLineMap } from './algorithm';
 import RandomFlipMatrixScene from './RandomFlipMatrixScene';
@@ -28,7 +26,7 @@ const definition = {
 }
 
 function RandomFlipMatrixVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <RandomFlipMatrixScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderReasoning={() => <p>{"Sampling must exclude previously flipped cells until reset; reset restores the full available population."}</p>} renderVisual={({ run, step }) => <RandomFlipMatrixScene run={run} step={step} />} />
 }
 
-export default withProblemStory(RandomFlipMatrixVisualizer, storyGuide);
+export default RandomFlipMatrixVisualizer;

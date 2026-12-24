@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/longest-word-dictionary.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import LongestWordDictionaryScene from './LongestWordDictionaryScene';
@@ -23,7 +21,7 @@ const definition = {
 }
 
 function LongestWordDictionaryVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <LongestWordDictionaryScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderReasoning={() => <p>{"Candidates must be subsequences, not substrings; equal maximum lengths use the stated lexicographic tie-break."}</p>} renderVisual={({ run, step }) => <LongestWordDictionaryScene run={run} step={step} />} />
 }
 
-export default withProblemStory(LongestWordDictionaryVisualizer, storyGuide);
+export default LongestWordDictionaryVisualizer;

@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/super-washing-machines.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import SuperWashingMachinesScene from './SuperWashingMachinesScene';
@@ -25,7 +23,7 @@ const definition = {
 }
 
 function SuperWashingMachinesVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <SuperWashingMachinesScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderReasoning={() => <p>{"If total load is not divisible by machine count, balancing is impossible; both local surplus and cross-boundary flow constrain moves."}</p>} renderVisual={({ run, step }) => <SuperWashingMachinesScene run={run} step={step} />} />
 }
 
-export default withProblemStory(SuperWashingMachinesVisualizer, storyGuide);
+export default SuperWashingMachinesVisualizer;

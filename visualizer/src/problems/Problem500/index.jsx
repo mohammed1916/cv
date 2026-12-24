@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/keyboard-row.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import KeyboardRowScene from './KeyboardRowScene';
@@ -23,7 +21,7 @@ const definition = {
 }
 
 function KeyboardRowVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <KeyboardRowScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderReasoning={() => <p>{"Case does not change keyboard-row membership; every character of the word must belong to one row."}</p>} renderVisual={({ run, step }) => <KeyboardRowScene run={run} step={step} />} />
 }
 
-export default withProblemStory(KeyboardRowVisualizer, storyGuide);
+export default KeyboardRowVisualizer;

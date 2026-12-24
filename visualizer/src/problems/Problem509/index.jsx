@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/fibonacci-number.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import FibonacciNumberScene from './FibonacciNumberScene';
@@ -27,4 +25,4 @@ function FibonacciNumberVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <FibonacciNumberScene run={run} step={step} />} />
 }
 
-export default withProblemStory(FibonacciNumberVisualizer, storyGuide);
+export default FibonacciNumberVisualizer;

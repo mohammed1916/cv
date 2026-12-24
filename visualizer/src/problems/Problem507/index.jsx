@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--507.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import PerfectNumberScene from './PerfectNumberScene';
@@ -24,7 +22,7 @@ const definition = {
 }
 
 function PerfectNumberVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <PerfectNumberScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderReasoning={() => <p>{"One is not perfect; paired divisors must not count a square root twice or include the number itself."}</p>} renderVisual={({ run, step }) => <PerfectNumberScene run={run} step={step} />} />
 }
 
-export default withProblemStory(PerfectNumberVisualizer, storyGuide);
+export default PerfectNumberVisualizer;

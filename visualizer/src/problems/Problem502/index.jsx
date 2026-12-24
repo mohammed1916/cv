@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/ipo.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import IPOScene from './IPOScene';
@@ -30,4 +28,4 @@ function IPOVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <IPOScene run={run} step={step} />} />
 }
 
-export default withProblemStory(IPOVisualizer, storyGuide);
+export default IPOVisualizer;

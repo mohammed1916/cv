@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/find-bottom-left-tree-value.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import BottomLeftTreeScene from './BottomLeftTreeScene';
@@ -28,4 +26,4 @@ function FindBottomLeftTreeValueVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <BottomLeftTreeScene run={run} step={step} />} />
 }
 
-export default withProblemStory(FindBottomLeftTreeValueVisualizer, storyGuide);
+export default FindBottomLeftTreeValueVisualizer;

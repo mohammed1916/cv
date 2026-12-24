@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/longest-uncommon-subsequence-ii.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import LongestUncommonSubsequenceIIScene from './LongestUncommonSubsequenceIIScene';
@@ -27,4 +25,4 @@ function LongestUncommonSubsequenceIIVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <LongestUncommonSubsequenceIIScene run={run} step={step} />} />
 }
 
-export default withProblemStory(LongestUncommonSubsequenceIIVisualizer, storyGuide);
+export default LongestUncommonSubsequenceIIVisualizer;
