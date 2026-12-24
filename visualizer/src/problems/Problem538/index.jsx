@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/convert-bst-to-greater-tree.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import GreaterTreeScene from './GreaterTreeScene';
@@ -26,4 +24,4 @@ function ConvertBSTToGreaterTreeVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <GreaterTreeScene run={run} step={step} />} />
 }
 
-export default withProblemStory(ConvertBSTToGreaterTreeVisualizer, storyGuide);
+export default ConvertBSTToGreaterTreeVisualizer;

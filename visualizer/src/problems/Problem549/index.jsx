@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/binary-tree-longest-consecutive-sequence-ii.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap, VISUAL_LIMIT } from './algorithm';
 import BTLongestConsecutiveIIScene from './BTLongestConsecutiveIIScene';
@@ -27,4 +25,4 @@ function BTLongestConsecutiveIIVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <BTLongestConsecutiveIIScene run={run} step={step} />} />
 }
 
-export default withProblemStory(BTLongestConsecutiveIIVisualizer, storyGuide);
+export default BTLongestConsecutiveIIVisualizer;

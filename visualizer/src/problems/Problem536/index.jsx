@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/construct-binary-tree-from-string.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import ConstructBinaryTreeFromStringScene from './ConstructBinaryTreeFromStringScene';
@@ -26,4 +24,4 @@ function ConstructBinaryTreeFromStringVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <ConstructBinaryTreeFromStringScene run={run} step={step} />} />
 }
 
-export default withProblemStory(ConstructBinaryTreeFromStringVisualizer, storyGuide);
+export default ConstructBinaryTreeFromStringVisualizer;

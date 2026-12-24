@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/remove-boxes.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap, VISUAL_LIMIT } from './algorithm';
 import RemoveBoxesScene from './RemoveBoxesScene';
@@ -27,4 +25,4 @@ function RemoveBoxesVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <RemoveBoxesScene run={run} step={step} />} />
 }
 
-export default withProblemStory(RemoveBoxesVisualizer, storyGuide);
+export default RemoveBoxesVisualizer;

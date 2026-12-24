@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/diameter-binary-tree.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import DiameterBinaryTreeScene from './DiameterBinaryTreeScene';
@@ -26,4 +24,4 @@ function DiameterBinaryTree() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <DiameterBinaryTreeScene run={run} step={step} />} />
 }
 
-export default withProblemStory(DiameterBinaryTree, storyGuide);
+export default DiameterBinaryTree;

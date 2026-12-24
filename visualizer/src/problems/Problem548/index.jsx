@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/split-array-with-equal-sum.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap, VISUAL_LIMIT } from './algorithm';
 import SplitArrayEqualSumScene from './SplitArrayEqualSumScene';
@@ -27,4 +25,4 @@ function SplitArrayEqualSumVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <SplitArrayEqualSumScene run={run} step={step} />} />
 }
 
-export default withProblemStory(SplitArrayEqualSumVisualizer, storyGuide);
+export default SplitArrayEqualSumVisualizer;
