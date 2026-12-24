@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecursiveCallTree from '../../components/shared/RecursiveCallTree'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
@@ -6,6 +6,7 @@ import { edgesFromAdjacency } from '../../components/shared/graphTraversalModel'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
+  number: '797',
   phases: [
     { id: 'start', label: 'Start', description: 'Begin DFS at node 0.' },
     { id: 'push', label: 'Extend path', description: 'Follow an outgoing edge.' },
@@ -28,7 +29,7 @@ const definition = {
   ],
 }
 export default function AllPathsSourceTarget() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const prev = run.frames[run.frames.indexOf(step) - 1], pushed = step.phase === 'push'
     const from = pushed ? step.path[step.path.length - 2] : step.u
     return <>

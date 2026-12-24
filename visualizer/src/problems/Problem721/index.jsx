@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/local--721.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
@@ -22,7 +22,7 @@ const definition = {
 }
 
 function AccountsMergeVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <AccountsMergeScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <AccountsMergeScene run={run} step={step} />} />
 }
 
 export default AccountsMergeVisualizer;

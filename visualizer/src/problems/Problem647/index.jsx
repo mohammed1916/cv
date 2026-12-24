@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/palindromic-substrings.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import PalindromeExpansionScene from './PalindromeExpansionScene';
@@ -27,4 +25,4 @@ function PalindromicSubstringsVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <PalindromeExpansionScene run={run} step={step} />} />
 }
 
-export default withProblemStory(PalindromicSubstringsVisualizer, storyGuide);
+export default PalindromicSubstringsVisualizer;

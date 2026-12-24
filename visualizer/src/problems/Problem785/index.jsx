@@ -1,10 +1,11 @@
-import AlgorithmWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { edgesFromAdjacency, colourTags } from '../../components/shared/graphTraversalModel'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
+  number: '785',
   phases: [
     { id: 'start', label: 'Start', description: 'All nodes uncoloured.' },
     { id: 'seed', label: 'Seed component', description: 'Colour a new component root with 0.' },
@@ -32,7 +33,7 @@ const label = c => c === -1 ? '?' : c === 0 ? 'A' : 'B'
 const waiting = f => (f.phase === 'seed' ? f.queue : f.u >= 0 ? f.queue.slice(f.queue.indexOf(f.u) + 1) : f.queue)
 const finished = f => (f.u >= 0 ? f.queue.slice(0, f.queue.indexOf(f.u)) : [])
 export default function IsGraphBipartite() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const prev = run.frames[run.frames.indexOf(step) - 1]
     const u = step.u >= 0 ? step.u : null, v = step.v >= 0 ? step.v : null
     return <>

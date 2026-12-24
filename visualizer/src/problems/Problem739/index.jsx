@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/daily-temperatures.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import DailyTemperaturesScene from './DailyTemperaturesScene';
@@ -27,4 +25,4 @@ function DailyTemperaturesVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <DailyTemperaturesScene run={run} step={step} />} />
 }
 
-export default withProblemStory(DailyTemperaturesVisualizer, storyGuide);
+export default DailyTemperaturesVisualizer;

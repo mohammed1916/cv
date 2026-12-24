@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/binary-search.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import BinarySearchScene from './BinarySearchScene';
@@ -27,4 +25,4 @@ function BinarySearchVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <BinarySearchScene run={run} step={step} />} />
 }
 
-export default withProblemStory(BinarySearchVisualizer, storyGuide);
+export default BinarySearchVisualizer;
