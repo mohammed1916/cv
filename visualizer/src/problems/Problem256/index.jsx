@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/256.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import PaintHouseScene from './PaintHouseScene';
@@ -26,4 +24,4 @@ function PaintHouseVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <PaintHouseScene run={run} step={step} />} />
 }
 
-export default withProblemStory(PaintHouseVisualizer, storyGuide);
+export default PaintHouseVisualizer;

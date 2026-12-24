@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/strobogrammatic-number.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import StrobogrammaticNumberScene from './StrobogrammaticNumberScene';
@@ -31,4 +29,4 @@ function StrobogrammaticNumberVisualizer() {
   </>} />
 }
 
-export default withProblemStory(StrobogrammaticNumberVisualizer, storyGuide);
+export default StrobogrammaticNumberVisualizer;

@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/254.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import FactorCombinationsScene from './FactorCombinationsScene';
@@ -27,4 +25,4 @@ function FactorCombinationsVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <FactorCombinationsScene run={run} step={step} />} />
 }
 
-export default withProblemStory(FactorCombinationsVisualizer, storyGuide);
+export default FactorCombinationsVisualizer;

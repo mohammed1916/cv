@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/259.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import ThreeSumSmallerScene from './ThreeSumSmallerScene';
@@ -26,4 +24,4 @@ function ThreeSumSmallerVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <ThreeSumSmallerScene run={run} step={step} />} />
 }
 
-export default withProblemStory(ThreeSumSmallerVisualizer, storyGuide);
+export default ThreeSumSmallerVisualizer;

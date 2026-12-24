@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/264.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import UglyNumberIIScene from './UglyNumberIIScene';
@@ -27,4 +25,4 @@ function UglyNumberIIVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <UglyNumberIIScene run={run} step={step} />} />
 }
 
-export default withProblemStory(UglyNumberIIVisualizer, storyGuide);
+export default UglyNumberIIVisualizer;

@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/253.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import MeetingRoomsIIScene from './MeetingRoomsIIScene';
@@ -26,4 +24,4 @@ function MeetingRoomsIIVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <MeetingRoomsIIScene run={run} step={step} />} />
 }
 
-export default withProblemStory(MeetingRoomsIIVisualizer, storyGuide);
+export default MeetingRoomsIIVisualizer;

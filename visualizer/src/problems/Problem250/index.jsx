@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/count-univalue-subtrees.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import CountUnivalueSubtreesScene from './CountUnivalueSubtreesScene';
@@ -26,4 +24,4 @@ function CountUnivalueSubtreesVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <CountUnivalueSubtreesScene run={run} step={step} />} renderReasoning={({ step }) => <p>{step.why}</p>} />
 }
 
-export default withProblemStory(CountUnivalueSubtreesVisualizer, storyGuide);
+export default CountUnivalueSubtreesVisualizer;

@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/251.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import Flatten2DVectorScene from './Flatten2DVectorScene';
@@ -27,4 +25,4 @@ function Flatten2DVectorVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <Flatten2DVectorScene run={run} step={step} />} />
 }
 
-export default withProblemStory(Flatten2DVectorVisualizer, storyGuide);
+export default Flatten2DVectorVisualizer;

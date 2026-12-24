@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/binary-tree-paths.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import BinaryTreePathsScene from './BinaryTreePathsScene';
@@ -26,4 +24,4 @@ function BinaryTreePathsVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <BinaryTreePathsScene run={run} step={step} />} />
 }
 
-export default withProblemStory(BinaryTreePathsVisualizer, storyGuide);
+export default BinaryTreePathsVisualizer;

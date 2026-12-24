@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/260.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import SingleNumberIIIScene from './SingleNumberIIIScene';
@@ -29,4 +27,4 @@ function SingleNumberIIIVisualizer() {
   </>} />
 }
 
-export default withProblemStory(SingleNumberIIIVisualizer, storyGuide);
+export default SingleNumberIIIVisualizer;

@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/strobogrammatic-number-ii.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import StrobogrammaticNumberIiScene from './StrobogrammaticNumberIiScene';
@@ -28,4 +26,4 @@ function StrobogrammaticNumberIiVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <StrobogrammaticNumberIiScene run={run} step={step} />} />
 }
 
-export default withProblemStory(StrobogrammaticNumberIiVisualizer, storyGuide);
+export default StrobogrammaticNumberIiVisualizer;

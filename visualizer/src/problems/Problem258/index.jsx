@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/258.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import DigitSumScene from './DigitSumScene';
@@ -26,4 +24,4 @@ function AddDigitsVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <DigitSumScene run={run} step={step} />} />
 }
 
-export default withProblemStory(AddDigitsVisualizer, storyGuide);
+export default AddDigitsVisualizer;

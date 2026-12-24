@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/shortest-word-distance-iii.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import ShortestWordDistanceIiiScene from './ShortestWordDistanceIiiScene';
@@ -28,4 +26,4 @@ function ShortestWordDistanceIiiVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <ShortestWordDistanceIiiScene run={run} step={step} />} />
 }
 
-export default withProblemStory(ShortestWordDistanceIiiVisualizer, storyGuide);
+export default ShortestWordDistanceIiiVisualizer;
