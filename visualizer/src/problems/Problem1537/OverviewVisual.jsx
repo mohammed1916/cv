@@ -1,22 +1,33 @@
-// Overview visual: Two sorted lists, switch at matches. Own wording; loops gently and stops under reduced motion.
-const CSS = `.p1537-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px;color:var(--text);font-size:13px;min-height:150px;justify-content:center}
-.p1537-row{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
-.p1537-cell{min-width:34px;padding:5px 7px;border:1px solid var(--border);border-radius:6px;text-align:center;font-family:monospace;background:var(--surface2);color:var(--text)}
-.p1537-hi{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 18%,transparent);animation:p1537-pulse 2.4s ease-in-out infinite}
-.p1537-cap{color:var(--text-dim);font-size:12px;text-align:center}
-.p1537-arrow{font-size:14px;color:var(--primary)}
-@keyframes p1537-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-@media (prefers-reduced-motion: reduce){.p1537-wrap *{animation:none!important}}`
+// Overview visual: Maximum Score Two Lists. Own wording; a looping four-step picture that stops on a static frame under reduced motion.
+const CSS = `.p1537-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;color:var(--text);font-size:13px}
+.p1537-svg{width:100%;max-width:560px;height:auto}
+.p1537-wrap text{fill:var(--text);font:600 12px monospace;text-anchor:middle;dominant-baseline:middle}
+.p1537-box{fill:var(--surface2);stroke:var(--border);stroke-width:1.2}
+.p1537-hi{fill:color-mix(in srgb,var(--primary) 22%,transparent)!important;stroke:var(--primary)!important;animation:p1537-pulse 1.6s ease-in-out infinite}
+.p1537-ln{stroke:var(--text-dim);stroke-width:1.5;fill:none}
+.p1537-ln2{stroke:var(--primary);stroke-width:2;fill:none}
+.p1537-cap{display:grid;text-align:center;color:var(--text-dim);font-size:12px;min-height:2.6em}
+.p1537-cap>span{grid-area:1/1;opacity:0}
+.p1537-goal{color:var(--primary);font-size:12px;font-weight:600;text-align:center}
+.p1537-q0{animation:p1537-q0 12s infinite}.p1537-q1{animation:p1537-q1 12s infinite}.p1537-q2{animation:p1537-q2 12s infinite}.p1537-q3{animation:p1537-q3 12s infinite}
+@keyframes p1537-q0{0%,24.9%{opacity:1}25%,100%{opacity:0}}
+@keyframes p1537-q1{0%,24.9%{opacity:0}25%,49.9%{opacity:1}50%,100%{opacity:0}}
+@keyframes p1537-q2{0%,49.9%{opacity:0}50%,74.9%{opacity:1}75%,100%{opacity:0}}
+@keyframes p1537-q3{0%,74.9%{opacity:0}75%,100%{opacity:1}}
+@keyframes p1537-pulse{0%,100%{stroke-width:2}50%{stroke-width:3.5}}
+@media (prefers-reduced-motion: reduce){.p1537-wrap *{animation:none!important}.p1537-st:not(.p1537-q0){display:none}.p1537-cap{display:flex;flex-direction:column;gap:4px}.p1537-cap>span{opacity:1;grid-area:auto}}`
 
 export default function OverviewVisual() {
   return (
     <>
       <style>{CSS}</style>
       <div className="p1537-wrap">
-  <div className="p1537-row">{[2,4,6,8].map(v=><div key={v} className="p1537-cell">{v}</div>)}</div>
-  <div className="p1537-row">{[1,4,7,8].map(v=><div key={v} className="p1537-cell">{v}</div>)}</div>
-  <div className="p1537-cap">You may switch lists at a shared value; take the best total</div>
-</div>
+        <svg className="p1537-svg" viewBox="0 0 520 170" role="img" aria-label="Maximum Score Two Lists: step by step picture">
+          <g className="p1537-st p1537-q0"><rect x="30" y="40" width="50" height="34" rx="5" className="p1537-box"/><text x="55" y="57">2</text><rect x="90" y="40" width="50" height="34" rx="5" className="p1537-box"/><text x="115" y="57">4</text><rect x="150" y="40" width="50" height="34" rx="5" className="p1537-box"/><text x="175" y="57">5</text><rect x="210" y="40" width="50" height="34" rx="5" className="p1537-box"/><text x="235" y="57">7</text><rect x="30" y="110" width="50" height="34" rx="5" className="p1537-box"/><text x="55" y="127">1</text><rect x="90" y="110" width="50" height="34" rx="5" className="p1537-box"/><text x="115" y="127">4</text><rect x="150" y="110" width="50" height="34" rx="5" className="p1537-box"/><text x="175" y="127">6</text><rect x="210" y="110" width="50" height="34" rx="5" className="p1537-box"/><text x="235" y="127">7</text><text x="10" y="57" className="x">A</text><text x="10" y="127" className="x">B</text><text x="260" y="160">both sums start at 0</text></g><g className="p1537-st p1537-q1"><rect x="30" y="40" width="50" height="34" rx="5" className="p1537-box p1537-hi"/><text x="55" y="57">2</text><rect x="90" y="40" width="50" height="34" rx="5" className="p1537-box"/><text x="115" y="57">4</text><rect x="150" y="40" width="50" height="34" rx="5" className="p1537-box"/><text x="175" y="57">5</text><rect x="210" y="40" width="50" height="34" rx="5" className="p1537-box"/><text x="235" y="57">7</text><rect x="30" y="110" width="50" height="34" rx="5" className="p1537-box p1537-hi"/><text x="55" y="127">1</text><rect x="90" y="110" width="50" height="34" rx="5" className="p1537-box"/><text x="115" y="127">4</text><rect x="150" y="110" width="50" height="34" rx="5" className="p1537-box"/><text x="175" y="127">6</text><rect x="210" y="110" width="50" height="34" rx="5" className="p1537-box"/><text x="235" y="127">7</text><text x="10" y="57" className="x">A</text><text x="10" y="127" className="x">B</text><text x="260" y="160">take 1 from B, 2 from A: sum B 1, sum A 2</text></g><g className="p1537-st p1537-q2"><rect x="30" y="40" width="50" height="34" rx="5" className="p1537-box"/><text x="55" y="57">2</text><rect x="90" y="40" width="50" height="34" rx="5" className="p1537-box p1537-hi"/><text x="115" y="57">4</text><rect x="150" y="40" width="50" height="34" rx="5" className="p1537-box"/><text x="175" y="57">5</text><rect x="210" y="40" width="50" height="34" rx="5" className="p1537-box"/><text x="235" y="57">7</text><rect x="30" y="110" width="50" height="34" rx="5" className="p1537-box"/><text x="55" y="127">1</text><rect x="90" y="110" width="50" height="34" rx="5" className="p1537-box p1537-hi"/><text x="115" y="127">4</text><rect x="150" y="110" width="50" height="34" rx="5" className="p1537-box"/><text x="175" y="127">6</text><rect x="210" y="110" width="50" height="34" rx="5" className="p1537-box"/><text x="235" y="127">7</text><text x="10" y="57" className="x">A</text><text x="10" y="127" className="x">B</text><text x="260" y="160" className="x">shared 4: both sums become max(2,1)+4 = 6</text></g><g className="p1537-st p1537-q3"><rect x="30" y="40" width="50" height="34" rx="5" className="p1537-box"/><text x="55" y="57">2</text><rect x="90" y="40" width="50" height="34" rx="5" className="p1537-box"/><text x="115" y="57">4</text><rect x="150" y="40" width="50" height="34" rx="5" className="p1537-box p1537-hi"/><text x="175" y="57">5</text><rect x="210" y="40" width="50" height="34" rx="5" className="p1537-box p1537-hi"/><text x="235" y="57">7</text><rect x="30" y="110" width="50" height="34" rx="5" className="p1537-box"/><text x="55" y="127">1</text><rect x="90" y="110" width="50" height="34" rx="5" className="p1537-box"/><text x="115" y="127">4</text><rect x="150" y="110" width="50" height="34" rx="5" className="p1537-box p1537-hi"/><text x="175" y="127">6</text><rect x="210" y="110" width="50" height="34" rx="5" className="p1537-box p1537-hi"/><text x="235" y="127">7</text><text x="10" y="57" className="x">A</text><text x="10" y="127" className="x">B</text><text x="260" y="160" className="x">then 5 and 6 add to 11 and 12; shared 7 gives 19</text></g>
+        </svg>
+        <div className="p1537-cap"><span className="p1537-q0">Two sorted lists. Walk both with a pointer, always taking the smaller current value.</span><span className="p1537-q1">Take 1 from the second list (smaller), then 2 from the first. Each list keeps its own running sum.</span><span className="p1537-q2">At shared value 4, both sums move to the larger one, so both become 6.</span><span className="p1537-q3">Goal: at each shared value keep the larger running sum. Here the best score is 19.</span></div>
+        <div className="p1537-goal">Goal: maximum score that can switch lists at shared values.</div>
+      </div>
     </>
   )
 }

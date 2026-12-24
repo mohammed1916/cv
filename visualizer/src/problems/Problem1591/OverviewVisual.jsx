@@ -1,23 +1,53 @@
-// Overview visual: Can the grid be printed in strokes. Own wording; loops gently and stops under reduced motion.
-const CSS = `.p1591-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px;color:var(--text);font-size:13px;min-height:150px;justify-content:center}
-.p1591-row{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
-.p1591-cell{min-width:34px;padding:5px 7px;border:1px solid var(--border);border-radius:6px;text-align:center;font-family:monospace;background:var(--surface2);color:var(--text)}
-.p1591-hi{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 18%,transparent);animation:p1591-pulse 2.4s ease-in-out infinite}
-.p1591-cap{color:var(--text-dim);font-size:12px;text-align:center}
-.p1591-arrow{font-size:14px;color:var(--primary)}
-@keyframes p1591-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-@media (prefers-reduced-motion: reduce){.p1591-wrap *{animation:none!important}}`
+// Overview visual: paint order from bounding boxes. Steps loop; reduced motion shows the final frame.
+const GRID = [[1, 1, 1], [1, 2, 1], [1, 1, 1]]
+const STEPS = [
+  'Each colour gets a bounding box: the smallest rectangle holding all its cells.',
+  'Colour 2 sits inside colour 1, so colour 1 must be painted first.',
+  'Paint 1 over the whole grid, then 2 over the centre cell.',
+  'No colour must come before itself in a cycle, so the grid is printable.',
+]
+const GOAL = 'Goal: find a paint order where every colour stays visible, or detect that a cycle makes it impossible.'
+const N = STEPS.length
+const DUR = 12
+const CUM = false
+const win = (name, i, cum) => { const a = (i * 100) / N, b = ((i + 1) * 100) / N; return `@keyframes ${name}{0%,${a}%{opacity:0}${a + 0.5}%,${cum ? 100 : b - 0.5}%{opacity:1}${cum ? '' : `${b}%,100%{opacity:0}`}}` }
+const STEP_CSS = STEPS.map((_, i) => `${win(`p1591-c${i}`, i, false)}.p1591-c${i}{animation:p1591-c${i} ${DUR}s linear infinite}${win(`p1591-s${i}`, i, CUM)}.p1591-s${i}{animation:p1591-s${i} ${DUR}s linear infinite}`).join('')
+const CSS = `.p1591-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px;color:var(--text);font-size:13px}
+.p1591-svg{width:100%;max-width:340px;height:auto}
+.p1591-caps{display:grid;text-align:center;min-height:38px}
+.p1591-caps>*{grid-area:1/1}
+.p1591-goal{color:var(--text-dim);font-size:12px;text-align:center;max-width:320px}
+${STEP_CSS}
+@media (prefers-reduced-motion: reduce){${STEPS.map((_, i) => `.p1591-c${i}{animation:none!important;opacity:${i === N - 1 ? 1 : 0}}.p1591-s${i}{animation:none!important;opacity:${CUM || i === N - 1 ? 1 : 0}}`).join('')}}`
 
 export default function OverviewVisual() {
   return (
     <>
       <style>{CSS}</style>
       <div className="p1591-wrap">
-  <div className="p1591-grid" style={{display:'grid',gridTemplateColumns:'repeat(3,26px)',gap:3}}>
-    {[1,1,2,1,2,2].map((v,i)=><div key={i} className="p1591-cell" style={{padding:0,height:24,background:v===1?'var(--primary)':'#fde68a',opacity:0.7,animation:'p1591-pulse 2.6s '+(i*0.2)+'s infinite'}}/>)}
-  </div>
-  <div className="p1591-cap">Each colour is painted as one rectangle; check if an order of rectangles fits</div>
-</div>
+        <svg viewBox="0 0 280 150" className="p1591-svg" role="img" aria-label="3 by 3 grid with colour 2 inside colour 1">
+          {GRID.flatMap((row, r) => row.map((v, c) => (
+            <rect key={`${r}-${c}`} x={20 + c * 44} y={10 + r * 44} width={40} height={40} rx={4} fill={v === 2 ? 'var(--primary)' : 'var(--surface2)'} fillOpacity={v === 2 ? 0.45 : 1} stroke="var(--border)" />
+          )))}
+          <g className="p1591-s0">
+            <rect x="16" y="6" width="132" height="132" fill="none" stroke="var(--text-dim)" strokeDasharray="4 3" />
+            <rect x="64" y="54" width="40" height="40" fill="none" stroke="var(--primary)" strokeDasharray="3 2" />
+          </g>
+          <g className="p1591-s1">
+            <text x="180" y="60" fill="var(--text)" fontSize="13">1 must be</text>
+            <text x="180" y="78" fill="var(--text)" fontSize="13">painted first</text>
+          </g>
+          <g className="p1591-s2">
+            <text x="180" y="60" fill="var(--primary)" fontSize="13">paint 1, then 2</text>
+          </g>
+          <g className="p1591-s3">
+            <text x="180" y="60" fill="var(--primary)" fontSize="13">order exists</text>
+            <text x="180" y="78" fill="var(--text-dim)" fontSize="12">no cycle</text>
+          </g>
+        </svg>
+        <div className="p1591-caps">{STEPS.map((t, i) => <div key={i} className={`p1591-c${i}`}>{t}</div>)}</div>
+        <div className="p1591-goal">{GOAL}</div>
+      </div>
     </>
   )
 }

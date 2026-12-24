@@ -1,22 +1,33 @@
-// Overview visual: k-th missing positive. Own wording; loops gently and stops under reduced motion.
-const CSS = `.p1539-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px;color:var(--text);font-size:13px;min-height:150px;justify-content:center}
-.p1539-row{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
-.p1539-cell{min-width:34px;padding:5px 7px;border:1px solid var(--border);border-radius:6px;text-align:center;font-family:monospace;background:var(--surface2);color:var(--text)}
-.p1539-hi{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 18%,transparent);animation:p1539-pulse 2.4s ease-in-out infinite}
-.p1539-cap{color:var(--text-dim);font-size:12px;text-align:center}
-.p1539-arrow{font-size:14px;color:var(--primary)}
-@keyframes p1539-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-@media (prefers-reduced-motion: reduce){.p1539-wrap *{animation:none!important}}`
+// Overview visual: Kth Missing Positive. Own wording; a looping four-step picture that stops on a static frame under reduced motion.
+const CSS = `.p1539-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;color:var(--text);font-size:13px}
+.p1539-svg{width:100%;max-width:560px;height:auto}
+.p1539-wrap text{fill:var(--text);font:600 12px monospace;text-anchor:middle;dominant-baseline:middle}
+.p1539-box{fill:var(--surface2);stroke:var(--border);stroke-width:1.2}
+.p1539-hi{fill:color-mix(in srgb,var(--primary) 22%,transparent)!important;stroke:var(--primary)!important;animation:p1539-pulse 1.6s ease-in-out infinite}
+.p1539-ln{stroke:var(--text-dim);stroke-width:1.5;fill:none}
+.p1539-ln2{stroke:var(--primary);stroke-width:2;fill:none}
+.p1539-cap{display:grid;text-align:center;color:var(--text-dim);font-size:12px;min-height:2.6em}
+.p1539-cap>span{grid-area:1/1;opacity:0}
+.p1539-goal{color:var(--primary);font-size:12px;font-weight:600;text-align:center}
+.p1539-q0{animation:p1539-q0 12s infinite}.p1539-q1{animation:p1539-q1 12s infinite}.p1539-q2{animation:p1539-q2 12s infinite}.p1539-q3{animation:p1539-q3 12s infinite}
+@keyframes p1539-q0{0%,24.9%{opacity:1}25%,100%{opacity:0}}
+@keyframes p1539-q1{0%,24.9%{opacity:0}25%,49.9%{opacity:1}50%,100%{opacity:0}}
+@keyframes p1539-q2{0%,49.9%{opacity:0}50%,74.9%{opacity:1}75%,100%{opacity:0}}
+@keyframes p1539-q3{0%,74.9%{opacity:0}75%,100%{opacity:1}}
+@keyframes p1539-pulse{0%,100%{stroke-width:2}50%{stroke-width:3.5}}
+@media (prefers-reduced-motion: reduce){.p1539-wrap *{animation:none!important}.p1539-st:not(.p1539-q0){display:none}.p1539-cap{display:flex;flex-direction:column;gap:4px}.p1539-cap>span{opacity:1;grid-area:auto}}`
 
 export default function OverviewVisual() {
   return (
     <>
       <style>{CSS}</style>
       <div className="p1539-wrap">
-  <div className="p1539-row">{[2,3,4,7].map(v=><div key={v} className="p1539-cell">{v}</div>)}</div>
-  <div className="p1539-row">{[1,5,6].map(v=><div key={v} className="p1539-cell p1539-hi">{v}</div>)}</div>
-  <div className="p1539-cap">Count the gaps in order; the k-th gap value is the answer</div>
-</div>
+        <svg className="p1539-svg" viewBox="0 0 520 150" role="img" aria-label="Kth Missing Positive: step by step picture">
+          <g className="p1539-st p1539-q0"><rect x="20" y="40" width="44" height="34" rx="5" fill="var(--border)" className="p1539-box"/><text x="42" y="57">1</text><rect x="70" y="40" width="44" height="34" rx="5" className="p1539-box"/><text x="92" y="57">2</text><rect x="120" y="40" width="44" height="34" rx="5" fill="var(--border)" className="p1539-box"/><text x="142" y="57">3</text><rect x="170" y="40" width="44" height="34" rx="5" className="p1539-box"/><text x="192" y="57">4</text><rect x="220" y="40" width="44" height="34" rx="5" className="p1539-box"/><text x="242" y="57">5</text><rect x="270" y="40" width="44" height="34" rx="5" fill="var(--border)" className="p1539-box"/><text x="292" y="57">6</text><rect x="320" y="40" width="44" height="34" rx="5" className="p1539-box"/><text x="342" y="57">7</text><rect x="370" y="40" width="44" height="34" rx="5" className="p1539-box"/><text x="392" y="57">8</text><rect x="420" y="40" width="44" height="34" rx="5" className="p1539-box"/><text x="442" y="57">9</text><text x="260" y="110" className="x">filled = in the array, plain = missing</text></g><g className="p1539-st p1539-q1"><rect x="20" y="40" width="44" height="34" rx="5" fill="var(--border)" className="p1539-box"/><text x="42" y="57">1</text><rect x="70" y="40" width="44" height="34" rx="5" className="p1539-box p1539-hi"/><text x="92" y="57">2</text><rect x="120" y="40" width="44" height="34" rx="5" fill="var(--border)" className="p1539-box"/><text x="142" y="57">3</text><rect x="170" y="40" width="44" height="34" rx="5" className="p1539-box p1539-hi"/><text x="192" y="57">4</text><rect x="220" y="40" width="44" height="34" rx="5" className="p1539-box"/><text x="242" y="57">5</text><rect x="270" y="40" width="44" height="34" rx="5" fill="var(--border)" className="p1539-box"/><text x="292" y="57">6</text><rect x="320" y="40" width="44" height="34" rx="5" className="p1539-box"/><text x="342" y="57">7</text><rect x="370" y="40" width="44" height="34" rx="5" className="p1539-box"/><text x="392" y="57">8</text><rect x="420" y="40" width="44" height="34" rx="5" className="p1539-box"/><text x="442" y="57">9</text><text x="260" y="110" className="x">missing in order: 2 first, 4 second</text></g><g className="p1539-st p1539-q2"><rect x="20" y="40" width="44" height="34" rx="5" fill="var(--border)" className="p1539-box"/><text x="42" y="57">1</text><rect x="70" y="40" width="44" height="34" rx="5" className="p1539-box"/><text x="92" y="57">2</text><rect x="120" y="40" width="44" height="34" rx="5" fill="var(--border)" className="p1539-box"/><text x="142" y="57">3</text><rect x="170" y="40" width="44" height="34" rx="5" className="p1539-box p1539-hi"/><text x="192" y="57">4</text><rect x="220" y="40" width="44" height="34" rx="5" className="p1539-box"/><text x="242" y="57">5</text><rect x="270" y="40" width="44" height="34" rx="5" fill="var(--border)" className="p1539-box"/><text x="292" y="57">6</text><rect x="320" y="40" width="44" height="34" rx="5" className="p1539-box"/><text x="342" y="57">7</text><rect x="370" y="40" width="44" height="34" rx="5" className="p1539-box"/><text x="392" y="57">8</text><rect x="420" y="40" width="44" height="34" rx="5" className="p1539-box"/><text x="442" y="57">9</text><text x="260" y="110" className="x">missing before index 1 is 1; before index 2 is 3</text></g><g className="p1539-st p1539-q3"><rect x="20" y="40" width="44" height="34" rx="5" fill="var(--border)" className="p1539-box"/><text x="42" y="57">1</text><rect x="70" y="40" width="44" height="34" rx="5" className="p1539-box"/><text x="92" y="57">2</text><rect x="120" y="40" width="44" height="34" rx="5" fill="var(--border)" className="p1539-box"/><text x="142" y="57">3</text><rect x="170" y="40" width="44" height="34" rx="5" className="p1539-box p1539-hi"/><text x="192" y="57">4</text><rect x="220" y="40" width="44" height="34" rx="5" className="p1539-box"/><text x="242" y="57">5</text><rect x="270" y="40" width="44" height="34" rx="5" fill="var(--border)" className="p1539-box"/><text x="292" y="57">6</text><rect x="320" y="40" width="44" height="34" rx="5" className="p1539-box"/><text x="342" y="57">7</text><rect x="370" y="40" width="44" height="34" rx="5" className="p1539-box"/><text x="392" y="57">8</text><rect x="420" y="40" width="44" height="34" rx="5" className="p1539-box"/><text x="442" y="57">9</text><text x="260" y="110" className="x">goal: the 2nd missing number is 4</text></g>
+        </svg>
+        <div className="p1539-cap"><span className="p1539-q0">Values 1 to 9 lie on a line. Filled cells are in the array; plain cells are missing.</span><span className="p1539-q1">Missing numbers in order: 2 is the first, 4 the second.</span><span className="p1539-q2">Before each array index, count the missing numbers: arr[i] minus (i + 1). That count never drops.</span><span className="p1539-q3">Goal: find the k-th missing number, here 4 for k equal to 2.</span></div>
+        <div className="p1539-goal">Goal: the k-th positive integer missing from the array.</div>
+      </div>
     </>
   )
 }
