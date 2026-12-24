@@ -1,10 +1,11 @@
-import AlgorithmWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import WeightedGraphView from '../../components/shared/WeightedGraphView'
 import { wgraphState } from '../../components/shared/wgraphModel.js'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
+  number: '1514',
   phases: [
     { id: 'start', label: 'Start', description: 'Begin at the start node with probability 1.' },
     { id: 'settle', label: 'Settle node', description: 'Expand the most likely node and multiply along its edges.' },
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function MaximumProbabilityPath() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <WeightedGraphView {...wgraphState({
       labels: Array.from({ length: run.input.n }, (_, i) => String(i)),
       edges: run.input.edges, dist: step.best, settled: step.settled, active: step.node,

@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import EscapeALargeMazeScene from './EscapeALargeMazeScene';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 
@@ -37,4 +35,4 @@ function EscapeALargeMazeVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <EscapeALargeMazeScene run={run} step={step} />} />;
 }
 
-export default withProblemStory(EscapeALargeMazeVisualizer, storyGuide);
+export default EscapeALargeMazeVisualizer;

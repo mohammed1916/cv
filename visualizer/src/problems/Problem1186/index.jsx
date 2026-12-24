@@ -1,7 +1,5 @@
 import authoredExamples0 from '../../config/examples/collection--1186.js';
 
-import withProblemStory from '../../components/shared/withProblemStory';
-import storyGuide from './storyGuide.json';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import IndexedSequence from '../../components/shared/IndexedSequence';
 import { buildTrace, parseInput, code, python, pythonLineMap, phases } from './algorithm';
@@ -41,4 +39,4 @@ function MaxSubarrayWithOneDeletion() {
   </>} />;
 }
 
-export default withProblemStory(MaxSubarrayWithOneDeletion, storyGuide);
+export default MaxSubarrayWithOneDeletion;

@@ -1,9 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
+  number: '1192',
   phases: [
     { id: 'start', label: 'Start', description: 'Begin the search at node 0.' },
     { id: 'enter', label: 'Visit', description: 'Give the node its discovery time and low value.' },
@@ -35,7 +36,7 @@ const definition = {
 }
 
 export default function CriticalConnections() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const n = run.input.n
     const tags = Object.fromEntries(step.disc.map((d, i) => [i, d === -1 ? 'unseen' : `disc ${d}, low ${step.low[i]}`]))
     const visited = step.disc.map((d, i) => (d === -1 ? -1 : i)).filter(i => i >= 0)

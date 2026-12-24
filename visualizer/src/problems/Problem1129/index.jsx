@@ -1,8 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
+  number: '1129',
   phases: [
     { id: 'start', label: 'Start', description: 'Begin at node 0; the first edge may be red or blue.' },
     { id: 'pop', label: 'Expand', description: 'Take a (node, last colour) state and follow edges of the other colour.' },
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function ShortestAlternatingPaths() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { n, red_edges: red, blue_edges: blue } = run.input
     const edges = [...red, ...blue]
     const tags = {}

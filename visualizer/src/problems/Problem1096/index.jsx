@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/brace-expansion-ii.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap, inputLabel, complexity, examples as sampleExamples } from './algorithm';
 import BraceExpansionIIScene from './BraceExpansionIIScene';
@@ -27,4 +25,4 @@ function BraceExpansionIIVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <BraceExpansionIIScene run={run} step={step} />} />;
 }
 
-export default withProblemStory(BraceExpansionIIVisualizer, storyGuide);
+export default BraceExpansionIIVisualizer;

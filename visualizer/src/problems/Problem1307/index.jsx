@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/verbal-arithmetic-puzzle.js';
 import VerbalArithmeticScene from './VerbalArithmeticScene';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
@@ -37,4 +35,4 @@ function VerbalArithmeticVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <VerbalArithmeticScene run={run} step={step} />} />;
 }
 
-export default withProblemStory(VerbalArithmeticVisualizer, storyGuide);
+export default VerbalArithmeticVisualizer;
