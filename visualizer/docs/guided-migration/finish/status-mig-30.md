@@ -1,0 +1,25 @@
+Problem1877 | migrated | -
+Problem1880 | migrated | -
+Problem1881 | migrated | -
+Problem1884 | migrated | -
+Problem1885 | migrated | -
+Problem1886 | migrated | -
+Problem1887 | migrated | -
+Problem1888 | migrated | -
+Problem1890 | migrated | -
+Problem1891 | migrated | -
+Problem1893 | migrated | -
+Problem1894 | migrated | -
+Problem1897 | migrated | -
+Problem1898 | migrated | -
+Problem1899 | migrated | -
+Problem1901 | migrated | -
+Problem1903 | migrated | -
+Problem1905 | migrated | -
+Problem1907 | migrated | -
+Problem1909 | migrated | -
+Problem1910 | migrated | -
+Problem1911 | migrated | -
+Problem2040 | migrated | -
+Problem2042 | migrated | -
+Problem1879 | - | skipped (bespoke LearningScenes/learningSteps narration and edge-case beats still drive it through withProblemStory and the legacy storyguide; porting them would change narration, and ProblemNotes story edge cases would be lost)

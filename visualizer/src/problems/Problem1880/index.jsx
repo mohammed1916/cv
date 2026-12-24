@@ -1,10 +1,22 @@
 import authoredExamples0 from '../../config/examples/collection--1880.js';
-
-import SequenceGuidedWorkspace from '../families/sequenceStories/SequenceGuidedWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
+import { renderSequenceVisual } from '../families/sequenceStories/SequenceStory';
 import { definitions } from '../families/collectionStories/definitionGroups/broad.js';
-import withProblemStory from '../../components/shared/withProblemStory';
-import storyGuide from './storyGuide.json';
 
 const definition = { ...definitions[1880], examples: authoredExamples0 };
-function Visualizer() { return <SequenceGuidedWorkspace definition={definition} />; }
-export default withProblemStory(Visualizer, storyGuide);
+
+// The family's own picture (renderSequenceVisual) is drawn at each recorded frame; the guided stages supply the rest.
+export default function Visualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition}
+      renderVisual={({ step }) => renderSequenceVisual(step, definition)}
+      renderReasoning={() => (
+        <>
+          <h3>What this achieves</h3>
+          <p>{definition.strategy}</p>
+        </>
+      )}
+    />
+  );
+}
