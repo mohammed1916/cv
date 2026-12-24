@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/delete-operation.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import DeleteOperationScene from './DeleteOperationScene';
@@ -30,4 +28,4 @@ function DeleteOperationVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <DeleteOperationScene run={run} step={step} />} />
 }
 
-export default withProblemStory(DeleteOperationVisualizer, storyGuide);
+export default DeleteOperationVisualizer;

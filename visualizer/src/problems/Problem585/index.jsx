@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/investments-2016.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import InvestmentsScene from './InvestmentsScene';
@@ -27,4 +25,4 @@ function InvestmentsVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <InvestmentsScene run={run} step={step} />} />
 }
 
-export default withProblemStory(InvestmentsVisualizer, storyGuide);
+export default InvestmentsVisualizer;

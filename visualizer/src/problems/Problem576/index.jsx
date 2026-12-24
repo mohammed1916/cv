@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/out-of-boundary.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import OutOfBoundaryScene from './OutOfBoundaryScene';
@@ -29,4 +27,4 @@ function OutOfBoundaryVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <OutOfBoundaryScene run={run} step={step} />} />
 }
 
-export default withProblemStory(OutOfBoundaryVisualizer, storyGuide);
+export default OutOfBoundaryVisualizer;

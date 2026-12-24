@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/erect-fence.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import ErectFenceScene from './ErectFenceScene';
@@ -27,4 +25,4 @@ function ErectFenceVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <ErectFenceScene run={run} step={step} />} />
 }
 
-export default withProblemStory(ErectFenceVisualizer, storyGuide);
+export default ErectFenceVisualizer;

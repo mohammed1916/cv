@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/count-students.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import CountStudentsScene from './CountStudentsScene';
@@ -27,4 +25,4 @@ function CountStudentsVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <CountStudentsScene run={run} step={step} />} />
 }
 
-export default withProblemStory(CountStudentsVisualizer, storyGuide);
+export default CountStudentsVisualizer;

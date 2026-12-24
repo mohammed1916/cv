@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/shortest-unsorted.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import ShortestUnsortedScene from './ShortestUnsortedScene';
@@ -28,4 +26,4 @@ function ShortestUnsortedVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <ShortestUnsortedScene run={run} step={step} />} />
 }
 
-export default withProblemStory(ShortestUnsortedVisualizer, storyGuide);
+export default ShortestUnsortedVisualizer;

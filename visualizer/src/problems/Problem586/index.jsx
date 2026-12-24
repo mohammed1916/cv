@@ -2,9 +2,7 @@ import authoredExamples0 from '../../config/examples/collection--586.js';
 
 import SequenceGuidedWorkspace from '../families/sequenceStories/SequenceGuidedWorkspace';
 import { definitions } from '../families/collectionStories/definitionGroups/activityAndBonusBatch.js';
-import withProblemStory from '../../components/shared/withProblemStory';
-import storyGuide from './storyGuide.json';
 
 const definition = { ...definitions[586], examples: authoredExamples0 };
 function Visualizer() { return <SequenceGuidedWorkspace definition={definition} />; }
-export default withProblemStory(Visualizer, storyGuide);
+export default Visualizer;

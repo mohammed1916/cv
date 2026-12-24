@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/kill-process.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import KillProcessScene from './KillProcessScene';
@@ -31,4 +29,4 @@ function KillProcessVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <KillProcessScene run={run} step={step} />} />
 }
 
-export default withProblemStory(KillProcessVisualizer, storyGuide);
+export default KillProcessVisualizer;

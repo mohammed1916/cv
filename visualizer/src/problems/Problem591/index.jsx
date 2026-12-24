@@ -2,8 +2,6 @@ import authoredExamples0 from '../../config/examples/collection--591.js';
 
 import SequenceGuidedWorkspace from '../families/sequenceStories/SequenceGuidedWorkspace';
 import { definitions } from '../families/collectionStories/definitionGroups/tagAndFractionBatch.js';
-import withProblemStory from '../../components/shared/withProblemStory';
-import storyGuide from './storyGuide.json';
 import { code, python, familyLine } from './algorithm';
 
 const base = definitions[591];
@@ -19,4 +17,4 @@ const definition = {
   },
 };
 function Visualizer() { return <SequenceGuidedWorkspace definition={definition} />; }
-export default withProblemStory(Visualizer, storyGuide);
+export default Visualizer;
