@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/binary-tree-tilt.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import BinaryTreeTiltScene from './BinaryTreeTiltScene';
@@ -23,8 +21,6 @@ const definition = {
   ],
 }
 
-function BinaryTreeTiltVisualizer() {
+export default function BinaryTreeTiltVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <BinaryTreeTiltScene run={run} step={step} />} />
 }
-
-export default withProblemStory(BinaryTreeTiltVisualizer, storyGuide);

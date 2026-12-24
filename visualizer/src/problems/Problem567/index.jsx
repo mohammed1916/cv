@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/permutation-in-string.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import PermutationInStringScene from './PermutationInStringScene';
@@ -24,8 +22,6 @@ const definition = {
   ],
 }
 
-function PermutationInStringVisualizer() {
+export default function PermutationInStringVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <PermutationInStringScene run={run} step={step} />} />
 }
-
-export default withProblemStory(PermutationInStringVisualizer, storyGuide);

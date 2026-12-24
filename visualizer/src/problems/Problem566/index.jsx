@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/reshape-matrix.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import ReshapeMatrixScene from './ReshapeMatrixScene';
@@ -23,8 +21,6 @@ const definition = {
   ],
 }
 
-function ReshapeMatrixVisualizer() {
+export default function ReshapeMatrixVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <ReshapeMatrixScene run={run} step={step} />} />
 }
-
-export default withProblemStory(ReshapeMatrixVisualizer, storyGuide);

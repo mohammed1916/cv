@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/subtree-of-another-tree.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import SubtreeScene from './SubtreeScene';
@@ -22,8 +20,6 @@ const definition = {
   ],
 }
 
-function SubtreeVisualizer() {
+export default function SubtreeVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <SubtreeScene run={run} step={step} />} />
 }
-
-export default withProblemStory(SubtreeVisualizer, storyGuide);

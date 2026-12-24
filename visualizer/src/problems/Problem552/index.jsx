@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/student-attendance-record-ii.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import StudentAttendanceRecordIIScene from './StudentAttendanceRecordIIScene';
@@ -23,8 +21,6 @@ const definition = {
   ],
 }
 
-function StudentAttendanceRecordIIVisualizer() {
+export default function StudentAttendanceRecordIIVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <StudentAttendanceRecordIIScene run={run} step={step} />} />
 }
-
-export default withProblemStory(StudentAttendanceRecordIIVisualizer, storyGuide);

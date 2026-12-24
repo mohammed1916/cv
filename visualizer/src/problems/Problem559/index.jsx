@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/max-depth-nary-tree.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import MaxDepthNaryScene from './MaxDepthNaryScene';
@@ -23,8 +21,6 @@ const definition = {
   ],
 }
 
-function MaxDepthNaryVisualizer() {
+export default function MaxDepthNaryVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <MaxDepthNaryScene run={run} step={step} />} />
 }
-
-export default withProblemStory(MaxDepthNaryVisualizer, storyGuide);

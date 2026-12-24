@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/optimal-division.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import OptimalDivisionScene from './OptimalDivisionScene';
@@ -23,8 +21,6 @@ const definition = {
   ],
 }
 
-function OptimalDivisionVisualizer() {
+export default function OptimalDivisionVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <OptimalDivisionScene run={run} step={step} />} />
 }
-
-export default withProblemStory(OptimalDivisionVisualizer, storyGuide);
