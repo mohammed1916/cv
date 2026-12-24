@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/connected-components-undirected.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap, MAX_VISUAL_NODES } from './algorithm';
@@ -24,7 +24,7 @@ const definition = {
 }
 
 function ConnectedComponentsVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <ConnectedComponentsScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <ConnectedComponentsScene run={run} step={step} />} />
 }
 
 export default ConnectedComponentsVisualizer;

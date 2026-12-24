@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/reconstruct-itinerary.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import ReconstructItineraryScene from './ReconstructItineraryScene';
@@ -26,4 +24,4 @@ function ReconstructItineraryVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <ReconstructItineraryScene run={run} step={step} />} />
 }
 
-export default withProblemStory(ReconstructItineraryVisualizer, storyGuide);
+export default ReconstructItineraryVisualizer;

@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/flatten-nested-list-iterator.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import FlattenNestedListScene from './FlattenNestedListScene';
@@ -26,4 +24,4 @@ function FlattenNestedListVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <FlattenNestedListScene run={run} step={step} />} />;
 }
 
-export default withProblemStory(FlattenNestedListVisualizer, storyGuide);
+export default FlattenNestedListVisualizer;

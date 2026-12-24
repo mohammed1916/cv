@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/reverse-vowels.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import ReverseVowelsScene from './ReverseVowelsScene';
@@ -26,4 +24,4 @@ function ReverseVowelsVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <ReverseVowelsScene run={run} step={step} />} />
 }
 
-export default withProblemStory(ReverseVowelsVisualizer, storyGuide);
+export default ReverseVowelsVisualizer;

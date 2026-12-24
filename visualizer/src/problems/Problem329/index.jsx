@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/longest-increasing-path.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import LongestIncreasingPathScene from './LongestIncreasingPathScene';
@@ -27,4 +25,4 @@ function LongestIncreasingPathVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <LongestIncreasingPathScene run={run} step={step} />} />;
 }
 
-export default withProblemStory(LongestIncreasingPathVisualizer, storyGuide);
+export default LongestIncreasingPathVisualizer;

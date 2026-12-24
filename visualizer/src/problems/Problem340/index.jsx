@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/longest-substring-k-distinct.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import LongestSubstringScene from './LongestSubstringScene';
@@ -27,4 +25,4 @@ function LongestSubstringVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <LongestSubstringScene run={run} step={step} />} />;
 }
 
-export default withProblemStory(LongestSubstringVisualizer, storyGuide);
+export default LongestSubstringVisualizer;

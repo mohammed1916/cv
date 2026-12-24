@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/odd-even-linked-list.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import OddEvenLinkedListScene from './OddEvenLinkedListScene';
@@ -27,4 +25,4 @@ function OddEvenLinkedListVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <OddEvenLinkedListScene run={run} step={step} />} />;
 }
 
-export default withProblemStory(OddEvenLinkedListVisualizer, storyGuide);
+export default OddEvenLinkedListVisualizer;

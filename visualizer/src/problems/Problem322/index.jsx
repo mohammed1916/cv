@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/coin-change.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap, MAX_VISUAL_AMOUNT, MAX_VISUAL_COINS } from './algorithm';
 import CoinChangeScene from './CoinChangeScene';
@@ -29,4 +27,4 @@ function CoinChangeVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <CoinChangeScene run={run} step={step} />} />
 }
 
-export default withProblemStory(CoinChangeVisualizer, storyGuide);
+export default CoinChangeVisualizer;

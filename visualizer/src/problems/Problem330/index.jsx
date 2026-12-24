@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/patching-array.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import PatchingArrayScene from './PatchingArrayScene';
@@ -26,4 +24,4 @@ function PatchingArrayVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <PatchingArrayScene run={run} step={step} />} />
 }
 
-export default withProblemStory(PatchingArrayVisualizer, storyGuide);
+export default PatchingArrayVisualizer;

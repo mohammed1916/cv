@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/power-of-three.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import PowerofThreeScene from './PowerofThreeScene';
@@ -27,4 +25,4 @@ function PowerofThreeVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <PowerofThreeScene run={run} step={step} />} />;
 }
 
-export default withProblemStory(PowerofThreeVisualizer, storyGuide);
+export default PowerofThreeVisualizer;

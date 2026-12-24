@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/self-crossing.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import SelfCrossingScene from './SelfCrossingScene';
@@ -26,4 +24,4 @@ function SelfCrossingVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <SelfCrossingScene run={run} step={step} />} />
 }
 
-export default withProblemStory(SelfCrossingVisualizer, storyGuide);
+export default SelfCrossingVisualizer;
