@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/number-complement.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import NumberComplementScene from './NumberComplementScene';
@@ -26,4 +24,4 @@ function NumberComplementVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <NumberComplementScene run={run} step={step} />} />
 }
 
-export default withProblemStory(NumberComplementVisualizer, storyGuide);
+export default NumberComplementVisualizer;

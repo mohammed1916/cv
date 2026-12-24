@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/license-key-formatting.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import LicenseKeyScene from './LicenseKeyScene';
@@ -26,4 +24,4 @@ function LicenseKeyVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <LicenseKeyScene run={run} step={step} />} />
 }
 
-export default withProblemStory(LicenseKeyVisualizer, storyGuide);
+export default LicenseKeyVisualizer;

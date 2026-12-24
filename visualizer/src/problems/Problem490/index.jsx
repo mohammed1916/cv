@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/the-maze.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import MazeScene from './MazeScene';
@@ -29,4 +27,4 @@ function MazeVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <MazeScene run={run} step={step} />} />
 }
 
-export default withProblemStory(MazeVisualizer, storyGuide);
+export default MazeVisualizer;

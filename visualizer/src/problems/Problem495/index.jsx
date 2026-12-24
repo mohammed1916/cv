@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/teemo-attacking.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import TeemoTimelineScene from './TeemoTimelineScene';
@@ -27,4 +25,4 @@ function TeemoAttackingVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <TeemoTimelineScene run={run} step={step} />} />
 }
 
-export default withProblemStory(TeemoAttackingVisualizer, storyGuide);
+export default TeemoAttackingVisualizer;

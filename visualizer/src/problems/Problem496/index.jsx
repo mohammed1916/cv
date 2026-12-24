@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/next-greater-element-i.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import NextGreaterScene from './NextGreaterScene';
@@ -27,4 +25,4 @@ function NextGreaterVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <NextGreaterScene run={run} step={step} />} />
 }
 
-export default withProblemStory(NextGreaterVisualizer, storyGuide);
+export default NextGreaterVisualizer;

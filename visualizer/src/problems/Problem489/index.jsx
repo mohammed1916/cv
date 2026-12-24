@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/robot-room-cleaner.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import RobotRoomScene from './RobotRoomScene';
@@ -26,4 +24,4 @@ function RobotRoomVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <RobotRoomScene run={run} step={step} />} />
 }
 
-export default withProblemStory(RobotRoomVisualizer, storyGuide);
+export default RobotRoomVisualizer;

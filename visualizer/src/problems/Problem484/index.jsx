@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/find-permutation.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import FindPermutationScene from './FindPermutationScene';
@@ -26,4 +24,4 @@ function FindPermutationVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <FindPermutationScene run={run} step={step} />} />
 }
 
-export default withProblemStory(FindPermutationVisualizer, storyGuide);
+export default FindPermutationVisualizer;

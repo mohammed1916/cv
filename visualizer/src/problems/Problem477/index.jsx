@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/total-hamming-distance.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import TotalHammingScene from './TotalHammingScene';
@@ -27,4 +25,4 @@ function TotalHammingVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <TotalHammingScene run={run} step={step} />} />
 }
 
-export default withProblemStory(TotalHammingVisualizer, storyGuide);
+export default TotalHammingVisualizer;

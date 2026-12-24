@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/random-point-in-non-overlapping-rectangles.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import RandomRectanglesScene from './RandomRectanglesScene';
@@ -38,4 +36,4 @@ function RandomRectanglesVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <RandomRectanglesScene run={run} step={step} />} />
 }
 
-export default withProblemStory(RandomRectanglesVisualizer, storyGuide);
+export default RandomRectanglesVisualizer;
