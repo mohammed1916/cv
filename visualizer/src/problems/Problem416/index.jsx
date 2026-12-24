@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/partition-equal-subset.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import PartitionSumScene from './PartitionSumScene';
@@ -27,4 +25,4 @@ function PartitionEqualSubsetVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <PartitionSumScene run={run} step={step} />} />;
 }
 
-export default withProblemStory(PartitionEqualSubsetVisualizer, storyGuide);
+export default PartitionEqualSubsetVisualizer;

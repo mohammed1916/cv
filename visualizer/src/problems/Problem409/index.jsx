@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--409.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import PalindromeTallyScene from './PalindromeTallyScene';
@@ -26,4 +24,4 @@ function LongestPalindromeVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <PalindromeTallyScene run={run} step={step} />} />
 }
 
-export default withProblemStory(LongestPalindromeVisualizer, storyGuide);
+export default LongestPalindromeVisualizer;

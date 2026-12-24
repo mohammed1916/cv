@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--418.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import ScreenFitScene from './ScreenFitScene';
@@ -30,4 +28,4 @@ function ScreenFitVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <ScreenFitScene run={run} step={step} />} />;
 }
 
-export default withProblemStory(ScreenFitVisualizer, storyGuide);
+export default ScreenFitVisualizer;

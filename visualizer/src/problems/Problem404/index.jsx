@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--404.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import Problem404Scene from './Problem404Scene';
@@ -26,4 +24,4 @@ function SumOfLeftLeavesVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <Problem404Scene run={run} step={step} />} />
 }
 
-export default withProblemStory(SumOfLeftLeavesVisualizer, storyGuide);
+export default SumOfLeftLeavesVisualizer;

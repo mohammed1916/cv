@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/trapping-rain-water-ii.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import TrappingWaterScene from './TrappingWaterScene';
@@ -26,4 +24,4 @@ function TrappingRainWaterVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <TrappingWaterScene run={run} step={step} />} />
 }
 
-export default withProblemStory(TrappingRainWaterVisualizer, storyGuide);
+export default TrappingRainWaterVisualizer;

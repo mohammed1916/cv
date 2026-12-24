@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--422.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import WordSquareScene from './WordSquareScene';
@@ -27,4 +25,4 @@ function WordSquareVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <WordSquareScene run={run} step={step} />} />
 }
 
-export default withProblemStory(WordSquareVisualizer, storyGuide);
+export default WordSquareVisualizer;

@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--405.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import HexConversionScene from './HexConversionScene';
@@ -26,4 +24,4 @@ function ConvertToHexVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <HexConversionScene run={run} step={step} />} />
 }
 
-export default withProblemStory(ConvertToHexVisualizer, storyGuide);
+export default ConvertToHexVisualizer;

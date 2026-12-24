@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/random-pick-index.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import RandomPickScene from './RandomPickScene';
@@ -33,4 +31,4 @@ function RandomPickVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <RandomPickScene run={run} step={step} />} />
 }
 
-export default withProblemStory(RandomPickVisualizer, storyGuide);
+export default RandomPickVisualizer;

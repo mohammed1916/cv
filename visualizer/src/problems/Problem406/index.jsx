@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--406.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import QueueReconstructionScene from './QueueReconstructionScene';
@@ -26,4 +24,4 @@ function QueueReconstructionVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <QueueReconstructionScene run={run} step={step} />} />
 }
 
-export default withProblemStory(QueueReconstructionVisualizer, storyGuide);
+export default QueueReconstructionVisualizer;

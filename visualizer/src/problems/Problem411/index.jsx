@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--411.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import AbbreviationSearchScene from './AbbreviationSearchScene';
@@ -29,4 +27,4 @@ function MinUniqueAbbreviationVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <AbbreviationSearchScene run={run} step={step} />} />
 }
 
-export default withProblemStory(MinUniqueAbbreviationVisualizer, storyGuide);
+export default MinUniqueAbbreviationVisualizer;

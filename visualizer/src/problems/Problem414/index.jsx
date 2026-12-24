@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--414.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import ThirdMaxScene from './ThirdMaxScene';
@@ -27,4 +25,4 @@ function ThirdMaxVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <ThirdMaxScene run={run} step={step} />} />;
 }
 
-export default withProblemStory(ThirdMaxVisualizer, storyGuide);
+export default ThirdMaxVisualizer;

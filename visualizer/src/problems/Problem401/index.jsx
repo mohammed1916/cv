@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/binary-watch.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import BinaryWatchScene from './BinaryWatchScene';
@@ -27,4 +25,4 @@ function BinaryWatchVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <BinaryWatchScene run={run} step={step} />} />
 }
 
-export default withProblemStory(BinaryWatchVisualizer, storyGuide);
+export default BinaryWatchVisualizer;
