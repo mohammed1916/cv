@@ -1,7 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2235',
@@ -27,8 +25,7 @@ const definition = {
 }
 
 export default function AddTwoIntegers() {
-  return <AlgorithmWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+  return <GuidedProblemWorkspace definition={definition}
     renderVisual={({ run, step }) => <>
     <output aria-label="Addition">{`${run.input.num1} + ${run.input.num2}${step.sum === null ? '' : ` = ${step.sum}`}`}</output>
     <p role="status">{step.message}</p>

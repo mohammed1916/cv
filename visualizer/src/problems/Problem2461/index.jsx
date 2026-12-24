@@ -1,8 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2461',
@@ -29,8 +27,8 @@ const definition = {
 }
 
 export default function MaxSumDistinctWindow() {
-  return <AlgorithmWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition}
+    renderVisual={({ run, step }) => {
     const nums = run.input.nums
     return <>
       <IndexedSequence label="nums" length={nums.length} valueAt={i => nums[i]} active={step.r}

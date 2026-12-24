@@ -1,9 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2125',
@@ -29,9 +26,6 @@ export default function Problem2125Visualizer() {
   return (
     <GuidedProblemWorkspace
       definition={definition}
-      storyguide={storyguide}
-      getLearningSteps={getLearningSteps}
-      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
       renderVisual={({ step }) => (
         <>
           <RecordStateTable label="Rows: devices and beams added" columns={['row', 'devices', 'beams', 'note']} rows={step.rows} activeRow={step.i} />

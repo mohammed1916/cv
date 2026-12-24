@@ -1,8 +1,6 @@
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import authoredExamples0 from '../../config/examples/local--3895.js';
 
-import withProblemStory from '../../components/shared/withProblemStory';
-import storyGuide from './storyGuide.json';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, pythonLineMap } from './algorithm'
 const definition = {
@@ -23,7 +21,7 @@ const definition = {
   examples: authoredExamples0,
 }
 function CountDigitAppearances() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const digits = step.index < 0 ? '' : String(run.input[step.index])
     const active = step.phase === 'extract' ? digits.length - 1 - step.position : -1
     return <>
@@ -45,4 +43,4 @@ function CountDigitAppearances() {
   </>} />
 }
 
-export default withProblemStory(CountDigitAppearances, storyGuide);
+export default CountDigitAppearances;

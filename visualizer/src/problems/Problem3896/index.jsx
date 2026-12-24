@@ -1,8 +1,6 @@
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import authoredExamples0 from '../../config/examples/local--3896.js';
 
-import withProblemStory from '../../components/shared/withProblemStory';
-import storyGuide from './storyGuide.json';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, pythonLineMap } from './algorithm'
 const definition = {
@@ -23,7 +21,7 @@ const definition = {
   examples: authoredExamples0,
 }
 function AlternatingPrime() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const committed = i => step.phase === 'done' || i < step.index || i === step.index && step.phase === 'apply'
     return <>
       <IndexedSequence label="Input and required primality" length={run.input.length} active={step.index} valueAt={i => run.input[i]}
@@ -44,4 +42,4 @@ function AlternatingPrime() {
   </>} />
 }
 
-export default withProblemStory(AlternatingPrime, storyGuide);
+export default AlternatingPrime;

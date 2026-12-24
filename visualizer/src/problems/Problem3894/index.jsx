@@ -1,8 +1,6 @@
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import authoredExamples0 from '../../config/examples/local--3894.js';
 
-import withProblemStory from '../../components/shared/withProblemStory';
-import storyGuide from './storyGuide.json';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, pythonLineMap } from './algorithm'
 const definition = {
@@ -23,7 +21,7 @@ const definition = {
   examples: authoredExamples0,
 }
 function TrafficSignal() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Timer (unchanged during evaluation)" length={1} valueAt={() => run.input} />
     <svg width={220} height={260} role="img" aria-label={`Traffic signal: ${step.result || 'not decided'}`}>
       <rect x={15} y={10} width={90} height={235} rx={15} fill="var(--surface2)" stroke="currentColor" />
@@ -43,4 +41,4 @@ function TrafficSignal() {
   </>} />
 }
 
-export default withProblemStory(TrafficSignal, storyGuide);
+export default TrafficSignal;
