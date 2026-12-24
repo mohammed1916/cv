@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyGuide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1447',
@@ -23,10 +22,7 @@ const definition = {
   ],
 }
 
-export default function SimplifiedFractions() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ step }) => {
+const renderVisual = ({ step }) => {
       const { n, den, num, g, kept, recent } = step.snapshot
       return <>
         <p>Denominator limit n = {n}. Current candidate: {num !== null && den !== null ? `${num}/${den}` : 'none yet'}</p>
@@ -37,9 +33,28 @@ export default function SimplifiedFractions() {
         </div>
         <p>{step.message}</p>
       </>
-    }}
-    renderReasoning={({ step }) => <>
+    }
+const renderReasoning = ({ step }) => <>
       <p><strong>Lowest terms:</strong> a/b is reduced exactly when a and b share no common factor above 1.</p>
       <p>{step.snapshot.g === 1 ? 'The gcd is 1, so the fraction is kept.' : step.snapshot.g > 1 ? 'The gcd is above 1, so the fraction is skipped.' : 'Choose the next candidate to check.'}</p>
-    </>} />
+    </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function SimplifiedFractions() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={renderReasoning}
+    />
+  );
 }

@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2156',
@@ -29,19 +28,30 @@ const definition = {
   ],
 }
 
-export default function Problem2156Visualizer() {
-  return (
-    <GuidedProblemWorkspace
-      definition={definition}
-      storyguide={storyguide}
-      getLearningSteps={getLearningSteps}
-      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-      renderVisual={({ run, step }) => (
+const renderVisual = ({ run, step }) => (
         <>
           <IndexedSequence label={`String s (window l to r, hash ${step.h}, target ${step.target})`} length={run.input.s.length} valueAt={i => run.input.s[i]} active={step.l} roleAt={i => (i === step.l ? 'l' : i === step.r ? 'r' : i > step.l && i < step.r ? 'in window' : '')} />
         </>
-      )}
-      renderReasoning={({ step }) => <p>{step.message}</p>}
+      )
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem2156Visualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={({ step }) => <p>{step.message} The window hash is rolled one letter at a time, removing the outgoing letter contribution before comparing it with the target.</p>}
     />
   )
 }

@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2103',
@@ -25,17 +24,30 @@ const definition = {
   ],
 }
 
+
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ step }) => (
+        <IndexedSequence label="Rods 0 to 9 (colours present)" length={10} valueAt={i => step.rods[i] || '·'} active={step.current} roleAt={i => (step.full.includes(i) ? 'all three' : '')} />
+      )
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function Problem2103Visualizer() {
   return (
     <GuidedProblemWorkspace
-      definition={definition}
-      storyguide={storyguide}
-      getLearningSteps={getLearningSteps}
-      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-      renderVisual={({ step }) => (
-        <IndexedSequence label="Rods 0 to 9 (colours present)" length={10} valueAt={i => step.rods[i] || '·'} active={step.current} roleAt={i => (step.full.includes(i) ? 'all three' : '')} />
-      )}
-      renderReasoning={({ step }) => <p>{step.message}</p>}
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={({ step }) => <p>{step.message} {"Give each rod a set of the colours placed on it, then count the rods whose set has all three colours."}</p>}
     />
-  )
+  );
 }

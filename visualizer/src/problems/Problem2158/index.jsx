@@ -2,8 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2158',
@@ -30,21 +29,32 @@ const definition = {
   ],
 }
 
-export default function Problem2158Visualizer() {
-  return (
-    <GuidedProblemWorkspace
-      definition={definition}
-      storyguide={storyguide}
-      getLearningSteps={getLearningSteps}
-      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-      renderVisual={({ run, step }) => (
+const renderVisual = ({ run, step }) => (
         <>
           <IndexedSequence label={`Cells 0 to 60 (painted = P; highlighted = today's range ${step.range ? `[${step.range[0]}, ${step.range[1]})` : ''})`} length={61} valueAt={i => (step.cells[i] ? 'P' : '·')} active={step.current ?? -1} roleAt={i => (step.range && i >= step.range[0] && i < step.range[1] ? 'today' : '')} />
           <RecordStateTable label="New area per day" columns={['day', 'new cells']} rows={step.result.map((count, day) => ({ day, 'new cells': count }))} />
           <p>{run.input.plans.length} days in total.</p>
         </>
-      )}
-      renderReasoning={({ step }) => <p>{step.message}</p>}
+      )
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem2158Visualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={({ step }) => <p>{step.message} Each day paints only the segments that are still unpainted, using a skip pointer, so every segment is counted once.</p>}
     />
   )
 }

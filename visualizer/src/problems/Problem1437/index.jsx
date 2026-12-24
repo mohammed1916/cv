@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, phases, code, python, pythonLineMap } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1437',
@@ -51,11 +50,23 @@ function GapVisual({ run, step }) {
   </div>
 }
 
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => <GapVisual run={run} step={run.frames.at(-1)} />,
+}
+
 export default function AllOnesAwayByK() {
-  return <GuidedProblemWorkspace definition={definition}
-    storyguide={storyguide}
-    getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases}
     renderVisual={({ run, step }) => <GapVisual run={run} step={step} />}
-    renderReasoning={() => <p>Only neighbouring 1s matter: if each consecutive pair has at least k zeros between them, every pair is fine.</p>} />
+    renderReasoning={() => <>
+      <p>Only neighbouring 1s matter: if each consecutive pair has at least k zeros between them, every pair is fine.</p>
+      <p>The gap between the previous one and the current one is the index difference minus one, and that gap must reach k.</p>
+    </>} />
 }

@@ -1,7 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
+import storyGuide from './storyGuide.json'
 
 const definition = {
   number: '1938',
@@ -24,15 +24,10 @@ const definition = {
     { label: 'Two children of the root', input: '{"parents":[-1,0,0],"queries":[[1,0],[2,0]]}' },
     { label: 'Long run: eight nodes', input: '{"parents":[-1,0,0,0,2,4,0,2],"queries":[[2,27],[0,17],[6,55],[4,13],[2,19],[0,9],[6,47],[4,5]]}' },
   ],
-}
+};
 
-export default function Problem1938Visualizer() {
-  return <GuidedProblemWorkspace
-    definition={definition}
-    storyguide={storyguide}
-    getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => <>
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => <>
       <p>Parent array: <code>{JSON.stringify(run.input.parents)}</code></p>
       <div aria-label="Root path in the trie" style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
         <strong>Values on the path (root first):</strong>
@@ -45,7 +40,29 @@ export default function Problem1938Visualizer() {
         <tbody>{run.input.queries.map((q, i) => <tr key={i}><td>{i}: node {q[0]}, value {q[1]}</td><td>{step.answers[i] ?? '·'}</td></tr>)}</tbody>
       </table>
       {step.result !== undefined && <output aria-label="Answers">Answers: {step.result.join(', ')}</output>}
-    </>}
-    renderReasoning={({ step }) => <p>{step.message}</p>}
-  />
+    </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem1938Visualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={({ step }) => <>
+        <p>{step.message}</p>
+        <p>{storyGuide.strategy}</p>
+      </>}
+    />
+  )
 }

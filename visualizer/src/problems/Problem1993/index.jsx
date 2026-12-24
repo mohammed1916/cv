@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1993',
@@ -30,10 +29,8 @@ function renderNode(v, children, owner, key) {
   </li>
 }
 
-export default function OperationsOnTree() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide}
-    getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ step }) => {
       const { parent, owner, index, ok, results, operations } = step.snapshot
       const children = parent.map(() => [])
       parent.forEach((p, i) => { if (p !== -1) children[p].push(i) })
@@ -44,6 +41,22 @@ export default function OperationsOnTree() {
         {index >= 0 && <p>Operation {index + 1} <strong>{operations[index].join(' ')}</strong>: {ok ? 'accepted' : 'rejected'}.</p>}
         <p>Results so far: <strong>{results.length ? results.map(r => (r ? 'true' : 'false')).join(', ') : 'none'}</strong></p>
       </>
-    }}
+    }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function OperationsOnTree() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases}
+    renderVisual={renderVisual}
     renderReasoning={() => <p>A lock is local to one node. An upgrade is the only operation that touches descendants: it needs a locked descendant and no locked ancestor, then it releases those descendants and locks the node.</p>} />
 }

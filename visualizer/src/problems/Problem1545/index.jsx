@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1545', phases, parse: parseInput, build: buildTrace, code, python,
@@ -22,10 +21,7 @@ const definition = {
   ],
 }
 
-export default function KthBitNthString() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
       const { n, k } = run.input
       const { level, pos, flips, mid, result } = step.snapshot
       return <>
@@ -33,7 +29,23 @@ export default function KthBitNthString() {
         <p>{mid !== undefined ? `Center of S${level} is position ${mid}, always 1 before inversion.` : 'Each level has a center bit set to 1.'}</p>
         {result !== undefined && result !== null && <p role="status">{`Answer bit: ${result}`}</p>}
       </>
-    }}
+    }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function KthBitNthString() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+    renderVisual={renderVisual}
     renderReasoning={() => <>
       <p><strong>Structure:</strong> S(n) = S(n-1) + "1" + reverse(invert(S(n-1))). The center is always 1.</p>
       <p><strong>Right half:</strong> a position on the right maps to 2^n - k in the previous level, and the result is inverted. The left half is unchanged.</p>

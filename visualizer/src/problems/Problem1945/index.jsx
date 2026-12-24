@@ -1,7 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
+import storyGuide from './storyGuide.json'
 
 const definition = {
   number: '1945',
@@ -24,19 +24,36 @@ const definition = {
     { label: 'Repeated letter, largest k', input: '{"s":"zz","k":6}' },
     { label: 'Long run: twelve letters', input: '{"s":"mpuhyhihofax","k":6}' },
   ],
-}
+};
 
-export default function Problem1945Visualizer() {
-  return <GuidedProblemWorkspace
-    definition={definition}
-    storyguide={storyguide}
-    getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ step }) => <>
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ step }) => <>
       {step.pieces && <p aria-label="Letter positions">Letters as numbers: <strong>{step.pieces.join(' · ')}</strong></p>}
       <p>Current value: <strong style={{ fontFamily: 'monospace', fontSize: '1.2rem' }}>{step.value}</strong></p>
       <p>Transforms done: {step.step} of {step.k}</p>
-    </>}
-    renderReasoning={({ step }) => <p>{step.message}</p>}
-  />
+    </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem1945Visualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={({ step }) => <>
+        <p>{step.message}</p>
+        <p>{storyGuide.strategy}</p>
+      </>}
+    />
+  )
 }

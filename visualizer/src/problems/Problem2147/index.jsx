@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2147',
@@ -30,20 +29,31 @@ const definition = {
   ],
 }
 
-export default function Problem2147Visualizer() {
-  return (
-    <GuidedProblemWorkspace
-      definition={definition}
-      storyguide={storyguide}
-      getLearningSteps={getLearningSteps}
-      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-      renderVisual={({ run, step }) => (
+const renderVisual = ({ run, step }) => (
         <>
           <IndexedSequence label={`Corridor ${run.input.corridor}`} length={run.input.corridor.length} valueAt={i => run.input.corridor[i]} active={-1} roleAt={i => step.marks[i] ?? ''} />
           <p>Ways so far: {step.ways ?? '–'}</p>
         </>
-      )}
-      renderReasoning={({ step }) => <p>{step.message}</p>}
+      )
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem2147Visualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={({ step }) => <p>{step.message} Seats in each pair anchor a section boundary; every gap between pairs offers its own choices, and those choices multiply together.</p>}
     />
   )
 }

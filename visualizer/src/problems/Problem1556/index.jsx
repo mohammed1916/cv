@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
-import { edgeExamples } from './learningSteps.js'
+import { edgeExamples } from './learningSteps'
 
 const definition = {
   number: '1556',
@@ -17,10 +16,7 @@ const definition = {
   examples: edgeExamples,
 }
 
-export default function ThousandSeparator() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ step }) => {
+const renderVisual = ({ step }) => {
       const { digits, out, count } = step.snapshot
       return <>
         <div aria-label="Digits" style={{ display: 'flex', gap: 4, fontFamily: 'monospace' }}>
@@ -29,7 +25,23 @@ export default function ThousandSeparator() {
         <p>Built so far (from the right): <code aria-label="Output">{out || ' '}</code></p>
         <p>Digits read: <strong>{count}</strong></p>
       </>
-    }} renderReasoning={() => <>
+    }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function ThousandSeparator() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+    renderVisual={renderVisual} renderReasoning={() => <>
       <p><strong>Key idea:</strong> the dots depend on positions counted from the right, so building the string from the right keeps the groups aligned with no special cases.</p>
       <p>A dot is added only when more digits remain to the left, so the output never starts or ends with a dot.</p>
     </>} />

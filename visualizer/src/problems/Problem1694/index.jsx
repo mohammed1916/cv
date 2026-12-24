@@ -2,7 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import View from './View'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases, examples, complexity } from './algorithm.js'
 import storyGuide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1694',
@@ -22,13 +22,26 @@ const definition = {
   ],
 }
 
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => <View run={run} step={step} />
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function Problem1694Visualizer() {
   return <GuidedProblemWorkspace
     definition={definition}
     storyguide={storyGuide}
-    getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => <View run={run} step={step} />}
+    edgeCases={edgeCases} renderVisual={renderVisual}
     renderReasoning={() => <>
       <p>Separators are discarded first, so the blocks are cut only from the digits.</p>
       <p>Blocks of three are cut while more than four digits remain, which leaves a tail of 2, 3 or 4 digits that is handled as a special case.</p>

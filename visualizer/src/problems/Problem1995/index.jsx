@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 import { edgeExamples } from './learningSteps'
 
 const definition = {
@@ -24,10 +23,8 @@ const definition = {
   ],
 }
 
-export default function CountSpecialQuadruplets() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ step }) => {
       const { nums, d, quad, count, found } = step.snapshot
       const inQuad = i => (quad ? quad.includes(i) : false)
       return <>
@@ -41,6 +38,22 @@ export default function CountSpecialQuadruplets() {
         <p>Current target index <strong>d = {d >= 0 ? d : '-'}</strong>. Quadruplets counted: <strong>{count}</strong>.</p>
         {found.length > 0 && <p>Latest: ({found[found.length - 1].join(', ')}).</p>}
       </>
-    }}
+    }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountSpecialQuadruplets() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases}
+    renderVisual={renderVisual}
     renderReasoning={() => <p>Each quadruplet is one index tuple, so the three earlier indices must be distinct and ordered. Every choice of d and an earlier triple is compared once.</p>} />
 }

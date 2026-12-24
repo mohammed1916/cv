@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import View from './View'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases, examples, complexity } from './algorithm.js'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1642',
@@ -22,16 +21,29 @@ const definition = {
   ],
 }
 
+const renderVisual = ({ run, step }) => <View run={run} step={step} />
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function Problem1642Visualizer() {
   return <GuidedProblemWorkspace
     definition={definition}
-    storyguide={storyguide}
-    getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => <View run={run} step={step} />}
+    edgeCases={edgeCases}
+    renderVisual={renderVisual}
     renderReasoning={() => <>
       <p>Ladders are best spent on the biggest climbs, but we only learn the biggest climbs as we walk.</p>
       <p>Keep the climbs covered by ladders in a min-heap. When there are too many, the smallest one pays bricks.</p>
+      <p><strong>Edge notes:</strong> with no bricks and no ladders you stop at the first climb, and flat ground costs nothing.</p>
     </>}
   />
 }

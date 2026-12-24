@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1663',
@@ -26,8 +25,8 @@ const definition = {
 
 const cell = { width: 40, height: 44, boxSizing: 'border-box', textAlign: 'center', fontFamily: 'monospace', border: '1px solid var(--border)', display: 'grid', alignContent: 'center' }
 
-export default function SmallestString() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => {
     const { chars, budget, position, value } = step.snapshot
     return <>
       <div role="img" aria-label="Positions and letters" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
@@ -40,7 +39,22 @@ export default function SmallestString() {
       <p>{value !== null ? `Value ${value} placed at position ${position}.` : 'Filled positions show their letters; ? means not yet placed.'}</p>
       <p>Budget left: {budget} · answer: <code>{run.result}</code></p>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function SmallestString() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Work from the end:</strong> a late position can absorb the largest value because earlier positions only need one unit each. Pushing value toward the end leaves the earliest letters as small as possible.</p>
     <p><strong>Feasibility:</strong> the remaining budget is always at least the number of earlier positions and at most 26 for each remaining position, so every step stays valid.</p>
   </>} />

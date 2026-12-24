@@ -2,10 +2,8 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/286.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
+import edgeCaseData from './edgeCaseData.json';
 import WallsAndGatesScene from './WallsAndGatesScene';
-import storyguide from './storyGuide.json';
-import { getLearningSteps } from './learningSteps';
-import LearningScenes from './LearningScenes';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -23,10 +21,21 @@ const definition = {
   ],
 }
 
-function WallsAndGates() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => <WallsAndGatesScene run={run} step={step} />} />
+const renderVisual = ({ run, step }) => <WallsAndGatesScene run={run} step={step} />
+
+// Edge cases whose example input parses with this folder's parser; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
 }
 
-export default WallsAndGates;
+export default function WallsAndGates() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
+    renderReasoning={({ step }) => <><p>{step.message}</p><p>{"A multi-source BFS starts from every gate at once, so each empty room receives the distance of its nearest gate."}</p></>} />
+}

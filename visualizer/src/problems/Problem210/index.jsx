@@ -2,9 +2,8 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/course-schedule-ii.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
+import edgeCaseData from './edgeCaseData.json';
 import Problem210Scene from './Problem210Scene';
-import storyguide from './storyGuide.json';
-import LearningScenes, { getLearningSteps } from './LearningScenes';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -22,11 +21,21 @@ const definition = {
   ],
 }
 
-function Problem210Visualizer() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => <Problem210Scene run={run} step={step} />}
-    renderReasoning={() => <p><strong>Kahn's method:</strong> count unfinished prerequisites, take ready courses from a queue, and release their dependents. If fewer courses are taken than exist, a cycle blocks the rest.</p>} />
+const renderVisual = ({ run, step }) => <Problem210Scene run={run} step={step} />
+
+// Edge cases whose example input parses with this folder's parser; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
 }
 
-export default Problem210Visualizer;
+export default function Problem210Visualizer() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
+    renderReasoning={() => <p><strong>Kahn's method:</strong> count unfinished prerequisites, take ready courses from a queue, and release their dependents. If fewer courses are taken than exist, a cycle blocks the rest.</p>} />
+}

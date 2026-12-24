@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import DPDependencyView from '../../components/shared/DPDependencyView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1510',
@@ -29,8 +28,7 @@ const STATE_STYLE = {
   L: 'color-mix(in srgb, var(--primary) 35%, var(--surface2))',
 }
 
-export default function StoneGameIV() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const { stones, k, next, win } = step.snapshot
     const cells = Array.from({ length: run.input + 1 }, (_, i) => i)
     const values = cells.map(i => (i > stones ? null : win[i] ? 'W' : 'L'))
@@ -54,7 +52,22 @@ export default function StoneGameIV() {
         recurrence="win[n] is true when some square k*k makes win[n - k*k] false" why="a losing position for the opponent is a winning move for us" />}
       {step.phase === 'lose' && <p>No square leaves the opponent in a losing position, so {stones} is a losing position.</p>}
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function StoneGameIV() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Positions in order.</strong> A stone count is a win when some square move leaves a losing count. Each count depends only on smaller counts, so a table filled from 0 upward is enough.</p>
     <p><strong>Stop early.</strong> Once a winning move is found, the remaining squares do not change the answer.</p>
   </>} />

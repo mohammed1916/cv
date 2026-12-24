@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2115',
@@ -25,20 +24,33 @@ const definition = {
   ],
 }
 
-export default function Problem2115Visualizer() {
-  return (
-    <GuidedProblemWorkspace
-      definition={definition}
-      storyguide={storyguide}
-      getLearningSteps={getLearningSteps}
-      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-      renderVisual={({ step }) => (
+
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ step }) => (
         <>
           <RecordStateTable label="Prerequisite map: recipe, ingredients still needed" columns={['recipe', 'needs', 'left', 'status']} rows={step.rows} />
           <p>Item in stock: {step.item ?? '–'} · Made so far: {step.made.join(', ') || 'none'}</p>
         </>
-      )}
-      renderReasoning={({ step }) => <p>{step.message}</p>}
+      )
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem2115Visualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={({ step }) => <p>{step.message} {"Treat each recipe as a node that waits for its ingredients; repeatedly make any recipe whose ingredients are all available."}</p>}
     />
-  )
+  );
 }

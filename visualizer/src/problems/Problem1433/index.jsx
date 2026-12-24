@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1433',
@@ -33,20 +32,34 @@ function Row({ label, letters, index, failedAt }) {
   </div>
 }
 
+const renderVisual = ({ step }) => {
+  const { a, b, direction, index, left, right, failed, result } = step.snapshot
+  return <>
+    <div role="img" aria-label="Sorted letters of both words" style={{ display: 'grid', gap: 6, marginBottom: 10 }}>
+      <Row label="first" letters={a} index={direction ? index ?? null : null} failedAt={failed ? index : null} />
+      <Row label="second" letters={b} index={direction ? index ?? null : null} failedAt={failed ? index : null} />
+    </div>
+    {direction && <p style={{ color: 'var(--text)' }}>Checking <strong>{direction}</strong>{index !== undefined && index !== null ? `: position ${index}, ${left} against ${right}` : ''}.</p>}
+    {failed && <p style={{ color: 'var(--text)' }}>{left} is smaller than {right} here, so this direction fails.</p>}
+    {result !== undefined && <p style={{ color: 'var(--text)' }}>Result: <strong>{result ? 'true' : 'false'}</strong></p>}
+    <p style={{ color: 'var(--text)' }}>{step.message}</p>
+  </>
+}
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ step: run.frames.at(-1) }),
+}
+
 export default function CanBreak() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
-    const { a, b, direction, index, left, right, failed, result } = step.snapshot
-    return <>
-      <div role="img" aria-label="Sorted letters of both words" style={{ display: 'grid', gap: 6, marginBottom: 10 }}>
-        <Row label="first" letters={a} index={direction ? index ?? null : null} failedAt={failed ? index : null} />
-        <Row label="second" letters={b} index={direction ? index ?? null : null} failedAt={failed ? index : null} />
-      </div>
-      {direction && <p style={{ color: 'var(--text)' }}>Checking <strong>{direction}</strong>{index !== undefined && index !== null ? `: position ${index}, ${left} against ${right}` : ''}.</p>}
-      {failed && <p style={{ color: 'var(--text)' }}>{left} is smaller than {right} here, so this direction fails.</p>}
-      {result !== undefined && <p style={{ color: 'var(--text)' }}>Result: <strong>{result ? 'true' : 'false'}</strong></p>}
-      <p style={{ color: 'var(--text)' }}>{step.message}</p>
-    </>
-  }} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Sort, then compare position by position:</strong> the sorted order pairs the smallest letter of one word with the smallest of the other.</p>
     <p><strong>Either direction:</strong> one word breaks the other when every sorted letter of it is at least the matching letter of the other word.</p>
   </>} />

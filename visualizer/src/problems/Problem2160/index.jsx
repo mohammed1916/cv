@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2160',
@@ -28,20 +27,31 @@ const definition = {
   ],
 }
 
-export default function Problem2160Visualizer() {
-  return (
-    <GuidedProblemWorkspace
-      definition={definition}
-      storyguide={storyguide}
-      getLearningSteps={getLearningSteps}
-      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-      renderVisual={({ step }) => (
+const renderVisual = ({ step }) => (
         <>
           <IndexedSequence label="Sorted digits (number one takes positions 0 and 2, number two takes 1 and 3)" length={step.digits.length} valueAt={i => step.digits[i]} active={-1} roleAt={i => (i === 0 || i === 2 ? 'number one' : 'number two')} />
           <p>Number one: {step.new1.join('') || '–'} · number two: {step.new2.join('') || '–'} · total: {step.total ?? '–'}</p>
         </>
-      )}
-      renderReasoning={({ step }) => <p>{step.message}</p>}
+      )
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem2160Visualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={({ step }) => <p>{step.message} Digits are placed into tens and units positions so that the two numbers together have the smallest possible total.</p>}
     />
   )
 }

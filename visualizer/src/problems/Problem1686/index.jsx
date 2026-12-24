@@ -1,8 +1,8 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import storyGuide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 import { edgeExamples } from './learningSteps.js'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1686',
@@ -41,8 +41,8 @@ function Ranking({ order, total, takenBy, current }) {
   </ol>
 }
 
-export default function StoneGameVI() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => {
     const { alice, bob } = run.input
     const { total, taken, aliceSum, bobSum, current, order } = step.snapshot
     const takenBy = new Map(taken.map(t => [t.stone, t.player]))
@@ -61,7 +61,22 @@ export default function StoneGameVI() {
         <div>Bob <span style={{ display: 'inline-block', height: 10, width: `${(bobSum / max) * 70}%`, background: 'var(--text-muted, var(--text))', verticalAlign: 'middle' }} /> {bobSum}</div>
       </div>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function StoneGameVI() {
+  return <GuidedProblemWorkspace definition={definition} storyguide={storyGuide} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Key idea:</strong> the stone with the largest combined value is worth the most to whoever takes it, because taking it also denies the opponent.</p>
     <p><strong>Greedy order:</strong> sort by combined value and alternate picks. Alice gets the even positions, Bob the odd ones.</p>
   </>} />

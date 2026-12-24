@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1528',
@@ -24,10 +23,7 @@ const definition = {
   ],
 }
 
-export default function ShuffleString() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => {
+const renderVisual = ({ step }) => {
       const { s, indices, i, slots } = step.snapshot
       return <>
         <div role="img" aria-label="Letters in their original order" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
@@ -42,7 +38,23 @@ export default function ShuffleString() {
           </div>)}
         </div>
       </>
-    }}
+    }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function ShuffleString() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+    renderVisual={renderVisual}
     renderReasoning={() => <>
       <p><strong>Direct placement:</strong> each letter already knows its destination, so it can be written there immediately.</p>
       <p><strong>Why no sorting:</strong> sorting would cost O(n log n); the index array is a permutation, so one write per letter is enough.</p>

@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2007',
@@ -22,8 +21,11 @@ const definition = {
   ],
 }
 
-export default function FindOriginalArray() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const renderVisual = ({ step }) => {
     const { changed, value, original, counts } = step.snapshot
     return <>
       <p>Remaining counts (value × copies): {counts.length ? counts.map(([v, c]) => `${v}×${c}`).join(' · ') : 'none left'}</p>
@@ -31,5 +33,22 @@ export default function FindOriginalArray() {
       <p>Originals so far: <strong>{original.length ? original.join(', ') : 'none'}</strong></p>
       <p>Input length {changed.length}: {changed.length % 2 ? 'odd, so no answer' : 'even, so matching is possible'}.</p>
     </>
-  }} renderReasoning={() => <p>The smallest remaining value cannot be a double of anything left, so it must be an original and its double must be present. Repeating this from the smallest value decides the answer.</p>} />
+  }
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ step: run.frames.at(-1) }),
+}
+
+export default function FindOriginalArray() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition}
+      edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={() => <p>The smallest remaining value cannot be a double of anything left, so it must be an original and its double must be present. Repeating this from the smallest value decides the answer.</p>}
+    />
+  )
 }

@@ -2,8 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 // Authored for this visualizer. Each example is distinct and stays within the solver's 1-to-200 length and -1000-to-1000 value limits.
 const examples = [
@@ -26,10 +25,7 @@ const definition = {
   complexity: 'O(n) time and O(n) space for the output.',
 }
 
-export default function RunningSumVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
       const s = step.snapshot
       return <>
         <IndexedSequence label="Input values" length={run.input.length} valueAt={i => run.input[i]} active={s.index}
@@ -37,8 +33,28 @@ export default function RunningSumVisualizer() {
         <IndexedSequence label="Running sums" length={run.input.length} valueAt={i => (i < s.result.length ? s.result[i] : '·')} active={s.index} />
         <StackLane title="Running total" items={[String(s.total)]} />
       </>
-    }} renderReasoning={({ step }) => <>
+    }
+const renderReasoning = ({ step }) => <>
       <p><strong>One pass:</strong> each answer is the previous answer plus the next value, so keeping one running total is enough.</p>
       <p>{step.message}</p>
-    </>} />
+    </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function RunningSumVisualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={renderReasoning}
+    />
+  );
 }

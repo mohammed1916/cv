@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { parseInput, buildTrace, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1508',
@@ -29,10 +28,7 @@ const chip = (on, kept) => ({
   background: on ? 'color-mix(in srgb, var(--success) 35%, var(--surface2))' : kept ? 'color-mix(in srgb, var(--primary) 22%, var(--surface2))' : 'transparent',
 })
 
-export default function RangeSumSortedSubarraySums() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const { sums, start, end, rank, total, result } = step.snapshot
     const { left, right } = run.input
     const hasWindow = start !== undefined && start !== null
@@ -66,7 +62,23 @@ export default function RangeSumSortedSubarraySums() {
       <p>{sorted ? `Ranks ${left} to ${right} are kept.` : `Every contiguous subarray is listed once; ${sums.length} sums so far.`}</p>
       <p>Running total: <strong>{total ?? 0}</strong>{result !== undefined && <> → answer <strong>{result}</strong></>}</p>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function RangeSumSortedSubarraySums() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+    renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Enumerate, then rank.</strong> Each start index extends to the right with a running sum. Every contiguous subarray appears exactly once.</p>
     <p><strong>Sort, then add the window.</strong> Ranks are 1-based. The requested ranks form a contiguous block in sorted order.</p>
   </>} />

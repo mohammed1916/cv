@@ -1,9 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
-import LearningScenes from './LearningScenes'
-import { getLearningSteps } from './learningSteps'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1460',
@@ -28,8 +26,7 @@ const definition = {
 
 const sign = n => (n > 0 ? `+${n}` : String(n))
 
-export default function ReverseToEqual() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const { entries, side, index, mismatch } = step.snapshot
     const { target, arr } = run.input
     const sorted = [...entries].sort((a, b) => a.value - b.value)
@@ -51,8 +48,28 @@ export default function ReverseToEqual() {
         </tbody>
       </table>
     </>
-  }} renderReasoning={() => <>
+  }
+const renderReasoning = () => <>
     <p><strong>Why order is free:</strong> reversing a two-element subarray swaps neighbours, and neighbouring swaps can produce any arrangement.</p>
     <p><strong>What must match:</strong> how many times each value appears. A single balance per value captures this, so every balance must end at zero.</p>
-  </>} />
+  </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function ReverseToEqual() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={renderReasoning}
+    />
+  );
 }

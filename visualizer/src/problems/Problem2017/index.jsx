@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2017',
@@ -20,9 +19,11 @@ const definition = {
   ],
 }
 
-export default function GridGame() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const renderVisual = ({ step }) => {
     const { grid, column, topRest, bottomTaken, best, bestColumn } = step.snapshot
     const cell = (v, r, c) => <td key={c} style={{
       border: '1px solid var(--border)', padding: '4px 10px', textAlign: 'center', fontFamily: 'monospace', color: 'var(--text)',
@@ -38,5 +39,22 @@ export default function GridGame() {
       <p>Shaded cells are left for the second robot when the first switches at column <strong>{column >= 0 ? column : '-'}</strong>.</p>
       <p>Top left for robot 2: <strong>{topRest}</strong> · Bottom skipped by robot 1: <strong>{bottomTaken}</strong> · Best so far: <strong>{best === Infinity ? '-' : best}</strong>{bestColumn >= 0 ? ` at column ${bestColumn}` : ''}.</p>
     </>
-  }} renderReasoning={() => <p>Robot 1 switches rows at one column. Robot 2 then faces the top cells to the right of that column or the bottom cells to the left, and the better of these two totals decides the answer.</p>} />
+  }
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ step: run.frames.at(-1) }),
+}
+
+export default function GridGame() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition}
+      edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={() => <p>Robot 1 switches rows at one column. Robot 2 then faces the top cells to the right of that column or the bottom cells to the left, and the better of these two totals decides the answer.</p>}
+    />
+  )
 }

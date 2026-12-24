@@ -2,8 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2145',
@@ -29,20 +28,31 @@ const definition = {
   ],
 }
 
-export default function Problem2145Visualizer() {
-  return (
-    <GuidedProblemWorkspace
-      definition={definition}
-      storyguide={storyguide}
-      getLearningSteps={getLearningSteps}
-      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-      renderVisual={({ step }) => (
+const renderVisual = ({ step }) => (
         <>
           <IndexedSequence label="Offsets from the first value (lowest and highest mark the span)" length={step.offsets.length} valueAt={i => step.offsets[i]} active={-1} roleAt={i => (step.offsets[i] === step.high ? 'highest' : step.offsets[i] === step.low ? 'lowest' : '')} />
           <RecordStateTable label="Span of offsets" columns={['lowest', 'highest', 'count']} rows={[{ lowest: step.low, highest: step.high, count: step.count ?? '–' }]} />
         </>
-      )}
-      renderReasoning={({ step }) => <p>{step.message}</p>}
+      )
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem2145Visualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={({ step }) => <p>{step.message} The starting value must keep every running offset inside the bounds, so the count is the room left once the total spread of the sequence is placed.</p>}
     />
   )
 }

@@ -1,7 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, sql, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
+import storyGuide from './storyGuide.json'
 
 const definition = {
   number: '1965',
@@ -25,15 +25,10 @@ const definition = {
     { label: 'Equal salaries', input: '{"employees":[[1,"Ann"],[2,"Bo"]],"salaries":[[1,5000],[2,5000]]}' },
     { label: 'Long run: eight employees', input: '{"employees":[[1,null],[2,"E2"],[3,"E3"],[4,null],[5,"E5"],[6,"E6"],[7,null],[8,"E8"]],"salaries":[[1,5405],[3,2621],[5,3652],[7,8126]]}' },
   ],
-}
+};
 
-export default function Problem1965Visualizer() {
-  return <GuidedProblemWorkspace
-    definition={definition}
-    storyguide={storyguide}
-    getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ step }) => <>
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ step }) => <>
       <p>Stage: <strong>{step.stage}</strong></p>
       {step.side && <table aria-label="Salaries table" style={{ borderCollapse: 'collapse', marginBottom: 8 }}>
         <thead><tr><th style={{ padding: '4px 8px', border: '1px solid var(--border)' }}>employee_id</th><th style={{ padding: '4px 8px', border: '1px solid var(--border)' }}>salary</th></tr></thead>
@@ -46,7 +41,29 @@ export default function Problem1965Visualizer() {
           {step.rows.map((row, i) => <tr key={i}>{row.map((v, k) => <td key={k} style={{ padding: '4px 8px', border: '1px solid var(--border)', fontFamily: 'monospace' }}>{String(v)}</td>)}</tr>)}
         </tbody>
       </table>
-    </>}
-    renderReasoning={({ step }) => <p>{step.message}</p>}
-  />
+    </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem1965Visualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={({ step }) => <>
+        <p>{step.message}</p>
+        <p>{storyGuide.strategy}</p>
+      </>}
+    />
+  )
 }

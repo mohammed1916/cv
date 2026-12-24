@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1656',
@@ -25,27 +24,42 @@ const definition = {
   ],
 }
 
+const renderVisual = ({ step }) => {
+  const { n, slots, pointer, key, value, chunk, output } = step.snapshot
+  return <>
+    <div role="img" aria-label="Stream slots" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+      {Array.from({ length: n }, (_, i) => {
+        const id = i + 1
+        const filled = slots[i] !== null
+        return <div key={id} data-slot={id} style={{
+          minWidth: 52, padding: '6px 8px', boxSizing: 'border-box', textAlign: 'center', fontFamily: 'monospace',
+          border: `${id === pointer ? 2 : 1}px solid ${id === key ? 'var(--text)' : 'var(--border)'}`,
+          background: chunk?.includes(slots[i]) && filled ? 'color-mix(in srgb, var(--success) 30%, transparent)' : filled ? 'var(--surface2)' : 'transparent',
+          color: 'var(--text)',
+        }}><div style={{ minHeight: 16, fontSize: 11, fontWeight: 700 }}>{id === pointer ? 'ptr' : ''}</div><div>{filled ? slots[i] : '·'}</div><small>id {id}</small></div>
+      })}
+    </div>
+    <p>{key === null ? 'Waiting for the first insertion.' : `Inserted ${value} at id ${key}. Pointer waits at id ${pointer}.`}</p>
+    <p style={{ color: 'var(--text)' }}>Released chunks: {output.length ? output.map(c => `[${c.join(', ')}]`).join(' ') : 'none yet'}</p>
+  </>
+}
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function DesignOrderedStream() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
-    const { n, slots, pointer, key, value, chunk, output } = step.snapshot
-    return <>
-      <div role="img" aria-label="Stream slots" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-        {Array.from({ length: n }, (_, i) => {
-          const id = i + 1
-          const filled = slots[i] !== null
-          return <div key={id} data-slot={id} style={{
-            minWidth: 52, padding: '6px 8px', boxSizing: 'border-box', textAlign: 'center', fontFamily: 'monospace',
-            border: `${id === pointer ? 2 : 1}px solid ${id === key ? 'var(--text)' : 'var(--border)'}`,
-            background: chunk?.includes(slots[i]) && filled ? 'color-mix(in srgb, var(--success) 30%, transparent)' : filled ? 'var(--surface2)' : 'transparent',
-            color: 'var(--text)',
-          }}><div style={{ minHeight: 16, fontSize: 11, fontWeight: 700 }}>{id === pointer ? 'ptr' : ''}</div><div>{filled ? slots[i] : '·'}</div><small>id {id}</small></div>
-        })}
-      </div>
-      <p>{key === null ? 'Waiting for the first insertion.' : `Inserted ${value} at id ${key}. Pointer waits at id ${pointer}.`}</p>
-      <p style={{ color: 'var(--text)' }}>Released chunks: {output.length ? output.map(c => `[${c.join(', ')}]`).join(' ') : 'none yet'}</p>
-    </>
-  }} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Store by id:</strong> a value waits in its own slot until every earlier id has been released.</p>
     <p><strong>Release a run:</strong> after each insertion, the pointer moves forward only while the next slot is filled.</p>
+    <p><strong>Edge notes:</strong> nothing releases while an early id is missing, the first id releases at once, and the last missing id releases the whole stream.</p>
   </>} />
 }

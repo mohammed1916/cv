@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, phases, code, python, pythonLineMap } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1442',
@@ -51,11 +50,25 @@ function XorVisual({ step }) {
   </div>
 }
 
+const renderVisual = ({ step }) => <XorVisual step={step} />
+const renderReasoning = () => <p>A segment XORs to zero exactly when its two prefix XORs are equal. Every split point inside that segment gives a valid triple.</p>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function EqualXorTriplets() {
-  return <GuidedProblemWorkspace definition={definition}
-    storyguide={storyguide}
-    getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ step }) => <XorVisual step={step} />}
-    renderReasoning={() => <p>A segment XORs to zero exactly when its two prefix XORs are equal. Every split point inside that segment gives a valid triple.</p>} />
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={renderReasoning}
+    />
+  );
 }

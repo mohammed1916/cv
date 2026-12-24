@@ -2,8 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2136',
@@ -29,22 +28,35 @@ const definition = {
   ],
 }
 
-export default function Problem2136Visualizer() {
-  return (
-    <GuidedProblemWorkspace
-      definition={definition}
-      storyguide={storyguide}
-      getLearningSteps={getLearningSteps}
-      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-      renderVisual={({ run, step }) => (
+
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => (
         <>
           <IndexedSequence label="plantTime (input array)" length={run.input.plantTime.length} valueAt={i => run.input.plantTime[i]} active={step.current} roleAt={i => step.rows.some(r => r.seed === i) ? 'planted' : ''} />
           <IndexedSequence label="growTime (input array)" length={run.input.growTime.length} valueAt={i => run.input.growTime[i]} active={step.current} roleAt={i => step.rows.some(r => r.seed === i) ? 'planted' : ''} />
           <RecordStateTable label="Planting schedule (longest growth first)" columns={['seed', 'plant', 'grow', 'planted', 'blooms']} rows={step.rows} activeRow={step.rows.length - 1} />
           <p>Latest bloom so far: {step.best}</p>
         </>
-      )}
-      renderReasoning={({ step }) => <p>{step.message}</p>}
+      )
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem2136Visualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={({ step }) => <p>{step.message} {"Sort the seeds by growth time, largest first, and plant them in that order so growth overlaps with planting."}</p>}
     />
-  )
+  );
 }

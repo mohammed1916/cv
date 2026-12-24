@@ -1,9 +1,8 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/random-pick-with-weight.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
+import edgeCaseData from './edgeCaseData.json';
 import RandomPickWithWeightScene from './RandomPickWithWeightScene';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
@@ -22,8 +21,21 @@ const definition = {
   ],
 }
 
-function RandomPickWithWeightVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <RandomPickWithWeightScene run={run} step={step} />} />
+const renderVisual = ({ run, step }) => <RandomPickWithWeightScene run={run} step={step} />
+
+// Edge cases whose example input parses with this folder's parser; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
 }
 
-export default withProblemStory(RandomPickWithWeightVisualizer, storyGuide);
+export default function RandomPickWithWeightVisualizer() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
+    renderReasoning={({ step }) => <><p>{step.message}</p><p>{"A running prefix sum turns the weights into ranges. A random target inside the total range is located with binary search."}</p></>} />
+}

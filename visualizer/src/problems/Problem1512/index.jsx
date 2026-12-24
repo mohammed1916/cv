@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, phases, code, python } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1512',
@@ -24,10 +23,7 @@ const definition = {
   ],
 }
 
-export default function NumberOfGoodPairs() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
       const { index, value, seen, good } = step.snapshot
       return <>
         <div role="img" aria-label="Array values" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
@@ -44,7 +40,23 @@ export default function NumberOfGoodPairs() {
         </table>
         <p>Good pairs so far: <strong>{good}</strong></p>
       </>
-    }}
+    }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function NumberOfGoodPairs() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+    renderVisual={renderVisual}
     renderReasoning={() => <>
       <p><strong>Count before storing.</strong> Each earlier equal value forms one pair with the current index. Reading the count before incrementing keeps an index from pairing with itself.</p>
       <p><strong>Why a map:</strong> the count for a value is found in constant expected time, so one pass suffices.</p>

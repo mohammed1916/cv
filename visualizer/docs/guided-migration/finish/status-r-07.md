@@ -1,0 +1,34 @@
+Problem1508 | migrated | already migrated | skipped: -
+Problem1509 | migrated | already migrated | skipped: -
+Problem1510 | migrated | already migrated | skipped: -
+Problem1512 | migrated | already migrated | skipped: -
+Problem1513 | migrated | already migrated | skipped: -
+Problem1518 | migrated | already migrated | skipped: -
+Problem1523 | migrated | already migrated | skipped: -
+Problem1524 | migrated | already migrated | skipped: -
+Problem1525 | migrated | already migrated | skipped: -
+Problem1526 | migrated | already migrated | skipped: -
+Problem1528 | migrated | already migrated | skipped: -
+Problem1529 | migrated | already migrated | skipped: -
+Problem1534 | migrated | already migrated | skipped: -
+Problem1535 | migrated | already migrated | skipped: -
+Problem1539 | migrated | already migrated | skipped: -
+Problem1540 | migrated | already migrated | skipped: -
+Problem1542 | migrated | already migrated | skipped: -
+Problem1544 | migrated | already migrated | skipped: -
+Problem1545 | migrated | already migrated | skipped: -
+Problem1546 | migrated | already migrated | skipped: -
+Problem1550 | migrated | already migrated | skipped: -
+Problem1551 | migrated | already migrated | skipped: -
+Problem1552 | migrated | already migrated | skipped: -
+Problem1556 | migrated | already migrated | skipped: -
+Problem1557 | migrated | already migrated | skipped: -
+Problem1558 | migrated | already migrated | skipped: -
+Problem1560 | migrated | already migrated | skipped: -
+Problem1561 | migrated | already migrated | skipped: -
+Problem1566 | migrated | already migrated | skipped: -
+Problem1567 | migrated | already migrated | skipped: -
+Problem1570 | migrated | already migrated | skipped: -
+Problem1572 | migrated | already migrated | skipped: -
+
+Note: legacy per-scene narration (SCENE_TEXT in learningSteps.js) is not ported into the new index.jsx; each folder keeps its existing renderReasoning and the learningSteps.js data imports the folder still uses. Full scene text port is open.

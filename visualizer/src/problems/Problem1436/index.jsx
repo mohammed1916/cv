@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, phases, code, python, pythonLineMap } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1436',
@@ -49,10 +48,23 @@ function DestinationVisual({ step }) {
   </div>
 }
 
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => <DestinationVisual step={run.frames.at(-1)} />,
+}
+
 export default function DestinationCity() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide}
-    getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases}
     renderVisual={({ step }) => <DestinationVisual step={step} />}
-    renderReasoning={({ step }) => <p>{step.snapshot.answer ? `Answer so far: ${step.snapshot.answer}.` : 'Each city that starts a road is marked; the first arrival city never marked is the answer.'}</p>} />
+    renderReasoning={({ step }) => <>
+      <p>{step.snapshot.answer ? `Answer so far: ${step.snapshot.answer}.` : 'Each city that starts a road is marked; the first arrival city never marked is the answer.'}</p>
+      <p>The destination is the one arrival that never departs, so every road marks its departure city and the single unmarked arrival is reported. Checking the departures first keeps the answer independent of the road order.</p>
+    </>} />
 }

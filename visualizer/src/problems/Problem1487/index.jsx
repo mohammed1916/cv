@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1487',
@@ -34,8 +33,7 @@ function Chip({ children, background, outline, title }) {
   }}>{children}</span>
 }
 
-export default function UniqueFileNames() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const { names } = run.input
     const { index, current: requestedName, candidate, used, result, nextSuffix } = step.snapshot
     const current = index ?? -1
@@ -70,8 +68,28 @@ export default function UniqueFileNames() {
       </section>
       <p>{candidate ? `Candidate: ${candidate}${taken.has(candidate) ? ' (reserved)' : ''}` : 'No candidate chosen for this step.'}</p>
     </>
-  }} renderReasoning={() => <>
+  }
+const renderReasoning = () => <>
     <p><strong>Reserve as you go:</strong> a name is kept only if it is still free when its request arrives, so the answer is built in request order.</p>
     <p><strong>Resume counters:</strong> remembering the next suffix per base name skips suffixes that are already known to be taken.</p>
-  </>} />
+  </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function UniqueFileNames() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={renderReasoning}
+    />
+  );
 }

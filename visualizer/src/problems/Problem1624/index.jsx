@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1624',
@@ -24,20 +23,35 @@ const definition = {
   ],
 }
 
+const renderVisual = ({ run, step }) => {
+  const s = run.input.s
+  const snap = step.snapshot
+  const gap = snap.gap
+  return <>
+    <IndexedSequence label="Letters" length={s.length} valueAt={i => s[i]}
+      active={snap.i ?? -1}
+      roleAt={i => (gap && (i === gap.from || i === gap.to) ? 'match' : gap && i > gap.from && i < gap.to ? 'between' : '')} />
+    <output aria-label="First positions">{snap.first.length ? snap.first.map(e => `${e.letter}@${e.index}`).join('  ') : 'no letters stored yet'}</output>
+    <output aria-label="Best gap">{`Best gap so far: ${snap.best}`}</output>
+  </>
+}
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function EqualEndsVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
-    const s = run.input.s
-    const snap = step.snapshot
-    const gap = snap.gap
-    return <>
-      <IndexedSequence label="Letters" length={s.length} valueAt={i => s[i]}
-        active={snap.i ?? -1}
-        roleAt={i => (gap && (i === gap.from || i === gap.to) ? 'match' : gap && i > gap.from && i < gap.to ? 'between' : '')} />
-      <output aria-label="First positions">{snap.first.length ? snap.first.map(e => `${e.letter}@${e.index}`).join('  ') : 'no letters stored yet'}</output>
-      <output aria-label="Best gap">{`Best gap so far: ${snap.best}`}</output>
-    </>
-  }} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Remember the first copy:</strong> for each letter only its earliest position matters, because the widest gap for that letter always starts there.</p>
     <p><strong>Measure at each repeat:</strong> the letters strictly between two copies number their distance minus one.</p>
+    <p><strong>Edge notes:</strong> a letter that appears once gives no gap, adjacent equal letters give an empty gap, and the widest gap may sit inside the string rather than at the ends.</p>
   </>} />
 }

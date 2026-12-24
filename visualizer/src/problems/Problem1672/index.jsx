@@ -1,7 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import storyGuide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 // Examples are authored for this page; none is copied from a problem statement. Each is distinct.
 const definition = {
@@ -25,8 +25,8 @@ const definition = {
   ],
 }
 
-export default function RichestCustomer() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => {
     const { row, totals = [], best, bestIndex } = step.snapshot
     return <>
       <table aria-label="Customer totals" style={{ fontFamily: 'monospace', borderCollapse: 'collapse' }}>
@@ -36,7 +36,22 @@ export default function RichestCustomer() {
       </table>
       <p>Best so far: {best}{bestIndex !== null && bestIndex !== undefined ? ` (customer ${bestIndex + 1})` : ''}</p>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function RichestCustomer() {
+  return <GuidedProblemWorkspace definition={definition} storyguide={storyGuide} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Two steps per customer:</strong> add the balances of one customer, then compare that customer total with the best total so far.</p>
     <p><strong>Customers, not banks:</strong> the answer is a row total, so individual balances never decide the winner.</p>
   </>} />

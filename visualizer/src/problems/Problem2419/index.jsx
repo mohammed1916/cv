@@ -1,8 +1,7 @@
+import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2419',
@@ -30,10 +29,7 @@ const definition = {
   ],
 }
 
-export default function LongestMaxAndSubarray() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const nums = run.input.nums
     return <>
       <IndexedSequence label="values" length={nums.length} valueAt={i => nums[i]} active={step.r}
@@ -41,7 +37,23 @@ export default function LongestMaxAndSubarray() {
       <output aria-label="Longest">{`longest run of the top value ${step.best}`}</output>
       <p role="status">{step.message}</p>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function LongestMaxAndSubarray() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+    renderVisual={renderVisual} renderReasoning={() => <>
     <p>A subarray's AND is never larger than its smallest element, and a single element achieves its own value. So the largest possible AND is the largest value in the array.</p>
     <p>A subarray reaches that AND only when every element equals the largest value, so the answer is the longest run of that value.</p>
   </>} />

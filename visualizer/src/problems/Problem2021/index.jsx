@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2021',
@@ -20,9 +19,11 @@ const definition = {
   ],
 }
 
-export default function BrightestPositionOnStreet() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const renderVisual = ({ step }) => {
     const { lights, points, point, brightness, best, answer } = step.snapshot
     const lo = Math.min(...lights.map(([p, r]) => p - r)), hi = Math.max(...lights.map(([p, r]) => p + r))
     const span = Math.max(1, hi - lo)
@@ -41,5 +42,22 @@ export default function BrightestPositionOnStreet() {
       <p>Event positions: {points.join(', ')}. Sweep at <strong>{point ?? '-'}</strong> gives brightness <strong>{brightness}</strong>.</p>
       <p>Brightest so far: <strong>{best}</strong> at position <strong>{answer}</strong>.</p>
     </>
-  }} renderReasoning={() => <p>Brightness changes only at interval ends, so checking the event positions in order finds every brightness level. The first strict increase gives the leftmost brightest position.</p>} />
+  }
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ step: run.frames.at(-1) }),
+}
+
+export default function BrightestPositionOnStreet() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition}
+      edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={() => <p>Brightness changes only at interval ends, so checking the event positions in order finds every brightness level. The first strict increase gives the leftmost brightest position.</p>}
+    />
+  )
 }

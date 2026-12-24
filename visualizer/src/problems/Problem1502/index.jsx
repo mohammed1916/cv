@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1502',
@@ -27,10 +26,7 @@ const definition = {
 const MATCH = 'color-mix(in srgb, var(--success) 35%, var(--surface2))'
 const MISMATCH = 'color-mix(in srgb, var(--primary) 45%, var(--surface2))'
 
-export default function ArithmeticFromSequence() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ step }) => {
+const renderVisual = ({ step }) => {
       const { sorted, pos, step: requiredGap, gap, ok } = step.snapshot
       return <>
         <section aria-label="Sorted values and gaps">
@@ -54,9 +50,28 @@ export default function ArithmeticFromSequence() {
         <p>{requiredGap === null || requiredGap === undefined ? 'The required gap is not known yet.' : `Required gap, from the first two sorted values: ${requiredGap}.`}</p>
         <p>{gap === null || gap === undefined ? 'No neighbouring pair is compared yet.' : `Comparing a gap of ${gap} with the required gap of ${requiredGap}: ${ok ? 'they match.' : 'they differ.'}`}</p>
       </>
-    }}
-    renderReasoning={() => <>
+    }
+const renderReasoning = () => <>
       <p><strong>Sort first:</strong> in a progression the sorted order is the only order where neighbours differ by the same step, so sorting loses nothing.</p>
       <p><strong>One check:</strong> compare each neighbouring gap with the first gap; any mismatch rules the sequence out.</p>
-    </>} />
+    </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function ArithmeticFromSequence() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={renderReasoning}
+    />
+  );
 }

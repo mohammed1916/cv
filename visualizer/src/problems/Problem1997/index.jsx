@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1997',
@@ -20,10 +19,8 @@ const definition = {
   ],
 }
 
-export default function FirstDayAllRooms() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ step }) => {
       const { nextVisit, room, dp, arrival, n } = step.snapshot
       return <>
         <div aria-label="Rooms and first arrival days" style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
@@ -39,6 +36,22 @@ export default function FirstDayAllRooms() {
         </div>
         <p>The cost of room {room ?? '-'} is the time spent leaving it for the first time, and each later first arrival is that cost after the previous one.</p>
       </>
-    }}
+    }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function FirstDayAllRooms() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases}
+    renderVisual={renderVisual}
     renderReasoning={() => <p>After a room's first visit, the walk must come back down to nextVisit[i] and climb again; that round trip costs the sum of the costs of the rooms in between, plus the two steps taken in room i.</p>} />
 }

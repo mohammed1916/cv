@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1491',
@@ -22,8 +21,7 @@ const definition = {
   ],
 }
 
-export default function AverageSalary() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const { salary } = run.input
     const { index, lowest, highest, total, count } = step.snapshot
     const top = Math.max(...salary)
@@ -40,8 +38,28 @@ export default function AverageSalary() {
       </div>
       <p>Lowest {lowest}, highest {highest}, running total {total} across {count} salaries.</p>
     </>
-  }} renderReasoning={() => <>
+  }
+const renderReasoning = () => <>
     <p><strong>Track extremes as you go:</strong> the minimum and maximum can be updated in the same pass that builds the total, so no sorting is needed.</p>
     <p><strong>Remove exactly one of each:</strong> subtract one minimum and one maximum from the total, then divide by the count that remains.</p>
-  </>} />
+  </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function AverageSalary() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={renderReasoning}
+    />
+  );
 }

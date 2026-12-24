@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases } from './algorithm'
-import storyGuide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1588',
@@ -41,24 +40,39 @@ function CoverageGrid({ n, i }) {
   </table>
 }
 
+const renderVisual = ({ run, step }) => {
+  const { arr } = run.input
+  const { i, left, right, odd, total } = step.snapshot
+  return <>
+    <div role="img" aria-label="Array values" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+      {arr.map((value, k) => <div key={k} data-index={k} style={{
+        minWidth: 52, padding: '6px 8px', boxSizing: 'border-box', textAlign: 'center', fontFamily: 'monospace', color: 'var(--text)',
+        border: `${k === i ? 2 : 1}px solid ${k === i ? 'var(--text)' : 'var(--border)'}`,
+        background: i >= 0 && k < i ? 'var(--surface2)' : 'transparent',
+      }}><div>{value}</div><small>{k}</small></div>)}
+    </div>
+    {i >= 0 && <CoverageGrid n={arr.length} i={i} />}
+    <p>{i < 0 ? 'No position is active yet.' : `Position ${i} is covered by ${left * right} subarrays (${left} starts x ${right} ends); ${odd} of them have odd length.`}</p>
+    <p>Running total: <strong>{total}</strong></p>
+  </>
+}
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function OddLengthSum() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
-    const { arr } = run.input
-    const { i, left, right, odd, total } = step.snapshot
-    return <>
-      <div role="img" aria-label="Array values" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-        {arr.map((value, k) => <div key={k} data-index={k} style={{
-          minWidth: 52, padding: '6px 8px', boxSizing: 'border-box', textAlign: 'center', fontFamily: 'monospace', color: 'var(--text)',
-          border: `${k === i ? 2 : 1}px solid ${k === i ? 'var(--text)' : 'var(--border)'}`,
-          background: i >= 0 && k < i ? 'var(--surface2)' : 'transparent',
-        }}><div>{value}</div><small>{k}</small></div>)}
-      </div>
-      {i >= 0 && <CoverageGrid n={arr.length} i={i} />}
-      <p>{i < 0 ? 'No position is active yet.' : `Position ${i} is covered by ${left * right} subarrays (${left} starts x ${right} ends); ${odd} of them have odd length.`}</p>
-      <p>Running total: <strong>{total}</strong></p>
-    </>
-  }} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Count per position:</strong> a position is covered by left x right subarrays. About half of them, rounded up, have odd length.</p>
     <p><strong>Why it works:</strong> the total is the sum of each value multiplied by its coverage, so one pass is enough.</p>
+    <p><strong>Edge notes:</strong> a single value is its own odd subarray, repeated and negative values are weighted the same way, and an even-length whole array is excluded.</p>
   </>} />
 }

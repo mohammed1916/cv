@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1998',
@@ -21,8 +20,8 @@ const definition = {
   ],
 }
 
-export default function GcdSortOfArray() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ step }) => {
     const { nums, sorted, index, groups } = step.snapshot
     const targetValues = sorted ?? []
     return <>
@@ -35,5 +34,20 @@ export default function GcdSortOfArray() {
       <p>Groups formed by shared primes: {groups.length ? groups.map(g => `{${g.join(', ')}}`).join('  ') : 'none (values with no shared prime cannot move)'}</p>
       {targetValues.length > 0 && <p>Target order: {targetValues.join(', ')}</p>}
     </>
-  }} renderReasoning={() => <p>Two values can swap only when they share a prime factor, directly or through a chain. Each position must receive a value from its own group, so the group sums must match in order.</p>} />
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function GcdSortOfArray() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <p>Two values can swap only when they share a prime factor, directly or through a chain. Each position must receive a value from its own group, so the group sums must match in order.</p>} />
 }

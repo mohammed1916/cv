@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import View from './View'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases, examples, complexity } from './algorithm.js'
 
 const definition = {
@@ -23,16 +22,29 @@ const definition = {
   ],
 }
 
+const renderVisual = ({ run, step }) => <View run={run} step={step} />
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function Problem1638Visualizer() {
   return <GuidedProblemWorkspace
     definition={definition}
-    storyguide={storyguide}
-    getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => <View run={run} step={step} />}
+    edgeCases={edgeCases}
+    renderVisual={renderVisual}
     renderReasoning={() => <>
       <p>Each pair of start positions i and j defines a family of substrings, one per length.</p>
       <p>Growing the length keeps the number of mismatches or increases it. Stop once it passes one mismatch.</p>
+      <p><strong>Edge notes:</strong> identical strings have no one-difference pair, and single letters differ in exactly one place only when they are unequal.</p>
     </>}
   />
 }

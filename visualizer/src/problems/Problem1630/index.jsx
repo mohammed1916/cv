@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import View from './View'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases, examples, complexity } from './algorithm.js'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1630',
@@ -23,16 +22,29 @@ const definition = {
   ],
 }
 
+const renderVisual = ({ run, step }) => <View run={run} step={step} />
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function Problem1630Visualizer() {
   return <GuidedProblemWorkspace
     definition={definition}
-    storyguide={storyguide}
-    getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => <View run={run} step={step} />}
+    edgeCases={edgeCases}
+    renderVisual={renderVisual}
     renderReasoning={() => <>
       <p>A sequence can be rearranged into an arithmetic sequence exactly when, once sorted, all neighbouring gaps are equal.</p>
       <p>The original array is never reordered: each query sorts only its own copy of the slice.</p>
+      <p><strong>Edge notes:</strong> any two values always fit, a constant slice has equal gaps of zero, and negative values follow the same gap check.</p>
     </>}
   />
 }

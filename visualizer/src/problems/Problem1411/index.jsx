@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1411',
@@ -33,31 +32,45 @@ function Pattern({ label, letters }) {
   </div>
 }
 
+const renderVisual = ({ run, step }) => {
+  const s = step.snapshot
+  const upto = run.frames.indexOf(step)
+  const rows = [{ row: 1, aba: 6, abc: 6 }]
+  for (let k = 0; k <= upto; k++) {
+    const f = run.frames[k]
+    if (f.phase === 'update') rows.push({ row: f.snapshot.row, aba: f.snapshot.aba, abc: f.snapshot.abc })
+  }
+  const latest = rows[rows.length - 1]
+  return <>
+    <div style={{ display: 'grid', gap: 6, marginBottom: 10 }}>
+      <Pattern label="ABA" letters={['A', 'B', 'A']} />
+      <Pattern label="ABC" letters={['A', 'B', 'C']} />
+    </div>
+    <table aria-label="Row categories" style={{ borderCollapse: 'collapse', color: 'var(--text)', fontFamily: 'monospace' }}>
+      <thead><tr><th style={cell}>row</th><th style={cell}>ABA rows</th><th style={cell}>ABC rows</th></tr></thead>
+      <tbody>{rows.map((r, i) => <tr key={i} style={{ background: i === rows.length - 1 ? 'var(--surface2)' : 'transparent' }}>
+        <td style={cell}>{r.row}</td><td style={cell}>{r.aba}</td><td style={cell}>{r.abc}</td>
+      </tr>)}</tbody>
+    </table>
+    {s.nextAba !== undefined && <p style={{ color: 'var(--text)' }}>Next row: ABA = 3 x {latest.aba} + 2 x {latest.abc} = {s.nextAba}; ABC = 2 x {latest.aba} + 2 x {latest.abc} = {s.nextAbc}.</p>}
+    {s.total !== undefined && <p style={{ color: 'var(--text)' }}>Total: {s.total}</p>}
+  </>
+}
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function AlgorithmPage() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
-    const s = step.snapshot
-    const upto = run.frames.indexOf(step)
-    const rows = [{ row: 1, aba: 6, abc: 6 }]
-    for (let k = 0; k <= upto; k++) {
-      const f = run.frames[k]
-      if (f.phase === 'update') rows.push({ row: f.snapshot.row, aba: f.snapshot.aba, abc: f.snapshot.abc })
-    }
-    const latest = rows[rows.length - 1]
-    return <>
-      <div style={{ display: 'grid', gap: 6, marginBottom: 10 }}>
-        <Pattern label="ABA" letters={['A', 'B', 'A']} />
-        <Pattern label="ABC" letters={['A', 'B', 'C']} />
-      </div>
-      <table aria-label="Row categories" style={{ borderCollapse: 'collapse', color: 'var(--text)', fontFamily: 'monospace' }}>
-        <thead><tr><th style={cell}>row</th><th style={cell}>ABA rows</th><th style={cell}>ABC rows</th></tr></thead>
-        <tbody>{rows.map((r, i) => <tr key={i} style={{ background: i === rows.length - 1 ? 'var(--surface2)' : 'transparent' }}>
-          <td style={cell}>{r.row}</td><td style={cell}>{r.aba}</td><td style={cell}>{r.abc}</td>
-        </tr>)}</tbody>
-      </table>
-      {s.nextAba !== undefined && <p style={{ color: 'var(--text)' }}>Next row: ABA = 3 x {latest.aba} + 2 x {latest.abc} = {s.nextAba}; ABC = 2 x {latest.aba} + 2 x {latest.abc} = {s.nextAbc}.</p>}
-      {s.total !== undefined && <p style={{ color: 'var(--text)' }}>Total: {s.total}</p>}
-    </>
-  }} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Two row categories.</strong> A row either repeats its first color in the third column (ABA) or uses three different colors (ABC). The category is enough to count what can follow it.</p>
     <p><strong>Transitions.</strong> Each category has a fixed number of compatible next rows in each category, so the whole count is a two-number recurrence.</p>
   </>} />

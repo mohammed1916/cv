@@ -1,9 +1,8 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
-import { EXAMPLES } from './learningSteps.js'
+import { EXAMPLES } from './learningSteps'
 
 const definition = {
   number: '1539', phases, parse: parseInput, build: buildTrace, code, python,
@@ -18,10 +17,7 @@ const definition = {
   examples: EXAMPLES.map(({ label, input }) => ({ label, input: JSON.stringify(input) })),
 }
 
-export default function KthMissingPositive() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
       const { arr } = run.input
       const { lo, hi, mid, missing, k } = step.snapshot
       return <>
@@ -39,7 +35,23 @@ export default function KthMissingPositive() {
           probe={mid !== null && mid !== undefined ? mid : null} verdict={missing !== null && missing !== undefined && missing >= k} />
         <p>{`Candidate window: indices ${lo} to ${Math.max(lo, hi - 1)}.`}</p>
       </>
-    }}
+    }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function KthMissingPositive() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+    renderVisual={renderVisual}
     renderReasoning={() => <>
       <p><strong>Count before each value:</strong> arr[i] - (i + 1) positives are missing before index i. This count never decreases.</p>
       <p><strong>Search the boundary:</strong> find the first index whose count reaches k. Exactly that many array values lie below the answer, so the answer is lo + k.</p>

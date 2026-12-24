@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1970',
@@ -24,13 +23,8 @@ const definition = {
   ],
 }
 
-export default function Problem1970Visualizer() {
-  return <GuidedProblemWorkspace
-    definition={definition}
-    storyguide={storyguide}
-    getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => {
       const { row, col } = run.input
       const water = new Set(step.water.map(([r, c]) => `${r},${c}`))
       const reached = new Set((step.reached || []).map(([r, c]) => `${r},${c}`))
@@ -47,7 +41,24 @@ export default function Problem1970Visualizer() {
         <p>Dark cells are flooded. Green cells are land reachable from the top row on this day.</p>
         {step.result !== undefined && <output aria-label="Last day">Last day: {step.result}</output>}
       </>
-    }}
+    }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem1970Visualizer() {
+  return <GuidedProblemWorkspace
+    definition={definition} edgeCases={edgeCases}
+    renderVisual={renderVisual}
     renderReasoning={({ step }) => <p>{step.message}</p>}
   />
 }

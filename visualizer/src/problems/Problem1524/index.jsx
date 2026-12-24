@@ -1,12 +1,11 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import FrequencyCountTable from '../../components/shared/FrequencyCountTable'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import StateTransitionDiagram from '../../components/shared/StateTransitionDiagram'
 import './Visual1524.css'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const LONG_RUN = JSON.stringify(Array.from({ length: 24 }, (_, i) => ((i * 7 + 3) % 20) + 1))
 
@@ -30,8 +29,7 @@ const definition = {
   ],
 }
 
-export default function OddSumSubarrays() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const { index = -1, parity = 0, odd = 0, even = 0, total = 0, added = 0 } = step.snapshot ?? {}
     const arr = run.input.arr
     // prefix[k] is the parity of the sum of the first k values; prefix[0] is the empty prefix (even).
@@ -101,7 +99,22 @@ export default function OddSumSubarrays() {
         />
       </section>
     </>
-  }} renderReasoning={({ step }) => <>
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function OddSumSubarrays() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={({ step }) => <>
     <p><strong>Prefix sums:</strong> a subarray has odd sum exactly when its two prefix sums have different parity.</p>
     <p><strong>Counting pairs:</strong> at each position, every earlier prefix with the opposite parity closes an odd-sum subarray.</p>
     {step?.message && <p>{step.message}</p>}

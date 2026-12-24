@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
-import { edgeExamples } from './learningSteps'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import { edgeExamples } from './learningSteps'
 
 const definition = {
   number: '1535',
@@ -20,8 +19,7 @@ const definition = {
   ],
 }
 
-export default function ArrayGameWinner() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+const renderVisual = ({ step }) => {
     const { champion, wins, k, queue, challenger } = step.snapshot
     return <>
       <div role="img" aria-label="Champion and challenger" style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
@@ -37,7 +35,22 @@ export default function ArrayGameWinner() {
         {queue.map((v, i) => <div key={i} style={{ minWidth: 36, textAlign: 'center', fontFamily: 'monospace', border: '1px solid var(--border)', padding: 4 }}>{v}</div>)}
       </div>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function ArrayGameWinner() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Streak rule:</strong> the champion only needs wins in a row, so the simulation keeps a single streak counter instead of recording every duel.</p>
     <p><strong>Why it ends:</strong> the largest value never loses, so some champion always reaches k wins within a bounded number of duels.</p>
   </>} />

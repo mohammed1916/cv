@@ -1,8 +1,8 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
-import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
+import storyGuide from './storyGuide.json'
+import IndexedSequence from '../../components/shared/IndexedSequence'
 
 const definition = {
   number: '1964',
@@ -25,19 +25,36 @@ const definition = {
     { label: 'Equal heights', input: '[3,3,3]' },
     { label: 'Long run: fourteen heights', input: '[694,491,116,921,290,919,496,669,686,811,452,161,274,975]' },
   ],
-}
+};
 
-export default function Problem1964Visualizer() {
-  return <GuidedProblemWorkspace
-    definition={definition}
-    storyguide={storyguide}
-    getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => <>
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => <>
       <IndexedSequence label="Obstacles" length={run.input.obstacles.length} valueAt={i => run.input.obstacles[i]} active={step.i} roleAt={i => (i === step.i ? 'l' : '')} />
       <IndexedSequence label="Tails (smallest last height for each course length)" length={Math.max(1, step.tails.length)} valueAt={i => step.tails[i] ?? '·'} active={step.pos ?? -1} roleAt={i => (i === step.pos ? 'window' : '')} />
       <IndexedSequence label="Longest course ending here" length={step.ans.length || 1} valueAt={i => step.ans[i] ?? '·'} active={step.i} roleAt={i => (i === step.i ? 'written' : '')} />
-    </>}
-    renderReasoning={({ step }) => <p>{step.message}</p>}
-  />
+    </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem1964Visualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={({ step }) => <>
+        <p>{step.message}</p>
+        <p>{storyGuide.strategy}</p>
+      </>}
+    />
+  )
 }

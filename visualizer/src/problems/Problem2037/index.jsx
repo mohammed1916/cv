@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2037',
@@ -20,11 +19,11 @@ const definition = {
   ],
 }
 
-export default function MinimumMovesToSeatEveryone() {
-  return <GuidedProblemWorkspace definition={definition}
-    storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ step }) => {
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const renderVisual = ({ step }) => {
     const { sortedSeats, sortedStudents, index, moves } = step.snapshot
     return <>
       <table aria-label="Sorted seats and students" style={{ borderCollapse: 'collapse', fontFamily: 'monospace', color: 'var(--text)' }}>
@@ -38,5 +37,22 @@ export default function MinimumMovesToSeatEveryone() {
       </table>
       <p>Total moves so far: <strong>{moves}</strong>.</p>
     </>
-  }} renderReasoning={() => <p>Matching sorted students with sorted seats means no two walks cross, and the total distance cannot be reduced by any other pairing.</p>} />
+  }
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ step: run.frames.at(-1) }),
+}
+
+export default function MinimumMovesToSeatEveryone() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition}
+      edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={() => <p>Matching sorted students with sorted seats means no two walks cross, and the total distance cannot be reduced by any other pairing.</p>}
+    />
+  )
 }

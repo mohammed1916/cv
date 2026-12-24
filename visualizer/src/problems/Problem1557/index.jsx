@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1557',
@@ -23,8 +22,7 @@ const definition = {
   ],
 }
 
-export default function MinimumStartingVertices() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const { n, edges } = run.input
     const { indegree, edge, sources } = step.snapshot
     const sourceSet = new Set(sources)
@@ -58,7 +56,22 @@ export default function MinimumStartingVertices() {
       <p>{edge ? `Counting edge ${edge[0]} to ${edge[1]}.` : 'No edge is being counted.'}</p>
       <p>Edges: {edges.map(([a, b]) => `${a} to ${b}`).join(', ') || 'none'}</p>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumStartingVertices() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Key idea:</strong> a vertex with an incoming arrow can be reached from its predecessor, so only vertices with no arrows in must be chosen.</p>
     <p><strong>Why it suffices:</strong> in a directed acyclic graph, following arrows backwards from any vertex must stop at a vertex with no arrows in, so those sources reach everything.</p>
   </>} />

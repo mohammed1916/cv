@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2036',
@@ -21,13 +20,32 @@ const definition = {
   ],
 }
 
-export default function MaximumAlternatingSubarraySum() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const renderVisual = ({ step }) => {
     const { nums, index, plusEnd, minusEnd, best } = step.snapshot
     return <>
       <IndexedSequence label="Values" length={nums.length} valueAt={i => nums[i]} active={index} roleAt={i => (i % 2 === 0 ? '+ position' : '- position')} />
       <p>Best sum ending with a plus: <strong>{plusEnd}</strong>. Best sum ending with a minus: <strong>{minusEnd}</strong>. Overall best: <strong>{best}</strong>.</p>
     </>
-  }} renderReasoning={() => <p>Signs alternate inside a subarray, so each position is either a plus or a minus. Two running states carry the best alternating sums ending with each sign.</p>} />
+  }
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ step: run.frames.at(-1) }),
+}
+
+export default function MaximumAlternatingSubarraySum() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition}
+      edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={() => <p>Signs alternate inside a subarray, so each position is either a plus or a minus. Two running states carry the best alternating sums ending with each sign.</p>}
+    />
+  )
 }

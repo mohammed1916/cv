@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1616',
@@ -41,19 +40,34 @@ function Row({ name, text, i, j, segment }) {
   </div>
 }
 
+const renderVisual = ({ run, step }) => {
+  const { x, y, i, j, segment, pass } = step.snapshot
+  const a = run.input.a, b = run.input.b
+  const xName = x === a ? 'a' : 'b'
+  const yName = xName === 'a' ? 'b' : 'a'
+  return <>
+    <Row name={xName} text={x ?? a} i={i} j={j} segment={segment} />
+    <Row name={yName} text={y ?? b} i={i} j={j} segment={segment} />
+    <p style={{ color: 'var(--text)' }}>{pass ? `${pass}: pointers l and r at ${i} and ${j}.` : 'Both strings are shown in full before any split is tried.'}</p>
+  </>
+}
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function SplitPalindromeVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
-    const { x, y, i, j, segment, pass } = step.snapshot
-    const a = run.input.a, b = run.input.b
-    const xName = x === a ? 'a' : 'b'
-    const yName = xName === 'a' ? 'b' : 'a'
-    return <>
-      <Row name={xName} text={x ?? a} i={i} j={j} segment={segment} />
-      <Row name={yName} text={y ?? b} i={i} j={j} segment={segment} />
-      <p style={{ color: 'var(--text)' }}>{pass ? `${pass}: pointers l and r at ${i} and ${j}.` : 'Both strings are shown in full before any split is tried.'}</p>
-    </>
-  }} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Two pointers from the outside:</strong> a palindrome built from a prefix of one string and a suffix of the other has matching characters at mirrored positions, so matching from both ends first is forced.</p>
     <p><strong>Only the middle is free:</strong> once the ends meet or disagree, the leftover middle must be a palindrome on its own, which is checked with a single scan.</p>
+    <p><strong>Edge notes:</strong> a single character on each side always works, and a string that is already a palindrome keeps its mirror match.</p>
   </>} />
 }

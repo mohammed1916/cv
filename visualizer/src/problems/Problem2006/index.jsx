@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2006',
@@ -20,11 +19,11 @@ const definition = {
   ],
 }
 
-export default function CountPairsWithDifferenceK() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide}
-    getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ step }) => {
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const renderVisual = ({ step }) => {
       const { nums, index, k, counts, pairs, gained } = step.snapshot
       return <>
         <div aria-label="Values in order" style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
@@ -37,6 +36,22 @@ export default function CountPairsWithDifferenceK() {
         <p>Current value <strong>{index >= 0 ? nums[index] : '-'}</strong> looks for <strong>{index >= 0 ? `${nums[index] - k} and ${nums[index] + k}` : '-'}</strong>; new pairs here: <strong>{gained}</strong>.</p>
         <p>Counts seen: {counts.length ? counts.map(([v, c]) => `${v}×${c}`).join(' · ') : 'none'}. Total pairs: <strong>{pairs}</strong>.</p>
       </>
-    }}
-    renderReasoning={() => <p>For each value, only earlier values exactly k below or above it can form a pair, so a count table answers each lookup directly.</p>} />
+    }
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ step: run.frames.at(-1) }),
+}
+
+export default function CountPairsWithDifferenceK() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition}
+      edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={() => <p>For each value, only earlier values exactly k below or above it can form a pair, so a count table answers each lookup directly.</p>}
+    />
+  )
 }

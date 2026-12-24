@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1920',
@@ -29,19 +28,35 @@ const definition = {
   ],
 }
 
+const renderVisual = ({ run, step }) => <>
+  <IndexedSequence label="Input permutation nums" length={run.input.nums.length} valueAt={i => run.input.nums[i]}
+    active={step.i} roleAt={i => (i === step.i ? 'l' : i === step.target ? 'r' : '')} />
+  <IndexedSequence label="Answer ans" length={step.ans.length} valueAt={i => (step.ans[i] ?? '·')}
+    active={step.i} roleAt={i => (step.ans[i] !== null ? 'written' : '')} />
+  <p>Blue outline (l) is the position being filled; the other outline (r) is the position nums[i] points to.</p>
+</>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function Problem1920Visualizer() {
   return <GuidedProblemWorkspace
     definition={definition}
-    storyguide={storyguide}
-    getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => <>
-      <IndexedSequence label="Input permutation nums" length={run.input.nums.length} valueAt={i => run.input.nums[i]}
-        active={step.i} roleAt={i => (i === step.i ? 'l' : i === step.target ? 'r' : '')} />
-      <IndexedSequence label="Answer ans" length={step.ans.length} valueAt={i => (step.ans[i] ?? '·')}
-        active={step.i} roleAt={i => (step.ans[i] !== null ? 'written' : '')} />
-      <p>Blue outline (l) is the position being filled; the other outline (r) is the position nums[i] points to.</p>
+    edgeCases={edgeCases}
+    renderVisual={renderVisual}
+    renderReasoning={({ step }) => <>
+      <p>Each entry of the answer is read from the permutation at the index named by the current entry. Because the input is a permutation, every index is a valid address and no two writes compete for a slot.</p>
+      <p>One pass over the input fills the whole answer, so the work is linear in the length.</p>
+      {step.message && <p>{step.message}</p>}
     </>}
-    renderReasoning={({ step }) => <p>{step.message}</p>}
   />
 }

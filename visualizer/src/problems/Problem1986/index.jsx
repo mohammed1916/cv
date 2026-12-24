@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1986',
@@ -20,9 +19,8 @@ const definition = {
   ],
 }
 
-export default function MinimumWorkSessions() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ step }) => {
     const { tasks, mask, value, inSet, full } = step.snapshot
     return <>
       <div aria-label="Tasks" style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
@@ -37,5 +35,20 @@ export default function MinimumWorkSessions() {
       {mask !== null && <p>Current subset <strong>{inSet.length ? inSet.join(' + ') : 'empty'}</strong>: {value ? `${value[0]} session(s), ${value[1]} h in the last` : ''}</p>}
       <p>Subsets processed: <strong>{mask === null ? 0 : mask}</strong> of <strong>{full}</strong>. Each subset keeps the fewest sessions, then the least time in its last session.</p>
     </>
-  }} renderReasoning={() => <p>A subset's best packing is built by removing one task at a time: the last task either fits in the open session or starts a new one.</p>} />
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumWorkSessions() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <p>A subset's best packing is built by removing one task at a time: the last task either fits in the open session or starts a new one.</p>} />
 }

@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 import { examples } from './learningSteps'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1667',
@@ -18,10 +17,8 @@ const definition = {
   examples: examples.map(({ label, input }) => ({ label, input })),
 }
 
-export default function FixNamesInTable() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => {
       const { index, output, original, fixed } = step.snapshot
       return <>
         <table aria-label="Input rows" style={{ fontFamily: 'monospace', borderCollapse: 'collapse', marginBottom: 12 }}>
@@ -36,7 +33,23 @@ export default function FixNamesInTable() {
         </table>
         {fixed && <p>{original} becomes {fixed}.</p>}
       </>;
-    }}
+    }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function FixNamesInTable() {
+  return <GuidedProblemWorkspace definition={definition}
+    edgeCases={edgeCases} renderVisual={renderVisual}
     renderReasoning={() => <>
       <p><strong>Rewrite:</strong> the first character is uppercased and the rest lowercased, so every name uses the same casing.</p>
       <p><strong>Order:</strong> the result is sorted by user_id, the only ordering the task asks for.</p>

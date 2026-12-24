@@ -1,7 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
+import storyGuide from './storyGuide.json'
 
 const definition = {
   number: '1961',
@@ -25,15 +25,10 @@ const definition = {
     { label: 'Duplicate words', input: '{"s":"abab","words":["ab","ab"]}' },
     { label: 'Long run: eight words', input: '{"s":"ecdijk","words":["ab","cd","e","fgh","ij","k","lm","n"]}' },
   ],
-}
+};
 
-export default function Problem1961Visualizer() {
-  return <GuidedProblemWorkspace
-    definition={definition}
-    storyguide={storyguide}
-    getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => <>
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => <>
       <p>Target s: <strong style={{ fontFamily: 'monospace' }}>{run.input.s}</strong></p>
       <div aria-label="Build so far" style={{ fontFamily: 'monospace', display: 'flex', flexWrap: 'wrap', gap: 2 }}>
         {[...run.input.s].map((ch, i) => <span key={i} style={{ padding: '4px 6px', border: '1px solid var(--border)', borderRadius: 4, background: i < step.built.length ? (step.stop ? 'color-mix(in srgb, var(--danger, #dc2626) 20%, var(--surface2))' : 'color-mix(in srgb, var(--primary) 18%, var(--surface2))') : 'var(--surface2)' }}>{ch}</span>)}
@@ -42,7 +37,29 @@ export default function Problem1961Visualizer() {
       <ol aria-label="Words" style={{ display: 'flex', gap: 8, listStyle: 'none', padding: 0, flexWrap: 'wrap' }}>
         {run.input.words.map((w, i) => <li key={i} style={{ border: '1px solid var(--border)', borderRadius: 6, padding: '4px 8px', background: step.word === w && i === run.input.words.indexOf(step.word) ? 'var(--primary)' : 'var(--surface2)' }}>{w}</li>)}
       </ol>
-    </>}
-    renderReasoning={({ step }) => <p>{step.message}</p>}
-  />
+    </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem1961Visualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={({ step }) => <>
+        <p>{step.message}</p>
+        <p>{storyGuide.strategy}</p>
+      </>}
+    />
+  )
 }

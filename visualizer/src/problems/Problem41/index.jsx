@@ -1,11 +1,9 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/first-missing-positive.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import FirstMissingPositiveScene from './Problem41Scene';
-import LearningScenes from './LearningScenes'
-import { getLearningSteps } from './learningSteps'
+import edgeCaseData from './edgeCaseData.json'
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -23,12 +21,30 @@ const definition = {
   ],
 }
 
-function FirstMissingPositiveVisualizer() {
-  return <GuidedProblemWorkspace storyguide={storyGuide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} definition={definition} renderVisual={({ run, step }) => <FirstMissingPositiveScene run={run} step={step} />} renderReasoning={({ step }) => <>
-    <p>{step.message}</p>
-    <p>A value is moved only when it fits in 1..n and is not already in its home slot; the final scan reads the answer from the first mismatch.</p>
-  </>} />
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => <FirstMissingPositiveScene run={run} step={step} />
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { definition.parse(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
 }
 
-export default FirstMissingPositiveVisualizer;
+export default function FirstMissingPositiveVisualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={({ step }) => <>
+    <p>{step.message}</p>
+    <p>A value is moved only when it fits in 1..n and is not already in its home slot; the final scan reads the answer from the first mismatch.</p>
+  </>}
+    />
+  )
+}

@@ -1,9 +1,22 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import View from './View'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases, complexity } from './algorithm.js'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 import { edgeExamples } from './learningSteps'
+import edgeCaseData from './edgeCaseData.json'
+
+// The trace and the edge-case panel both draw with the same view.
+const renderVisual = ({ run, step }) => <View run={run} step={step} />
+
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
 
 const definition = {
   number: '1708',
@@ -26,10 +39,8 @@ const definition = {
 export default function Problem1708Visualizer() {
   return <GuidedProblemWorkspace
     definition={definition}
-    storyguide={storyguide}
-    getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => <View run={run} step={step} />}
+    edgeCases={edgeCases}
+    renderVisual={renderVisual}
     renderReasoning={() => <>
       <p>Two subarrays of the same length are compared at their first difference. Because the values are distinct, the first element decides.</p>
       <p>So the largest subarray starts at the largest value among the positions that leave room for k elements.</p>

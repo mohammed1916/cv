@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1984',
@@ -21,11 +20,8 @@ const definition = {
   ],
 }
 
-export default function MinimumDifferenceOfKScores() {
-  return <GuidedProblemWorkspace definition={definition}
-    storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ step }) => {
       const { sorted, k, left, right, spread, best, bestWindow } = step.snapshot
       return <>
         <IndexedSequence label="Sorted scores" length={sorted.length} valueAt={i => sorted[i]} active={right}
@@ -33,6 +29,22 @@ export default function MinimumDifferenceOfKScores() {
         <p>Window of <strong>{k}</strong> scores from <strong>l = {left}</strong> to <strong>r = {right}</strong>. Spread: <strong>{spread ?? '-'}</strong>.</p>
         <p>Best window so far: positions {bestWindow[0]} to {bestWindow[1]}, spread <strong>{best === Infinity ? '-' : best}</strong>.</p>
       </>
-    }}
+    }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumDifferenceOfKScores() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases}
+    renderVisual={renderVisual}
     renderReasoning={() => <p>After sorting, any k scores with the smallest spread are adjacent, so only windows of k neighbours need checking.</p>} />
 }

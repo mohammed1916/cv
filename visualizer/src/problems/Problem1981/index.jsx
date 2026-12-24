@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1981',
@@ -20,9 +19,8 @@ const definition = {
   ],
 }
 
-export default function MinimizeTheDifference() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ step }) => {
     const { mat, target, row, sums } = step.snapshot
     const shown = sums.slice(0, 60)
     return <>
@@ -43,5 +41,20 @@ export default function MinimizeTheDifference() {
       {sums.length > shown.length && <p>{sums.length - shown.length} more sums are not drawn.</p>}
       <p>Target <strong>{target}</strong>: the highlighted sum is an exact hit.</p>
     </>
-  }} renderReasoning={() => <p>Each row contributes one value, so the set of reachable totals is built row by row. The answer is the closest reachable total to the target.</p>} />
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimizeTheDifference() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <p>Each row contributes one value, so the set of reachable totals is built row by row. The answer is the closest reachable total to the target.</p>} />
 }

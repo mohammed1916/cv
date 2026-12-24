@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
-import { EDGE_EXAMPLES } from './learningSteps.js'
+import { EDGE_EXAMPLES } from './learningSteps'
 
 const definition = {
   number: '1542', phases, parse: parseInput, build: buildTrace, code, python,
@@ -17,10 +16,7 @@ const definition = {
   examples: EDGE_EXAMPLES.map(({ label, input }) => ({ label, input })),
 }
 
-export default function AwesomeSubstring() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
       const s = run.input
       const { r, mask, best, span, hits = [] } = step?.snapshot ?? { r: 0, mask: 0, best: 0, span: [0, 0], hits: [] }
       const [from, to] = span
@@ -40,7 +36,23 @@ export default function AwesomeSubstring() {
           ? hits.map(h => <li key={h.target}>{`Earlier prefix at ${h.start} gives length ${h.length}.`}</li>)
           : <li>No matching earlier prefix at this step.</li>}</ul>
       </>
-    }}
+    }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function AwesomeSubstring() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+    renderVisual={renderVisual}
     renderReasoning={() => <>
       <p><strong>Parity masks:</strong> a substring has at most one odd digit count exactly when its two prefix masks differ in at most one bit.</p>
       <p><strong>Earliest occurrence:</strong> keep the first index of each mask, so each lookup gives the longest substring that ends here.</p>

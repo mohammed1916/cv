@@ -1,9 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes from './LearningScenes'
-import { getLearningSteps } from './learningSteps'
 
 const definition = {
   number: '1570',
@@ -25,8 +23,7 @@ const definition = {
   ],
 }
 
-export default function SparseDotProduct() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const { index, store, total } = step.snapshot
     const stored = new Set(store.map(entry => entry.index))
     return <>
@@ -37,7 +34,22 @@ export default function SparseDotProduct() {
       <p>Stored from a (index: value): <code>{store.length ? store.map(e => `${e.index}: ${e.value}`).join(', ') : 'none yet'}</code></p>
       <p>Running total: <strong>{total}</strong></p>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function SparseDotProduct() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Store only what matters:</strong> a zero in a never contributes, so the table keeps only the nonzero entries of a.</p>
     <p><strong>Walk b once:</strong> each nonzero b entry is looked up in the table; a hit adds one product.</p>
   </>} />

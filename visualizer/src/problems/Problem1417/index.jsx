@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm'
 
 const definition = {
@@ -39,15 +38,30 @@ function ReformatScene({ run, step }) {
   </>
 }
 
+const renderVisual = ({ run, step }) => <ReformatScene run={run} step={step} />
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function Reformat() {
   return (
     <GuidedProblemWorkspace
       definition={definition}
-      storyguide={storyguide}
-      getLearningSteps={getLearningSteps}
-      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-      renderVisual={({ run, step }) => <ReformatScene run={run} step={step} />}
-      renderReasoning={({ step }) => <p>{phases.find(p => p.id === step.phase)?.description}</p>}
+      edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={({ step }) => <>
+        <p>{phases.find(p => p.id === step.phase)?.description}</p>
+        <p>Letters and digits are kept in two groups, and the output takes one from each group in turn. If the group sizes differ by more than one, no alternating order exists.</p>
+      </>}
     />
   )
 }

@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1408',
@@ -48,19 +47,34 @@ function PairGrid({ run, step }) {
   </table>
 }
 
+const renderVisual = ({ run, step }) => {
+  const { answer, i, j, inside } = step.snapshot
+  return <>
+    <PairGrid run={run} step={step} />
+    {i !== null && i !== undefined && j !== null && j !== undefined && (
+      <p style={{ color: 'var(--text)' }}>Is <strong>{run.input[i]}</strong> inside <strong>{run.input[j]}</strong>? {inside === undefined ? '...' : inside ? 'Yes' : 'No'}</p>
+    )}
+    <p style={{ color: 'var(--text)' }}>Answer so far: {answer.length ? answer.map(w => `"${w}"`).join(', ') : 'empty'}</p>
+    <p style={{ color: 'var(--text)' }}>A word that is found inside another word stops its row early, so the blank cells after it are never checked.</p>
+  </>
+}
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function AlgorithmPage() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
-    const { answer, i, j, inside } = step.snapshot
-    return <>
-      <PairGrid run={run} step={step} />
-      {i !== null && i !== undefined && j !== null && j !== undefined && (
-        <p style={{ color: 'var(--text)' }}>Is <strong>{run.input[i]}</strong> inside <strong>{run.input[j]}</strong>? {inside === undefined ? '...' : inside ? 'Yes' : 'No'}</p>
-      )}
-      <p style={{ color: 'var(--text)' }}>Answer so far: {answer.length ? answer.map(w => `"${w}"`).join(', ') : 'empty'}</p>
-      <p style={{ color: 'var(--text)' }}>A word that is found inside another word stops its row early, so the blank cells after it are never checked.</p>
-    </>
-  }} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Pairs, not self:</strong> a word always contains itself, so the comparison must skip the same entry and use a different word.</p>
     <p><strong>Stop early:</strong> one containing word is enough to record a word, so the inner loop stops at the first match.</p>
+    <p><strong>Answer order:</strong> words are recorded in input order, so the result keeps the order the list was given in.</p>
   </>} />
 }

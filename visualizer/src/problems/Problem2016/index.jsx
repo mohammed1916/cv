@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2016',
@@ -21,14 +20,33 @@ const definition = {
   ],
 }
 
-export default function MaximumDifferenceIncreasing() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const renderVisual = ({ step }) => {
     const { nums, l, r, minValue, best } = step.snapshot
     return <>
       <IndexedSequence label="Values in order" length={nums.length} valueAt={i => nums[i]} active={r}
         roleAt={i => (i === l ? 'l (smallest so far)' : '') + (i === r && i !== l ? 'r (current)' : '')} />
       <p>Smallest earlier value <strong>{minValue}</strong> at l = {l}; current r = {r}. Best difference: <strong>{best}</strong>.</p>
     </>
-  }} renderReasoning={() => <p>The larger value must come later, so the best partner for each value is the smallest value before it. Tracking that minimum while scanning gives every candidate.</p>} />
+  }
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ step: run.frames.at(-1) }),
+}
+
+export default function MaximumDifferenceIncreasing() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition}
+      edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={() => <p>The larger value must come later, so the best partner for each value is the smallest value before it. Tracking that minimum while scanning gives every candidate.</p>}
+    />
+  )
 }

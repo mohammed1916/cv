@@ -1,7 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
+import storyGuide from './storyGuide.json'
 
 const definition = {
   number: '1946',
@@ -25,15 +25,10 @@ const definition = {
     { label: 'Equal mapping keeps the block', input: '{"num":"1313","change":[0,2,2,3,4,5,6,7,8,9]}' },
     { label: 'Longest allowed input: twelve digits', input: '{"num":"208190420713","change":[4,9,1,6,0,3,8,2,5,7]}' },
   ],
-}
+};
 
-export default function Problem1946Visualizer() {
-  return <GuidedProblemWorkspace
-    definition={definition}
-    storyguide={storyguide}
-    getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => <>
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => <>
       <div aria-label="Digits" style={{ display: 'flex', gap: 6 }}>
         {step.digits.map((d, i) => {
           const inBlock = step.start >= 0 && i >= step.start && step.mutated.includes(i)
@@ -46,7 +41,29 @@ export default function Problem1946Visualizer() {
       </div>
       <p>Mapping row shows each digit and its image. Green digits were mutated.</p>
       {step.result !== null && <output aria-label="Result">Result: {step.result}</output>}
-    </>}
-    renderReasoning={({ step }) => <p>{step.message}</p>}
-  />
+    </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem1946Visualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={({ step }) => <>
+        <p>{step.message}</p>
+        <p>{storyGuide.strategy}</p>
+      </>}
+    />
+  )
 }

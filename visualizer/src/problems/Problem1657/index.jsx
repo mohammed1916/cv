@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 import { EDGE_EXAMPLE_LIST } from './learningSteps.js'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1657',
@@ -20,8 +19,8 @@ const definition = {
 
 const cell = { padding: '4px 10px', border: '1px solid var(--border)', textAlign: 'center', fontFamily: 'monospace' }
 
-export default function CloseStrings() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => {
     const { table, sameLetters, sameFreq, freq1, freq2 } = step.snapshot
     const verdict = sameLetters === null ? 'Not decided yet'
       : sameLetters === false ? 'Letter sets differ'
@@ -37,7 +36,22 @@ export default function CloseStrings() {
       </table> : <p>Tallies appear after the first pass.</p>}
       {freq1 && <p style={{ fontFamily: 'monospace' }}>Sorted counts: [{freq1.join(', ')}] and [{freq2.join(', ')}]</p>}
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function CloseStrings() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Two reversible moves:</strong> swapping positions never changes the letters or their counts. Exchanging every copy of two letters only relabels them, so the letter set is kept and the counts move between letters.</p>
     <p><strong>Two invariants:</strong> the same distinct letters must appear, and the multiset of counts must match. Matching both is enough because counts can be assigned to any letter set member.</p>
   </>} />

@@ -1,0 +1,35 @@
+# Guided migration status r-10
+
+folder | status
+Problem1708 | migrated
+Problem1710 | migrated
+Problem1711 | migrated
+Problem1716 | migrated
+Problem1717 | migrated
+Problem1720 | migrated
+Problem1722 | migrated
+Problem1725 | migrated
+Problem1726 | migrated
+Problem1727 | migrated
+Problem1729 | migrated
+Problem1730 | migrated
+Problem1732 | migrated
+Problem1734 | migrated
+Problem1736 | migrated
+Problem1738 | migrated
+Problem1741 | migrated
+Problem1742 | migrated
+Problem1743 | migrated
+Problem1744 | migrated
+Problem1746 | migrated
+Problem1748 | migrated
+Problem1749 | migrated
+Problem1750 | migrated
+Problem1752 | migrated
+Problem1753 | migrated
+Problem1754 | migrated
+Problem1756 | migrated
+Problem1757 | migrated
+Problem1758 | migrated
+Problem1759 | migrated
+Problem1760 | migrated

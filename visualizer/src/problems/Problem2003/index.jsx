@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2003',
@@ -33,8 +32,8 @@ function Tree({ node, parents, nums, ans, climbing }) {
   </li>
 }
 
-export default function SmallestMissingGeneticValue() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ step }) => {
     const { parents, nums, node, ans, path } = step.snapshot
     return <>
       <ul aria-label="Family tree with answers" style={{ listStyle: 'none', paddingLeft: 0 }}>
@@ -42,5 +41,20 @@ export default function SmallestMissingGeneticValue() {
       </ul>
       <p>Path from the node holding 1 to the root: <strong>{path.length ? path.join(' → ') : '-'}</strong>. Nodes off this path keep answer 1.</p>
     </>
-  }} renderReasoning={() => <p>Only ancestors of the node with value 1 can have a subtree that misses 1, so only those nodes need their subtree collected and checked.</p>} />
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function SmallestMissingGeneticValue() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <p>Only ancestors of the node with value 1 can have a subtree that misses 1, so only those nodes need their subtree collected and checked.</p>} />
 }

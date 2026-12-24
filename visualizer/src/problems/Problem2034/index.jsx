@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2034',
@@ -18,9 +17,11 @@ const definition = {
   ],
 }
 
-export default function StockPriceFluctuation() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const renderVisual = ({ step }) => {
     const { op, prices, latest, results } = step.snapshot
     return <>
       <table aria-label="Stored prices by timestamp" style={{ borderCollapse: 'collapse', fontFamily: 'monospace', color: 'var(--text)' }}>
@@ -32,5 +33,22 @@ export default function StockPriceFluctuation() {
       </table>
       <p>Last operation: <strong>{op ? (op[0] === 'update' ? `update ${op[1][0]} to ${op[1][1]}` : op[0]) : 'none'}</strong>. Query answers: <strong>{results.length ? results.join(', ') : 'none'}</strong>.</p>
     </>
-  }} renderReasoning={() => <p>A correction overwrites the price at its timestamp, and the latest timestamp identifies the current price. Maximum and minimum always reflect the stored prices after the last correction.</p>} />
+  }
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ step: run.frames.at(-1) }),
+}
+
+export default function StockPriceFluctuation() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition}
+      edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={() => <p>A correction overwrites the price at its timestamp, and the latest timestamp identifies the current price. Maximum and minimum always reflect the stored prices after the last correction.</p>}
+    />
+  )
 }

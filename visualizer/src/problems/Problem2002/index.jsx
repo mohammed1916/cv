@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2002',
@@ -23,9 +22,8 @@ const definition = {
   ],
 }
 
-export default function MaximumProductOfPalindromes() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ step }) => {
     const { s, split, best, bestSplit } = step.snapshot
     const side = i => (split ? (split.mask & (1 << i) ? 'A' : 'B') : '')
     const left = split ? split.left : ''
@@ -43,5 +41,20 @@ export default function MaximumProductOfPalindromes() {
       </>}
       <p>Best product so far: <strong>{best}</strong>{bestSplit ? ` from A = "${bestSplit.left}", B = "${bestSplit.right}"` : ''}.</p>
     </>
-  }} renderReasoning={() => <p>Every position goes to one of the two palindromes or to neither. For each side, the longest palindrome is found by filling an interval table from the inside out, where l and r are the ends of each interval.</p>} />
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumProductOfPalindromes() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <p>Every position goes to one of the two palindromes or to neither. For each side, the longest palindrome is found by filling an interval table from the inside out, where l and r are the ends of each interval.</p>} />
 }

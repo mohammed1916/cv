@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2000',
@@ -21,16 +20,30 @@ const definition = {
   ],
 }
 
-export default function ReversePrefixOfWord() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide}
-    getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ step }) => {
       const { chars, left, right, boundary, ch } = step.snapshot
       return <>
         <IndexedSequence label={`Word, reversing up to the first ${ch}`} length={chars.length} valueAt={i => chars[i]} active={right >= 0 ? right : boundary}
           roleAt={i => (i === left && left >= 0 ? 'l' : '') + (i === right && right >= 0 ? ' r' : '') + (i === boundary && boundary >= 0 && right < 0 ? 'boundary' : '')} />
         <p>{boundary >= 0 ? `Boundary at index ${boundary}.` : `${ch} does not occur, so nothing changes.`} {left >= 0 ? `Pointers: l = ${left}, r = ${right}.` : ''}</p>
       </>
-    }}
+    }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function ReversePrefixOfWord() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases}
+    renderVisual={renderVisual}
     renderReasoning={() => <p>Only the prefix up to the first occurrence changes. Two pointers swap symmetric positions inside that prefix until they meet.</p>} />
 }

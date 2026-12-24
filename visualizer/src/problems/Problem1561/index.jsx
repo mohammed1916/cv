@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1561',
@@ -24,8 +23,7 @@ const definition = {
   ],
 }
 
-export default function MaximumCoins() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const { ordered, triple, coins, round } = step.snapshot
     const active = new Set(triple ?? [])
     const taken = new Set(Array.from({ length: 3 * (round + 1) }, (_, i) => i))
@@ -41,7 +39,22 @@ export default function MaximumCoins() {
       <p>Your coins so far: <strong>{coins}</strong></p>
       <p>{run.input.piles.length / 3} rounds in total.</p>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumCoins() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Key idea:</strong> in each round Bob takes the smallest pile of the group, so you should always pair with Alice's largest and the next largest pile, which Bob cannot take.</p>
     <p><strong>Why the top three:</strong> taking the three largest remaining piles each round gives you the second of each group, and sorting makes this one scan.</p>
   </>} />

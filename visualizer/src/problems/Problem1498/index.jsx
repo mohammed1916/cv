@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1498',
@@ -28,10 +27,7 @@ const definition = {
 const ACCEPTED = 'color-mix(in srgb, var(--success) 35%, var(--surface2))'
 const REJECTED = 'color-mix(in srgb, var(--warning) 35%, var(--surface2))'
 
-export default function SubsequenceSumCondition() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ step }) => {
+const renderVisual = ({ step }) => {
       const { sorted, left, right, add, total, sum } = step.snapshot
       const closed = left > right
       return <>
@@ -57,9 +53,28 @@ export default function SubsequenceSumCondition() {
         <p>{sum === null ? 'Pointers are set at the two ends.' : closed ? 'The pointers have crossed, so every left index has been considered.' : `l + r ends sum to ${sum}, compared with target.`}</p>
         <p>{add === null ? `Running total: ${total}` : `Counted 2^${right - left} = ${add} subsequences that include l and r. Running total: ${total}`}</p>
       </>
-    }}
-    renderReasoning={() => <>
+    }
+const renderReasoning = () => <>
       <p><strong>Fix the minimum:</strong> after sorting, the smallest chosen value is the left end. If the ends sum to at most the target, every subset of the values in between (with the right end allowed) is valid.</p>
       <p><strong>Why powers of two:</strong> the count between two positions is 2 to the power of their distance, so the sum is built without enumerating subsets.</p>
-    </>} />
+    </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function SubsequenceSumCondition() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={renderReasoning}
+    />
+  );
 }

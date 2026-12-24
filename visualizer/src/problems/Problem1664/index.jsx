@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 import { EXAMPLE_LIST } from './learningSteps.js'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1664',
@@ -19,8 +18,8 @@ const definition = {
 
 const cell = { minWidth: 48, padding: '6px 8px', boxSizing: 'border-box', textAlign: 'center', fontFamily: 'monospace', border: '1px solid var(--border)' }
 
-export default function FairArray() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => {
     const nums = run.input
     const { index, newEven, newOdd, fair, count } = step.snapshot
     return <>
@@ -37,7 +36,22 @@ export default function FairArray() {
       {index !== null && newEven !== null && <p>Deleting index {index}: even sum {newEven}, odd sum {newOdd}{fair !== null ? (fair ? ' (fair)' : ' (not fair)') : ''}.</p>}
       <p>Fair deletions counted so far: {count}</p>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function FairArray() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Parity flips:</strong> removing one value shifts every later value by one position. Later even positions become odd, and later odd positions become even.</p>
     <p><strong>Prefix plus suffix:</strong> the new even sum is the earlier even sum plus the later odd sum, and the new odd sum is the earlier odd sum plus the later even sum. Totals minus prefixes give the suffixes in constant time per index.</p>
   </>} />

@@ -1,9 +1,8 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/lonely-pixel-ii.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
+import edgeCaseData from './edgeCaseData.json';
 import LonelyPixelIIScene from './LonelyPixelIIScene';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap });
@@ -22,8 +21,21 @@ const definition = {
   ],
 };
 
-function LonelyPixelIIVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <LonelyPixelIIScene run={run} step={step} />} />;
+const renderVisual = ({ run, step }) => <LonelyPixelIIScene run={run} step={step} />
+
+// Edge cases whose example input parses with this folder's parser; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
 }
 
-export default withProblemStory(LonelyPixelIIVisualizer, storyGuide);
+export default function LonelyPixelIIVisualizer() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
+    renderReasoning={({ step }) => <><p>{step.message}</p><p>{"Count the black cells in each row and column, then inspect only the pixels in rows and columns whose counts equal N."}</p></>} />
+}

@@ -2,8 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import HeapView from '../../components/shared/HeapView'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2163',
@@ -29,20 +28,31 @@ const definition = {
   ],
 }
 
-export default function Problem2163Visualizer() {
-  return (
-    <GuidedProblemWorkspace
-      definition={definition}
-      storyguide={storyguide}
-      getLearningSteps={getLearningSteps}
-      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-      renderVisual={({ run, step }) => (
+const renderVisual = ({ run, step }) => (
         <>
           <IndexedSequence label="Input (split point k marks the boundary)" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={step.k ?? -1} roleAt={i => (step.k !== null && step.k !== undefined && i < step.k ? 'left part' : 'right part')} />
           <HeapView title={step.phase === 'suffix' ? 'Right heap (keeps the largest, pops the smallest)' : 'Left heap (keeps the smallest, pops the largest)'} items={step.heap} order={step.phase === 'suffix' ? 'min' : 'max'} ops={[]} />
         </>
-      )}
-      renderReasoning={({ step }) => <p>{step.message}</p>}
+      )
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem2163Visualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={({ step }) => <p>{step.message} Heaps track the smallest values on the left and the largest on the right as the split point moves; the smallest difference is kept.</p>}
     />
   )
 }

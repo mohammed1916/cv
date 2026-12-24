@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2018',
@@ -20,9 +19,11 @@ const definition = {
   ],
 }
 
-export default function CheckWordInCrossword() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const renderVisual = ({ step }) => {
     const { board, run, ok } = step.snapshot
     const inRun = (r, c) => run !== null && run.some(([y, x]) => y === r && x === c)
     return <>
@@ -35,5 +36,22 @@ export default function CheckWordInCrossword() {
       </table>
       <p>{run ? `Testing a run of ${run.length} open cells: ${ok ? 'it matches.' : 'it does not match.'}` : 'Open runs are the stretches between # cells.'}</p>
     </>
-  }} renderReasoning={() => <p>A word fits only in a complete open run of its exact length, because the # cells and the board edges fix both ends. The word may be read forwards or backwards.</p>} />
+  }
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ step: run.frames.at(-1) }),
+}
+
+export default function CheckWordInCrossword() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition}
+      edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={() => <p>A word fits only in a complete open run of its exact length, because the # cells and the board edges fix both ends. The word may be read forwards or backwards.</p>}
+    />
+  )
 }

@@ -1,9 +1,8 @@
-import { StoryGuideContext } from '../../components/shared/StoryGuideContext';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/max-points-on-aline.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
+import edgeCaseData from './edgeCaseData.json';
 import MaxPointsOnALineScene from './MaxPointsOnALineScene';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
@@ -22,10 +21,21 @@ const definition = {
   ],
 }
 
-function MaxPointsOnALineVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <MaxPointsOnALineScene run={run} step={step} />} />
+const renderVisual = ({ run, step }) => <MaxPointsOnALineScene run={run} step={step} />
+
+// Edge cases whose example input parses with this folder's parser; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
 }
 
-export default function WithStoryGuide() {
-  return <StoryGuideContext.Provider value={storyGuide}><MaxPointsOnALineVisualizer /></StoryGuideContext.Provider>
+export default function MaxPointsOnALineVisualizer() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
+    renderReasoning={({ step }) => <><p>{step.message}</p><p>{"Each anchor keeps a table of reduced directions, so points that sit on the same line through that anchor share one bucket."}</p></>} />
 }

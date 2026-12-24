@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1969',
@@ -23,13 +22,8 @@ const definition = {
   ],
 }
 
-export default function Problem1969Visualizer() {
-  return <GuidedProblemWorkspace
-    definition={definition}
-    storyguide={storyguide}
-    getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => <>
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => <>
       <div aria-label="Values 1 to top" style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
         {step.values.map(v => {
           const partner = step.top - v
@@ -43,7 +37,24 @@ export default function Problem1969Visualizer() {
       <p>The largest value {step.top} stays fixed. Each pair with sum {step.top} is made of two values whose bits are complementary.</p>
       <p>Pairs: <strong>{step.pairs}</strong> · value raised: <strong>{step.pairValue}</strong>{step.power !== undefined ? <> · power: <strong>{step.power}</strong></> : ''}</p>
       {step.result !== undefined && <output aria-label="Result">Result: {step.result}</output>}
-    </>}
+    </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem1969Visualizer() {
+  return <GuidedProblemWorkspace
+    definition={definition} edgeCases={edgeCases}
+    renderVisual={renderVisual}
     renderReasoning={({ step }) => <p>{step.message}</p>}
   />
 }

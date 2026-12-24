@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1688',
@@ -35,8 +34,8 @@ function Bracket({ teams, bye, pairs }) {
   </div>
 }
 
-export default function CountOfMatches() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ step }) => {
     const { teams, matches, round, pairs, bye } = step.snapshot
     return <>
       {round > 0 && pairs > 0 && <Bracket teams={teams} bye={bye} pairs={pairs} />}
@@ -44,7 +43,22 @@ export default function CountOfMatches() {
       <p style={{ marginTop: 12 }}>Teams left: <strong>{teams}</strong> · Round: {round} · Matches so far: <strong>{matches}</strong>{pairs ? ` · Matches this round: ${pairs}` : ''}</p>
       <p style={{ color: 'var(--text-muted, var(--text))' }}>Every match removes exactly one team, so the matches played are the starting teams minus one.</p>
     </>
-  }} renderReasoning={({ run }) => <>
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountOfMatches() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={({ run }) => <>
     <p><strong>Key idea:</strong> each match removes exactly one team, so every tournament needs one fewer match than it has teams.</p>
     <p><strong>Simulation check:</strong> the round-by-round count with byes reaches the same total for {run.input} teams.</p>
   </>} />

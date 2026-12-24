@@ -1,9 +1,8 @@
+import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import { buildTrace, parseInput, code, python } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2234',
@@ -33,9 +32,7 @@ const definition = {
   ],
 }
 
-export default function MaximumTotalBeauty() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const n = step.f.length
     return <>
       <IndexedSequence label="sorted gardens" length={n} valueAt={i => step.f[i]} active={step.at}
@@ -45,7 +42,22 @@ export default function MaximumTotalBeauty() {
       <output aria-label="Beauty">{step.value === undefined ? `complete gardens ${step.complete}` : `beauty ${step.value}`}</output>
       <p role="status">{step.message}</p>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumTotalBeauty() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Completing a garden is cheapest for the ones already closest to the target, so for any number of complete gardens, pick the largest ones.</p>
     <p>The leftover flowers go to the smallest incomplete garden. The best minimum is found by binary search: a candidate works if raising every incomplete garden to it fits in the leftover budget.</p>
   </>} />

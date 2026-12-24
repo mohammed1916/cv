@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 import { EXAMPLES } from './learningSteps'
 
 const definition = {
@@ -17,8 +16,7 @@ const definition = {
   examples: EXAMPLES,
 }
 
-export default function RepeatedPattern() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const { arr, m, need, index, run: matches, found } = step.snapshot
     return <>
       <div role="img" aria-label="Array with the current comparison" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
@@ -39,7 +37,22 @@ export default function RepeatedPattern() {
       <p>{found ? 'The repeated block has been found.' : 'The block has not been found yet.'}</p>
       <p>Pattern length {run.input.m}, repeated {run.input.k} times or more.</p>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function RepeatedPattern() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Key idea:</strong> a block of k copies of a length-m pattern is the same as a stretch of (k-1) times m consecutive positions where each value equals the one m places later.</p>
     <p><strong>One pass:</strong> keep the length of the current stretch of matches; the first time it reaches (k-1) times m, the answer is yes.</p>
   </>} />

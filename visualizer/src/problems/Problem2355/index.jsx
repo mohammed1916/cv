@@ -1,8 +1,7 @@
+import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2355',
@@ -32,9 +31,7 @@ const definition = {
   ],
 }
 
-export default function MaxBooks() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const b = run.input.books
     return <>
       <IndexedSequence label="books per shelf" length={b.length} valueAt={i => b[i]} active={step.r}
@@ -45,7 +42,22 @@ export default function MaxBooks() {
       <output aria-label="Section total">{`section total ${step.sum}, best ${step.best}`}</output>
       <p role="status">{step.message}</p>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaxBooks() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Books taken from consecutive shelves must strictly rise from left to right. For a section ending at shelf r, take as many as possible at r, then go left taking one less than the shelf to its right, or the shelf's own count if that is smaller.</p>
     <p>The section stops when a shelf cannot give a positive count.</p>
   </>} />

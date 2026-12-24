@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, phases, code, python } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1410',
@@ -29,23 +28,35 @@ const definition = {
 const cell = { minWidth: 22, padding: 12, textAlign: 'center', fontFamily: 'monospace', border: '1px solid var(--border)', borderRadius: 4, color: 'var(--text)' }
 
 // The original text, with the characters the current step reads outlined; the output is built beside it.
+const renderVisual = ({ step }) => {
+  const { text, span, emitted } = step.snapshot
+  const [from, to] = span || [-1, -1]
+  return <>
+    <div aria-label="Original text" style={{ display: 'flex', gap: 2, flexWrap: 'wrap', marginBottom: 10 }}>
+      {[...text].map((ch, i) => {
+        const inSpan = span && i >= from && i < to
+        return <span key={i} style={{ ...cell, borderWidth: inSpan ? 2 : 1, borderColor: inSpan ? 'var(--primary)' : 'var(--border)', background: inSpan ? 'color-mix(in srgb, var(--primary) 18%, var(--surface2))' : 'var(--surface)', color: 'var(--text)', fontWeight: inSpan ? 700 : 400 }}>{ch === ' ' ? ' ' : ch}{span && i === from ? <sub> l</sub> : null}{span && i === to - 1 ? <sub> r</sub> : null}</span>
+      })}
+    </div>
+    <p style={{ color: 'var(--text)' }}>{span ? `Reading positions ${from} to ${to - 1}.` : 'Nothing read yet.'}</p>
+    <p style={{ color: 'var(--text)' }}><strong>Output so far:</strong> <code>{emitted || '(empty)'}</code></p>
+  </>
+}
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function AlgorithmPage() {
-  return <GuidedProblemWorkspace definition={definition}
-    storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ step }) => {
-      const { text, span, emitted } = step.snapshot
-      const [from, to] = span || [-1, -1]
-      return <>
-        <div aria-label="Original text" style={{ display: 'flex', gap: 2, flexWrap: 'wrap', marginBottom: 10 }}>
-          {[...text].map((ch, i) => {
-            const inSpan = span && i >= from && i < to
-            return <span key={i} style={{ ...cell, borderWidth: inSpan ? 2 : 1, borderColor: inSpan ? 'var(--primary)' : 'var(--border)', background: inSpan ? 'color-mix(in srgb, var(--primary) 18%, var(--surface2))' : 'var(--surface)', color: 'var(--text)', fontWeight: inSpan ? 700 : 400 }}>{ch === ' ' ? ' ' : ch}{span && i === from ? <sub> l</sub> : null}{span && i === to - 1 ? <sub> r</sub> : null}</span>
-          })}
-        </div>
-        <p style={{ color: 'var(--text)' }}>{span ? `Reading positions ${from} to ${to - 1}.` : 'Nothing read yet.'}</p>
-        <p style={{ color: 'var(--text)' }}><strong>Output so far:</strong> <code>{emitted || '(empty)'}</code></p>
-      </>
-    }}
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
     renderReasoning={() => <>
       <p><strong>One pass over the original text.</strong> Supported entities are recognised only where they appear in the input.</p>
       <p><strong>No second pass.</strong> A decoded ampersand is written to the output and never examined again, so nested-looking entity text stays as written.</p>

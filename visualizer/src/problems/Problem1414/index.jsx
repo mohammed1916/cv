@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1414',
@@ -24,25 +23,36 @@ const definition = {
   ],
 }
 
+const renderVisual = ({ step }) => {
+  const { remaining, picks, fibs, chosen } = step.snapshot
+  return <>
+    <p>Remaining: <strong>{remaining}</strong> · Picks so far: {picks.length ? picks.join(' + ') : 'none'}</p>
+    <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+      {fibs.map(f => <div key={f} style={{
+        padding: 12, borderRadius: 6, fontFamily: 'monospace',
+        border: '2px solid', borderColor: f === chosen ? 'var(--primary)' : 'var(--border)',
+        background: f === chosen ? 'var(--surface2)' : undefined, color: 'var(--text)',
+      }}>{f}</div>)}
+    </div>
+  </>
+}
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function FibonacciSumCount() {
-  return <GuidedProblemWorkspace definition={definition}
-    storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ step }) => {
-      const { remaining, picks, fibs, chosen } = step.snapshot
-      return <>
-        <p>Remaining: <strong>{remaining}</strong> · Picks so far: {picks.length ? picks.join(' + ') : 'none'}</p>
-        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-          {fibs.map(f => <div key={f} style={{
-            padding: 12, borderRadius: 6, fontFamily: 'monospace',
-            border: '2px solid', borderColor: f === chosen ? 'var(--primary)' : 'var(--border)',
-            background: f === chosen ? 'var(--surface2)' : undefined, color: 'var(--text)',
-          }}>{f}</div>)}
-        </div>
-      </>
-    }}
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
     renderReasoning={() => <>
       <p><strong>Take the largest fit.</strong> Fibonacci values grow fast, so the largest value not above the remainder leaves the smallest remainder to cover.</p>
-      <p><strong>Why this is fewest.</strong> The remainder after each pick is smaller than the value before the pick, so the greedy count matches the exhaustive optimum on every target tested.</p>
+      <p><strong>Why this is fewest.</strong> The remainder after each pick is smaller than the value before the pick, and this property is what makes the greedy count the minimum.</p>
     </>} />
 }

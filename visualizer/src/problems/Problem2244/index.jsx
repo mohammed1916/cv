@@ -1,8 +1,7 @@
+import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2244',
@@ -29,9 +28,7 @@ const definition = {
   ],
 }
 
-export default function MinimumRounds() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="tasks (input array)" length={run.input.tasks.length} valueAt={i => run.input.tasks[i]} roleAt={i => (step.groups[step.at] && step.groups[step.at].level === run.input.tasks[i] ? 'counting' : '')} />
     <table aria-label="Tasks by difficulty">
       <thead><tr><th scope="col">Difficulty</th><th scope="col">Tasks</th><th scope="col">Rounds</th></tr></thead>
@@ -42,7 +39,22 @@ export default function MinimumRounds() {
     </table>
     <output aria-label="Rounds so far">{step.rounds < 0 ? 'impossible' : `${step.rounds} rounds`}</output>
     <p role="status">{step.message}</p>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumRounds() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Each round removes two or three tasks that share a difficulty, so a difficulty with count c needs the fewest rounds that cover c with 2s and 3s.</p>
     <p>ceil(c / 3) rounds is that minimum for c of at least 2. A count of one can never be covered, so the answer is -1.</p>
   </>} />

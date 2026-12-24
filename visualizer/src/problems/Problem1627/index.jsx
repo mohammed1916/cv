@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { phases, parseInput, buildTrace, code, python } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1627',
@@ -23,13 +22,28 @@ const definition = {
   ],
 }
 
+const renderVisual = ({ run, step }) => <>
+  <IndexedSequence label="Cities (value shows each city's group root)" length={run.input.n} indexOffset={1}
+    valueAt={i => `root ${step.roots[i + 1]}`}
+    roleAt={i => (step.pair?.includes(i + 1) ? 'pair' : '')} />
+</>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function GraphConnectivityWithThreshold() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => <>
-    <IndexedSequence label="Cities (value shows each city's group root)" length={run.input.n} indexOffset={1}
-      valueAt={i => `root ${step.roots[i + 1]}`}
-      roleAt={i => (step.pair?.includes(i + 1) ? 'pair' : '')} />
-  </>} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={({ step }) => <>
     <p>{step.answers?.length ? `Answers so far: ${step.answers.map(v => (v ? 'connected' : 'separate')).join(', ')}.` : 'Each query only compares two group roots after all links are made.'}</p>
     <p>Cities a and b are connected when they share a divisor above the threshold. Linking each such divisor with its multiples covers every shared divisor, so one group per component is enough.</p>
+    <p><strong>Edge notes:</strong> a threshold at or above n removes every link, a threshold of zero links everything, and a city is always connected to itself.</p>
   </>} />
 }

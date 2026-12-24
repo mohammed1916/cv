@@ -1,7 +1,6 @@
+import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2240',
@@ -27,10 +26,7 @@ const definition = {
   ],
 }
 
-export default function PensAndPencils() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ step }) => <>
+const renderVisual = ({ step }) => <>
     <table aria-label="Pen counts">
       <thead><tr><th scope="col">Pens</th><th scope="col">Money left</th><th scope="col">Pencil choices</th><th scope="col">Running total</th></tr></thead>
       <tbody>{step.rows.map(row => <tr key={row.pens} data-current={row.pens === step.pens ? 'true' : undefined}
@@ -40,7 +36,23 @@ export default function PensAndPencils() {
     </table>
     <output aria-label="Running total">{`ways ${step.ways}`}</output>
     <p role="status">{step.message}</p>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function PensAndPencils() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+    renderVisual={renderVisual} renderReasoning={() => <>
     <p>Fix how many pens are bought. The money left then decides how many pencils fit, from none up to the maximum, so each pen count adds that many ways.</p>
     <p>The empty purchase is one of the ways, and it is included because the pen count starts at zero.</p>
   </>} />

@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1913',
@@ -29,27 +28,43 @@ const definition = {
   ],
 }
 
+const renderVisual = ({ step }) => <>
+  <IndexedSequence label="Sorted values" length={step.sorted.length} valueAt={i => step.sorted[i]}
+    active={-1} roleAt={i => (step.roleOf ? step.roleOf(i) : '')} />
+  <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+    <div style={{ border: '1px solid var(--border)', borderRadius: 8, padding: 10, background: 'var(--surface2)' }}>
+      <strong>Largest product</strong><div>{step.big ?? '-'}</div>
+    </div>
+    <div style={{ border: '1px solid var(--border)', borderRadius: 8, padding: 10, background: 'var(--surface2)' }}>
+      <strong>Smallest product</strong><div>{step.small ?? '-'}</div>
+    </div>
+    <div style={{ border: '2px solid var(--primary)', borderRadius: 8, padding: 10 }}>
+      <strong>Difference</strong><div>{step.result ?? '-'}</div>
+    </div>
+  </div>
+</>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function Problem1913Visualizer() {
   return <GuidedProblemWorkspace
     definition={definition}
-    storyguide={storyguide}
-    getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ step }) => <>
-      <IndexedSequence label="Sorted values" length={step.sorted.length} valueAt={i => step.sorted[i]}
-        active={-1} roleAt={i => (step.roleOf ? step.roleOf(i) : '')} />
-      <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-        <div style={{ border: '1px solid var(--border)', borderRadius: 8, padding: 10, background: 'var(--surface2)' }}>
-          <strong>Largest product</strong><div>{step.big ?? '-'}</div>
-        </div>
-        <div style={{ border: '1px solid var(--border)', borderRadius: 8, padding: 10, background: 'var(--surface2)' }}>
-          <strong>Smallest product</strong><div>{step.small ?? '-'}</div>
-        </div>
-        <div style={{ border: '2px solid var(--primary)', borderRadius: 8, padding: 10 }}>
-          <strong>Difference</strong><div>{step.result ?? '-'}</div>
-        </div>
-      </div>
+    edgeCases={edgeCases}
+    renderVisual={renderVisual}
+    renderReasoning={({ step }) => <>
+      <p>The largest product uses the two biggest values, and the smallest product uses the two smallest. Sorting places both pairs at the ends of the list, so the answer is their difference.</p>
+      <p>Repeated values are allowed, but each product must use four distinct positions. A list with fewer than four values is rejected before any step runs.</p>
+      {step.message && <p>{step.message}</p>}
     </>}
-    renderReasoning={({ step }) => <p>{step.message}</p>}
   />
 }

@@ -2,9 +2,8 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/261.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
+import edgeCaseData from './edgeCaseData.json';
 import GraphValidTreeScene from './GraphValidTreeScene';
-import storyguide from './storyGuide.json';
-import LearningScenes, { getLearningSteps } from './LearningScenes';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -22,10 +21,21 @@ const definition = {
   ],
 }
 
-function GraphValidTreeVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => <GraphValidTreeScene run={run} step={step} />} />
+const renderVisual = ({ run, step }) => <GraphValidTreeScene run={run} step={step} />
+
+// Edge cases whose example input parses with this folder's parser; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
 }
 
-export default GraphValidTreeVisualizer;
+export default function GraphValidTreeVisualizer() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
+    renderReasoning={({ step }) => <><p>{step.message}</p><p>{"A graph with n nodes is a tree exactly when it has n - 1 edges and no cycle, so both facts are checked with one merge pass."}</p></>} />
+}

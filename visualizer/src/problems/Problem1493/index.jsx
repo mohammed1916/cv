@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1493',
@@ -23,10 +22,7 @@ const definition = {
   ],
 }
 
-export default function LongestAfterDelete() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
       const { nums } = run.input
       const { left, right, zeros, best } = step.snapshot
       const hasWindow = right >= 0
@@ -54,9 +50,28 @@ export default function LongestAfterDelete() {
         <p>Window [l = {Math.max(left, 0)}, r = {Math.max(right, 0)}] holds {zeros} zero{zeros === 1 ? '' : 's'}. The one allowed deletion can remove a zero from the window.</p>
         <p>Best length after deleting one element so far: {best}. A window of length L gives L minus 1.</p>
       </>
-    }}
-    renderReasoning={({ step }) => <>
+    }
+const renderReasoning = ({ step }) => <>
       <p><strong>{step.message}</strong></p>
       <p>{step.snapshot.zeros > 1 ? 'Two zeros cannot both be removed, so the left edge moves right.' : 'At most one zero is inside the window, so its length minus one is a valid result.'}</p>
-    </>} />
+    </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function LongestAfterDelete() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={renderReasoning}
+    />
+  );
 }

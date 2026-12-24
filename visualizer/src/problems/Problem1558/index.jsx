@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1558',
@@ -23,8 +22,7 @@ const definition = {
   ],
 }
 
-export default function MinimumOperations() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const { values } = step.snapshot
     const { index, binary, ones, total, doublings } = step.snapshot
     return <>
@@ -38,7 +36,22 @@ export default function MinimumOperations() {
       <p>Global doublings: <strong>{doublings ?? 'not yet known'}</strong></p>
       <p>{run.input.nums.length} elements in the target.</p>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumOperations() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Two kinds of move:</strong> adding one to a single element costs one step for each set bit; doubling every element at once costs one step no matter how many elements there are.</p>
     <p><strong>Why the largest value decides doublings:</strong> doubling shifts every bit left, so the largest value needs the most shifts. Each shift is one doubling, and the increments can be placed between them.</p>
   </>} />

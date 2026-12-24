@@ -1,7 +1,6 @@
+import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2245',
@@ -27,10 +26,7 @@ const definition = {
   ],
 }
 
-export default function CorneredPath() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const grid = run.input.grid
     const onPath = new Set((step.path || []).map(([r, c]) => `${r},${c}`))
     return <>
@@ -45,7 +41,23 @@ export default function CorneredPath() {
       <output aria-label="Best so far">{`best ${step.best} trailing zeros`}</output>
       <p role="status">{step.message}</p>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function CorneredPath() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+    renderVisual={renderVisual} renderReasoning={() => <>
     <p>Trailing zeros of a product equal the smaller of its total factor 2 count and total factor 5 count. Both counts only grow as a path gets longer.</p>
     <p>So for each corner, the best path reaches the edge of the grid in each direction it uses. Try the corner with no arm, a left or right arm, combined with no arm, an up or down arm.</p>
   </>} />

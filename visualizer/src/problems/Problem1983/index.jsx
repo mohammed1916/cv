@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1983',
@@ -22,11 +21,8 @@ const definition = {
   ],
 }
 
-export default function WidestPairOfIndices() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide}
-    getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ step }) => {
       const { diff, k, balance, first, r, widest } = step.snapshot
       const l = first ?? -1
       return <>
@@ -35,6 +31,22 @@ export default function WidestPairOfIndices() {
         <p>Current balance: <strong>{balance}</strong> at boundary <strong>{k}</strong>. Widest equal segment so far: <strong>{widest}</strong>.</p>
         {r !== null && <p>Boundaries <strong>{l}</strong> (l) and <strong>{r}</strong> (r) hold the same balance, so indices {l} to {r - 1} have equal sums.</p>}
       </>
-    }}
+    }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function WidestPairOfIndices() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases}
+    renderVisual={renderVisual}
     renderReasoning={() => <p>A segment has equal sums exactly when the running difference of nums1 and nums2 returns to the same value at its two boundaries. The first time each balance appears gives the longest segment ending later.</p>} />
 }

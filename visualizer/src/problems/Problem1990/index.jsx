@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1990',
@@ -23,9 +22,8 @@ const definition = {
 const PLATFORMS = ['Android', 'IOS', 'Web']
 const NAMES = ['Reading', 'Sports', 'Programming']
 
-export default function CountTheNumberOfExperiments() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ step }) => {
     const { rows, matched, counts } = step.snapshot
     const countAt = (p, n) => {
       const row = counts.find(([cp, cn]) => cp === p && cn === n)
@@ -41,5 +39,20 @@ export default function CountTheNumberOfExperiments() {
       </table>
       <p>Stage: {matched.length ? 'the join has matched every combination' : 'cross join of platforms and names'}. Stage counts show <strong>{rows.length}</strong> experiment rows; combinations with no rows show 0.</p>
     </>
-  }} renderReasoning={() => <p>The cross join makes every combination exist first. The left join then attaches experiments, so a combination without experiments still appears and counts 0.</p>} />
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountTheNumberOfExperiments() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <p>The cross join makes every combination exist first. The left join then attaches experiments, so a combination without experiments still appears and counts 0.</p>} />
 }

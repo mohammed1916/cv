@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1921',
@@ -27,24 +26,41 @@ const definition = {
   ],
 }
 
+const renderVisual = ({ step }) => <>
+  <table aria-label="Arrival race" style={{ borderCollapse: 'collapse' }}>
+    <thead><tr><th>Shot</th><th>Shot minute</th><th>Arrival minute</th><th>Outcome</th></tr></thead>
+    <tbody>{step.sorted.map((t, i) => {
+      const current = i === step.i
+      return <tr key={i} style={{ background: current ? 'color-mix(in srgb, var(--primary) 18%, transparent)' : 'transparent' }}>
+        <td>{i}</td><td>{i}</td><td>{t}</td><td>{current ? (step.lost ? 'arrives first: loss' : 'shot first') : (i < step.i || step.i < 0 ? 'eliminated' : '')}</td>
+      </tr>
+    })}</tbody>
+  </table>
+  {step.result !== null && <output aria-label="Eliminated">Eliminated: {step.result}</output>}
+</>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function Problem1921Visualizer() {
   return <GuidedProblemWorkspace
     definition={definition}
-    storyguide={storyguide}
-    getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ step }) => <>
-      <table aria-label="Arrival race" style={{ borderCollapse: 'collapse' }}>
-        <thead><tr><th>Shot</th><th>Shot minute</th><th>Arrival minute</th><th>Outcome</th></tr></thead>
-        <tbody>{step.sorted.map((t, i) => {
-          const current = i === step.i
-          return <tr key={i} style={{ background: current ? 'color-mix(in srgb, var(--primary) 18%, transparent)' : 'transparent' }}>
-            <td>{i}</td><td>{i}</td><td>{t}</td><td>{current ? (step.lost ? 'arrives first: loss' : 'shot first') : (i < step.i || step.i < 0 ? 'eliminated' : '')}</td>
-          </tr>
-        })}</tbody>
-      </table>
-      {step.result !== null && <output aria-label="Eliminated">Eliminated: {step.result}</output>}
+    edgeCases={edgeCases}
+    renderVisual={renderVisual}
+    renderReasoning={({ step }) => <>
+      <p>A monster reaches the city at ceil(distance / speed) minutes, rounding up because a monster partway through a minute has not arrived yet. Only the arrival minutes matter, not the order they were listed in.</p>
+      <p>The weapon fires once per minute, so the i-th shot lands at minute i. Sort the arrival minutes and compare each one with its shot. The first position where an arrival is not later than its shot is the first loss, and the count before it is the answer.</p>
+      <p>Simulating minute by minute or trying every shot order gives the same answer but does far more work; one sort is enough.</p>
+      {step.message && <p>{step.message}</p>}
     </>}
-    renderReasoning={({ step }) => <p>{step.message}</p>}
   />
 }

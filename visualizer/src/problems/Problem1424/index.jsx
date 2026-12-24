@@ -1,7 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm'
-import storyGuide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases,
@@ -48,15 +48,28 @@ function GridScene({ run, step }) {
   </>
 }
 
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => <GridScene run={run} step={run.frames.at(-1)} />,
+}
+
 export default function DiagonalTraverse() {
   return (
     <GuidedProblemWorkspace
+      edgeCases={edgeCases}
       definition={definition}
-      storyguide={storyGuide}
-      getLearningSteps={getLearningSteps}
-      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
       renderVisual={({ run, step }) => <GridScene run={run} step={step} />}
-      renderReasoning={({ step }) => <p>{phases.find(p => p.id === step.phase)?.description}</p>}
+      renderReasoning={({ step }) => <>
+        <p>{phases.find(p => p.id === step.phase)?.description}</p>
+        <p>Cells that share a row index plus a column index lie on one diagonal. Collecting values top to bottom fills each bucket in the reverse of the required order, so each bucket is emitted backwards.</p>
+      </>}
     />
   )
 }

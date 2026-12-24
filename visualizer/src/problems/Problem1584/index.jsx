@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases } from './algorithm'
-import storyGuide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 import { edgeExamples } from './learningSteps'
 
 const EXAMPLE_LABELS = {
@@ -43,23 +42,38 @@ function PointPlot({ points, edges, u, inTree }) {
   </svg>
 }
 
+const renderVisual = ({ run, step }) => {
+  const { points } = run.input
+  const { dist, inTree, edges, u, total } = step.snapshot
+  return <>
+    <PointPlot points={points} edges={edges} u={u} inTree={inTree} />
+    <table aria-label="Points and distances to the tree" style={{ borderCollapse: 'collapse', fontFamily: 'monospace' }}>
+      <thead><tr><th>point</th><th>x, y</th><th>distance</th><th>in tree</th></tr></thead>
+      <tbody>{points.map((p, k) => <tr key={k} data-index={k} style={{ background: k === u ? 'var(--surface2)' : 'transparent' }}>
+        <td>{k}</td><td>{p[0]}, {p[1]}</td><td>{dist[k] === null ? '∞' : dist[k]}</td><td>{inTree[k] ? 'yes' : 'no'}</td>
+      </tr>)}</tbody>
+    </table>
+    <p>Edges chosen: {edges.length ? edges.map(([a, b]) => `${a}-${b}`).join(', ') : 'none yet'}</p>
+    <p>Tree weight so far: <strong>{total}</strong></p>
+  </>
+}
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function ConnectPoints() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
-    const { points } = run.input
-    const { dist, inTree, edges, u, total } = step.snapshot
-    return <>
-      <PointPlot points={points} edges={edges} u={u} inTree={inTree} />
-      <table aria-label="Points and distances to the tree" style={{ borderCollapse: 'collapse', fontFamily: 'monospace' }}>
-        <thead><tr><th>point</th><th>x, y</th><th>distance</th><th>in tree</th></tr></thead>
-        <tbody>{points.map((p, k) => <tr key={k} data-index={k} style={{ background: k === u ? 'var(--surface2)' : 'transparent' }}>
-          <td>{k}</td><td>{p[0]}, {p[1]}</td><td>{dist[k] === null ? '∞' : dist[k]}</td><td>{inTree[k] ? 'yes' : 'no'}</td>
-        </tr>)}</tbody>
-      </table>
-      <p>Edges chosen: {edges.length ? edges.map(([a, b]) => `${a}-${b}`).join(', ') : 'none yet'}</p>
-      <p>Tree weight so far: <strong>{total}</strong></p>
-    </>
-  }} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Greedy growth:</strong> the cheapest edge leaving a tree is always safe to add, so the tree grows one nearest point at a time.</p>
     <p><strong>Distances:</strong> each point remembers the shortest link to the tree; attaching a point can only shorten those links.</p>
+    <p><strong>Edge notes:</strong> a single point costs nothing, two points cost their Manhattan distance, and collinear points form a chain of neighbouring links.</p>
   </>} />
 }

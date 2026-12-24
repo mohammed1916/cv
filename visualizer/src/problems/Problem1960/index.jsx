@@ -1,7 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
+import storyGuide from './storyGuide.json'
 
 const definition = {
   number: '1960',
@@ -25,15 +25,10 @@ const definition = {
     { label: 'Longest at an endpoint', input: 'aabaa' },
     { label: 'Long run: 14 letters', input: 'rwfwjchmlihkjg' },
   ],
-}
+};
 
-export default function Problem1960Visualizer() {
-  return <GuidedProblemWorkspace
-    definition={definition}
-    storyguide={storyguide}
-    getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => <>
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => <>
       <div aria-label="String with expansion pointers" style={{ display: 'flex', gap: 3 }}>
         {[...run.input.s].map((ch, i) => {
           const inside = step.l >= 0 && i >= step.l && i <= step.r
@@ -47,7 +42,29 @@ export default function Problem1960Visualizer() {
       <p>Pointers l and r expand from a centre while the outer letters match. The shaded span is the palindrome being recorded.</p>
       {step.split !== null && <output aria-label="Split product">Product at split {step.split}: {step.product}</output>}
       {step.ans !== undefined && <output aria-label="Best product"> Best so far: {step.ans}</output>}
-    </>}
-    renderReasoning={({ step }) => <p>{step.message}</p>}
-  />
+    </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem1960Visualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={({ step }) => <>
+        <p>{step.message}</p>
+        <p>{storyGuide.strategy}</p>
+      </>}
+    />
+  )
 }

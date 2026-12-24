@@ -1,9 +1,8 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 import { edgeExamples } from './learningSteps'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: meta.number,
@@ -25,8 +24,8 @@ const cell = (state) => ({
   color: state === 'current' ? 'var(--on-primary, #fff)' : 'var(--text)',
 })
 
-export default function MaxKSumPairs() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => {
     const { index, value, need, pairs, counts, outcome } = step.snapshot
     const k = run.input.k
     return <>
@@ -51,7 +50,22 @@ export default function MaxKSumPairs() {
       </div>
       <output aria-label="Operations so far" style={{ display: 'block', marginTop: 12 }}>Operations: <strong>{pairs}</strong></output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaxKSumPairs() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Pair on arrival:</strong> a value can only pair with a partner that is already waiting, so the scan decides each number once.</p>
     <p><strong>Why counts are enough:</strong> the order of pairing does not change how many pairs exist, so a map of waiting counts answers every lookup.</p>
   </>} />

@@ -1,7 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
+import storyGuide from './storyGuide.json'
 import { edgeExamples } from './learningSteps'
 
 const definition = {
@@ -25,15 +25,10 @@ const definition = {
     { label: 'Only inner folders match', input: JSON.stringify(edgeExamples.onlyInner) },
     { label: 'Child order', input: JSON.stringify(edgeExamples.childOrder) },
   ],
-}
+};
 
-export default function Problem1948Visualizer() {
-  return <GuidedProblemWorkspace
-    definition={definition}
-    storyguide={storyguide}
-    getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ step }) => <>
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ step }) => <>
       <table aria-label="Folder signatures" style={{ borderCollapse: 'collapse', width: '100%' }}>
         <thead><tr><th style={{ textAlign: 'left' }}>Folder</th><th style={{ textAlign: 'left' }}>Signature</th><th>Seen</th></tr></thead>
         <tbody>{step.rows.map((r, i) => {
@@ -46,7 +41,29 @@ export default function Problem1948Visualizer() {
       </table>
       <p>Red rows are marked for deletion with their subfolders. Blue rows are signatures seen more than once.</p>
       {step.out && <output aria-label="Remaining folders">Remaining: {step.out.map(p => '/' + p.join('/')).join('  ') || 'none'}</output>}
-    </>}
-    renderReasoning={({ step }) => <p>{step.message}</p>}
-  />
+    </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem1948Visualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={({ step }) => <>
+        <p>{step.message}</p>
+        <p>{storyGuide.strategy}</p>
+      </>}
+    />
+  )
 }

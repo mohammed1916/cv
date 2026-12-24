@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1540', phases, parse: parseInput, build: buildTrace, code, python,
@@ -24,8 +23,7 @@ const definition = {
   ],
 }
 
-export default function ShiftMoves() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const { s, t, k } = run.input
     const { i, move } = step.snapshot
     const counts = step.snapshot.counts ?? {}
@@ -42,7 +40,22 @@ export default function ShiftMoves() {
       <p>{i === null || i === undefined ? `Budget k = ${k}.` : `Current move number: ${move ?? 'none needed'} against budget k = ${k}.`}</p>
       <p>{`Moves claimed so far: ${Object.keys(counts).length ? Object.entries(counts).map(([sh, c]) => `shift ${sh} x${c}`).join(', ') : 'none'}.`}</p>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function ShiftMoves() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Same residue, same lane:</strong> a character that needs shift d can use move d, d + 26, d + 52, and so on.</p>
     <p><strong>Greedy assignment:</strong> give the j-th character of the same shift the j-th lane. If that lane is above k, no assignment can succeed.</p>
   </>} />

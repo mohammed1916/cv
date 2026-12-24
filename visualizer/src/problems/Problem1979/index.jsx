@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1979',
@@ -21,10 +20,8 @@ const definition = {
   ],
 }
 
-export default function FindGreatestCommonDivisorOfArray() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ step }) => {
       const { nums, index, smallest, largest, minIndex, maxIndex, a, b } = step.snapshot
       return <>
         <IndexedSequence label="Array values" length={nums.length} valueAt={i => nums[i]} active={index}
@@ -32,6 +29,22 @@ export default function FindGreatestCommonDivisorOfArray() {
         <p>Smallest so far: <strong>{smallest ?? '-'}</strong> · Largest so far: <strong>{largest ?? '-'}</strong></p>
         {a !== null && <p>Euclid pair: <strong>({a}, {b})</strong>; the answer is the value that remains when the other reaches zero.</p>}
       </>
-    }}
+    }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function FindGreatestCommonDivisorOfArray() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases}
+    renderVisual={renderVisual}
     renderReasoning={() => <p>The answer depends only on the two extremes. Euclid's rule replaces the pair (a, b) by (b, a mod b) until b is zero.</p>} />
 }

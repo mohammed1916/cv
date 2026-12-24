@@ -1,5 +1,4 @@
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -26,26 +25,40 @@ const definition = {
 
 const cell = { minWidth: 48, padding: '4px 6px', textAlign: 'center', fontFamily: 'monospace', border: '1px solid var(--border)', borderRadius: 6, color: 'var(--text)', background: 'var(--surface2)' }
 
+const renderVisual = ({ run, step }) => {
+  const nums = run.input
+  const { index, total, lowest } = step.snapshot
+  const start = 1 - lowest
+  const finished = index === null || index === undefined
+  const upto = finished ? -1 : index
+  return <>
+    <IndexedSequence label="Steps" length={nums.length} active={index ?? -1} valueAt={i => nums[i]} />
+    <div role="img" aria-label="Running path from the chosen start" style={{ display: 'flex', gap: 4, flexWrap: 'wrap', marginBottom: 8 }}>
+      <span style={cell}>start<br />{start}</span>
+      {nums.slice(0, Math.max(0, upto + 1)).map((_, i) => {
+        const value = start + nums.slice(0, i + 1).reduce((s, v) => s + v, 0)
+        return <span key={i} style={{ ...cell, borderColor: value < 1 ? '#b91c1c' : 'var(--border)', borderWidth: value < 1 ? 2 : 1 }}>{value}<br /><small>after {i + 1}</small></span>
+      })}
+    </div>
+    <p style={{ color: 'var(--text)' }}>Running total: <strong>{total}</strong> · lowest prefix so far: <strong>{lowest}</strong> · required start 1 - {lowest} = <strong>{start}</strong></p>
+    <p style={{ color: 'var(--text)' }}>{step.message}</p>
+  </>
+}
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function MinStartValue() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
-    const nums = run.input
-    const { index, total, lowest } = step.snapshot
-    const start = 1 - lowest
-    const finished = index === null || index === undefined
-    const upto = finished ? -1 : index
-    return <>
-      <IndexedSequence label="Steps" length={nums.length} active={index ?? -1} valueAt={i => nums[i]} />
-      <div role="img" aria-label="Running path from the chosen start" style={{ display: 'flex', gap: 4, flexWrap: 'wrap', marginBottom: 8 }}>
-        <span style={cell}>start<br />{start}</span>
-        {nums.slice(0, Math.max(0, upto + 1)).map((_, i) => {
-          const value = start + nums.slice(0, i + 1).reduce((s, v) => s + v, 0)
-          return <span key={i} style={{ ...cell, borderColor: value < 1 ? '#b91c1c' : 'var(--border)', borderWidth: value < 1 ? 2 : 1 }}>{value}<br /><small>after {i + 1}</small></span>
-        })}
-      </div>
-      <p style={{ color: 'var(--text)' }}>Running total: <strong>{total}</strong> · lowest prefix so far: <strong>{lowest}</strong> · required start 1 - {lowest} = <strong>{start}</strong></p>
-      <p style={{ color: 'var(--text)' }}>{step.message}</p>
-    </>
-  }} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Lowest point:</strong> the start must lift the lowest running total up to exactly 1, so the answer is 1 minus the lowest prefix sum.</p>
     <p><strong>Zero counts:</strong> the empty prefix (0) is included, so the start is never below 1.</p>
   </>} />

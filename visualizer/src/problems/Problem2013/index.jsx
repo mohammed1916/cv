@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2013',
@@ -19,10 +18,12 @@ const definition = {
   ],
 }
 
-export default function DetectSquares() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
-    const { ops, counts, extra, results } = step.snapshot
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const renderVisual = ({ step }) => {
+    const { counts, extra, results } = step.snapshot
     const size = 20
     const cells = []
     counts.forEach(([key, c]) => { const [x, y] = key.split(',').map(Number); cells.push({ x, y, c }) })
@@ -36,5 +37,22 @@ export default function DetectSquares() {
       <p>Points stored: <strong>{cells.reduce((s, c) => s + c.c, 0)}</strong>. {extra.query ? <>Query <strong>({extra.query[0]}, {extra.query[1]})</strong> forms <strong>{extra.found}</strong> square(s).</> : 'Adding points.'}</p>
       <p>Answers so far: <strong>{results.length ? results.join(', ') : 'none'}</strong></p>
     </>
-  }} renderReasoning={() => <p>A square with a query corner is fixed by one stored point on a diagonal: the other two corners must be stored with their counts multiplied together.</p>} />
+  }
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ step: run.frames.at(-1) }),
+}
+
+export default function DetectSquares() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition}
+      edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={() => <p>A square with a query corner is fixed by one stored point on a diagonal: the other two corners must be stored with their counts multiplied together.</p>}
+    />
+  )
 }

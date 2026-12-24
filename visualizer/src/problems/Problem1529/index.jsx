@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 import { edgeExamples } from './learningSteps'
 
 const definition = {
@@ -17,8 +16,7 @@ const definition = {
   examples: Object.entries(edgeExamples).map(([id, bits]) => ({ label: id.replace(/^edge-/, '').replace(/-/g, ' '), input: JSON.stringify(bits) })),
 }
 
-export default function MinSuffixFlips() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+const renderVisual = ({ step }) => {
     const { target, index, state, flips } = step.snapshot
     return <>
       <div role="img" aria-label="Target bits" style={{ display: 'flex', gap: 6 }}>
@@ -29,7 +27,22 @@ export default function MinSuffixFlips() {
       <p>Current state of the string at this position: <strong>{state}</strong></p>
       <p>Flips placed: <strong>{flips}</strong></p>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinSuffixFlips() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Track one value:</strong> after some flips, the value at the current position is known. Only a change from that value needs a new flip.</p>
     <p><strong>Why it is minimal:</strong> every change between neighbouring target bits (starting from 0) forces a flip boundary there, and each flip creates at most one boundary.</p>
   </>} />

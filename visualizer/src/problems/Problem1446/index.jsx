@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1446',
@@ -25,10 +24,7 @@ const definition = {
   ],
 }
 
-export default function ConsecutiveCharacters() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => {
+const renderVisual = ({ step }) => {
       const { s, index, run: runLength, best, runStart, bestStart, bestEnd } = step.snapshot
       const current = index ?? -1
       const roleAt = i => {
@@ -44,9 +40,28 @@ export default function ConsecutiveCharacters() {
         <p style={{ color: 'var(--text)' }}>Current run: {runLength} (from {runStart} to {current}) · Best run: {best} (from {bestStart} to {bestEnd})</p>
         <p style={{ color: 'var(--text)' }}>{step.message}</p>
       </>
-    }}
-    renderReasoning={({ step }) => <>
+    }
+const renderReasoning = ({ step }) => <>
       <p><strong>Run:</strong> a block of the same character. The l and r markers bound the current run, and the best marker shows the longest one found so far.</p>
       <p>{step.snapshot.same === null ? 'The first character starts a run.' : step.snapshot.same ? 'This character matches its neighbour, so the run grows.' : 'This character differs, so a new run starts and l moves to it.'}</p>
-    </>} />
+    </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function ConsecutiveCharacters() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={renderReasoning}
+    />
+  );
 }

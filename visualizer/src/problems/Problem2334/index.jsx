@@ -1,8 +1,7 @@
+import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2334',
@@ -29,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function VaryingThreshold() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const nums = run.input.nums
     return <>
       <IndexedSequence label="nums" length={nums.length} valueAt={i => nums[i]} active={step.i}
@@ -38,7 +36,22 @@ export default function VaryingThreshold() {
       <output aria-label="Span">{step.l >= 0 ? `span ${step.l}..${step.r}, length ${step.r - step.l + 1}` : 'no span'}</output>
       <p role="status">{step.message}</p>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function VaryingThreshold() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>A subarray of length k works when every element in it exceeds threshold / k. Take the smallest element of the subarray: its condition implies the others.</p>
     <p>For each element, its widest stretch where it stays the smallest is found with a stack. If element times that stretch length exceeds the threshold, the stretch length is the answer.</p>
   </>} />

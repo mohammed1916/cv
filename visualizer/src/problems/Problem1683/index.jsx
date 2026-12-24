@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { sql, code, python, phases, inputLabel, complexity, examples, buildTrace, parseInput } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: meta.number,
@@ -41,8 +40,8 @@ function Rows({ columns = [], rows = [] }) {
   </div>
 }
 
-export default function InvalidTweets() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => <>
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => <>
     <ol aria-label="Query clauses" style={{ listStyle: 'none', padding: 0, margin: '0 0 10px', display: 'flex', flexWrap: 'wrap', gap: 6 }}>
       {CLAUSES.map(clause => <li key={clause.line} aria-current={step.activeLine === clause.line ? 'step' : undefined} style={{
         fontFamily: 'monospace', padding: '4px 8px', borderRadius: 6,
@@ -52,7 +51,22 @@ export default function InvalidTweets() {
     </ol>
     <Rows columns={step.columns} rows={step.rows} />
     <output aria-label="Query output" style={{ display: 'block', marginTop: 10 }}>{step.phase === 'done' ? `Output ids: ${run.result.join(', ') || 'none'}` : `Kept so far: ${step.kept.join(', ') || 'none'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function InvalidTweets() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Filter each row:</strong> the WHERE clause decides row by row, so the length of the content is the only thing that matters.</p>
     <p><strong>Boundary:</strong> the rule is a strict comparison, so content of exactly fifteen characters is dropped.</p>
   </>} />

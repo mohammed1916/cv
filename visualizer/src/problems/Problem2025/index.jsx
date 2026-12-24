@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2025',
@@ -20,11 +19,11 @@ const definition = {
   ],
 }
 
-export default function MaximumWaysToPartition() {
-  return <GuidedProblemWorkspace definition={definition}
-    storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ step }) => {
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const renderVisual = ({ step }) => {
     const { nums, k, total, leftSums, change, count } = step.snapshot
     return <>
       <table aria-label="Pivot sums" style={{ borderCollapse: 'collapse', fontFamily: 'monospace', color: 'var(--text)' }}>
@@ -40,5 +39,22 @@ export default function MaximumWaysToPartition() {
       <p>Total <strong>{total}</strong>. Pivot p is valid when its left sum is half the total.</p>
       <p>{change ? <>Changing index <strong>{change.index}</strong> to {k} (delta {change.delta}) gives <strong>{count}</strong> valid pivot(s).</> : <>Without changes: <strong>{count}</strong> valid pivot(s).</>}</p>
     </>
-  }} renderReasoning={() => <p>Changing one value moves the left sum of every pivot on one side of it by the change, so the valid pivots for that change are found by matching a single difference value.</p>} />
+  }
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ step: run.frames.at(-1) }),
+}
+
+export default function MaximumWaysToPartition() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition}
+      edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={() => <p>Changing one value moves the left sum of every pivot on one side of it by the change, so the valid pivots for that change are found by matching a single difference value.</p>}
+    />
+  )
 }

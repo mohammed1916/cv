@@ -1,8 +1,8 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases,
@@ -48,15 +48,28 @@ function CardsScene({ run, step }) {
   </>
 }
 
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => <CardsScene run={run} step={run.frames.at(-1)} />,
+}
+
 export default function CardPoints() {
   return (
     <GuidedProblemWorkspace
+      edgeCases={edgeCases}
       definition={definition}
-      storyguide={storyguide}
-      getLearningSteps={getLearningSteps}
-      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
       renderVisual={({ run, step }) => <CardsScene run={run} step={step} />}
-      renderReasoning={({ step }) => <p>{phases.find(p => p.id === step.phase)?.description}</p>}
+      renderReasoning={({ step }) => <>
+        <p>{phases.find(p => p.id === step.phase)?.description}</p>
+        <p>The k cards taken from the two ends leave one contiguous block in the middle of length n minus k. Making that block's sum as small as possible makes the taken total as large as possible, so a fixed-size sliding window finds the answer.</p>
+      </>}
     />
   )
 }

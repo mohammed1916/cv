@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 import { EDGE_INPUTS } from './learningSteps'
 
 const definition = {
@@ -18,10 +17,7 @@ const definition = {
   examples: EDGE_INPUTS.map(({ label, input }) => ({ label, input: JSON.stringify(input) })),
 }
 
-export default function CountGoodTriplets() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => {
+const renderVisual = ({ step }) => {
       const { arr, i, j, k, checks, count } = step.snapshot
       const picked = new Set([i, j, k].filter(v => v !== null && v !== undefined))
       return <>
@@ -37,7 +33,23 @@ export default function CountGoodTriplets() {
         </ul> : <p>Waiting for the first triple.</p>}
         <p>Good triples so far: <strong>{count}</strong></p>
       </>
-    }}
+    }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountGoodTriplets() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+    renderVisual={renderVisual}
     renderReasoning={() => <>
       <p><strong>Direct check:</strong> the problem fixes the three indices, so every triple can be tested against the three limits independently.</p>
       <p><strong>Why nested loops:</strong> i &lt; j &lt; k is enumerated once per triple, so each unordered choice is counted exactly once.</p>

@@ -1,9 +1,8 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
-import { StoryGuideContext } from '../../components/shared/StoryGuideContext';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import GenerateParenthesesScene from './GenerateParenthesesScene';
+import edgeCaseData from './edgeCaseData.json'
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap });
 
@@ -27,11 +26,26 @@ const definition = {
   ],
 };
 
-function GenerateParenthesesVisualizer() {
-  return <GuidedProblemWorkspace definition={definition}
-    renderVisual={({ run, step }) => <GenerateParenthesesScene run={run} step={step} />} />;
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => <GenerateParenthesesScene run={run} step={step} />
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { definition.parse(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
 }
 
-export default function WithStoryGuide() {
-  return <StoryGuideContext.Provider value={storyGuide}><GenerateParenthesesVisualizer /></StoryGuideContext.Provider>
+export default function GenerateParenthesesVisualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisual}
+    />
+  )
 }

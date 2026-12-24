@@ -1,7 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
+import storyGuide from './storyGuide.json'
 
 const definition = {
   number: '1958',
@@ -24,15 +24,10 @@ const definition = {
     { label: 'Move in the corner', input: '{"board":["W.......","........","........","........","........","........","........","........"],"rMove":7,"cMove":7,"color":"B"}' },
     { label: 'Long run: busy board', input: '{"board":[".....BWW","...BW.BB",".B.BBBB.",".WW..WW.","WWB..W.W","WWWBWW..",".BW.WW..","B..BWW.."],"rMove":5,"cMove":4,"color":"B"}' },
   ],
-}
+};
 
-export default function Problem1958Visualizer() {
-  return <GuidedProblemWorkspace
-    definition={definition}
-    storyguide={storyguide}
-    getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => {
       const rayKeys = new Set(step.ray.map(([r, c]) => `${r},${c}`))
       return <>
         <table aria-label="Board" style={{ borderCollapse: 'collapse' }}>
@@ -46,7 +41,29 @@ export default function Problem1958Visualizer() {
         <p>Blue cell: the proposed move. Shaded cells: the ray being walked.</p>
         {step.result !== null && <output aria-label="Legal">Legal: {step.result ? 'yes' : 'no'}</output>}
       </>
-    }}
-    renderReasoning={({ step }) => <p>{step.message}</p>}
-  />
+    }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem1958Visualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={({ step }) => <>
+        <p>{step.message}</p>
+        <p>{storyGuide.strategy}</p>
+      </>}
+    />
+  )
 }

@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: meta.number,
@@ -31,8 +30,8 @@ const tile = (state) => ({
   color: state === 'current' ? 'var(--on-primary, #fff)' : 'var(--text)',
 })
 
-export default function SumAbsoluteDifferences() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => {
     const { index, value, before, after, below, above, answer, leftGap, rightGap, result } = step.snapshot
     return <>
       <p style={{ margin: '0 0 6px' }}>The array is sorted, so every value before the current index is no larger than it and every value after it is no smaller.</p>
@@ -52,7 +51,22 @@ export default function SumAbsoluteDifferences() {
       </table>}
       <p style={{ fontFamily: 'monospace' }}>Answers so far: [{result.join(', ')}]</p>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function SumAbsoluteDifferences() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Split at the current value:</strong> values to the left are never larger, so their gap is value times count minus their sum; values to the right give the mirror term.</p>
     <p><strong>Running sums:</strong> the total and a prefix sum move one value at a time, so no pair is compared twice.</p>
   </>} />

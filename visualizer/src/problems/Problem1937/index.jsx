@@ -1,7 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
+import storyGuide from './storyGuide.json'
 
 const definition = {
   number: '1937',
@@ -25,15 +25,10 @@ const definition = {
     { label: 'Largest values, five by six', input: '[[100000,100000,100000,100000,100000,100000],[100000,100000,100000,100000,100000,100000],[100000,100000,100000,100000,100000,100000],[100000,100000,100000,100000,100000,100000],[100000,100000,100000,100000,100000,100000]]' },
     { label: 'Long run: five by six generated', input: '[[4522,50202,60936,59837,78581,1484],[60534,85867,8031,29854,8415,47916],[87257,74149,26456,99673,34492,85824],[17938,26921,15353,77219,60126,89180],[57804,76900,94677,74335,96627,38558]]' },
   ],
-}
+};
 
-export default function Problem1937Visualizer() {
-  return <GuidedProblemWorkspace
-    definition={definition}
-    storyguide={storyguide}
-    getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => {
       const n = run.input.points[0].length
       const row = run.input.points[step.row] || []
       return <>
@@ -49,7 +44,29 @@ export default function Problem1937Visualizer() {
         <p>Row {step.row}. Each side sweep carries the best earlier total minus one per column moved.</p>
         {step.result !== undefined && <output aria-label="Best total">Best total: {step.result}</output>}
       </>
-    }}
-    renderReasoning={({ step }) => <p>{step.message}</p>}
-  />
+    }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem1937Visualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={({ step }) => <>
+        <p>{step.message}</p>
+        <p>{storyGuide.strategy}</p>
+      </>}
+    />
+  )
 }

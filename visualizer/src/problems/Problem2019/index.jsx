@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2019',
@@ -19,11 +18,11 @@ const definition = {
   ],
 }
 
-export default function ScoreOfStudents() {
-  return <GuidedProblemWorkspace definition={definition}
-    storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ step }) => {
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const renderVisual = ({ step }) => {
     const { s, answers, correct, wrongOrder, grade, points } = step.snapshot
     return <>
       <p>Expression <strong>{s}</strong>; correct value <strong>{correct}</strong>.</p>
@@ -41,5 +40,22 @@ export default function ScoreOfStudents() {
       </table>
       {points !== null && <p>Total points: <strong>{points}</strong>.</p>}
     </>
-  }} renderReasoning={() => <p>Points go to the correct answer first. Any answer reachable by applying the operators in some other order earns 2 points, which is found by combining neighbouring groups in every possible way.</p>} />
+  }
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ step: run.frames.at(-1) }),
+}
+
+export default function ScoreOfStudents() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition}
+      edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={() => <p>Points go to the correct answer first. Any answer reachable by applying the operators in some other order earns 2 points, which is found by combining neighbouring groups in every possible way.</p>}
+    />
+  )
 }

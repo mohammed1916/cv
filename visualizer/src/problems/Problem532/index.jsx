@@ -1,9 +1,8 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/k-diff-pairs-in-array.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
+import edgeCaseData from './edgeCaseData.json';
 import KDiffPairsInArrayScene from './KDiffPairsInArrayScene';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap });
@@ -22,8 +21,21 @@ const definition = {
   ],
 };
 
-function KDiffPairsInArrayVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <KDiffPairsInArrayScene run={run} step={step} />} />;
+const renderVisual = ({ run, step }) => <KDiffPairsInArrayScene run={run} step={step} />
+
+// Edge cases whose example input parses with this folder's parser; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
 }
 
-export default withProblemStory(KDiffPairsInArrayVisualizer, storyGuide);
+export default function KDiffPairsInArrayVisualizer() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
+    renderReasoning={({ step }) => <><p>{step.message}</p><p>{"Sort the values and count each distinct pair once, using a set or a hash map to check for the partner value."}</p></>} />
+}

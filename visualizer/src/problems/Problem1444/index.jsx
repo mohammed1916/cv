@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1444',
@@ -28,8 +27,7 @@ const cell = (highlight, apple) => ({
   background: apple ? 'var(--surface2)' : 'transparent',
 })
 
-export default function NumberOfWaysOfCuttingAPizza() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
+const renderVisual = ({ step }) => {
     const { pizza, table, r, c, pieces } = step.snapshot
     return <>
       <p>Pizza (A marks an apple)</p>
@@ -44,9 +42,29 @@ export default function NumberOfWaysOfCuttingAPizza() {
       </>}
       <p>{step.message}</p>
     </>
-  }} renderReasoning={({ step }) => <>
+  }
+const renderReasoning = ({ step }) => <>
     <p><strong>Idea:</strong> a region from a corner can be cut once from the top or once from the left. Each cut must leave an apple on the removed side.</p>
     <p><strong>Table:</strong> the value at a cell counts the ways to cut the region from that corner into the chosen number of pieces.</p>
     <p>{step.snapshot.value === null ? 'Waiting for the next cell.' : `This cell now holds ${step.snapshot.value}.`}</p>
-  </>} />
+  </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function NumberOfWaysOfCuttingAPizza() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={renderReasoning}
+    />
+  );
 }

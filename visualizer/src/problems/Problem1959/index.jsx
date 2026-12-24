@@ -1,7 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
+import storyGuide from './storyGuide.json'
 
 const definition = {
   number: '1959',
@@ -25,15 +25,10 @@ const definition = {
     { label: 'Largest values, eight items', input: '{"nums":[50,50,50,50,50,50,50,50],"k":7}' },
     { label: 'Long run: eight values', input: '{"nums":[13,50,21,38,27,16,29,6],"k":3}' },
   ],
-}
+};
 
-export default function Problem1959Visualizer() {
-  return <GuidedProblemWorkspace
-    definition={definition}
-    storyguide={storyguide}
-    getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => {
       const n = run.input.nums.length
       return <>
         <p>Values: <strong>{run.input.nums.join(', ')}</strong></p>
@@ -47,7 +42,29 @@ export default function Problem1959Visualizer() {
         <p>Each cell: the least waste for the first i values split into exactly b blocks. A block of values is sized to its largest value.</p>
         {step.result !== undefined && <output aria-label="Minimum waste">Minimum waste: {step.result}</output>}
       </>
-    }}
-    renderReasoning={({ step }) => <p>{step.message}</p>}
-  />
+    }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem1959Visualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={({ step }) => <>
+        <p>{step.message}</p>
+        <p>{storyGuide.strategy}</p>
+      </>}
+    />
+  )
 }

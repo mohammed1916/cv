@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1456',
@@ -23,10 +22,7 @@ const definition = {
   ],
 }
 
-export default function MaxVowelsWindow() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
       const { text, k } = run.input
       const { start, count, best, bestStart, entering, leaving } = step.snapshot
       const hasWindow = start !== null && start !== undefined
@@ -49,9 +45,28 @@ export default function MaxVowelsWindow() {
         </p>
         <p style={{ color: 'var(--text)' }}>Best so far: {best} vowels, in the window starting at {bestStart}.</p>
       </>
-    }}
-    renderReasoning={({ step }) => <>
+    }
+const renderReasoning = ({ step }) => <>
       <p><strong>Slide, do not rescan:</strong> moving the window one step adds the character entering on the right and removes the one leaving on the left.</p>
       <p>{step.message}</p>
-    </>} />
+    </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaxVowelsWindow() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={renderReasoning}
+    />
+  );
 }

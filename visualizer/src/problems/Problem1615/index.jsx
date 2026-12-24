@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 import { edgeExamples, edgeLabels } from './learningSteps'
 
 const definition = {
@@ -41,23 +40,38 @@ function CityMap({ n, roads, pair }) {
   </svg>
 }
 
+const renderVisual = ({ run, step }) => {
+  const { n, degree, pair, rank, shared } = step.snapshot
+  const inPair = city => pair && pair.includes(city)
+  return <>
+    <CityMap n={run.input.n} roads={run.input.roads} pair={pair} />
+    <div role="img" aria-label="City degrees" style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 8 }}>
+      {Array.from({ length: n }, (_, city) => <div key={city} style={{
+        minWidth: 72, padding: 8, textAlign: 'center', fontFamily: 'monospace', boxSizing: 'border-box',
+        border: `${inPair(city) ? 2 : 1}px solid ${inPair(city) ? 'var(--text)' : 'var(--border)'}`,
+        background: inPair(city) ? 'var(--surface2)' : 'transparent', color: 'var(--text)',
+      }}><div>city {city}</div><strong>degree {degree[city]}</strong></div>)}
+    </div>
+    <p>{pair ? `Pair ${pair[0]} and ${pair[1]}: rank ${rank}${shared ? ' (shared road subtracted)' : ''}.` : 'Degrees are counted from the roads.'}</p>
+  </>
+}
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function NetworkRank() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
-    const { n, degree, pair, rank, shared } = step.snapshot
-    const inPair = city => pair && pair.includes(city)
-    return <>
-      <CityMap n={run.input.n} roads={run.input.roads} pair={pair} />
-      <div role="img" aria-label="City degrees" style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 8 }}>
-        {Array.from({ length: n }, (_, city) => <div key={city} style={{
-          minWidth: 72, padding: 8, textAlign: 'center', fontFamily: 'monospace', boxSizing: 'border-box',
-          border: `${inPair(city) ? 2 : 1}px solid ${inPair(city) ? 'var(--text)' : 'var(--border)'}`,
-          background: inPair(city) ? 'var(--surface2)' : 'transparent', color: 'var(--text)',
-        }}><div>city {city}</div><strong>degree {degree[city]}</strong></div>)}
-      </div>
-      <p>{pair ? `Pair ${pair[0]} and ${pair[1]}: rank ${rank}${shared ? ' (shared road subtracted)' : ''}.` : 'Degrees are counted from the roads.'}</p>
-    </>
-  }} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Degrees first:</strong> a city's degree is the number of roads attached to it.</p>
     <p><strong>Shared road once:</strong> a direct road between two cities is in both degrees, so it is subtracted exactly once.</p>
+    <p><strong>Edge notes:</strong> with no roads every rank is zero, a direct road is counted once, and a hub with many roads ranks high against any city.</p>
   </>} />
 }

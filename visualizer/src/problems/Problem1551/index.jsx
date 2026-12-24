@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const cell = { minWidth: 36, textAlign: 'center', border: '1px solid var(--border)', padding: 4, fontFamily: 'monospace' }
 
@@ -25,8 +24,7 @@ const definition = {
   ],
 }
 
-export default function MinimumOperationsEqual() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+const renderVisual = ({ step }) => {
     const { arr, target, index, need, ops } = step.snapshot
     return <>
       <div aria-label="Array values" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
@@ -34,7 +32,22 @@ export default function MinimumOperationsEqual() {
       </div>
       <p>Every value must reach <strong>{target}</strong>. Running operations: <strong>{ops}</strong>{need !== undefined && <> · this step's deficit: <strong>{need}</strong></>}</p>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumOperationsEqual() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Key idea:</strong> the values are the first n odd numbers, so their average is n. Each operation moves one unit, so the lower half's total deficit to n is the answer.</p>
     <p>The upper half needs the same amount lowered, so counting one half is enough.</p>
   </>} />

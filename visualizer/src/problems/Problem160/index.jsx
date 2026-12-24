@@ -1,9 +1,8 @@
-import { StoryGuideContext } from '../../components/shared/StoryGuideContext';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/intersection-two-linked-lists.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
+import edgeCaseData from './edgeCaseData.json';
 import IntersectionScene from './IntersectionScene';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
@@ -25,10 +24,21 @@ const definition = {
   ],
 }
 
-function IntersectionVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <IntersectionScene run={run} step={step} />} />
+const renderVisual = ({ run, step }) => <IntersectionScene run={run} step={step} />
+
+// Edge cases whose example input parses with this folder's parser; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
 }
 
-export default function WithStoryGuide() {
-  return <StoryGuideContext.Provider value={storyGuide}><IntersectionVisualizer /></StoryGuideContext.Provider>
+export default function IntersectionVisualizer() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
+    renderReasoning={({ step }) => <><p>{step.message}</p><p>{"Each pointer walks through both lists and switches to the other head at the end. Both then cover the same total distance, so they meet at the shared node or both reach the end."}</p></>} />
 }

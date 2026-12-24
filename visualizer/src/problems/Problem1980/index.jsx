@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1980',
@@ -21,9 +20,8 @@ const definition = {
   ],
 }
 
-export default function FindUniqueBinaryString() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ step }) => {
     const { nums, index, answer } = step.snapshot
     const n = nums.length
     return <>
@@ -39,5 +37,20 @@ export default function FindUniqueBinaryString() {
       <p>Diagonal cell <strong>{index >= 0 ? `[${index}][${index}]` : 'none yet'}</strong> is flipped into the answer.</p>
       <p>Answer so far: <strong>{answer || '(empty)'}</strong> of length {n}</p>
     </>
-  }} renderReasoning={() => <p>Bit i of the answer differs from bit i of row i, so the answer cannot equal row i for any i.</p>} />
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function FindUniqueBinaryString() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <p>Bit i of the answer differs from bit i of row i, so the answer cannot equal row i for any i.</p>} />
 }

@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1982',
@@ -19,9 +18,8 @@ const definition = {
   ],
 }
 
-export default function FindArrayGivenSubsetSums() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ step }) => {
     const { n, remaining, x, half, chosen, status } = step.snapshot
     const chip = (value, key) => <span key={key} style={{
       border: '1px solid var(--border)', borderRadius: 4, padding: '1px 5px', color: 'var(--text)',
@@ -34,5 +32,20 @@ export default function FindArrayGivenSubsetSums() {
       </div>
       {x !== null && <p>Guess <strong>x = {x}</strong>: {status === 'fails' ? 'a sum has no partner shifted by x, so the guess is rejected.' : `the half for the other elements is [${half.join(', ')}].`}</p>}
     </>
-  }} renderReasoning={() => <p>Every subset either omits an element or includes it, so the sums are a set S together with S shifted by that element. Peeling pairs from the smallest end (or largest, for a negative guess) recovers the half for the other elements.</p>} />
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function FindArrayGivenSubsetSums() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <p>Every subset either omits an element or includes it, so the sums are a set S together with S shifted by that element. Peeling pairs from the smallest end (or largest, for a negative guess) recovers the half for the other elements.</p>} />
 }

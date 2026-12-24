@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 import { examples } from './learningSteps.js'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1691',
@@ -23,10 +22,8 @@ const row = (current, chain) => ({
   background: chain ? 'var(--surface2)' : 'transparent', color: 'var(--text)',
 })
 
-export default function StackingCuboids() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ step }) => {
     const { ordered, best, current, from, chain, boxes } = step.snapshot
     if (!ordered) return <>
       <p>Sorting the sides of each box. The largest side will be the height.</p>
@@ -53,7 +50,23 @@ export default function StackingCuboids() {
       </div>
       {chain && chain.length > 0 && <p style={{ marginTop: 10 }}>Tallest stack, bottom to top: {chain.map(b => b.join(' x ')).join(' → ')}</p>}
     </>
-  }} renderReasoning={({ step }) => <>
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function StackingCuboids() {
+  return <GuidedProblemWorkspace definition={definition}
+    edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={({ step }) => <>
     <p><strong>Key idea:</strong> a box can sit on another only if, once both are sorted, every side fits. Boxes can be turned, so sorting each box removes the choice of orientation for that test.</p>
     <p><strong>Chain:</strong> {step.snapshot.chain ? step.snapshot.chain.map(b => b.join(' x ')).join(' then ') : 'the chain is built as the boxes are processed'}.</p>
   </>} />

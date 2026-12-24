@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2032',
@@ -22,9 +21,11 @@ const definition = {
 
 const NAMES = ['nums1', 'nums2', 'nums3']
 
-export default function TwoOutOfThree() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const renderVisual = ({ step }) => {
     const { arrays, value, counts, answer } = step.snapshot
     return <>
       <div aria-label="Membership of the current value" style={{ display: 'grid', gap: 4 }}>
@@ -35,5 +36,22 @@ export default function TwoOutOfThree() {
       </div>
       <p>Answer so far: <strong>{answer.length ? answer.join(', ') : 'none'}</strong></p>
     </>
-  }} renderReasoning={() => <p>Each distinct value is checked against the three sets once; a value qualifies when at least two sets contain it.</p>} />
+  }
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ step: run.frames.at(-1) }),
+}
+
+export default function TwoOutOfThree() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition}
+      edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={() => <p>Each distinct value is checked against the three sets once; a value qualifies when at least two sets contain it.</p>}
+    />
+  )
 }

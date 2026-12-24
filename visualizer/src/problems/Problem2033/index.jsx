@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2033',
@@ -20,10 +19,11 @@ const definition = {
   ],
 }
 
-export default function MinimumOperationsUniValueGrid() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ step }) => {
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const renderVisual = ({ step }) => {
     const { values, x, residue, ordered, median, distances } = step.snapshot
     return <>
       <p>Remainder every value must share: <strong>{residue}</strong> (mod {x}).</p>
@@ -40,5 +40,22 @@ export default function MinimumOperationsUniValueGrid() {
       {median !== null && median !== undefined && <p>Median quotient: <strong>{median}</strong>. Each move changes a quotient by one.</p>}
       {!ordered && <p>Values: {values.join(', ')}</p>}
     </>
-  }} renderReasoning={() => <p>Every operation changes a value by x, so after checking the remainders the problem is to move all quotients to one target with the fewest unit steps. The median is the best target for that sum.</p>} />
+  }
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ step: run.frames.at(-1) }),
+}
+
+export default function MinimumOperationsUniValueGrid() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition}
+      edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={() => <p>Every operation changes a value by x, so after checking the remainders the problem is to move all quotients to one target with the fewest unit steps. The median is the best target for that sum.</p>}
+    />
+  )
 }

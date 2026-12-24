@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, phases, code, python } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1415',
@@ -47,20 +46,32 @@ function RankBar({ total, k, base, block, options, chosen }) {
   </div>
 }
 
+const renderVisual = ({ run, step }) => {
+  const { n, k } = run.input
+  const { total, chars, options, block, offset, chosen } = step.snapshot
+  const base = options && block !== null && offset !== null ? k - 1 - offset : 0
+  return <>
+    <p style={{ color: 'var(--text)' }}>Built so far: <code style={tile}>{chars.join('') || '(empty)'}</code> · Length {n} · Total happy strings: {total}</p>
+    {options && block !== null && <RankBar total={total} k={k} base={base} block={block} options={options} chosen={chosen} />}
+    {options && <p style={{ color: 'var(--text)' }}>Each option starts a block of {block} strings. Offset inside the current block: {offset}.</p>}
+    <p style={{ color: 'var(--text)' }}>{step.message}</p>
+  </>
+}
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function HappyStringRank() {
-  return <GuidedProblemWorkspace definition={definition}
-    storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => {
-    const { n, k } = run.input
-    const { total, chars, options, block, offset, chosen } = step.snapshot
-    const base = options && block !== null && offset !== null ? k - 1 - offset : 0
-    return <>
-      <p style={{ color: 'var(--text)' }}>Built so far: <code style={tile}>{chars.join('') || '(empty)'}</code> · Length {n} · Total happy strings: {total}</p>
-      {options && block !== null && <RankBar total={total} k={k} base={base} block={block} options={options} chosen={chosen} />}
-      {options && <p style={{ color: 'var(--text)' }}>Each option starts a block of {block} strings. Offset inside the current block: {offset}.</p>}
-      <p style={{ color: 'var(--text)' }}>{step.message}</p>
-    </>
-  }} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={({ step }) => <>
     <p><strong>Blocks in order:</strong> strings with the same prefix are contiguous, so the first letter chosen is the block that contains rank k.</p>
     <p><strong>Shrink the offset:</strong> inside the chosen block the rank is reduced by the earlier blocks, and the same test repeats for the next position.</p>
     <p>{step.message}</p>

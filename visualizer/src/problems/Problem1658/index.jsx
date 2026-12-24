@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1658',
@@ -25,10 +24,8 @@ const definition = {
 
 const cell = { width: 34, height: 34, boxSizing: 'border-box', textAlign: 'center', fontFamily: 'monospace', border: '1px solid var(--border)' }
 
-export default function MinimumOperations() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => {
       const { nums } = run.input
       const { left, right, window, target, best } = step.snapshot
       const inBlock = i => left !== null && right !== null && i >= left && i <= right && left <= right
@@ -44,7 +41,23 @@ export default function MinimumOperations() {
         <p style={{ color: 'var(--text)' }}>Green is the block between l and r. Target block sum: {target} · current block sum: {window} · longest matching block: {best}</p>
         <p>{run.result === -1 ? 'No block matches, so the answer is -1.' : `Answer: ${run.result}`}</p>
       </>
-    }}
+    }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumOperations() {
+  return <GuidedProblemWorkspace definition={definition}
+    edgeCases={edgeCases} renderVisual={renderVisual}
     renderReasoning={() => <>
       <p><strong>Complement view:</strong> removing a prefix and a suffix leaves one contiguous middle block. Keeping the longest such block minimises removals.</p>
       <p><strong>Sliding window:</strong> every value is positive, so growing the block increases its sum and shrinking from the left decreases it. One pass with two pointers finds the longest block.</p>

@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2035',
@@ -21,10 +20,11 @@ const definition = {
   ],
 }
 
-export default function PartitionArrayMinimizeSumDifference() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ step }) => {
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const renderVisual = ({ step }) => {
     const { left, right, total, c, best, bestPair } = step.snapshot
     return <>
       <div style={{ display: 'grid', gap: 12 }}>
@@ -34,5 +34,22 @@ export default function PartitionArrayMinimizeSumDifference() {
       <p>Total <strong>{total}</strong>; a balanced split has group sums near <strong>{total / 2}</strong>.</p>
       <p>{c !== null && c !== undefined ? <>Taking <strong>{c}</strong> value(s) from the left.</> : 'Preparing subset sums.'} Best difference so far: <strong>{best === Infinity ? '-' : best}</strong>{bestPair ? ` (sums ${bestPair[0]} and ${bestPair[1]})` : ''}.</p>
     </>
-  }} renderReasoning={() => <p>Splitting the array into two halves lets each half enumerate its subsets; matching a left subset with a right subset of the complementary size needs only a binary search.</p>} />
+  }
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ step: run.frames.at(-1) }),
+}
+
+export default function PartitionArrayMinimizeSumDifference() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition}
+      edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={() => <p>Splitting the array into two halves lets each half enumerate its subsets; matching a left subset with a right subset of the complementary size needs only a binary search.</p>}
+    />
+  )
 }

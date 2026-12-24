@@ -1,11 +1,9 @@
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import PointerRail from "../../components/shared/PointerRail";
 import WaterContainerStory from "./WaterContainerStory";
-import LearningScenes from "./LearningScenes";
-import { getLearningSteps } from "./learningSteps";
-import storyguide from "./storyGuide.json";
 import { code, python, pythonLineMap, parseInput, buildTrace } from "./algorithm";
 import "./ContainerWithMostWaterVisualizer.css";
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -33,14 +31,8 @@ const definition = {
   ],
 };
 
-export default function ContainerWithMostWaterVisualizer() {
-  return (
-    <GuidedProblemWorkspace
-      definition={definition}
-      storyguide={storyguide}
-      getLearningSteps={getLearningSteps}
-      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-      renderVisual={({ run, step }) => (
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => (
         <>
           <PointerRail
             title="Two-pointer lane"
@@ -54,7 +46,26 @@ export default function ContainerWithMostWaterVisualizer() {
           />
           <WaterContainerStory heights={run.input} step={step} />
         </>
-      )}
+      )
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { definition.parse(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function ContainerWithMostWaterVisualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition}
+      edgeCases={edgeCases}
+      renderVisual={renderVisual}
       renderReasoning={({ step }) => <p>{step.explanation ?? step.message}</p>}
     />
   );

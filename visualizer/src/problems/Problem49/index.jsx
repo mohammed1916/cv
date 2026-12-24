@@ -1,10 +1,8 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/group-anagrams.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap, VISUAL_MAX_WORDS } from './algorithm';
 import GroupAnagramsScene from './GroupAnagramsScene';
-import LearningScenes from './LearningScenes'
-import { getLearningSteps } from './learningSteps'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases,
@@ -24,12 +22,30 @@ const definition = {
   ],
 };
 
-function GroupAnagramsVisualizer() {
-  return <GuidedProblemWorkspace storyguide={storyGuide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} definition={definition} renderVisual={({ run, step }) => <GroupAnagramsScene run={run} step={step} />} renderReasoning={({ step }) => <>
-    <p>{step.message}</p>
-    {step.why && <p>{step.why}</p>}
-  </>} />;
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => <GroupAnagramsScene run={run} step={step} />
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { definition.parse(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
 }
 
-export default GroupAnagramsVisualizer;
+export default function GroupAnagramsVisualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={({ step }) => <>
+    <p>{step.message}</p>
+    {step.why && <p>{step.why}</p>}
+  </>}
+    />
+  )
+}

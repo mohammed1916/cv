@@ -2,8 +2,8 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases,
@@ -46,15 +46,28 @@ function SplitScene({ run, step }) {
   </>
 }
 
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => <SplitScene run={run} step={run.frames.at(-1)} />,
+}
+
 export default function SplitScore() {
   return (
     <GuidedProblemWorkspace
+      edgeCases={edgeCases}
       definition={definition}
-      storyguide={storyguide}
-      getLearningSteps={getLearningSteps}
-      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
       renderVisual={({ run, step }) => <SplitScene run={run} step={step} />}
-      renderReasoning={({ step }) => <p>{phases.find(p => p.id === step.phase)?.description}</p>}
+      renderReasoning={({ step }) => <>
+        <p>{phases.find(p => p.id === step.phase)?.description}</p>
+        <p>The cut moves one character at a time. Zeros on the left only grow as the cut moves right and ones on the right only shrink, so two running counts give every score in one pass. The final character must stay on the right side.</p>
+      </>}
     />
   )
 }

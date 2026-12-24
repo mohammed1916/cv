@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2022',
@@ -21,9 +20,11 @@ const definition = {
   ],
 }
 
-export default function Convert1dTo2d() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const renderVisual = ({ step }) => {
     const { original, m, n, rows, r, ok } = step.snapshot
     return <>
       <IndexedSequence
@@ -40,5 +41,22 @@ export default function Convert1dTo2d() {
         </tr>)}</tbody>
       </table> : <p>{original.length} values cannot fill {m} x {n}.</p>}
     </>
-  }} renderReasoning={() => <p>Reading the flat array in order and cutting it every n values fills the grid row by row; the total count must equal m times n.</p>} />
+  }
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ step: run.frames.at(-1) }),
+}
+
+export default function Convert1dTo2d() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition}
+      edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={() => <p>Reading the flat array in order and cutting it every n values fills the grid row by row; the total count must equal m times n.</p>}
+    />
+  )
 }

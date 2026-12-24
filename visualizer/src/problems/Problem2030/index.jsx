@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2030',
@@ -20,16 +19,35 @@ const definition = {
   ],
 }
 
-export default function SmallestKLengthSubsequence() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const renderVisual = ({ step }) => {
     const { s, k, letter, repetition, answer, prev, j, ch, picked } = step.snapshot
     return <>
       <IndexedBar s={s} prev={prev} j={j} />
       <p>Answer so far: <strong>{answer.join('') || '(empty)'}</strong> of length {answer.length} out of {k}. Copies of <strong>{letter}</strong> chosen: <strong>{picked}</strong> of {repetition} needed.</p>
       {ch && <p>Latest pick: <strong>{ch}</strong> at index <strong>{j}</strong>.</p>}
     </>
-  }} renderReasoning={() => <p>For each answer position the smallest letter that still allows a valid completion is taken at its earliest position. A completion is valid when enough characters and enough copies of the required letter remain after it.</p>} />
+  }
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ step: run.frames.at(-1) }),
+}
+
+export default function SmallestKLengthSubsequence() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition}
+      edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={() => <p>For each answer position the smallest letter that still allows a valid completion is taken at its earliest position. A completion is valid when enough characters and enough copies of the required letter remain after it.</p>}
+    />
+  )
 }
 
 function IndexedBar({ s, prev, j }) {

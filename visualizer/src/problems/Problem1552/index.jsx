@@ -1,9 +1,8 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes from './LearningScenes'
-import { getLearningSteps, EDGE_EXAMPLES } from './learningSteps.js'
+import { EDGE_EXAMPLES } from './learningSteps'
 
 const definition = {
   number: '1552',
@@ -23,8 +22,7 @@ const definition = {
   ],
 }
 
-export default function MagneticBalls() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+const renderVisual = ({ step }) => {
     const { positions, lo, hi, mid, placed, ok } = step.snapshot
     const span = Math.max(1, positions[positions.length - 1] - positions[0])
     return <>
@@ -36,7 +34,22 @@ export default function MagneticBalls() {
       <p>{mid !== null && mid !== undefined ? `Middle tested: ${mid}. ${ok === undefined ? 'Checking whether all balls fit at this gap.' : ok ? 'It fits, so the lower bound moves up to it.' : 'It does not fit, so the upper bound moves down below it.'}` : `The answer lies between ${lo} and ${hi}.`}</p>
       {placed?.length > 0 && <p aria-label="Greedy placements">Greedy balls at: {placed.join(', ')}{ok !== undefined && (ok ? ' (enough)' : ' (too few)')}</p>}
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MagneticBalls() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Key idea:</strong> if a gap works, every smaller gap works too. So the answer can be found by binary search over the gap, with a greedy check for each candidate.</p>
     <p>The greedy check places each ball at the first position far enough from the last one, which leaves the most room for the rest.</p>
   </>} />

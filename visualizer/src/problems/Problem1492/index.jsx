@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1492',
@@ -24,10 +23,7 @@ const definition = {
   ],
 }
 
-export default function KthFactor() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
       const { n, k } = run.input
       const { candidate, count, factors } = step.snapshot
       const cells = Array.from({ length: n }, (_, i) => i + 1)
@@ -41,9 +37,28 @@ export default function KthFactor() {
         </div>
         <p>Factors found in ascending order: {factors.length ? factors.join(', ') : 'none yet'}. Target: factor number {k}. Count so far: {count}.</p>
       </>
-    }}
-    renderReasoning={() => <>
+    }
+const renderReasoning = () => <>
       <p><strong>Ascending order is free:</strong> testing candidates from 1 upward finds factors in sorted order, so the kth one found is the answer.</p>
       <p><strong>Stop early:</strong> once the count reaches k, the rest of the scan is unnecessary.</p>
-    </>} />
+    </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function KthFactor() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={renderReasoning}
+    />
+  );
 }

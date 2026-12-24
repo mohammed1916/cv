@@ -1,8 +1,7 @@
+import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2233',
@@ -29,14 +28,27 @@ const definition = {
   ],
 }
 
-export default function MaximumProductAfterIncrements() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => <>
+const renderVisual = ({ step }) => <>
     <IndexedSequence label="sorted values as a min-heap" length={step.heap.length} valueAt={i => step.heap[i]} active={step.at}
       roleAt={i => (i === 0 ? 'smallest' : '')} />
     <output aria-label="Operations left">{`${step.left} increment${step.left === 1 ? '' : 's'} left`}</output>
     <p role="status">{step.message}</p>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumProductAfterIncrements() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>The product is largest when the values are as close together as possible, so every increment goes to the current smallest value.</p>
     <p>A sorted array plays the role of a min-heap here: the smallest value sits at the front, and a raised value sifts right until the order is restored.</p>
   </>} />

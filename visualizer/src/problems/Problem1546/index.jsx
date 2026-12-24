@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, phases, python } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const cell = { minWidth: 36, textAlign: 'center', border: '1px solid var(--border)', padding: 4, fontFamily: 'monospace' }
 
@@ -26,10 +25,7 @@ const definition = {
   ],
 }
 
-export default function MaxNonOverlapping() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
       const { nums } = run.input
       const { index, need, matched, seen, prefix, count } = step.snapshot
       return <>
@@ -39,7 +35,23 @@ export default function MaxNonOverlapping() {
         <p>Prefix sum: <strong>{prefix}</strong> · Subarrays taken: <strong>{count}</strong>{need !== undefined && <> · Prefix minus target: <strong>{need}</strong>{matched !== undefined && (matched ? ' (remembered)' : ' (not remembered)')}</>}</p>
         <p aria-label="Remembered prefixes">Remembered prefixes: {seen.map(v => <code key={v} style={{ marginRight: 6 }}>{v}</code>)}</p>
       </>
-    }} renderReasoning={() => <>
+    }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaxNonOverlapping() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+    renderVisual={renderVisual} renderReasoning={() => <>
       <p><strong>Why greedy works:</strong> among subarrays that sum to the target, always take the one that ends earliest. That leaves the largest possible suffix for later choices.</p>
       <p>Taking the target from the current prefix finds a start point. Forgetting earlier prefixes after each cut is what keeps the chosen subarrays disjoint.</p>
     </>} />

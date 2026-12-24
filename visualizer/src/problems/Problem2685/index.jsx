@@ -1,8 +1,7 @@
+import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2685',
@@ -31,14 +30,27 @@ const definition = {
   ],
 }
 
-export default function CountCompleteComponents() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <GraphTraversalView title="Vertices and edges" n={run.input.n} edges={run.input.edges}
       current={step.current} neighbour={step.neighbour} tags={step.tags} showFrontier={false} />
     <output aria-label="Complete components">{step.result === null ? `Edges read: ${step.edgeIndex + 1} of ${run.input.edges.length}` : `Complete components: ${step.result}`}</output>
     <p role="status" style={{ color: 'var(--text)' }}>{step.message}</p>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountCompleteComponents() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Union-find keeps each component's vertex count and edge count. A component with k vertices is complete exactly when it has k(k-1)/2 edges, because no pair can be missing.</p>
   </>} />
 }

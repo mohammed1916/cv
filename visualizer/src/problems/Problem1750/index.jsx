@@ -1,10 +1,37 @@
 import authoredExamples0 from '../../config/examples/collection--1750.js';
-
-import SequenceGuidedWorkspace from '../families/sequenceStories/SequenceGuidedWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
+import { renderSequenceVisual } from '../families/sequenceStories/SequenceStory';
 import { definitions } from '../families/collectionStories/definitionGroups/advance.js';
-import withProblemStory from '../../components/shared/withProblemStory';
-import storyGuide from './storyGuide.json';
+import edgeCaseData from './edgeCaseData.json';
 
 const definition = { ...definitions[1750], examples: authoredExamples0 };
-function Visualizer() { return <SequenceGuidedWorkspace definition={definition} />; }
-export default withProblemStory(Visualizer, storyGuide);
+
+// The family's own picture (renderSequenceVisual) is drawn at each recorded frame; the guided stages supply the rest.
+const renderVisual = ({ step }) => renderSequenceVisual(step, definition);
+
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { definition.parse(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ step: run.frames.at(-1) }),
+}
+
+export default function Visualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition}
+      edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={() => (
+        <>
+          <h3>What this achieves</h3>
+          <p>{definition.strategy}</p>
+        </>
+      )}
+    />
+  );
+}

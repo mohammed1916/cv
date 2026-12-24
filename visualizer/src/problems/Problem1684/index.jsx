@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: meta.number,
@@ -31,8 +30,8 @@ const letterTile = (state) => ({
   color: state === 'allowed' ? 'var(--on-primary, #fff)' : 'var(--text)',
 })
 
-export default function ConsistentStrings() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => {
     const { allowed, word, wordIndex, charIndex, outcome, count } = step.snapshot
     return <>
       <div role="img" aria-label="Allowed letters" style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 10 }}>
@@ -60,7 +59,22 @@ export default function ConsistentStrings() {
       </div>}
       <output aria-label="Consistent count">Consistent words so far: <strong>{count}</strong> of {run.input.words.length}</output>
     </>
-  }} renderReasoning={({ step }) => <>
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function ConsistentStrings() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={({ step }) => <>
     <p><strong>Set lookup:</strong> put the allowed letters in a set once, so each letter of each word is a constant-time check.</p>
     <p><strong>Stop early:</strong> one disallowed letter settles the word, so the rest of that word is not read.</p>
     {step.snapshot.word !== null && <p>Current word: {step.snapshot.word}</p>}

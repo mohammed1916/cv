@@ -1,8 +1,7 @@
+import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2421',
@@ -29,9 +28,7 @@ const definition = {
   ],
 }
 
-export default function GoodPaths() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="Node values" length={run.input.vals.length} valueAt={i => run.input.vals[i]}
       active={step.edge ? step.edge[1] : -1}
       roleAt={i => (step.edge && i === step.edge[0] ? 'l' : step.edge && i === step.edge[1] ? 'r' : '')} />
@@ -40,7 +37,22 @@ export default function GoodPaths() {
     </ul>
     <output aria-label="Good paths">{`good paths ${step.count}`}</output>
     <p role="status">{step.message}</p>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function GoodPaths() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>A good path's ends share a value, and nothing on the path is larger than that value. Join nodes in order of their larger endpoint, so every path between two nodes is available once all values along it are at or below the level being joined.</p>
     <p>When two groups join at level v, each node of value v in one group pairs with each node of value v in the other, and each pair is a good path.</p>
   </>} />

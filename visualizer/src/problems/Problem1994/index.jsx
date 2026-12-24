@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1994',
@@ -20,10 +19,8 @@ const definition = {
   ],
 }
 
-export default function NumberOfGoodSubsets() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ step }) => {
       const { value, states, ones, primes } = step.snapshot
       const label = mask => primes.filter((_, i) => mask & (1 << i)).join('·') || '1'
       return <>
@@ -37,6 +34,22 @@ export default function NumberOfGoodSubsets() {
         {states.length > 40 && <p>{states.length - 40} more states are not listed.</p>}
         <p>{value !== null ? `Value ${value} has been added.` : 'No value added yet.'} The number of 1s is <strong>{ones}</strong>, so the final count is doubled that many times.</p>
       </>
-    }}
+    }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function NumberOfGoodSubsets() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases}
+    renderVisual={renderVisual}
     renderReasoning={() => <p>A good subset's product is squarefree and above 1, so each value adds at most one of its copies and its primes must be unused so far. Tracking used primes as a bit mask counts these subsets.</p>} />
 }

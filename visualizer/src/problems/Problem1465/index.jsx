@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes from './LearningScenes'
-import { getLearningSteps, EXAMPLES } from './learningSteps'
+import { EXAMPLES } from './learningSteps'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1465',
@@ -18,10 +17,7 @@ const definition = {
   examples: EXAMPLES.map(({ label, input }) => ({ label, input: JSON.stringify(input) })),
 }
 
-export default function MaxAreaAfterCuts() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ step }) => {
+const renderVisual = ({ step }) => {
     const s = step.snapshot
     const rail = (label, points, index) => <div key={label} style={{ marginBottom: 12 }}>
       <strong>{label}</strong>
@@ -37,8 +33,28 @@ export default function MaxAreaAfterCuts() {
       <p>{`Best horizontal gap: ${s.best.horizontal}. Best vertical gap: ${s.best.vertical}.`}</p>
       {s.gaps.length > 0 && <p>{`Gaps measured on this axis: ${s.gaps.join(', ')}`}</p>}
     </>
-  }} renderReasoning={() => <>
+  }
+const renderReasoning = () => <>
     <p><strong>Largest piece per axis:</strong> the biggest rectangle takes the biggest gap in each direction, because every cut runs all the way across.</p>
     <p><strong>Edges:</strong> adding 0 and the full length makes the first and last pieces count.</p>
-  </>} />
+  </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaxAreaAfterCuts() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={renderReasoning}
+    />
+  );
 }

@@ -1,8 +1,7 @@
+import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2243',
@@ -29,17 +28,30 @@ const definition = {
   ],
 }
 
-export default function DigitSumRounds() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label={step.round === 0 ? 'digits' : `digits after round ${step.round}`} length={step.current.length} valueAt={i => step.current[i]}
       active={step.at ?? -1} roleAt={i => `group ${Math.floor(i / run.input.k) + 1}`} />
     <ol aria-label="Group sums">
       {step.groups.map((g, i) => <li key={i}>{`${g.part} = ${g.sum}`}</li>)}
     </ol>
     <p role="status">{step.message}</p>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function DigitSumRounds() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+    renderVisual={renderVisual} renderReasoning={() => <>
     <p>Each round replaces every group of k digits with its digit sum, keeps the groups in order, and joins them. The string shrinks each round.</p>
     <p>The process stops when the string is no longer longer than k.</p>
   </>} />

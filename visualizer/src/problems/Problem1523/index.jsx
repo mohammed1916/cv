@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyGuide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 import { EXAMPLE_INPUTS } from './learningSteps.js'
 
 const definition = {
@@ -18,10 +17,7 @@ const definition = {
   examples: EXAMPLE_INPUTS.map(({ label, input }) => ({ label, input: JSON.stringify(input) })),
 }
 
-export default function OddInterval() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
       const { low, high, upto, below, answer } = step.snapshot
       const short = high - low <= 20
       const values = []
@@ -40,7 +36,23 @@ export default function OddInterval() {
         </div> : <p>The interval is too long to list. The formula uses only the two bounds.</p>}
         <p>Interval [{run.input.low}, {run.input.high}]</p>
       </>
-    }}
+    }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function OddInterval() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+    renderVisual={renderVisual}
     renderReasoning={() => <>
       <p><strong>Prefix trick:</strong> the odd integers in 0..n number (n + 1) // 2, so subtracting the count below low leaves the interval.</p>
       <p><strong>No loop:</strong> the bounds can reach 10^9, so the trace never enumerates the interval.</p>

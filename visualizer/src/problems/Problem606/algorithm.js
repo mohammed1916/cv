@@ -73,3 +73,10 @@ export const python = `def tree2str(root):
         return text
 
     return visit(build(root))`
+
+// Phases for the guided stage list. Each write frame is one node in preorder.
+export const phases = [
+  { id: 'start', label: 'Start', description: 'Begin with an empty output. The root value is the first thing written.' },
+  { id: 'write', label: 'Write node', description: 'Write this node value. If it has children, open a group for each child in left-then-right order, leaving an empty left group when only a right child exists.' },
+  { id: 'done', label: 'Result', description: 'Every node has been written and the bracket groups are closed.' },
+]

@@ -3,8 +3,7 @@ import RecordStateTable from '../../components/shared/RecordStateTable'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   question: "Remove k items so that the number of distinct values left is as small as possible.",
@@ -25,8 +24,7 @@ const definition = {
   complexity: 'O(n log n) time for the sort of the distinct counts, and O(n) extra space.',
 }
 
-export default function LeastUniqueVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const s = step.snapshot
     const arr = run.input.arr
     const rows = s.counts.map(r => ({ ...r, cheapest: s.sorted ? (s.sorted[0] === r.count ? 'next' : '') : '' }))
@@ -35,8 +33,28 @@ export default function LeastUniqueVisualizer() {
       <RecordStateTable label="Each value and how many copies it has" columns={['value', 'count']} rows={rows} activeRow={-1} />
       <StackLane title="Removals left and distinct values" items={[`removals left ${s.left ?? s.k}`, `distinct values ${s.unique ?? s.counts.length}`]} />
     </>
-  }} renderReasoning={({ step }) => <>
+  }
+const renderReasoning = ({ step }) => <>
     <p><strong>Remove whole values:</strong> removing a value means removing all of its copies, so the cheapest values to remove are those with the smallest counts.</p>
     <p>{step.message}</p>
-  </>} />
+  </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function LeastUniqueVisualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={renderReasoning}
+    />
+  );
 }

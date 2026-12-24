@@ -1,10 +1,9 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
-import { StoryGuideContext } from '../../components/shared/StoryGuideContext';
 import authoredExamples from '../../config/examples/valid-parentheses.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import ValidParenthesesScene from './ValidParenthesesScene';
+import edgeCaseData from './edgeCaseData.json'
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap });
 
@@ -23,15 +22,30 @@ const definition = {
   ],
 };
 
-function ValidParenthesesVisualizer() {
-  return <GuidedProblemWorkspace definition={definition}
-    renderVisual={({ run, step }) => <ValidParenthesesScene run={run} step={step} />}
-    renderReasoning={({ step }) => <>
-      <p>{step.message}</p>
-      <p>A closer only needs the newest unmatched opener, so the stack top is the only value that has to be checked.</p>
-    </>} />;
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => <ValidParenthesesScene run={run} step={step} />
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { definition.parse(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
 }
 
-export default function WithStoryGuide() {
-  return <StoryGuideContext.Provider value={storyGuide}><ValidParenthesesVisualizer /></StoryGuideContext.Provider>
+export default function ValidParenthesesVisualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={({ step }) => <>
+      <p>{step.message}</p>
+      <p>A closer only needs the newest unmatched opener, so the stack top is the only value that has to be checked.</p>
+    </>}
+    />
+  )
 }

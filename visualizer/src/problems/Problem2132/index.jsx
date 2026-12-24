@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2132',
@@ -30,14 +29,9 @@ const definition = {
   ],
 }
 
-export default function Problem2132Visualizer() {
-  return (
-    <GuidedProblemWorkspace
-      definition={definition}
-      storyguide={storyguide}
-      getLearningSteps={getLearningSteps}
-      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-      renderVisual={({ step }) => (
+
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ step }) => (
         <GraphTraversalView
           title="Grid: dark cells are occupied; the outlined cell is the stamp corner"
           grid={{ rows: step.grid.length, cols: step.grid[0].length, blocked: (r, c) => step.grid[r][c] === 1, text: (r, c) => (step.grid[r][c] === 1 ? '#' : '') }}
@@ -49,8 +43,26 @@ export default function Problem2132Visualizer() {
           showFrontier={false}
           legend={{ frontier: 'cells under this stamp', visited: 'covered by a valid stamp', current: 'stamp corner' }}
         />
-      )}
-      renderReasoning={({ step }) => <p>{step.message}</p>}
+      )
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem2132Visualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={({ step }) => <p>{step.message} {"A stamp may sit at a corner only if its rectangle has no occupied cell, which a 2D prefix sum checks in constant time; a difference array marks the covered cells."}</p>}
     />
-  )
+  );
 }

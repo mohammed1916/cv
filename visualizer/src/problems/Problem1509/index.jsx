@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, phases, code, python } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1509',
@@ -26,8 +25,7 @@ const definition = {
 const KEPT = 'color-mix(in srgb, var(--success) 35%, var(--surface2))'
 const REMOVED = 'var(--surface)'
 
-export default function MinDifferenceThreeMoves() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
+const renderVisual = ({ step }) => {
     const { sorted, left, right, best } = step.snapshot
     const hasWindow = left !== null && left !== undefined
     return <>
@@ -52,7 +50,22 @@ export default function MinDifferenceThreeMoves() {
       {hasWindow && <p>Changes: {left} smallest and {3 - left} largest values are moved into the window. Kept window: l = {left} to r = {right}; width {sorted[right] - sorted[left]}.</p>}
       <p>Narrowest width so far: <strong>{best === Infinity || best === null || best === undefined ? 'none yet' : best}</strong></p>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinDifferenceThreeMoves() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Three changes remove at most three values.</strong> Changing a value to any other is best when it moves an extreme value inward, so only the smallest and largest values matter.</p>
     <p><strong>Four splits.</strong> Remove a smallest and 3 - a largest, for a from 0 to 3. The kept values are one contiguous window of the sorted list.</p>
   </>} />

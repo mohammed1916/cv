@@ -2,8 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, codeLines, python, pythonLineMap, phases } from './algorithm'
-import storyGuide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const examples = [
   { label: 'Four classmates', input: '{"start":[2,6,9,4],"end":[5,8,12,9],"query":7}' },
@@ -26,18 +25,34 @@ const definition = {
   complexity: 'O(n) time for n students, and O(1) extra space.',
 }
 
-export default function HomeworkTimeVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
       const s = step.snapshot
       return <>
         <RecordStateTable label={`Students checked at time ${s.query}`} columns={['student', 'start', 'end', 'busy']} rows={s.rows} activeRow={s.current ?? -1} />
         <StackLane title="Students doing homework" items={[`${s.count} of ${run.input.start.length}`]} />
       </>
-    }}
-    renderReasoning={({ step }) => <>
+    }
+const renderReasoning = ({ step }) => <>
       <p><strong>Interval check:</strong> each student is an interval, and the query time is either inside it or not, so one comparison per student decides.</p>
       <p>{step.message}</p>
-    </>} />
+    </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function HomeworkTimeVisualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={renderReasoning}
+    />
+  );
 }

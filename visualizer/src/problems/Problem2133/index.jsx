@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2133',
@@ -29,17 +28,30 @@ const definition = {
   ],
 }
 
+
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ step }) => (
+        <RecordStateTable label="Rows and columns: values seen and numbers missing" columns={['line', 'values', 'missing']} rows={step.rows} activeRow={step.rows.length - 2 >= 0 ? step.rows.length - 2 : 0} />
+      )
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function Problem2133Visualizer() {
   return (
     <GuidedProblemWorkspace
-      definition={definition}
-      storyguide={storyguide}
-      getLearningSteps={getLearningSteps}
-      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-      renderVisual={({ step }) => (
-        <RecordStateTable label="Rows and columns: values seen and numbers missing" columns={['line', 'values', 'missing']} rows={step.rows} activeRow={step.rows.length - 2 >= 0 ? step.rows.length - 2 : 0} />
-      )}
-      renderReasoning={({ step }) => <p>{step.message}</p>}
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={({ step }) => <p>{step.message} {"Keep a set for each row and column and check that each has n distinct values."}</p>}
     />
-  )
+  );
 }

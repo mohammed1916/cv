@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1690',
@@ -26,10 +25,8 @@ const definition = {
 
 const cell = { padding: '4px 8px', border: '1px solid var(--border)', fontFamily: 'monospace', textAlign: 'center', color: 'var(--text)' }
 
-export default function StoneGameVII() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => {
       const { table, interval, takeLeft, takeRight, stones } = step.snapshot
       const values = stones ?? run.input
       const n = values.length
@@ -57,7 +54,23 @@ export default function StoneGameVII() {
           })}</tr>)}</tbody>
         </table>
       </>
-    }}
+    }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function StoneGameVII() {
+  return <GuidedProblemWorkspace definition={definition}
+    edgeCases={edgeCases} renderVisual={renderVisual}
     renderReasoning={({ run }) => <>
       <p><strong>Key idea:</strong> whatever a player removes, the opponent then plays the remaining row. So each choice scores the remaining sum minus the opponent's best difference on that smaller row.</p>
       <p><strong>Table:</strong> the cell for the interval i..j only needs the two shorter intervals next to it, so we fill the table by growing length. {run.input.length === 1 ? 'A single stone scores 0.' : ''}</p>

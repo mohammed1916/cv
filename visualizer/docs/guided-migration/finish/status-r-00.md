@@ -1,0 +1,44 @@
+# Guided migration status r-00
+
+folder | migrated | already migrated | skipped: reason
+--- | --- | --- | ---
+Problem1 | migrated | | 
+Problem2 | migrated | | 
+Problem3 | migrated | | 
+Problem4 | migrated | | 
+Problem5 | migrated | | 
+Problem6 | migrated | | 
+Problem7 | migrated | | 
+Problem8 | migrated | | 
+Problem9 | migrated | | 
+Problem10 | migrated | | 
+Problem11 | migrated | | 
+Problem14 | migrated | | 
+Problem15 | migrated | | 
+Problem16 | migrated | | 
+Problem17 | migrated | | 
+Problem18 | migrated | | 
+Problem19 | migrated | | 
+Problem20 | migrated | | 
+Problem21 | migrated | | 
+Problem22 | migrated | | 
+Problem23 | migrated | | 
+Problem24 | migrated | | 
+Problem25 | migrated | | 
+Problem26 | migrated | | 
+Problem27 | migrated | | 
+Problem28 | migrated | | 
+Problem29 | migrated | | 
+Problem31 | migrated | | 
+Problem32 | migrated | | 
+Problem33 | migrated | | 
+Problem34 | migrated | | 
+Problem35 | migrated | | 
+Problem41 | migrated | | 
+Problem46 | migrated | | 
+Problem47 | migrated | | 
+Problem48 | migrated | | 
+Problem49 | migrated | | 
+Problem50 | migrated | | 
+Problem51 | migrated | | 
+Problem56 | migrated | | 

@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1992',
@@ -21,10 +20,8 @@ const definition = {
   ],
 }
 
-export default function FindAllGroupsOfFarmland() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ step }) => {
     const { land, cell, groups, group } = step.snapshot
     const inGroup = (r, c) => groups.some(([t, l, b, rr]) => r >= t && r <= b && c >= l && c <= rr)
     return <>
@@ -42,5 +39,21 @@ export default function FindAllGroupsOfFarmland() {
       <p>Groups found: <strong>{groups.length}</strong>{group ? `; latest group [top ${group[0]}, left ${group[1]}, bottom ${group[2]}, right ${group[3]}]` : ''}.</p>
       <p>Each group is reported by its top-left and bottom-right corners, since groups are rectangles that do not touch.</p>
     </>
-  }} renderReasoning={() => <p>Because groups are rectangles and never touch, the first farmland cell met in row-major order is always a top-left corner. The bottom-right corner is found by walking the top row and left column.</p>} />
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function FindAllGroupsOfFarmland() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases}
+    renderVisual={renderVisual} renderReasoning={() => <p>Because groups are rectangles and never touch, the first farmland cell met in row-major order is always a top-left corner. The bottom-right corner is found by walking the top row and left column.</p>} />
 }

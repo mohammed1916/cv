@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1518',
@@ -30,10 +29,7 @@ function Tile({ label, value }) {
   </div>
 }
 
-export default function WaterBottles() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ step }) => {
+const renderVisual = ({ step }) => {
       const { round, drunk, empty, fresh, numExchange } = step.snapshot
       return <>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -43,7 +39,23 @@ export default function WaterBottles() {
           <Tile label={`Received (${numExchange} empties each)`} value={fresh} />
         </div>
       </>
-    }}
+    }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function WaterBottles() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+    renderVisual={renderVisual}
     renderReasoning={() => <>
       <p><strong>Recycle the empties:</strong> every exchange returns one full bottle, and that bottle becomes one more empty after it is drunk.</p>
       <p><strong>Keep the remainder:</strong> empties that cannot be traded stay in the count, so the next round starts from empty % numExchange plus the new bottles.</p>

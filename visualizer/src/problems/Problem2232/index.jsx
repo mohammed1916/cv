@@ -1,8 +1,7 @@
+import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2232',
@@ -29,16 +28,29 @@ const definition = {
   ],
 }
 
-export default function MinimizeWithParentheses() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => <>
+const renderVisual = ({ step }) => <>
     <IndexedSequence label="candidate characters" length={step.shown.length} valueAt={i => step.shown[i]}
       active={step.shown.indexOf('+')}
       roleAt={i => (step.shown[i] === '(' || step.shown[i] === ')' ? 'paren' : step.shown[i] === '+' ? 'plus' : '')} />
     <output aria-label="Candidate value">{step.value === null ? 'not evaluated' : `${step.shown} = ${step.value}`}</output>
     <p aria-label="Best so far">{step.best ? `Best so far: ${step.best}` : 'No candidate yet'}</p>
     <p role="status">{step.message}</p>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimizeWithParentheses() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>The parentheses must open somewhere in the left number and close somewhere in the right number. Each choice gives a product of the outer digits with a sum in the middle.</p>
     <p>A prefix of the left number multiplies the group, and a suffix of the right number multiplies it too. An empty prefix or suffix counts as the factor 1.</p>
   </>} />

@@ -1,9 +1,8 @@
+import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2709',
@@ -33,15 +32,28 @@ const definition = {
   ],
 }
 
-export default function GcdTraversal() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="nums" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={step.current ?? -1} roleAt={i => (step.neighbour === i ? 'r' : '')} />
     <GraphTraversalView title="Indices sharing a prime factor" n={run.input.nums.length} edges={step.edges}
       labels={run.input.nums.map((v, i) => `${i}:${v}`)} current={step.current} neighbour={step.neighbour} tags={step.tags} showFrontier={false} />
     <p role="status" style={{ color: 'var(--text)' }}>{step.prime !== null ? `Prime ${step.prime}. ` : ''}{step.message}</p>
     {step.result !== null && <output aria-label="Traversal result">{`All pairs traversable: ${step.result}`}</output>}
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function GcdTraversal() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Two values can be linked when they share a prime factor, and a path may pass through other values. Each prime remembers the first index that owns it, so later indices with that prime join the same group.</p>
     <p>All indices can be traversed exactly when they end in one group. A value 1 has no prime, so it is cut off whenever there is more than one number.</p>
   </>} />

@@ -1,8 +1,7 @@
+import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2302',
@@ -30,8 +29,7 @@ const definition = {
   ],
 }
 
-export default function LowScoreSubarrays() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const nums = run.input.nums
     const inWindow = i => step.l >= 0 && i >= step.l && i <= step.r
     return <>
@@ -40,7 +38,22 @@ export default function LowScoreSubarrays() {
       <output aria-label="Window score">{step.l >= 0 && step.r >= 0 ? `window sum ${step.total}, length ${step.r - step.l + 1}, score ${step.total * (step.r - step.l + 1)} (limit below ${run.input.k})` : `count ${step.count}`}</output>
       <p role="status">{step.message}</p>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function LowScoreSubarrays() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>The score grows with each element, so for every right end r the windows that score below k form a block that starts at some l and ends at r.</p>
     <p>Move l right while the window is too big. Since values are positive, l never moves back, and each window ending at r adds r - l + 1 to the answer.</p>
   </>} />

@@ -1,7 +1,7 @@
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm'
+
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases,
@@ -40,15 +40,28 @@ function DisplayScene({ step }) {
   </div>
 }
 
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => <DisplayScene step={run.frames.at(-1)} />,
+}
+
 export default function DisplayTable() {
   return (
     <GuidedProblemWorkspace
+      edgeCases={edgeCases}
       definition={definition}
-      storyguide={storyguide}
-      getLearningSteps={getLearningSteps}
-      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
       renderVisual={({ step }) => <DisplayScene step={step} />}
-      renderReasoning={({ step }) => <p>{phases.find(p => p.id === step.phase)?.description}</p>}
+      renderReasoning={({ step }) => <>
+        <p>{phases.find(p => p.id === step.phase)?.description}</p>
+        <p>Each order lands in its table's row and food's column in one pass. Foods and tables are then sorted so the header and row labels come out in order, and a pair that never occurs prints as zero.</p>
+      </>}
     />
   )
 }

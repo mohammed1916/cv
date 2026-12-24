@@ -1,8 +1,7 @@
+import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2487',
@@ -28,13 +27,7 @@ const definition = {
   ],
 }
 
-export default function RemoveNodes() {
-  return <GuidedProblemWorkspace
-    definition={definition}
-    storyguide={storyguide}
-    getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
       const values = run.input.values
       return <>
         <IndexedSequence label="list (head first)" length={values.length} valueAt={i => values[i]} active={step.i}
@@ -42,7 +35,24 @@ export default function RemoveNodes() {
         <p aria-label="Kept nodes">{`kept so far: ${step.kept.join(' -> ') || 'none'}`}</p>
         <p role="status">{step.message}</p>
       </>
-    }}
+    }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function RemoveNodes() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases}
+    definition={definition}
+    renderVisual={renderVisual}
     renderReasoning={() => <>
       <p>A node must go when a larger value appears somewhere to its right. Walking from the head, a new value removes the smaller kept values before it, because each of them now has a larger value to its right.</p>
       <p>A kept node has no larger value after it, so the stack left at the end is exactly the new list in its original order.</p>

@@ -1,9 +1,8 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes from './LearningScenes'
-import { getLearningSteps, EXAMPLES } from './learningSteps.js'
+import { EXAMPLES } from './learningSteps'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   question: "Decide whether a walk of unit moves crosses its own path.",
@@ -17,18 +16,34 @@ const definition = {
   complexity: 'O(n) time and O(n) space for the set of visited positions.',
 }
 
-export default function PathCrossingVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
       const s = step.snapshot
       return <>
         <StackLane title="Path so far" items={[...run.input.slice(0, s.visited.length - 1)].map((c, i) => `${i + 1}. ${c}`)} />
         <StackLane title="Visited positions" items={s.visited.map(v => `(${v})`)} note={`now at (${s.x}, ${s.y})${s.crossed ? ' - crossing' : ''}`} />
       </>
-    }}
-    renderReasoning={({ step }) => <>
+    }
+const renderReasoning = ({ step }) => <>
       <p><strong>Remember every point:</strong> a set of visited coordinates answers "have we been here" in constant time per step.</p>
       <p>{step.message}</p>
-    </>} />
+    </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function PathCrossingVisualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={renderReasoning}
+    />
+  );
 }

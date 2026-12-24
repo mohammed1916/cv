@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1526',
@@ -24,8 +23,7 @@ const definition = {
   ],
 }
 
-export default function MinIncrements() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+const renderVisual = ({ step }) => {
     const { heights, index, previous } = step.snapshot
     const max = Math.max(1, ...heights)
     return <>
@@ -38,7 +36,22 @@ export default function MinIncrements() {
       <p>{index === null ? 'Starting line at height 0.' : `Previous height ${previous}, current height ${heights[index]}.`}</p>
       <p>Running total: <strong>{step.snapshot.total}</strong></p>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinIncrements() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Layer view:</strong> each operation adds one layer to a stretch of the line, so a rise of r above the previous height must start r new layers.</p>
     <p><strong>Why drops cost nothing:</strong> when a height falls or stays level, the layers already placed can simply stop earlier, so only rises are paid for.</p>
   </>} />

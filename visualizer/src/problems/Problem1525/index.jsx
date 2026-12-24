@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1525',
@@ -23,8 +22,7 @@ const definition = {
   ],
 }
 
-export default function GoodSplits() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const { pos, split, left, right, good, matched } = step.snapshot
     const s = run.input.s
     return <>
@@ -43,7 +41,22 @@ export default function GoodSplits() {
       </table>
       <p>Good splits so far: <strong>{good}</strong>{split != null && matched != null ? ` · split after ${split}: ${matched ? 'equal' : 'not equal'}` : ''}</p>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function GoodSplits() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Two scans:</strong> one pass from the left and one from the right give the distinct-letter count for every prefix and suffix.</p>
     <p><strong>Split rule:</strong> a split after position i is good when the prefix through i and the suffix from i + 1 have the same distinct count.</p>
   </>} />

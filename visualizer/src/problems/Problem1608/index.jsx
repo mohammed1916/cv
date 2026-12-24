@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyGuide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1608',
@@ -44,17 +43,32 @@ function ThresholdBars({ nums, x }) {
   </figure>
 }
 
+const renderVisual = ({ step }) => {
+  const { nums, x, count } = step.snapshot
+  return <>
+    <ThresholdBars nums={nums} x={x} />
+    <AnswerRangeBar title="Candidate range for x" min={0} max={nums.length} low={x ?? 0} high={nums.length} probe={count === null ? null : x} verdict={count === x} />
+    <p>{x === null ? `Candidates run from 0 to the array length, ${nums.length}.` : `Candidate x = ${x}.`}</p>
+    <p>{count === null ? 'No count yet.' : `Entries at least x: ${count}. The candidate matches when this equals x.`}</p>
+  </>
+}
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function SpecialValue() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
-    const { nums, x, count } = step.snapshot
-    return <>
-      <ThresholdBars nums={nums} x={x} />
-      <AnswerRangeBar title="Candidate range for x" min={0} max={nums.length} low={x ?? 0} high={nums.length} probe={count === null ? null : x} verdict={count === x} />
-      <p>{x === null ? `Candidates run from 0 to the array length, ${nums.length}.` : `Candidate x = ${x}.`}</p>
-      <p>{count === null ? 'No count yet.' : `Entries at least x: ${count}. The candidate matches when this equals x.`}</p>
-    </>
-  }} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Bounded candidates:</strong> the answer cannot exceed the number of entries, so only 0 to n need checking.</p>
     <p><strong>Exact match:</strong> a candidate works only when the count of qualifying entries equals the candidate itself.</p>
+    <p><strong>Edge notes:</strong> all zeros have no solution, values larger than the length still cap the candidate at the length, and a count that jumps past the candidate means no match.</p>
   </>} />
 }

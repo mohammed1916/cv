@@ -1,10 +1,9 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
-import { StoryGuideContext } from '../../components/shared/StoryGuideContext';
 import authoredExamples from '../../config/examples/local--24.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import SwapNodesInPairsScene from './SwapNodesInPairsScene';
+import edgeCaseData from './edgeCaseData.json'
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -22,10 +21,26 @@ const definition = {
   ],
 }
 
-function SwapNodesInPairsVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <SwapNodesInPairsScene run={run} step={step} />} />
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => <SwapNodesInPairsScene run={run} step={step} />
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { definition.parse(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
 }
 
-export default function WithStoryGuide() {
-  return <StoryGuideContext.Provider value={storyGuide}><SwapNodesInPairsVisualizer /></StoryGuideContext.Provider>
+export default function SwapNodesInPairsVisualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisual}
+    />
+  )
 }

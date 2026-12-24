@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2001',
@@ -19,9 +18,8 @@ const definition = {
   ],
 }
 
-export default function NumberOfInterchangeableRectangles() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ step }) => {
     const { rects, index, key, groups, pairs } = step.snapshot
     return <>
       <table aria-label="Rectangles and their ratio keys" style={{ borderCollapse: 'collapse', fontFamily: 'monospace', color: 'var(--text)' }}>
@@ -34,7 +32,22 @@ export default function NumberOfInterchangeableRectangles() {
       <p>Counts by ratio: {groups.length ? groups.map(([k, c]) => `${k}: ${c}`).join(' · ') : 'none yet'}</p>
       <p>Pairs so far: <strong>{pairs}</strong>{key ? `, current ratio ${key}` : ''}.</p>
     </>
-  }} renderReasoning={() => <p>Two rectangles are interchangeable when their width-to-height ratios match. Reducing each pair by its gcd gives a key that is equal exactly when the ratios are equal.</p>} />
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function NumberOfInterchangeableRectangles() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <p>Two rectangles are interchangeable when their width-to-height ratios match. Reducing each pair by its gcd gives a key that is equal exactly when the ratios are equal.</p>} />
 }
 
 function gcdOf(a, b) { return b === 0 ? a : gcdOf(b, a % b) }

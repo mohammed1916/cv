@@ -1,8 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes from './LearningScenes'
-import { getLearningSteps } from './learningSteps'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2015',
@@ -21,8 +19,11 @@ const definition = {
   ],
 }
 
-export default function AverageHeightOfBuildings() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const renderVisual = ({ step }) => {
     const { buildings, points, point, segments, sum, count } = step.snapshot
     const lo = points[0] ?? 0, hi = points[points.length - 1] ?? 1
     const span = Math.max(1, hi - lo)
@@ -42,5 +43,22 @@ export default function AverageHeightOfBuildings() {
       <p>Sweep at <strong>{point ?? '-'}</strong>: {count} building(s) cover the stretch from l = {point ?? '-'} to r = {points[points.indexOf(point) + 1] ?? '-'}, total height {sum}.</p>
       <p>Segments so far: {segments.length ? segments.map(([l, r, a]) => `[${l}, ${r}) avg ${a}`).join(' · ') : 'none'}</p>
     </>
-  }} renderReasoning={() => <p>Between consecutive boundaries nothing changes, so each stretch has one floored average. Stretches with the same average that touch are merged into one segment.</p>} />
+  }
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ step: run.frames.at(-1) }),
+}
+
+export default function AverageHeightOfBuildings() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition}
+      edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={() => <p>Between consecutive boundaries nothing changes, so each stretch has one floored average. Stretches with the same average that touch are merged into one segment.</p>}
+    />
+  )
 }

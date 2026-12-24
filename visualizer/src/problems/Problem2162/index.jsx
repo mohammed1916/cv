@@ -1,9 +1,8 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 import { edgeExamples } from './learningSteps'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2162',
@@ -30,17 +29,28 @@ const definition = {
   ],
 }
 
+const renderVisual = ({ step }) => (
+        <RecordStateTable label="Ways to show the target time" columns={['minutes', 'seconds', 'digits', 'cost']} rows={step.rows} activeRow={step.rows.length - 1} />
+      )
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function Problem2162Visualizer() {
   return (
     <GuidedProblemWorkspace
-      definition={definition}
-      storyguide={storyguide}
-      getLearningSteps={getLearningSteps}
-      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-      renderVisual={({ step }) => (
-        <RecordStateTable label="Ways to show the target time" columns={['minutes', 'seconds', 'digits', 'cost']} rows={step.rows} activeRow={step.rows.length - 1} />
-      )}
-      renderReasoning={({ step }) => <p>{step.message}</p>}
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={({ step }) => <p>{step.message} Each valid minute and second split of the duration is priced by counting the finger moves needed to type its digits.</p>}
     />
   )
 }

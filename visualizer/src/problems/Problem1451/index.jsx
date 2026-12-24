@@ -1,8 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import { getLearningSteps } from './learningSteps'
-import LearningScenes from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 // Authored for this site: sentences chosen for the visual, not copied from any statement.
 const longRun = Array.from({ length: 50 }, (_, i) => 'q'.repeat(((i * 7) % 50) + 1)).join(' ')
@@ -27,10 +25,7 @@ const definition = {
   ],
 }
 
-export default function RearrangeWordsInASentence() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ step }) => {
+const renderVisual = ({ step }) => {
       const { order, hole, picked } = step.snapshot
       return <>
         <div role="list" aria-label="Words in current order" style={{ display: 'flex', gap: 6, flexWrap: 'wrap', minHeight: 40 }}>
@@ -42,10 +37,29 @@ export default function RearrangeWordsInASentence() {
         <p>Picked word: {picked ?? 'none'}{hole !== null ? ` · open place ${hole}` : ''}</p>
         <p>{step.message}</p>
       </>
-    }}
-    renderReasoning={({ step }) => <>
+    }
+const renderReasoning = ({ step }) => <>
       <p><strong>Order:</strong> words are sorted by length only. Equal lengths keep their original order, because a longer word moves right only when it is strictly longer.</p>
       <p><strong>Capitals:</strong> every word is lowercased first, then only the first word of the result is capitalized.</p>
       <p>{step.message}</p>
-    </>} />
+    </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function RearrangeWordsInASentence() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={renderReasoning}
+    />
+  );
 }

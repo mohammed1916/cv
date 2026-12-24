@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1605',
@@ -23,29 +22,42 @@ const definition = {
   ],
 }
 
+const renderVisual = ({ step }) => {
+  const { rowLeft, colLeft, grid, i, j, placed } = step.snapshot
+  const cell = { width: 56, height: 40, textAlign: 'center', border: '1px solid var(--border)', color: 'var(--text)' }
+  return <>
+    <table aria-label="Grid being filled" style={{ borderCollapse: 'collapse', fontFamily: 'monospace', color: 'var(--text)' }}>
+      <thead><tr><th />{colLeft.map((_, k) => <th key={k} style={{ color: k === j ? 'var(--primary)' : 'var(--text)' }}>col {k + 1}{k === j ? ' (j)' : ''}</th>)}<th>row left</th></tr></thead>
+      <tbody>{grid.map((row, r) => <tr key={r}>
+        <th style={{ color: r === i ? 'var(--primary)' : 'var(--text)' }}>row {r + 1}{r === i ? ' (i)' : ''}</th>
+        {row.map((value, k) => <td key={k} style={{ ...cell,
+          background: placed && placed.i === r && placed.j === k ? 'color-mix(in srgb, var(--success) 30%, transparent)' : r === i && k === j ? 'var(--surface2)' : 'transparent' }}>{value}</td>)}
+        <td>{rowLeft[r]}</td>
+      </tr>)}</tbody>
+      <tfoot><tr><th>col left</th>{colLeft.map((v, k) => <td key={k} style={{ textAlign: 'center' }}>{v}</td>)}</tr></tfoot>
+    </table>
+    <p>{placed ? `Last placed value: ${placed.v} at (${placed.i + 1}, ${placed.j + 1}).` : 'No value placed in this step.'}</p>
+    <p style={{ color: 'var(--text-muted)' }}>i marks the current row and j the current column. Whichever one is satisfied moves on; the other keeps its remainder.</p>
+  </>
+}
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function FillMatrix() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => {
-      const { rowLeft, colLeft, grid, i, j, placed } = step.snapshot
-      const cell = { width: 56, height: 40, textAlign: 'center', border: '1px solid var(--border)', color: 'var(--text)' }
-      return <>
-        <table aria-label="Grid being filled" style={{ borderCollapse: 'collapse', fontFamily: 'monospace', color: 'var(--text)' }}>
-          <thead><tr><th />{colLeft.map((_, k) => <th key={k} style={{ color: k === j ? 'var(--primary)' : 'var(--text)' }}>col {k + 1}{k === j ? ' (j)' : ''}</th>)}<th>row left</th></tr></thead>
-          <tbody>{grid.map((row, r) => <tr key={r}>
-            <th style={{ color: r === i ? 'var(--primary)' : 'var(--text)' }}>row {r + 1}{r === i ? ' (i)' : ''}</th>
-            {row.map((value, k) => <td key={k} style={{ ...cell,
-              background: placed && placed.i === r && placed.j === k ? 'color-mix(in srgb, var(--success) 30%, transparent)' : r === i && k === j ? 'var(--surface2)' : 'transparent' }}>{value}</td>)}
-            <td>{rowLeft[r]}</td>
-          </tr>)}</tbody>
-          <tfoot><tr><th>col left</th>{colLeft.map((v, k) => <td key={k} style={{ textAlign: 'center' }}>{v}</td>)}</tr></tfoot>
-        </table>
-        <p>{placed ? `Last placed value: ${placed.v} at (${placed.i + 1}, ${placed.j + 1}).` : 'No value placed in this step.'}</p>
-        <p style={{ color: 'var(--text-muted)' }}>i marks the current row and j the current column. Whichever one is satisfied moves on; the other keeps its remainder.</p>
-      </>
-    }}
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
     renderReasoning={() => <>
       <p><strong>Smaller demand first:</strong> placing the smaller of the two remaining demands satisfies at least one row or column exactly.</p>
       <p><strong>Totals stay equal:</strong> the remaining row total always equals the remaining column total, so the walk never gets stuck.</p>
+      <p><strong>Edge notes:</strong> zero-demand lines stay empty, a single cell takes the whole demand, and an all-zero request yields an all-zero grid.</p>
     </>} />
 }

@@ -1,9 +1,8 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 import { EDGE_EXAMPLES } from './learningSteps'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: meta.number,
@@ -19,9 +18,8 @@ const definition = {
 }
 
 // Tape of appended pieces: each number is one block, its bits drawn in order.
-export default function ConcatenatedBinary() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => {
     const { i, width, result, bits } = step.snapshot
     const n = run.input
     const appended = i === null ? (step.phase === 'done' ? n : 0) : i
@@ -49,7 +47,22 @@ export default function ConcatenatedBinary() {
       </table>
       <p>{i === null ? 'Shaded blocks are powers of two, where the width grows.' : `Shift the result left by ${width} bit${width === 1 ? '' : 's'}, then add ${i}.`}</p>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function ConcatenatedBinary() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Width only changes at powers of two:</strong> a number has one more bit than the previous number exactly when it is a power of two.</p>
     <p><strong>Modulo at every step:</strong> shifting and adding before reducing gives the same remainder as reducing the full concatenation at the end.</p>
   </>} />

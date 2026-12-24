@@ -1,10 +1,9 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
+import storyGuide from './storyGuide.json'
 
 const fmt = v => (Number.isFinite(v) ? v : v < 0 ? '-∞' : '∞')
-
 const definition = {
   number: '1966',
   phases,
@@ -27,15 +26,10 @@ const definition = {
     { label: 'Extreme values', input: '[-10000,10000]' },
     { label: 'Long run: twelve values', input: '[-9915,-9663,-7307,-7295,-7077,-6789,-6309,-5704,-5659,-5355,-4590,-4405]' },
   ],
-}
+};
 
-export default function Problem1966Visualizer() {
-  return <GuidedProblemWorkspace
-    definition={definition}
-    storyguide={storyguide}
-    getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => {
       const nums = run.input.nums
       return <table aria-label="Binary search checks" style={{ borderCollapse: 'collapse' }}>
         <thead><tr><th>Position</th>{nums.map((_, i) => <th key={i}>{i}</th>)}</tr></thead>
@@ -46,10 +40,29 @@ export default function Problem1966Visualizer() {
           <tr><th>guaranteed</th>{nums.map((_, i) => <td key={i} style={{ textAlign: 'center', padding: '4px 8px', border: '1px solid var(--border)' }}>{step.ok && step.ok[i] !== undefined ? (step.ok[i] ? 'yes' : 'no') : ''}</td>)}</tr>
         </tbody>
       </table>
-    }}
-    renderReasoning={({ step }) => <>
-      <p>{step.message}</p>
-      <p>A value is found no matter where the pivots fall when its left neighbours are all smaller and its right neighbours all larger.</p>
-    </>}
-  />
+    }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem1966Visualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={({ step }) => <>
+        <p>{step.message}</p>
+        <p>{storyGuide.strategy}</p>
+      </>}
+    />
+  )
 }

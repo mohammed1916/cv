@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, phases, code, python, pythonLineMap } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1438',
@@ -63,9 +62,23 @@ function WindowVisual({ step, nums, limit }) {
   </div>
 }
 
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => <WindowVisual step={run.frames.at(-1)} nums={run.input.nums} limit={run.input.limit} />,
+}
+
 export default function LongestWithinAbsoluteLimit() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases}
     renderVisual={({ run, step }) => <WindowVisual step={step} nums={run.input.nums} limit={run.input.limit} />}
-    renderReasoning={() => <p>Each queue's front is the window's current extreme, so the spread can be read in constant time while the window slides. The left end l only moves forward.</p>} />
+    renderReasoning={() => <>
+      <p>Each queue's front is the window's current extreme, so the spread can be read in constant time while the window slides.</p>
+      <p>The left end only moves forward, so each index enters and leaves each queue at most once.</p>
+    </>} />
 }

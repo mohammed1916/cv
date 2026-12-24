@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes from './LearningScenes'
-import { getLearningSteps, edgeExamples } from './learningSteps.js'
+import edgeCaseData from './edgeCaseData.json'
+import { edgeExamples } from './learningSteps.js'
 
 const definition = {
   number: '1619',
@@ -24,31 +23,46 @@ const definition = {
   ],
 }
 
+const renderVisual = ({ run, step }) => {
+  const snap = step.snapshot
+  const values = snap.sorted ?? run.input.arr
+  const n = values.length
+  const removed = new Set([...snap.removedLow.map(v => `low:${v}`), ...snap.removedHigh.map(v => `high:${v}`)])
+  const lowCount = snap.removedLow.length
+  const highCount = snap.removedHigh.length
+  return <>
+    <div role="img" aria-label={snap.sorted ? 'Sorted values' : 'Input values'} style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
+      {values.map((value, index) => {
+        const dropped = snap.sorted && (index < lowCount || index >= n - highCount)
+        const kept = snap.kept && snap.sorted && index >= snap.k && index < n - snap.k
+        return <div key={index} data-index={index} style={{
+          minWidth: 36, padding: '4px 6px', boxSizing: 'border-box', textAlign: 'center', fontFamily: 'monospace',
+          border: '1px solid var(--border)', color: 'var(--text)',
+          background: dropped ? 'color-mix(in srgb, var(--error) 25%, transparent)' : kept ? 'color-mix(in srgb, var(--success) 28%, transparent)' : 'transparent', opacity: dropped ? 0.6 : 1,
+        }}>{value}{snap.sorted && index === snap.k ? <small> l</small> : null}{snap.sorted && index === n - snap.k - 1 ? <small> r</small> : null}</div>
+      })}
+    </div>
+    <p style={{ color: 'var(--text)' }}>{`Red values are dropped (${lowCount} from the bottom, ${highCount} from the top). Green values are kept. Removed ${lowCount} from the bottom and ${highCount} from the top (${removed.size} values total). Five percent of ${n} is ${snap.k}.`}</p>
+    {snap.kept && <output aria-label="Running total">{`Running total ${snap.total} over ${snap.kept.length} kept values`}</output>}
+  </>
+}
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function TrimmedMeanVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
-    const snap = step.snapshot
-    const values = snap.sorted ?? run.input.arr
-    const n = values.length
-    const removed = new Set([...snap.removedLow.map(v => `low:${v}`), ...snap.removedHigh.map(v => `high:${v}`)])
-    const lowCount = snap.removedLow.length
-    const highCount = snap.removedHigh.length
-    return <>
-      <div role="img" aria-label={snap.sorted ? 'Sorted values' : 'Input values'} style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
-        {values.map((value, index) => {
-          const dropped = snap.sorted && (index < lowCount || index >= n - highCount)
-          const kept = snap.kept && snap.sorted && index >= snap.k && index < n - snap.k
-          return <div key={index} data-index={index} style={{
-            minWidth: 36, padding: '4px 6px', boxSizing: 'border-box', textAlign: 'center', fontFamily: 'monospace',
-            border: '1px solid var(--border)', color: 'var(--text)',
-            background: dropped ? 'color-mix(in srgb, var(--error) 25%, transparent)' : kept ? 'color-mix(in srgb, var(--success) 28%, transparent)' : 'transparent', opacity: dropped ? 0.6 : 1,
-          }}>{value}{snap.sorted && index === snap.k ? <small> l</small> : null}{snap.sorted && index === n - snap.k - 1 ? <small> r</small> : null}</div>
-        })}
-      </div>
-      <p style={{ color: 'var(--text)' }}>{`Red values are dropped (${lowCount} from the bottom, ${highCount} from the top). Green values are kept. Removed ${lowCount} from the bottom and ${highCount} from the top (${removed.size} values total). Five percent of ${n} is ${snap.k}.`}</p>
-      {snap.kept && <output aria-label="Running total">{`Running total ${snap.total} over ${snap.kept.length} kept values`}</output>}
-    </>
-  }} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Sort first:</strong> the smallest and largest values are exactly the ones at the two ends of the sorted list, so removing them is just slicing.</p>
     <p><strong>Average what is left:</strong> divide the sum of the kept values by how many were kept, not by the original length.</p>
+    <p><strong>Edge notes:</strong> identical values give the same mean whatever is trimmed, duplicates at the trim boundary are counted by position, and unsorted input is sorted before trimming.</p>
   </>} />
 }

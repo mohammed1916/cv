@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1926',
@@ -27,29 +26,44 @@ const definition = {
   ],
 }
 
+const renderVisual = ({ run, step }) => {
+  const { maze, entrance } = run.input
+  const grid = {
+    rows: maze.length, cols: maze[0].length,
+    blocked: (r, c) => maze[r][c] === '+',
+    text: (r, c) => (maze[r][c] === '+' ? '#' : step.dist[r][c] >= 0 ? String(step.dist[r][c]) : ''),
+  }
+  return <>
+    <GraphTraversalView title="Breadth-first search from the entrance" grid={grid}
+      current={step.current} neighbour={step.neighbour} visited={step.reached} frontier={step.frontier} done={[]}
+      frontierKind="queue" frontierTitle="Queue (front first)" legend={{ done: 'finished' }} />
+    <p>The entrance is at {entrance[0]}, {entrance[1]}. Numbers in cells are step counts from the entrance. Border cells that are reached are exits.</p>
+    {step.result !== undefined && <output aria-label="Nearest exit">Nearest exit: {step.result}</output>}
+  </>
+}
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function Problem1926Visualizer() {
   return <GuidedProblemWorkspace
     definition={definition}
-    storyguide={storyguide}
-    getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => {
-      const { maze, entrance } = run.input
-      const grid = {
-        rows: maze.length, cols: maze[0].length,
-        blocked: (r, c) => maze[r][c] === '+',
-        text: (r, c) => (maze[r][c] === '+' ? '#' : step.dist[r][c] >= 0 ? String(step.dist[r][c]) : ''),
-      }
-      const visited = step.reached
-      const done = []
-      return <>
-        <GraphTraversalView title="Breadth-first search from the entrance" grid={grid}
-          current={step.current} neighbour={step.neighbour} visited={visited} frontier={step.frontier} done={done}
-          frontierKind="queue" frontierTitle="Queue (front first)" legend={{ done: 'finished' }} />
-        <p>The entrance is at {entrance[0]}, {entrance[1]}. Numbers in cells are step counts from the entrance. Border cells that are reached are exits.</p>
-        {step.result !== undefined && <output aria-label="Nearest exit">Nearest exit: {step.result}</output>}
-      </>
-    }}
-    renderReasoning={({ step }) => <p>{step.message}</p>}
+    edgeCases={edgeCases}
+    renderVisual={renderVisual}
+    renderReasoning={({ step }) => <>
+      <p>An exit is an empty cell on the first or last row or column; the entrance itself never counts. Starting from the entrance, cells are reached in rings of equal distance, so the first exit found is the closest one.</p>
+      <p>A queue processes cells first in, first out, so distances never decrease. Each cell is queued at most once, which keeps the work proportional to the grid size.</p>
+      <p>Depth-first search can find an exit at the end of a long winding path, so it does not give the fewest steps.</p>
+      {step.message && <p>{step.message}</p>}
+    </>}
   />
 }

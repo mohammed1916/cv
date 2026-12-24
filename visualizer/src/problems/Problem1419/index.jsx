@@ -1,8 +1,8 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases,
@@ -46,15 +46,28 @@ function FrogScene({ run, step }) {
   </>
 }
 
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => <FrogScene run={run} step={run.frames.at(-1)} />,
+}
+
 export default function FrogCroak() {
   return (
     <GuidedProblemWorkspace
+      edgeCases={edgeCases}
       definition={definition}
-      storyguide={storyguide}
-      getLearningSteps={getLearningSteps}
-      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
       renderVisual={({ run, step }) => <FrogScene run={run} step={step} />}
-      renderReasoning={({ step }) => <p>{phases.find(p => p.id === step.phase)?.description}</p>}
+      renderReasoning={({ step }) => <>
+        <p>{phases.find(p => p.id === step.phase)?.description}</p>
+        <p>Each sound moves one frog forward a stage, and a frog that finishes a croak returns to the pool for reuse. The peak number of frogs in the middle of a croak is the answer, and a letter with no waiting frog at its previous stage makes the sound stream invalid.</p>
+      </>}
     />
   )
 }

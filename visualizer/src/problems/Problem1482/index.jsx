@@ -2,8 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const examples = [
   { label: 'Feasible in the middle', input: '{"bloomDay":[7,3,9,2,8,4,6,5],"m":2,"k":3}' },
@@ -25,10 +24,7 @@ const definition = {
   complexity: 'O(n log(max day - min day)) time and O(1) extra space. The visualization caps the garden at 60 flowers.',
 }
 
-export default function BouquetDaysVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
       const s = step.snapshot
       const days = run.input.bloomDay
       const lo = s.lo ?? Math.min(...days), hi = s.hi ?? Math.max(...days)
@@ -38,9 +34,28 @@ export default function BouquetDaysVisualizer() {
         <IndexedSequence label="Bloom day of each flower" length={days.length} valueAt={i => days[i]} active={-1}
           roleAt={i => (s.mid !== null && s.mid !== undefined ? (days[i] <= s.mid ? 'bloomed by test day' : '') : '')} />
       </>
-    }}
-    renderReasoning={({ step }) => <>
+    }
+const renderReasoning = ({ step }) => <>
       <p>The test "can we make m bouquets by day d" only becomes easier as d grows, so the earliest working day is found by binary search over the day range.</p>
       <p>{step.message}</p>
-    </>} />
+    </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function BouquetDaysVisualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={renderReasoning}
+    />
+  );
 }

@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1513',
@@ -22,8 +21,7 @@ const definition = {
   ],
 }
 
-export default function OnesSubstrings() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const { index, run: block, total } = step.snapshot
     const chars = [...run.input.s]
     const hasBlock = index !== null && index !== undefined && block > 0
@@ -50,7 +48,22 @@ export default function OnesSubstrings() {
       </section>
       <p>Current block of ones: <strong>{block}</strong>{hasBlock ? ` (l = ${l}, r = ${r}), so ${block} substring${block === 1 ? '' : 's'} end at r` : ''} · Running total: <strong>{total}</strong></p>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function OnesSubstrings() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Ending here:</strong> a block of length L contributes L substrings that end at the current 1, namely the ones that start at each position of the block.</p>
     <p><strong>Breaking the block:</strong> a 0 cannot be part of any all-ones substring, so the block length resets.</p>
   </>} />

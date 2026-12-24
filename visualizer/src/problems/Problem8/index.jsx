@@ -3,9 +3,7 @@ import { getExamples } from "../../config/examplesRegistry";
 import { Scanner } from "./AtoiVisualizer";
 import { INT_MIN, INT_MAX, code, python, pythonLineMap, parseInput, buildTrace } from "./algorithm";
 import "./AtoiVisualizer.css";
-import storyguide from "./storyGuide.json";
-import { getLearningSteps } from "./learningSteps";
-import LearningScenes from "./LearningScenes";
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -32,14 +30,8 @@ const definition = {
   examples: getExamples("string-to-integer-atoi").map(example => ({ label: example.label, input: example.s ?? example.value })),
 };
 
-export default function StringToIntegerAtoiVisualizer() {
-  return (
-    <GuidedProblemWorkspace
-      definition={definition}
-      storyguide={storyguide}
-      getLearningSteps={getLearningSteps}
-      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-      renderVisual={({ run, step }) => (
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => (
         <>
           <Scanner input={run.input} step={step} />
           <div className="atoi-state-grid">
@@ -57,7 +49,26 @@ export default function StringToIntegerAtoiVisualizer() {
           </div>
           <p className="atoi-hint">Range [{INT_MIN}, {INT_MAX}]</p>
         </>
-      )}
+      )
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { definition.parse(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function StringToIntegerAtoiVisualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition}
+      edgeCases={edgeCases}
+      renderVisual={renderVisual}
       renderReasoning={({ step }) => <p>{step.explanation ?? step.message}</p>}
     />
   );

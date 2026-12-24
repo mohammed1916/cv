@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1988',
@@ -20,9 +19,8 @@ const definition = {
   ],
 }
 
-export default function FindCutoffScoreForEachSchool() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ step }) => {
     const { schools, exam, pairs, groups, result } = step.snapshot
     const table = (title, head, rows) => <section style={{ flex: '1 1 180px' }}>
       <h3 style={{ color: 'var(--text)', fontSize: '0.95rem' }}>{title}</h3>
@@ -41,5 +39,20 @@ export default function FindCutoffScoreForEachSchool() {
       <p>Exam rows (score, cumulative students): {exam.map(([s, c]) => `${s}:${c}`).join(' · ')}</p>
       {result.length > 0 && <p>Each school's answer is the smallest score in the join; -1 means the join is empty for that school.</p>}
     </>
-  }} renderReasoning={() => <p>A cutoff is usable when the number of students who scored at least that score fits the school's capacity. The smallest such score is the answer; the LEFT JOIN keeps schools with no fitting score so they can report -1.</p>} />
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function FindCutoffScoreForEachSchool() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <p>A cutoff is usable when the number of students who scored at least that score fits the school's capacity. The smallest such score is the answer; the LEFT JOIN keeps schools with no fitting score so they can report -1.</p>} />
 }

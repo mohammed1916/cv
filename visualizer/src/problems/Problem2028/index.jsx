@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2028',
@@ -20,10 +19,11 @@ const definition = {
   ],
 }
 
-export default function FindMissingObservations() {
-  return <GuidedProblemWorkspace definition={definition}
-    storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ step }) => {
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const renderVisual = ({ step }) => {
     const { rolls, n, total, observed, missing, values, feasible } = step.snapshot
     return <>
       <p>Observed rolls: <strong>{rolls.join(', ')}</strong> (sum {observed}). Total needed: <strong>{total}</strong>, so the missing rolls must sum to <strong>{missing}</strong>.</p>
@@ -32,5 +32,22 @@ export default function FindMissingObservations() {
         {values.map((v, i) => <span key={i} style={{ border: '1px solid var(--border)', borderRadius: 4, padding: '2px 10px', fontFamily: 'monospace', color: 'var(--text)' }}>{v}</span>)}
       </div>}
     </>
-  }} renderReasoning={() => <p>The average of all rolls fixes their total, so the missing total is known. Spreading it as evenly as possible keeps every die between 1 and 6 when the total is in range.</p>} />
+  }
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ step: run.frames.at(-1) }),
+}
+
+export default function FindMissingObservations() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition}
+      edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={() => <p>The average of all rolls fixes their total, so the missing total is known. Spreading it as evenly as possible keeps every die between 1 and 6 when the total is in range.</p>}
+    />
+  )
 }

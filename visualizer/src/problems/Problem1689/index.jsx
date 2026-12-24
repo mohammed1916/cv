@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1689',
@@ -31,9 +30,8 @@ const cell = (on, emphasis) => ({
 
 // Each column is one digit of n. Each row is one deci-binary number: a 1 is placed where the digit
 // is at least the row's level. The number of rows that fill is the answer.
-export default function DeciBinary() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ step }) => {
     const { digits, index, best, layers } = step.snapshot
     const levels = best || 0
     const rows = layers ? layers.length : levels
@@ -55,7 +53,22 @@ export default function DeciBinary() {
       <p style={{ marginTop: 10 }}>Best digit so far: <strong>{best}</strong>{layers ? ` · ${layers.length} layers, each a deci-binary number` : ''}</p>
       {layers && <p style={{ fontFamily: 'monospace' }}>{layers.join(' + ')} = {digits}</p>}
     </>
-  }} renderReasoning={({ run }) => <>
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function DeciBinary() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={({ run }) => <>
     <p><strong>Key idea:</strong> a deci-binary number has only 0 and 1 digits, so at each place value one of them contributes at most 1. Covering a digit d needs d such numbers.</p>
     <p><strong>Answer:</strong> the largest digit of {run.input}. The layers shown above add back up to the original number.</p>
   </>} />

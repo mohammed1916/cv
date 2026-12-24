@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1504',
@@ -30,10 +29,7 @@ const cell = (on, highlighted, inSpan) => ({
 
 const marker = { height: 16, fontWeight: 700, color: 'var(--text-muted)', textAlign: 'center', fontFamily: 'monospace', fontSize: 12 }
 
-export default function CountSubmatrices() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const { row, heights, right, left, low, total } = step.snapshot
     const hasSpan = left !== undefined && right !== undefined
     const inSpan = (c, r) => hasSpan && r === row && c >= left && c <= right
@@ -56,8 +52,28 @@ export default function CountSubmatrices() {
       {hasSpan && <p>Span from column {left + 1} to column {right + 1}: the shortest column caps the height at {low}.</p>}
       <p>Total so far: <strong>{total}</strong></p>
     </>
-  }} renderReasoning={() => <>
+  }
+const renderReasoning = () => <>
     <p><strong>Fix the bottom row.</strong> A column height is the run of ones that ends at that row. A rectangle with this bottom row and a column span has as many heights as its shortest column.</p>
     <p><strong>Widen left from each right edge.</strong> Taking the running minimum gives the count for each span at once, and a zero stops the widening.</p>
-  </>} />
+  </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountSubmatrices() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={renderReasoning}
+    />
+  );
 }

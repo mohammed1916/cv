@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2038',
@@ -21,15 +20,33 @@ const definition = {
   ],
 }
 
-export default function RemoveColoredPieces() {
-  return <GuidedProblemWorkspace definition={definition}
-    storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ step }) => {
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const renderVisual = ({ step }) => {
     const { colors, l, r, index, alice, bob } = step.snapshot
     return <>
       <IndexedSequence label="Pieces" length={colors.length} valueAt={i => colors[i]} active={index}
         roleAt={i => (i === l && l >= 0 ? 'l' : '') + (i === index && index >= 0 ? ' middle' : '') + (i === r && r < colors.length && index >= 0 ? ' r' : '')} />
       <p>Alice moves: <strong>{alice}</strong> · Bob moves: <strong>{bob}</strong>.</p>
     </>
-  }} renderReasoning={() => <p>A piece can be removed only when it and both neighbours share its colour, so each such middle piece is one move for its owner, and the player with more moves wins.</p>} />
+  }
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ step: run.frames.at(-1) }),
+}
+
+export default function RemoveColoredPieces() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition}
+      edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={() => <p>A piece can be removed only when it and both neighbours share its colour, so each such middle piece is one move for its owner, and the player with more moves wins.</p>}
+    />
+  )
 }

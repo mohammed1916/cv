@@ -1,9 +1,8 @@
+import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from './minimumSumSquaredDifferenceExamples';
 import MinimumSumSquaredDifferenceScene from './MinimumSumSquaredDifferenceScene';
-import LearningScenes, { getLearningSteps } from './LearningScenes';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap });
@@ -27,14 +26,25 @@ const definition = {
 
 function MinimumSumSquaredDifferenceVisualizer() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace edgeCases={edgeCases}
       definition={definition}
-      storyguide={storyGuide}
-      getLearningSteps={getLearningSteps}
-      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-      renderVisual={({ run, step }) => <MinimumSumSquaredDifferenceScene run={run} step={step} />}
+      renderVisual={renderVisual}
     />
   );
+}
+
+const renderVisual = ({ run, step }) => <MinimumSumSquaredDifferenceScene run={run} step={step} />
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
 }
 
 export default MinimumSumSquaredDifferenceVisualizer;

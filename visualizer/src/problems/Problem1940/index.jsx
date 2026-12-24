@@ -1,7 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
+import storyGuide from './storyGuide.json'
 
 const definition = {
   number: '1940',
@@ -24,15 +24,10 @@ const definition = {
     { label: 'Identical arrays', input: '[[3,7,8],[3,7,8]]' },
     { label: 'Long run: five arrays of five', input: '[[1,5,10,12,20,31,40,44],[2,6,10,11,20,22,33,50],[3,10,14,15,19,20,21,47],[4,8,9,10,16,20,27,35],[5,10,13,20,25,26,36,49]]' },
   ],
-}
+};
 
-export default function Problem1940Visualizer() {
-  return <GuidedProblemWorkspace
-    definition={definition}
-    storyguide={storyguide}
-    getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-    renderVisual={({ run, step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => {
       const values = [...new Set(run.input.arrays.flat())].sort((a, b) => a - b)
       return <>
         {run.input.arrays.map((arr, a) => <div key={a} style={{ display: 'flex', gap: 4, alignItems: 'center', opacity: step.arrayIndex >= a || step.arrayIndex < 0 ? 1 : 0.5 }}>
@@ -48,7 +43,29 @@ export default function Problem1940Visualizer() {
         <p>A value is kept when its count equals the number of arrays ({run.input.arrays.length}).</p>
         {step.result !== undefined && <output aria-label="Common values">Common values: {JSON.stringify(step.result)}</output>}
       </>
-    }}
-    renderReasoning={({ step }) => <p>{step.message}</p>}
-  />
+    }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem1940Visualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={({ step }) => <>
+        <p>{step.message}</p>
+        <p>{storyGuide.strategy}</p>
+      </>}
+    />
+  )
 }

@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1464',
@@ -26,8 +25,7 @@ const definition = {
   ],
 }
 
-export default function MaximumProductOfTwoElements() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const { nums } = run.input
     const s = step.snapshot
     return <>
@@ -45,9 +43,29 @@ export default function MaximumProductOfTwoElements() {
         </tbody>
       </table>
     </>
-  }} renderReasoning={({ step }) => <>
+  }
+const renderReasoning = ({ step }) => <>
     <p><strong>{step.message}</strong></p>
     <p><strong>Two values only:</strong> the best product uses the two largest values, so no sorting is needed.</p>
     <p><strong>Ties:</strong> equal values at different positions can both be the top two, which the runner-up slot handles.</p>
-  </>} />
+  </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumProductOfTwoElements() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={renderReasoning}
+    />
+  );
 }

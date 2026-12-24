@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2024',
@@ -21,9 +20,11 @@ const definition = {
   ],
 }
 
-export default function MaximizeConfusion() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
-    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const renderVisual = ({ step }) => {
     const { answerKey, k, letter, l, r, flips, best, bestWindow, bestLetter } = step.snapshot
     return <>
       <IndexedSequence label={`Answer key, window for ${letter}`} length={answerKey.length} valueAt={i => answerKey[i]} active={r >= 0 ? r : 0}
@@ -31,5 +32,22 @@ export default function MaximizeConfusion() {
       <p>Window from <strong>l = {l}</strong> to <strong>r = {r}</strong> needs <strong>{flips}</strong> flip(s); the budget is <strong>{k}</strong>.</p>
       <p>Best run so far: <strong>{best}</strong>{bestLetter ? ` of ${bestLetter}, positions ${bestWindow[0]} to ${bestWindow[1]}` : ''}.</p>
     </>
-  }} renderReasoning={() => <p>For a fixed answer letter, the window is valid while the number of other letters inside it stays within k. Growing r and shrinking l keeps the longest valid window in one pass.</p>} />
+  }
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ step: run.frames.at(-1) }),
+}
+
+export default function MaximizeConfusion() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition}
+      edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={() => <p>For a fixed answer letter, the window is valid while the number of other letters inside it stays within k. Growing r and shrinking l keeps the longest valid window in one pass.</p>}
+    />
+  )
 }

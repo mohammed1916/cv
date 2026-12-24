@@ -1,7 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2008',
@@ -20,8 +19,11 @@ const definition = {
   ],
 }
 
-export default function MaximumEarningsFromTaxi() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const renderVisual = ({ step }) => {
     const { n, rides, x, best, chosen } = step.snapshot
     const pct = v => `${((v - 1) / Math.max(1, n - 1)) * 100}%`
     return <>
@@ -43,5 +45,22 @@ export default function MaximumEarningsFromTaxi() {
       <p>Point <strong>{x}</strong>: best earnings so far <strong>{best[x]}</strong>. Earnings by point: {best.join(', ')}.</p>
       {chosen && <p>Ride {chosen[0]} → {chosen[1]} sets the new best here.</p>}
     </>
-  }} renderReasoning={() => <p>Walking the road left to right, the best total at each point is either carried from the previous point or obtained by finishing a ride here and adding the best total at the ride's start.</p>} />
+  }
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ step: run.frames.at(-1) }),
+}
+
+export default function MaximumEarningsFromTaxi() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition}
+      edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={() => <p>Walking the road left to right, the best total at each point is either carried from the previous point or obtained by finishing a ride here and adding the best total at the ride's start.</p>}
+    />
+  )
 }

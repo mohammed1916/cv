@@ -1,8 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './LearningScenes'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2119',
@@ -25,20 +24,33 @@ const definition = {
   ],
 }
 
-export default function Problem2119Visualizer() {
-  return (
-    <GuidedProblemWorkspace
-      definition={definition}
-      storyguide={storyguide}
-      getLearningSteps={getLearningSteps}
-      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
-      renderVisual={({ step }) => (
+
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ step }) => (
         <>
           <RecordStateTable label="Reversal stages" columns={['stage', 'input', 'output', 'digits read']} rows={[{ stage: 'original', input: step.stage === 'first' || step.stage === 'second' || step.stage === 'compare' || step.stage === 'done' ? step.input : '', output: '', 'digits read': '' }, { stage: 'reversed once', input: step.stage === 'second' || step.stage === 'compare' || step.stage === 'done' ? step.input : step.stage === 'first' ? step.input : '', output: step.stage === 'second' || step.stage === 'compare' || step.stage === 'done' ? step.input : step.output, 'digits read': step.steps.map(s => s.digit).join(' ') }]} />
           <p>Compare: {step.output} with the original {step.input}</p>
         </>
-      )}
-      renderReasoning={({ step }) => <p>{step.message}</p>}
+      )
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem2119Visualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisual}
+      renderReasoning={({ step }) => <p>{step.message} {"Reversing drops the trailing zeros of a number, so a double reversal changes it only when the number ends in zero."}</p>}
     />
-  )
+  );
 }
