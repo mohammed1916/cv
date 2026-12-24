@@ -1,11 +1,14 @@
 import authoredExamples0 from '../../config/examples/collection--614.js';
 
-import SequenceGuidedWorkspace from '../families/sequenceStories/SequenceGuidedWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
+import { renderSequenceVisual } from '../families/sequenceStories/SequenceStory';
 import { definitions } from '../families/collectionStories/definitionGroups/relationalTransformsBatch.js';
-import withProblemStory from '../../components/shared/withProblemStory';
 import { buildTrace, phases, code, python } from './algorithm';
-import storyGuide from './storyGuide.json';
 
 const definition = { ...definitions[614], examples: authoredExamples0, build: buildTrace, phases, code, python };
-function Visualizer() { return <SequenceGuidedWorkspace definition={definition} />; }
-export default withProblemStory(Visualizer, storyGuide);
+const renderVisual = ({ step }) => renderSequenceVisual(step, definition);
+const renderReasoning = () => (<><h3>What this achieves</h3><p>{definition.strategy}</p></>);
+
+export default function Problem614Visualizer() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} />;
+}

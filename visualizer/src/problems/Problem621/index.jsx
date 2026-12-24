@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/task-scheduler.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import TaskSchedulerScene from './TaskSchedulerScene';
@@ -26,4 +24,4 @@ function TaskSchedulerVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <TaskSchedulerScene step={step} />} />
 }
 
-export default withProblemStory(TaskSchedulerVisualizer, storyGuide);
+export default TaskSchedulerVisualizer
