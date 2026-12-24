@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/sort-characters-by-frequency.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import SortByFrequencyScene from './SortByFrequencyScene';
@@ -26,4 +24,4 @@ function SortByFrequencyVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <SortByFrequencyScene run={run} step={step} />} />
 }
 
-export default withProblemStory(SortByFrequencyVisualizer, storyGuide);
+export default SortByFrequencyVisualizer;

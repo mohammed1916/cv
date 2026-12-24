@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/lfucache.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap, VISUAL_LIMIT } from './algorithm';
 import LFUCacheScene from './LFUCacheScene';
@@ -30,4 +28,4 @@ function LFUCacheVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <LFUCacheScene run={run} step={step} />} />
 }
 
-export default withProblemStory(LFUCacheVisualizer, storyGuide);
+export default LFUCacheVisualizer;

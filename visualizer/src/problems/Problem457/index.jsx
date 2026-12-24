@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/circular-array-loop.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap, VISUAL_LIMIT } from './algorithm';
 import CircularArrayLoopScene from './CircularArrayLoopScene';
@@ -27,4 +25,4 @@ function CircularArrayLoopVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <CircularArrayLoopScene run={run} step={step} />} />
 }
 
-export default withProblemStory(CircularArrayLoopVisualizer, storyGuide);
+export default CircularArrayLoopVisualizer;

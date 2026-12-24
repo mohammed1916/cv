@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/unique-substrings-in-wraparound-string.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import Problem467Scene from './Problem467Scene';
@@ -26,4 +24,4 @@ function Problem467Visualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <Problem467Scene run={run} step={step} />} />
 }
 
-export default withProblemStory(Problem467Visualizer, storyGuide);
+export default Problem467Visualizer;

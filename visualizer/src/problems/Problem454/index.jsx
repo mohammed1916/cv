@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/4sum-ii.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import PairSumScene from './PairSumScene';
@@ -29,4 +27,4 @@ function PairSumVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <PairSumScene run={run} step={step} />} />
 }
 
-export default withProblemStory(PairSumVisualizer, storyGuide);
+export default PairSumVisualizer;

@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/matchsticks-to-square.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import SquareSidesScene from './SquareSidesScene';
@@ -26,4 +24,4 @@ function MatchsticksVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <SquareSidesScene run={run} step={step} />} />
 }
 
-export default withProblemStory(MatchsticksVisualizer, storyGuide);
+export default MatchsticksVisualizer;

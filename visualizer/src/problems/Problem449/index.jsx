@@ -1,8 +1,6 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import { toLevelOrder } from '../../components/shared/binaryTree.js';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/serialize-and-deserialize-bst.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import SerializeBSTScene from './SerializeBSTScene';
@@ -28,4 +26,4 @@ function SerializeBSTVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <SerializeBSTScene run={run} step={step} />} />
 }
 
-export default withProblemStory(SerializeBSTVisualizer, storyGuide);
+export default SerializeBSTVisualizer;

@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/poor-pigs.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import PoorPigsScene from './PoorPigsScene';
@@ -29,4 +27,4 @@ function PoorPigsVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <PoorPigsScene run={run} step={step} />} />
 }
 
-export default withProblemStory(PoorPigsVisualizer, storyGuide);
+export default PoorPigsVisualizer;

@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/delete-node-in-a-bst.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import DeleteBSTNodeScene from './DeleteBSTNodeScene';
@@ -27,4 +25,4 @@ function DeleteBSTNodeVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <DeleteBSTNodeScene run={run} step={step} />} />
 }
 
-export default withProblemStory(DeleteBSTNodeVisualizer, storyGuide);
+export default DeleteBSTNodeVisualizer;

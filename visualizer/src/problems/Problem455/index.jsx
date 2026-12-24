@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/assign-cookies.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import CookieMatchScene from './CookieMatchScene';
@@ -29,4 +27,4 @@ function CookieMatchVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <CookieMatchScene run={run} step={step} />} />
 }
 
-export default withProblemStory(CookieMatchVisualizer, storyGuide);
+export default CookieMatchVisualizer;

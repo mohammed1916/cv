@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/132-pattern.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap, VISUAL_LIMIT } from './algorithm';
 import OneThreeTwoPatternScene from './OneThreeTwoPatternScene';
@@ -27,4 +25,4 @@ function OneThreeTwoPatternVisualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <OneThreeTwoPatternScene run={run} step={step} />} />
 }
 
-export default withProblemStory(OneThreeTwoPatternVisualizer, storyGuide);
+export default OneThreeTwoPatternVisualizer;

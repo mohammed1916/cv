@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/minimum-moves-to-equal-array-elements-ii.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import Problem462Scene from './Problem462Scene';
@@ -27,4 +25,4 @@ function Problem462Visualizer() {
   return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <Problem462Scene run={run} step={step} />} />
 }
 
-export default withProblemStory(Problem462Visualizer, storyGuide);
+export default Problem462Visualizer;
