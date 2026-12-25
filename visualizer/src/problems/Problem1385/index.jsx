@@ -11,8 +11,8 @@ import {
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 
-import {
 import OverviewVisual from './OverviewVisual'
+import {
   buildTrace,
   parseInput,
   code,
