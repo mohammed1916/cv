@@ -1,11 +1,46 @@
+const CSS = `
+.ov3931{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3931 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3931-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3931-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3931-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3931-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3931-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3931-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3931-s{opacity:0;animation:ov3931-w 16s infinite}
+.ov3931-c0{animation-delay:0s}
+.ov3931-c1{animation-delay:4s}
+.ov3931-c2{animation-delay:8s}
+.ov3931-c3{animation-delay:12s}
+@keyframes ov3931-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3931 *{animation:none!important}.ov3931-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
+  const d = [1, 4, 6, 3]
   return (
-    <figure className="ov-3931" aria-label={"Overview of problem 3931: Decide from the first large difference"}>
-      <style>{".ov-3931{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3931 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3931 .ov3931-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3931 .ov3931-hl{fill:var(--primary);opacity:.25}\n.ov-3931 .ov3931-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3931 .ov3931-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3931 .ov3931-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3931 .ov3931-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3931 .ov3931-bar{fill:var(--primary);opacity:.8}\n.ov-3931 .ov3931-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3931 .ov3931-edge,.ov-3931 .ov3931-axis,.ov-3931 .ov3931-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3931 .ov3931-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3931 .ov3931-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3931 .ov3931-n0,.ov-3931 .ov3931-n1,.ov-3931 .ov3931-n2,.ov-3931 .ov3931-n3,.ov-3931 .ov3931-n4,.ov-3931 .ov3931-n5,.ov-3931 .ov3931-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3931 *{animation:none!important}}\n@keyframes ov3931-walk{0%{transform:translateX(0px)}25%{transform:translateX(44px)}50%{transform:translateX(88px)}75%{transform:translateX(132px)}100%{transform:translateX(0)}}.ov3931-hl{animation:ov3931-walk 5.4s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <g><rect x="74" y="30" width="40" height="30" rx="5" className="ov3931-cell"/><text x="94" y="50" className="ov3931-t">{"5"}</text><rect x="118" y="30" width="40" height="30" rx="5" className="ov3931-cell"/><text x="138" y="50" className="ov3931-t">{"7"}</text><rect x="162" y="30" width="40" height="30" rx="5" className="ov3931-cell"/><text x="182" y="50" className="ov3931-t">{"3"}</text><rect x="206" y="30" width="40" height="30" rx="5" className="ov3931-cell"/><text x="226" y="50" className="ov3931-t">{"9"}</text></g><rect x="70" y="26" width="48" height="38" rx="7" className="ov3931-hl ov3931-ring"/><text x="160" y="140" className="ov3931-cap">{"compare neighbouring digits"}</text>
+    <figure className="ov3931" aria-label="Neighbouring digits compared by numeric gap; the first pair more than two apart decides the answer">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        {d.map((x, i) => (
+          <g key={i}>
+            <rect className="ov3931-b" x={34 + i * 64} y={50} width={44} height={36} rx={6} />
+            <text className="ov3931-t" x={56 + i * 64} y={68}>{x}</text>
+          </g>
+        ))}
+        <path className="ov3931-hi ov3931-s ov3931-c0" d="M78 50 Q 100 30 122 50" fill="none" strokeWidth={2} />
+        <text className="ov3931-d ov3931-s ov3931-c0" x={100} y={28}>1 and 4: gap 3</text>
+        <path className="ov3931-hi ov3931-s ov3931-c1" d="M142 50 Q 164 30 186 50" fill="none" strokeWidth={2} />
+        <text className="ov3931-d ov3931-s ov3931-c1" x={164} y={28}>4 and 6: gap 2, not more than 2</text>
+        <path className="ov3931-hi ov3931-s ov3931-c2" d="M206 50 Q 228 30 250 50" fill="none" strokeWidth={2} />
+        <text className="ov3931-d ov3931-s ov3931-c2" x={228} y={28}>6 and 3: gap 3, decides it</text>
+        <text className="ov3931-cap ov3931-s ov3931-c0" x={160} y={130}>Compare the first neighbouring digit pair</text>
+        <text className="ov3931-cap ov3931-s ov3931-c1" x={160} y={130}>Keep scanning while gaps stay within 2</text>
+        <text className="ov3931-cap ov3931-s ov3931-c2" x={160} y={130}>The first gap above 2 decides the answer</text>
+        <text className="ov3931-cap ov3931-s ov3931-c3 ov3931-e" x={160} y={150}>Goal: the decision for the whole number</text>
       </svg>
-      <figcaption>{"Decide from the first large difference"}</figcaption>
+      <figcaption>Compare each neighbouring pair of digits by numeric value. The first pair more than two apart decides the answer.</figcaption>
     </figure>
   )
 }

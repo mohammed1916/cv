@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { template } from './templates'
@@ -43,7 +44,7 @@ const edgeCases = {
 }
 
 export default function LongestCommonPrefixLength() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} template={template} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} template={template} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Every decimal prefix of an arr1 number goes into one set, so a prefix shared by several numbers is stored once.</p>
     <p>For an arr2 number, the longest prefix that is stored gives the best match, so checking from longest to shortest stops early.</p>
   </>} />

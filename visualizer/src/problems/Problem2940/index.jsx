@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -69,7 +70,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function FindBuildingAliceBob() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>If Bob's building is taller than Alice's, Alice can jump straight to it. Otherwise both need a building taller than Alice's height, to the right of Bob, and the first such building is the answer.</p>
   </>} />
 }

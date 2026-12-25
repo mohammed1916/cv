@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -59,7 +60,7 @@ const edgeCases = {
 }
 
 export default function EarliestFinishLandAndWater() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Pick one land ride and one water ride. Whichever goes first ends at its own finish time; the second ride starts at the later of that moment and its opening time.</p>
     <p>Trying both orders for every pair covers every schedule, so the smallest finish among them is the answer.</p>
   </>} />

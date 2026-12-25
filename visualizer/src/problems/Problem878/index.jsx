@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function NthMagicalNumber() {
-  return <GuidedProblemWorkspace definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition}
     renderVisual={({ run, step }) => {
       const domainHi = run.input.n * Math.min(run.input.a, run.input.b)
       return <>

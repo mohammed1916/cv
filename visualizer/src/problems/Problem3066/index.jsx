@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -43,7 +44,7 @@ const edgeCases = {
 }
 
 export default function ThresholdOperations() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The smallest number is the only one that can fall below the threshold, so each operation combines the two smallest.</p>
     <p>The result 2x + y is at least as large as both inputs, so the numbers left below the threshold keep shrinking until none remain.</p>
   </>} />

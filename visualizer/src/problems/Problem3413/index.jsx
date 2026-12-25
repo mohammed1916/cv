@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -49,7 +50,7 @@ const edgeCases = {
 }
 
 export default function MaximumCoinsFromKConsecutiveBags() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Coins in a window change only when a window edge crosses a bag edge, so the best start is one of those edge positions.</p>
     <p>For each candidate, every bag contributes its overlap with the window times its coin value.</p>
   </>} />

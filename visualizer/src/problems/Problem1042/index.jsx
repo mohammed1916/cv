@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
@@ -32,7 +33,7 @@ const definition = {
 }
 
 export default function FlowerPlanting() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const { n, paths } = run.input
     const current = step.garden ? step.garden - 1 : null
     const done = Array.from({ length: n }, (_, i) => i).filter(i => step.garden && i < step.garden - 1)

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import CoordinatePlane from '../../components/shared/CoordinatePlane'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -55,7 +56,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function PlacePeopleI() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Alice's point must be upper-left of Bob's point. The fence is the rectangle they span, and it must hold no other point on or inside its border.</p>
     <p>Each candidate pair is checked directly against every other point.</p>
   </>} />

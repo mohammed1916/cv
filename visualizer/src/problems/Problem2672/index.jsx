@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace"
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from "./edgeCaseData.json"
 import IndexedSequence from "../../components/shared/IndexedSequence";
 import { code, python, parseInput, buildTrace } from "./algorithm";
@@ -60,7 +61,7 @@ const edgeCases = {
 
 export default function AdjacentSameColorVisualizer() {
   return (
-    <GuidedProblemWorkspace edgeCases={edgeCases}
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases}
       definition={definition}
       renderVisual={renderVisual}
       renderReasoning={({ step }) => <p>{step.message}</p>}

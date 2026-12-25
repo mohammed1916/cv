@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import ContainmentTreeView from './ContainmentTreeView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -32,7 +33,7 @@ const definition = {
 }
 
 export default function SmallestCommonRegion() {
-  return <GuidedProblemWorkspace definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition}
     renderVisual={({ run, step }) => <ContainmentTreeView run={run} step={step} />}
     renderReasoning={({ step }) => <p>{step.message}</p>} />
 }

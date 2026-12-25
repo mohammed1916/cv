@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -41,7 +42,7 @@ const edgeCases = {
 }
 
 export default function MaximumStarSum() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A star uses one center and at most k of its edges. Only positive neighbour values can help the sum.</p>
     <p>For each center, sort its neighbours by value and take the largest positive ones up to k.</p>
   </>} />

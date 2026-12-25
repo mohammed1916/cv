@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function MinimumAreaOnesII() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Any three non-overlapping rectangles can be separated by straight cuts, so only the splits into three strips, or a cut followed by a cut on one side, need checking.</p>
     <p>Each part is boxed around its own 1s, which is the smallest rectangle that part can use.</p>
   </>} />

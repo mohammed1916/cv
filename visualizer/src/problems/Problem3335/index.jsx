@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -41,7 +42,7 @@ const edgeCases = {
 }
 
 export default function TotalCharactersI() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Only the count of each letter matters, not the order of the letters. Each round, a count moves to the next letter.</p>
     <p>The letter z produces both a and b, so its count is added to both of those letters.</p>
   </>} />

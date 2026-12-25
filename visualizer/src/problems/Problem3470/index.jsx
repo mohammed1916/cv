@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -50,7 +51,7 @@ const edgeCases = {
 }
 
 export default function PermutationsIV() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Alternating permutations of a prefix's remaining values can be counted from how many odd and even values remain and the parity of the last one placed.</p>
     <p>For each position, the values are tried in increasing order, and each one whose block of completions lies entirely before the target rank is skipped in one step.</p>
   </>} />

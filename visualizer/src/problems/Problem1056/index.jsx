@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import DigitFlipView from './DigitFlipView'
 import { buildTrace, parseInput, code, python } from './algorithm.js'
@@ -36,7 +37,7 @@ const definition = {
 
 export default function ConfusingNumber() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={({ run, step }) => <DigitFlipView run={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.message} Rotating turns the last digit into the first, so the rotated number is built from right to left.</p>}

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function FlipImage() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <MatrixGrid label="Image (current row being flipped)" matrix={step.grid}
       activeCell={step.cells && step.cells.length ? { row: step.row, col: step.cells[0] } : null}
       highlightedCells={(step.cells ?? []).map(c => ({ row: step.row, col: c }))} />

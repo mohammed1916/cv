@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -53,7 +54,7 @@ const edgeCases = {
 }
 
 export default function PopcountDepthCount() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>The depth of x is one more than the depth of its popcount, so a number has depth k exactly when its popcount has depth k minus 1.</p>
     <p>Each popcount class up to n is counted from the bits of n with binomial coefficients, so n up to 10^15 needs no enumeration.</p>
   </>} />

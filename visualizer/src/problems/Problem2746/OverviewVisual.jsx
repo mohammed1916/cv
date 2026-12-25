@@ -1,28 +1,32 @@
 const css = `
-.ov2746{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2746 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2746 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2746 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2746-pulse 2.4s ease-in-out infinite}
-.ov2746 .arrow{color:var(--text-dim)}
-.ov2746 .lbl{color:var(--text-dim);font-size:12px}
-.ov2746 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2746 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2746 .move{animation:ov2746-move 2.6s ease-in-out infinite}
-.ov2746 .drop{animation:ov2746-drop 2.6s ease-in infinite}
-.ov2746 .blink{animation:ov2746-blink 2s steps(2,start) infinite}
-@keyframes ov2746-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2746-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2746-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2746-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2746 *{animation:none!important}}
+.ov2746{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2746 .goal{color:var(--text-dim);font-size:12px}
+.ov2746 .stack{display:grid;justify-items:center}
+.ov2746 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2746 .row{display:flex;gap:6px;font-size:13px;font-family:monospace;align-items:center}
+.ov2746 .w{padding:4px 8px;border:1px solid var(--border);border-radius:5px;background:var(--surface2)}
+.ov2746 .join{color:var(--primary);font-weight:600;animation:ov2746-join 9s infinite}
+.ov2746 .s1{animation:ov2746-s1 9s infinite}
+.ov2746 .s2{animation:ov2746-s2 9s infinite}
+.ov2746 .s3{animation:ov2746-s3 9s infinite}
+@keyframes ov2746-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2746-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2746-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2746-join{0%,30%{opacity:.4}40%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2746 *{animation:none!important}.ov2746 .s2,.ov2746 .s3{display:none}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2746" role="img" aria-label="Shortest concatenation by boundary letters">
+    <div className="ov2746" role="img" aria-label="Joining words on either side, keeping the shortest result for each first and last letter">
       <style>{css}</style>
-      <div className="r"><span className="c ">ab</span><span className="arrow">→</span><span className="c move">ba</span><span className="arrow">→</span><span className="c hot">aba</span></div>
-      <div className="lbl">remember the best result for each first and last letter</div>
+      <div className="stack">
+        <div className="s1">Start with the first word as the running string</div>
+        <div className="s2">Each next word joins on the left or the right, dropping a shared overlap letter when it helps</div>
+        <div className="s3">Keep the shortest result for every first and last letter pair</div>
+      </div>
+      <div className="row"><span className="w">ab</span><span className="join">+ bc</span><span className="w">abc</span></div>
+      <div className="goal">Goal: the shortest string after joining every word</div>
     </div>
   )
 }

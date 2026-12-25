@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function MinimumCommonValue() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => (
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => (
     <>
       <p>Both lists are sorted, so a value smaller than the other pointer's value cannot appear in the other list at or after that pointer.</p>
       <p>Advancing the smaller pointer never skips a possible match, so the first equal pair found is the smallest common value.</p>

@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -47,7 +48,7 @@ const edgeCases = {
 }
 
 export default function MinimumArrayEnd() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Every element must keep the bits of x, so only the zero bits of x can change. The smallest last element places the bits of n minus 1 into those zero positions, lowest first.</p>
     <p>Filling the lowest free positions first keeps the value as small as possible.</p>
   </>} />

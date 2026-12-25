@@ -3,6 +3,7 @@ import IndexedSequence from '../../components/shared/IndexedSequence'
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm'
 
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases,
@@ -63,6 +64,7 @@ export default function FrogCroak() {
     <GuidedProblemWorkspace
       edgeCases={edgeCases}
       definition={definition}
+      renderOverview={() => <OverviewVisual />}
       renderVisual={({ run, step }) => <FrogScene run={run} step={step} />}
       renderReasoning={({ step }) => <>
         <p>{phases.find(p => p.id === step.phase)?.description}</p>

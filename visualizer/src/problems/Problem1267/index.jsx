@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { buildTrace, parseInput, code, python } from './algorithm';
@@ -509,7 +510,7 @@ function CountServersVisual({ grid, step }) {
 
 export default function CountServers() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={({ run, step }) => (
         <CountServersVisual

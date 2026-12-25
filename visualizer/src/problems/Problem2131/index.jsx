@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual';
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -53,6 +54,7 @@ const edgeCases = {
 export default function Problem2131Visualizer() {
   return (
     <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />}
       definition={definition} edgeCases={edgeCases}
       renderVisual={renderVisual}
       renderReasoning={({ step }) => <p>{step.message} {"A word xy pairs with a copy of yx; count matched pairs in a map and add one centre word if one is left over."}</p>}

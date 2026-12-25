@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import DistanceMatrixView from '../../components/shared/DistanceMatrixView'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const ARROWS = ['', '→', '←', '↓', '↑']
 
@@ -32,7 +33,7 @@ const definition = {
 }
 
 export default function MinCostValidPath() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Arrows (row-major; 1 right, 2 left, 3 down, 4 up)" length={run.input.length * run.input[0].length} valueAt={i => ARROWS[run.input[Math.floor(i / run.input[0].length)][i % run.input[0].length]]} active={step.cell ? step.cell[0] * run.input[0].length + step.cell[1] : -1} />
     <DistanceMatrixView label="Cheapest cost so far to each cell" matrix={step.matrix} activeCell={step.cell ? { row: step.cell[0], col: step.cell[1] } : null} queueLabel="Deque (front to back)" queue={step.queue} />
     <output aria-label="Answer">{step.phase === 'done' ? `Minimum cost: ${run.result}` : 'Searching...'}</output>

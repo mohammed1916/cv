@@ -3,6 +3,7 @@ import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python, phases, examples } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   question: "Find the fewest character changes that make two strings anagrams of each other.",
@@ -16,7 +17,7 @@ const definition = {
 }
 
 export default function AnagramStepsVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => {
     const s = step.snapshot
     return <>
       <IndexedSequence label="String s (index and letter)" length={run.input.s.length} valueAt={i => run.input.s[i]} />

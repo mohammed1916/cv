@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
 import { meta } from './meta'
 import edgeCaseData from './edgeCaseData.json'
@@ -82,7 +83,7 @@ const edgeCases = {
 }
 
 export default function Problem2504() {
-  return <GuidedProblemWorkspace definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition}
     renderVisual={renderVisualStep} edgeCases={edgeCases}
     renderReasoning={() => <>
       <p>{meta.description}</p>

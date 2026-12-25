@@ -1,11 +1,43 @@
+const CSS = `
+.ov3936{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3936 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3936-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3936-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3936-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3936-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3936-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3936-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3936-s{opacity:0;animation:ov3936-w 16s infinite}
+.ov3936-c0{animation-delay:0s}
+.ov3936-c1{animation-delay:4s}
+.ov3936-c2{animation-delay:8s}
+.ov3936-c3{animation-delay:12s}
+@keyframes ov3936-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3936 *{animation:none!important}.ov3936-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
+  const a = [0, 3, 0, 5, 7, 0]
   return (
-    <figure className="ov-3936" aria-label={"Overview of problem 3936: Fewest swaps to move all zeros last"}>
-      <style>{".ov-3936{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3936 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3936 .ov3936-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3936 .ov3936-hl{fill:var(--primary);opacity:.25}\n.ov-3936 .ov3936-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3936 .ov3936-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3936 .ov3936-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3936 .ov3936-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3936 .ov3936-bar{fill:var(--primary);opacity:.8}\n.ov-3936 .ov3936-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3936 .ov3936-edge,.ov-3936 .ov3936-axis,.ov-3936 .ov3936-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3936 .ov3936-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3936 .ov3936-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3936 .ov3936-n0,.ov-3936 .ov3936-n1,.ov-3936 .ov3936-n2,.ov-3936 .ov3936-n3,.ov-3936 .ov3936-n4,.ov-3936 .ov3936-n5,.ov-3936 .ov3936-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3936 *{animation:none!important}}\n@keyframes ov3936-walk{0%{transform:translateX(0px)}20%{transform:translateX(44px)}40%{transform:translateX(88px)}60%{transform:translateX(132px)}80%{transform:translateX(176px)}100%{transform:translateX(0)}}.ov3936-hl{animation:ov3936-walk 6.6s linear infinite}@keyframes ov3936-fade{0%,35%{opacity:0}60%,100%{opacity:1}}.ov3936-out{animation:ov3936-fade 6.6s ease-in-out infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <g><rect x="52" y="30" width="40" height="30" rx="5" className="ov3936-cell"/><text x="72" y="50" className="ov3936-t">{"1"}</text><rect x="96" y="30" width="40" height="30" rx="5" className="ov3936-cell"/><text x="116" y="50" className="ov3936-t">{"0"}</text><rect x="140" y="30" width="40" height="30" rx="5" className="ov3936-cell"/><text x="160" y="50" className="ov3936-t">{"2"}</text><rect x="184" y="30" width="40" height="30" rx="5" className="ov3936-cell"/><text x="204" y="50" className="ov3936-t">{"0"}</text><rect x="228" y="30" width="40" height="30" rx="5" className="ov3936-cell"/><text x="248" y="50" className="ov3936-t">{"3"}</text></g><rect x="48" y="26" width="48" height="38" rx="7" className="ov3936-hl ov3936-ring"/><g className="ov3936-out"><rect x="52" y="84" width="40" height="30" rx="5" className="ov3936-cell ov3936-done"/><text x="72" y="104" className="ov3936-t">{"1"}</text><rect x="96" y="84" width="40" height="30" rx="5" className="ov3936-cell ov3936-done"/><text x="116" y="104" className="ov3936-t">{"2"}</text><rect x="140" y="84" width="40" height="30" rx="5" className="ov3936-cell ov3936-done"/><text x="160" y="104" className="ov3936-t">{"3"}</text><rect x="184" y="84" width="40" height="30" rx="5" className="ov3936-cell ov3936-done"/><text x="204" y="104" className="ov3936-t">{"0"}</text><rect x="228" y="84" width="40" height="30" rx="5" className="ov3936-cell ov3936-done"/><text x="248" y="104" className="ov3936-t">{"0"}</text></g><text x="160" y="140" className="ov3936-cap">{"swap zeros to the end"}</text>
+    <figure className="ov3936" aria-label="Misplaced zeros in the front are paired with misplaced values in the back, one swap per pair">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        {a.map((x, i) => (
+          <g key={i}>
+            <rect className={x === 0 ? 'ov3936-hi' : 'ov3936-b'} x={22 + i * 48} y={40} width={40} height={34} rx={6} />
+            <text className="ov3936-t" x={42 + i * 48} y={57}>{x}</text>
+          </g>
+        ))}
+        <path className="ov3936-hi ov3936-s ov3936-c1" d="M42 78 Q 110 110 178 78" fill="none" strokeWidth={2} />
+        <path className="ov3936-hi ov3936-s ov3936-c2" d="M90 78 Q 170 124 250 78" fill="none" strokeWidth={2} />
+        <text className="ov3936-d ov3936-s ov3936-c1" x={110} y={112}>swap a misplaced zero with a value in the back</text>
+        <text className="ov3936-cap ov3936-s ov3936-c0" x={160} y={150}>Highlighted zeros sit in the front, out of place</text>
+        <text className="ov3936-cap ov3936-s ov3936-c1" x={160} y={150}>Pair each misplaced zero with one misplaced value</text>
+        <text className="ov3936-cap ov3936-s ov3936-c2" x={160} y={150}>Each pair costs one swap</text>
+        <text className="ov3936-cap ov3936-s ov3936-c3 ov3936-e" x={160} y={150}>Goal: fewest swaps to move every zero to the end</text>
       </svg>
-      <figcaption>{"Fewest swaps to move all zeros last"}</figcaption>
+      <figcaption>Zeros must end up in the last slots. Pair each misplaced zero in the front with a misplaced value in the back, one swap per pair.</figcaption>
     </figure>
   )
 }

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -44,7 +45,7 @@ const edgeCases = {
 }
 
 export default function MaximumTotalFromOptimalActivationOrder() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Once the active count reaches an element's limit, that element can never be activated, so only the largest count seen so far matters for the future.</p>
     <p>Memoizing on (activated set, largest count) reuses every equivalent state across the search.</p>
     <p>This teaching model is knowledge-derived and not verified against the official judge.</p>

@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -43,7 +44,7 @@ const edgeCases = {
 }
 
 export default function MedianUniquenessArray() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The uniqueness array is sorted, so its median is found by asking how many subarrays have at most v distinct values, for each v.</p>
     <p>A sliding window counts those subarrays in linear time, and the count only grows with v, so the smallest v that reaches the target is the median.</p>
   </>} />

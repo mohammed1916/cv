@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { template } from './templates'
 import edgeCaseData from './edgeCaseData.json'
@@ -50,7 +51,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function RearrangeableSubstrings() {
-  return <GuidedProblemWorkspace template={template} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} template={template} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Rearranging a substring only needs enough of each letter, not the order, so counting letters is the whole test.</p>
   </>} />

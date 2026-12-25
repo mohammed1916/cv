@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual';
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -52,6 +53,7 @@ const edgeCases = {
 export default function Problem2138Visualizer() {
   return (
     <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />}
       definition={definition} edgeCases={edgeCases}
       renderVisual={renderVisual}
       renderReasoning={({ step }) => <p>{step.message} {"Cut the string every k characters and pad the final piece."}</p>}

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/find-minimum-in-rotated-sorted-array-ii.js';
@@ -36,6 +37,6 @@ const edgeCases = {
 }
 
 export default function FindMinimumInRotatedSortedArrayIIVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
     renderReasoning={({ step }) => <><p>{step.message}</p><p>{"Equal ends cannot tell the halves apart, so the right pointer shrinks by one before the comparison decides which side to keep."}</p></>} />
 }

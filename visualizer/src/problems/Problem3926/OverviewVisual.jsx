@@ -1,11 +1,39 @@
+const CSS = `
+.ov3926{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3926 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3926-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3926-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3926-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3926-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3926-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3926-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3926-s{opacity:0;animation:ov3926-w 16s infinite}
+.ov3926-c0{animation-delay:0s}
+.ov3926-c1{animation-delay:4s}
+.ov3926-c2{animation-delay:8s}
+.ov3926-c3{animation-delay:12s}
+@keyframes ov3926-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3926 *{animation:none!important}.ov3926-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
   return (
-    <figure className="ov-3926" aria-label={"Overview of problem 3926: Count whole-word occurrences of queries"}>
-      <style>{".ov-3926{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3926 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3926 .ov3926-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3926 .ov3926-hl{fill:var(--primary);opacity:.25}\n.ov-3926 .ov3926-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3926 .ov3926-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3926 .ov3926-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3926 .ov3926-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3926 .ov3926-bar{fill:var(--primary);opacity:.8}\n.ov-3926 .ov3926-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3926 .ov3926-edge,.ov-3926 .ov3926-axis,.ov-3926 .ov3926-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3926 .ov3926-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3926 .ov3926-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3926 .ov3926-n0,.ov-3926 .ov3926-n1,.ov-3926 .ov3926-n2,.ov-3926 .ov3926-n3,.ov-3926 .ov3926-n4,.ov-3926 .ov3926-n5,.ov-3926 .ov3926-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3926 *{animation:none!important}}\n@keyframes ov3926-fl0{0%{opacity:.3}0%{opacity:.3}6%{opacity:1}100%{opacity:1}}.ov3926-f0{animation:ov3926-fl0 4.1s linear infinite}@keyframes ov3926-fl1{0%{opacity:.3}33.33%{opacity:.3}39.33%{opacity:1}100%{opacity:1}}.ov3926-f1{animation:ov3926-fl1 4.1s linear infinite}@keyframes ov3926-fl2{0%{opacity:.3}66.67%{opacity:.3}72.67%{opacity:1}100%{opacity:1}}.ov3926-f2{animation:ov3926-fl2 4.1s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <rect x="12" y="48" width="88" height="48" rx="6" className="ov3926-cell ov3926-f0"/><text x="56" y="76" className="ov3926-t">{"Join chunks"}</text><path d="M101 72 h8" className="ov3926-arrow"/><rect x="110" y="48" width="88" height="48" rx="6" className="ov3926-cell ov3926-f1"/><text x="154" y="76" className="ov3926-t">{"Split at separators"}</text><path d="M199 72 h8" className="ov3926-arrow"/><rect x="208" y="48" width="88" height="48" rx="6" className="ov3926-cell ov3926-f2"/><text x="252" y="76" className="ov3926-t">{"Count whole words"}</text><text x="160" y="124" className="ov3926-cap">{"step by step"}</text>
+    <figure className="ov3926" aria-label="Joined text split at separators into words, with each query counted only when it matches a whole word">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        <text className="ov3926-t" x={160} y={36}>{'cat dog, cat cats'}</text>
+        <rect className="ov3926-hi ov3926-s ov3926-c0" x={40} y={22} width={44} height={28} rx={6} />
+        <rect className="ov3926-hi ov3926-s ov3926-c1" x={206} y={22} width={44} height={28} rx={6} />
+        <rect className="ov3926-hi ov3926-s ov3926-c2" x={150} y={22} width={44} height={28} rx={6} />
+        <text className="ov3926-d ov3926-s ov3926-c1" x={160} y={74}>the word cats is not the word cat</text>
+        <text className="ov3926-cap ov3926-s ov3926-c0" x={160} y={116}>Join the chunks into one text</text>
+        <text className="ov3926-cap ov3926-s ov3926-c1" x={160} y={116}>Split at separators into whole words</text>
+        <text className="ov3926-cap ov3926-s ov3926-c2" x={160} y={116}>Count a query when it equals a whole word</text>
+        <text className="ov3926-cap ov3926-s ov3926-c3 ov3926-e" x={160} y={116}>Goal: occurrences of each query as a whole word</text>
+        <text className="ov3926-d" x={160} y={150}>Separators are spaces and punctuation</text>
       </svg>
-      <figcaption>{"Count whole-word occurrences of queries"}</figcaption>
+      <figcaption>Join the chunks, split the text into words at separators, and count each query as a whole word.</figcaption>
     </figure>
   )
 }

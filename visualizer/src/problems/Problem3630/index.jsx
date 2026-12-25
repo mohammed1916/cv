@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -43,7 +44,7 @@ const edgeCases = {
 }
 
 export default function PartitionXorAnd() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>The total is XOR(A) + AND(B) + XOR(C), so only three numbers per option matter: the XOR of A, the AND of B, and the XOR of C.</p>
     <p>Keeping the set of reachable triples after each element gives the exact optimum, since two partitions with the same triple score the same.</p>
   </>} />

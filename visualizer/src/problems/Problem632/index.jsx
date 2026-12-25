@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -46,7 +47,7 @@ function NumberLine({ lists, values, range, best }) {
 }
 
 export default function SmallestRange() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <table aria-label="List pointers">
       <thead><tr><th>List</th><th>Values</th><th>Current</th></tr></thead>
       <tbody>{run.input.map((list, i) => <tr key={i}>

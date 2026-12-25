@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import HiddenArrayView from './HiddenArrayView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -47,7 +48,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function NumberOfEqualNumbersBlocks() {
-  return <GuidedProblemWorkspace definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition}
     renderVisual={renderStep} edgeCases={edgeCases}
     renderReasoning={({ step }) => <>
       <p>{step.message}</p>

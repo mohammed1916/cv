@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -45,7 +46,7 @@ const edgeCases = {
 }
 
 export default function FlattenDeeplyNestedArray() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Each list is walked one level deeper only while its depth is less than the limit n. Top-level items have depth 0.</p>
     <p>A list at or past the limit is appended as it is, which is why a limit of 0 returns the input unchanged.</p>
   </>} />

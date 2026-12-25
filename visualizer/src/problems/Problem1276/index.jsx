@@ -1,5 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '1276',
@@ -23,7 +24,7 @@ const definition = {
 }
 
 export default function BurgerCounts() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => {
     const { halves, jumbo, small, ok } = step.snapshot
     return <>
       <p>Tomato equation: 4x + 2y = {run.input.tomatoSlices}</p>

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { code, python, pythonLineMap, phases, parseInput, buildTrace } from './algorithm'
@@ -31,7 +32,7 @@ const definition = {
 
 export default function MinimumCostToConnectSticksVisualizer() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={({ step }) => {
         const snap = step.snapshot

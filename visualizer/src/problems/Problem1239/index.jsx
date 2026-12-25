@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases, examples, complexity, inputLabel } from './algorithm'
@@ -30,7 +31,7 @@ function ChoiceView({ step }) {
 }
 
 export default function UniqueConcatenationVisual() {
-  return <GuidedProblemWorkspace definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition}
     renderVisual={({ step }) => <ChoiceView step={step} />}
     renderReasoning={() => <p>Each word is either skipped or taken. Taking is allowed only when the word has no repeated letter and none of its letters are already used, so the search tracks the letters chosen so far.</p>} />
 }

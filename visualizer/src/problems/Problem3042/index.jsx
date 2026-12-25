@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { template } from './templates'
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function CountPrefixSuffixPairsI() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} template={template} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} template={template} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A word is a prefix and suffix of another word exactly when both startsWith and endsWith hold for the pair.</p>
     <p>Checking each earlier word against each later word covers every pair once.</p>
   </>} />

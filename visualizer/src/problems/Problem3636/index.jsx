@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import RollbackWindowView from './RollbackWindowView'
@@ -26,7 +27,7 @@ const edgeCases = {
 }
 
 export default function ThresholdMajorityQueries() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>The threshold is only a final check. If any value reaches the threshold then the most frequent value does too, so each query comes down to finding the mode of a range, with the smaller value winning a tie, and comparing its count.</p>
     <p>Recounting every range is too slow, so the queries are answered in a chosen order and the window is reused. Adding an entry updates the mode in one step. Removing one is the hard direction: when the mode loses a count, nothing says which value is now the most frequent.</p>
     <p>So this version never has to remove for real. Queries are grouped by the block holding l. Within a group they are sorted by r, so the right edge only moves forward and its additions are kept. The left part, at most one block long, is added for one query, then undone by decrementing counts and restoring the mode saved beforehand.</p>

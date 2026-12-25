@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import WindowDpView from './WindowDpView'
@@ -36,7 +37,7 @@ const edgeCases = {
 }
 
 export default function MinimumOperationsKSubarrays() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The problem splits into two questions: what does one window cost, and which k windows should be taken?</p>
     <p>The cheapest common value for a window is its median, as moving the target past it adds steps for more values than it saves. Keeping the window in two sorted halves makes the median the top of the lower half, and the two running sums price all the distances without visiting each value.</p>
     <p>Once each window has a price, the choice is a knapsack over positions. For each prefix, either the last position is not in a chosen window, or a window ends exactly there, which leaves x fewer positions for the other j - 1 windows.</p>

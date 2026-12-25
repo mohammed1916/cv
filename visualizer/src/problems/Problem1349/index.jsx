@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function MaximumStudents() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => {
     const cols = run.seats[0].length
     return <>
       <DPTable title="best[seating]: students seated so far" values={[step.dp]} rowLabels={['best']}

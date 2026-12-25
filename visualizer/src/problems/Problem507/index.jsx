@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/local--507.js';
@@ -22,7 +23,7 @@ const definition = {
 }
 
 function PerfectNumberVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderReasoning={() => <p>{"One is not perfect; paired divisors must not count a square root twice or include the number itself."}</p>} renderVisual={({ run, step }) => <PerfectNumberScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderReasoning={() => <p>{"One is not perfect; paired divisors must not count a square root twice or include the number itself."}</p>} renderVisual={({ run, step }) => <PerfectNumberScene run={run} step={step} />} />
 }
 
 export default PerfectNumberVisualizer;

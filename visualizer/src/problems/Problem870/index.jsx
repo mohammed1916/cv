@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -31,7 +32,7 @@ const definition = {
 }
 
 export default function AdvantageShuffle() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const { nums2 } = run.input
     const n = nums2.length
     return <>

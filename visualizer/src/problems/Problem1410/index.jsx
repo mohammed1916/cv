@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, phases, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '1410',
@@ -56,7 +57,7 @@ const edgeCases = {
 }
 
 export default function AlgorithmPage() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} renderVisual={renderVisual}
     renderReasoning={() => <>
       <p><strong>One pass over the original text.</strong> Supported entities are recognised only where they appear in the input.</p>
       <p><strong>No second pass.</strong> A decoded ampersand is written to the output and never examined again, so nested-looking entity text stays as written.</p>

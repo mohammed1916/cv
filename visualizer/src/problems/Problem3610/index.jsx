@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import CoinRowView from './CoinRowView'
@@ -40,7 +41,7 @@ const edgeCases = {
 }
 
 export default function Problem3610Visualizer() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases}
     renderVisual={renderStateVisual}
     renderReasoning={({ step }) => <p>{step.message}</p>}
   />

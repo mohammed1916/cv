@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -53,7 +54,7 @@ const edgeCases = {
 }
 
 export default function RightTriangles() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Pick a 1 as the right-angle corner. Any other 1 in its row and any other 1 in its column completes a triangle, so the corner contributes (row count minus 1) times (column count minus 1).</p>
     <p>Highlighted cells are the partners that pair with the active corner.</p>
   </>} />

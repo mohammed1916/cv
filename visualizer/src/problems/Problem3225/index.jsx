@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -44,7 +45,7 @@ const edgeCases = {
 }
 
 export default function MaximumScoreFromGridOperations() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>An operation blacks a column from the top down to one row, so a column's several operations collapse to its tallest one. Each column is therefore one number, its height.</p>
     <p>A white cell scores when a neighbouring column is taller than the cell's row. Trying every height combination on a small grid finds the best total.</p>
   </>} />

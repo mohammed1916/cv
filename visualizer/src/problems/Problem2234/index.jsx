@@ -1,5 +1,6 @@
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual';
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -58,6 +59,7 @@ const edgeCases = {
 
 export default function MaximumTotalBeauty() {
   return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+      renderOverview={() => <OverviewVisual />}
     <p>Completing a garden is cheapest for the ones already closest to the target, so for any number of complete gardens, pick the largest ones.</p>
     <p>The leftover flowers go to the smallest incomplete garden. The best minimum is found by binary search: a candidate works if raising every incomplete garden to it fits in the leftover budget.</p>
   </>} />

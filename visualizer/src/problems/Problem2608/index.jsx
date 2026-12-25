@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -47,7 +48,7 @@ const edgeCases = {
 }
 
 export default function ShortestCycleInGraph() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A shortest cycle can be found from any of its own nodes, and from there a breadth-first search meets it through a non-tree edge.</p>
     <p>Trying every start node keeps the best closing edge found, so the minimum over all searches is the shortest cycle.</p>
   </>} />

@@ -1,11 +1,43 @@
+const CSS = `
+.ov4046{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov4046 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov4046-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4046-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4046-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov4046-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov4046-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov4046-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov4046-s{opacity:0;animation:ov4046-w 16s infinite}
+.ov4046-c0{animation-delay:0s}
+.ov4046-c1{animation-delay:4s}
+.ov4046-c2{animation-delay:8s}
+.ov4046-c3{animation-delay:12s}
+@keyframes ov4046-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov4046 *{animation:none!important}.ov4046-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
   return (
-    <figure className="ov-4046" aria-label={"Overview of problem 4046: Cheapest grid path with turn limit"}>
-      <style>{".ov-4046{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-4046 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-4046 .ov4046-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-4046 .ov4046-hl{fill:var(--primary);opacity:.25}\n.ov-4046 .ov4046-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-4046 .ov4046-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-4046 .ov4046-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-4046 .ov4046-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-4046 .ov4046-bar{fill:var(--primary);opacity:.8}\n.ov-4046 .ov4046-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-4046 .ov4046-edge,.ov-4046 .ov4046-axis,.ov-4046 .ov4046-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-4046 .ov4046-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-4046 .ov4046-cursor{stroke:var(--primary);stroke-width:2}\n.ov-4046 .ov4046-n0,.ov-4046 .ov4046-n1,.ov-4046 .ov4046-n2,.ov-4046 .ov4046-n3,.ov-4046 .ov4046-n4,.ov-4046 .ov4046-n5,.ov-4046 .ov4046-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-4046 *{animation:none!important}}\n@keyframes ov4046-lit0{0%{opacity:.15}0%{opacity:.15}4%{opacity:1}100%{opacity:1}}.ov4046-l0{animation:ov4046-lit0 7.4s linear infinite}@keyframes ov4046-lit1{0%{opacity:.15}16.67%{opacity:.15}20.67%{opacity:1}100%{opacity:1}}.ov4046-l1{animation:ov4046-lit1 7.4s linear infinite}@keyframes ov4046-lit2{0%{opacity:.15}33.33%{opacity:.15}37.33%{opacity:1}100%{opacity:1}}.ov4046-l2{animation:ov4046-lit2 7.4s linear infinite}@keyframes ov4046-lit3{0%{opacity:.15}50%{opacity:.15}54%{opacity:1}100%{opacity:1}}.ov4046-l3{animation:ov4046-lit3 7.4s linear infinite}@keyframes ov4046-lit4{0%{opacity:.15}66.67%{opacity:.15}70.67%{opacity:1}100%{opacity:1}}.ov4046-l4{animation:ov4046-lit4 7.4s linear infinite}@keyframes ov4046-lit5{0%{opacity:.15}83.33%{opacity:.15}87.33%{opacity:1}100%{opacity:1}}.ov4046-l5{animation:ov4046-lit5 7.4s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <rect x="81" y="15" width="38" height="38" rx="3" className="ov4046-cell"/><rect x="121" y="15" width="38" height="38" rx="3" className="ov4046-cell"/><rect x="161" y="15" width="38" height="38" rx="3" className="ov4046-cell"/><rect x="201" y="15" width="38" height="38" rx="3" className="ov4046-cell"/><rect x="81" y="55" width="38" height="38" rx="3" className="ov4046-cell"/><rect x="121" y="55" width="38" height="38" rx="3" className="ov4046-cell"/><rect x="161" y="55" width="38" height="38" rx="3" className="ov4046-cell"/><rect x="201" y="55" width="38" height="38" rx="3" className="ov4046-cell"/><rect x="81" y="95" width="38" height="38" rx="3" className="ov4046-cell"/><rect x="121" y="95" width="38" height="38" rx="3" className="ov4046-cell"/><rect x="161" y="95" width="38" height="38" rx="3" className="ov4046-cell"/><rect x="201" y="95" width="38" height="38" rx="3" className="ov4046-cell"/><rect x="84" y="18" width="32" height="32" rx="3" className="ov4046-hl ov4046-l0"/><rect x="124" y="18" width="32" height="32" rx="3" className="ov4046-hl ov4046-l1"/><rect x="124" y="58" width="32" height="32" rx="3" className="ov4046-hl ov4046-l2"/><rect x="164" y="58" width="32" height="32" rx="3" className="ov4046-hl ov4046-l3"/><rect x="164" y="98" width="32" height="32" rx="3" className="ov4046-hl ov4046-l4"/><rect x="204" y="98" width="32" height="32" rx="3" className="ov4046-hl ov4046-l5"/><text x="160" y="140" className="ov4046-cap">{"turns limited to k"}</text>
+    <figure className="ov4046" aria-label="Cheapest-first search whose states remember direction and turns used, with the corner reached first giving the answer">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        <rect className="ov4046-b" x={24} y={24} width={60} height={36} rx={7} />
+        <text className="ov4046-t" x={54} y={42}>start</text>
+        <rect className="ov4046-b" x={130} y={24} width={60} height={36} rx={7} />
+        <text className="ov4046-t" x={160} y={42}>turn 1</text>
+        <rect className="ov4046-hi ov4046-s ov4046-c2" x={236} y={24} width={60} height={36} rx={7} />
+        <text className="ov4046-t ov4046-s ov4046-c2" x={266} y={42}>goal</text>
+        <path className="ov4046-hi ov4046-s ov4046-c1" d="M84 42 L 130 42" strokeWidth={2} fill="none" />
+        <path className="ov4046-hi ov4046-s ov4046-c2" d="M190 42 L 236 42" strokeWidth={2} fill="none" />
+        <text className="ov4046-d ov4046-s ov4046-c1" x={160} y={84}>state: cell, direction, turns used</text>
+        <text className="ov4046-d ov4046-s ov4046-c2" x={160} y={100}>first time the corner pops gives the answer</text>
+        <text className="ov4046-cap ov4046-s ov4046-c0" x={160} y={150}>Cheapest-first search from the start</text>
+        <text className="ov4046-cap ov4046-s ov4046-c1" x={160} y={150}>Each state remembers direction and turns</text>
+        <text className="ov4046-cap ov4046-s ov4046-c2" x={160} y={150}>The first pop at the corner is optimal</text>
+        <text className="ov4046-cap ov4046-s ov4046-c3 ov4046-e" x={160} y={172}>Goal: minimum cost with at most k turns</text>
       </svg>
-      <figcaption>{"Cheapest grid path with turn limit"}</figcaption>
+      <figcaption>Run a cheapest-first search whose states also remember the direction and how many turns were spent; the first time the corner is popped gives the answer.</figcaption>
     </figure>
   )
 }

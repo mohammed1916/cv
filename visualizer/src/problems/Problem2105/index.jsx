@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual';
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -52,6 +53,7 @@ const edgeCases = {
 export default function Problem2105Visualizer() {
   return (
     <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />}
       definition={definition} edgeCases={edgeCases}
       renderVisual={renderVisual}
       renderReasoning={({ step }) => <p>{step.message} {"Walk Alice rightward and Bob leftward, refilling whenever the water in hand is too little, and when they meet let the fuller can water the plant."}</p>}

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/random-pick-with-weight.js';
@@ -36,6 +37,6 @@ const edgeCases = {
 }
 
 export default function RandomPickWithWeightVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
     renderReasoning={({ step }) => <><p>{step.message}</p><p>{"A running prefix sum turns the weights into ranges. A random target inside the total range is located with binary search."}</p></>} />
 }

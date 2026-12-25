@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import PagedGrid from '../../components/shared/PagedGrid'
 import { BitmaskLane } from '../../components/shared/AlgorithmStatePrimitives'
@@ -32,7 +33,7 @@ const definition = {
 }
 
 export default function ShortestPathAllKeys() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const grid = run.input
     const visited = new Set()
     for (let i = 0; i <= (step.popped ?? -1); i++) visited.add(`${run.pops[i][0]},${run.pops[i][1]}`)

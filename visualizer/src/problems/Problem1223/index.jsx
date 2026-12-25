@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -24,7 +25,7 @@ const definition = {
 const FACES = [1, 2, 3, 4, 5, 6]
 
 export default function DiceRollSimulation() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => {
     const { runs, length, total } = step.snapshot
     const width = Math.max(...runs.map(row => row.length - 1))
     return <div aria-label="Run lengths" style={{ display: 'grid', gap: 4, fontFamily: 'monospace', overflowX: 'auto' }}>

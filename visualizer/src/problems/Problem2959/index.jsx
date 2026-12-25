@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -54,7 +55,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function ClosingBranches() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Only roads whose two ends both stay open can be used. Each subset is judged on its own: the distances are recomputed for the open branches, and every pair of them must be within the limit.</p>
     <p>The empty set and single branches always count.</p>
   </>} />

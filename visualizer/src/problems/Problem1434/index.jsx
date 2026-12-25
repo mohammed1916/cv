@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -45,7 +46,7 @@ const edgeCases = {
 }
 
 export default function DifferentHats() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A mask records which people already wear a hat. Hats are processed one at a time, so no hat can be given twice.</p>
     <p>Offering a hat either leaves a mask alone or adds one person who likes it, which is why each hat contributes at most once.</p>
   </>} />

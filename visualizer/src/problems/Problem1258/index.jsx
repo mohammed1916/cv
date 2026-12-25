@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import ChoiceColumnsView from './ChoiceColumnsView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -24,7 +25,7 @@ const definition = {
 
 export default function Problem1258SynonymousSentences() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={({ run, step }) => <ChoiceColumnsView run={run} step={step} />}
       renderReasoning={() => (

@@ -1,11 +1,44 @@
+const CSS = `
+.ov3914{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3914 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3914-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3914-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3914-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3914-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3914-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3914-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3914-s{opacity:0;animation:ov3914-w 16s infinite}
+.ov3914-c0{animation-delay:0s}
+.ov3914-c1{animation-delay:4s}
+.ov3914-c2{animation-delay:8s}
+.ov3914-c3{animation-delay:12s}
+@keyframes ov3914-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3914 *{animation:none!important}.ov3914-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
+  const v = [5, 2, 4, 1]
   return (
-    <figure className="ov-3914" aria-label={"Overview of problem 3914: Fewest suffix increments for non-decreasing"}>
-      <style>{".ov-3914{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3914 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3914 .ov3914-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3914 .ov3914-hl{fill:var(--primary);opacity:.25}\n.ov-3914 .ov3914-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3914 .ov3914-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3914 .ov3914-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3914 .ov3914-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3914 .ov3914-bar{fill:var(--primary);opacity:.8}\n.ov-3914 .ov3914-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3914 .ov3914-edge,.ov-3914 .ov3914-axis,.ov-3914 .ov3914-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3914 .ov3914-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3914 .ov3914-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3914 .ov3914-n0,.ov-3914 .ov3914-n1,.ov-3914 .ov3914-n2,.ov-3914 .ov3914-n3,.ov-3914 .ov3914-n4,.ov-3914 .ov3914-n5,.ov-3914 .ov3914-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3914 *{animation:none!important}}\n@keyframes ov3914-walk{0%{transform:translateX(0px)}25%{transform:translateX(44px)}50%{transform:translateX(88px)}75%{transform:translateX(132px)}100%{transform:translateX(0)}}.ov3914-hl{animation:ov3914-walk 5.4s linear infinite}@keyframes ov3914-fade{0%,35%{opacity:0}60%,100%{opacity:1}}.ov3914-out{animation:ov3914-fade 5.4s ease-in-out infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <g><rect x="74" y="30" width="40" height="30" rx="5" className="ov3914-cell"/><text x="94" y="50" className="ov3914-t">{"3"}</text><rect x="118" y="30" width="40" height="30" rx="5" className="ov3914-cell"/><text x="138" y="50" className="ov3914-t">{"1"}</text><rect x="162" y="30" width="40" height="30" rx="5" className="ov3914-cell"/><text x="182" y="50" className="ov3914-t">{"4"}</text><rect x="206" y="30" width="40" height="30" rx="5" className="ov3914-cell"/><text x="226" y="50" className="ov3914-t">{"2"}</text></g><rect x="70" y="26" width="48" height="38" rx="7" className="ov3914-hl ov3914-ring"/><g className="ov3914-out"><rect x="74" y="84" width="40" height="30" rx="5" className="ov3914-cell ov3914-done"/><text x="94" y="104" className="ov3914-t">{"3"}</text><rect x="118" y="84" width="40" height="30" rx="5" className="ov3914-cell ov3914-done"/><text x="138" y="104" className="ov3914-t">{"3"}</text><rect x="162" y="84" width="40" height="30" rx="5" className="ov3914-cell ov3914-done"/><text x="182" y="104" className="ov3914-t">{"4"}</text><rect x="206" y="84" width="40" height="30" rx="5" className="ov3914-cell ov3914-done"/><text x="226" y="104" className="ov3914-t">{"4"}</text></g><text x="160" y="140" className="ov3914-cap">{"suffix increments"}</text>
+    <figure className="ov3914" aria-label="Each adjacent drop is paid for by adding the drop to the whole suffix after it">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        {v.map((x, i) => (
+          <g key={i}>
+            <rect className="ov3914-b" x={34 + i * 68} y={50} width={50} height={36} rx={6} />
+            <text className="ov3914-t" x={59 + i * 68} y={68}>{x}</text>
+          </g>
+        ))}
+        <path className="ov3914-hi ov3914-s ov3914-c1" d="M84 38 Q 100 26 118 38" fill="none" strokeWidth={2} />
+        <text className="ov3914-d ov3914-s ov3914-c1" x={100} y={22}>drop 5 to 2 = 3</text>
+        <rect className="ov3914-hi ov3914-s ov3914-c2" x={102} y={46} width={184} height={44} rx={8} />
+        <text className="ov3914-d ov3914-s ov3914-c2" x={194} y={110}>add 3 to every value from this index onward</text>
+        <text className="ov3914-cap ov3914-s ov3914-c0" x={160} y={150}>Compare each neighbouring pair</text>
+        <text className="ov3914-cap ov3914-s ov3914-c1" x={160} y={150}>A drop costs its size, paid at the right end</text>
+        <text className="ov3914-cap ov3914-s ov3914-c2" x={160} y={150}>Suffix increments lift the rest of the array</text>
+        <text className="ov3914-cap ov3914-s ov3914-c3 ov3914-e" x={160} y={150}>Goal: the total increment cost</text>
       </svg>
-      <figcaption>{"Fewest suffix increments for non-decreasing"}</figcaption>
+      <figcaption>Pay for each adjacent drop and construct an optimal sequence of suffix increments.</figcaption>
     </figure>
   )
 }

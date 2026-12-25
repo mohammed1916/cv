@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -44,7 +45,7 @@ const edgeCases = {
 }
 
 export default function RewardTopKStudents() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>A min-heap of size k keeps the k best students seen so far. Its top is the weakest survivor, so a newcomer only needs to beat that one student.</p>
     <p>Ties in score go to the smaller id, so the heap compares the id in reverse on equal scores.</p>
   </>} />

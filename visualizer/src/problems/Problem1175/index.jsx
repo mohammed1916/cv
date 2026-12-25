@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { phases, parseInput, buildTrace, code, python } from './algorithm'
 import { Sequence, Vars } from './SeqKit'
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function PrimeArrangements() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const { n, x, primeCount, primeSlots, otherSlots, answer, marks } = step.snapshot
     const known = new Map(marks.map(mark => [mark.x, mark.prime]))
     const values = Array.from({ length: n }, (_, i) => i + 1)

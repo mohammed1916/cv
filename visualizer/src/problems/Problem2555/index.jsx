@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -43,7 +44,7 @@ const edgeCases = {
 }
 
 export default function MaximizeWinTwoSegments() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Prizes are sorted, so each segment covers a contiguous run of prizes. A segment that starts at prize i and ends at the last prize within k of it is the most it can cover.</p>
     <p>For the second segment, it is enough to use the best segment that ends before the first one starts. Counting both in one pass gives the answer.</p>
   </>} />

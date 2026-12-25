@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import LinkedListLane from '../../components/shared/LinkedListLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -48,7 +49,7 @@ const edgeCases = {
 }
 
 export default function DeleteNodes() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Checking membership in a set takes constant time, so one pass over the list is enough.</p>
     <p>Only the removed nodes change the list, so the kept values keep their original order.</p>
   </>} />

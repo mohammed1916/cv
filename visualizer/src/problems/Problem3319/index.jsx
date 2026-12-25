@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { template } from './templates'
@@ -54,7 +55,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function KthLargestPerfectSubtree() {
-  return <GuidedProblemWorkspace template={template} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} template={template} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>A perfect subtree has every leaf at one depth and every other node with exactly two children. Measuring each subtree from the leaves up tests this in a single pass.</p>
     <p>The answer is the k-th largest size among the perfect subtrees, or -1 when there are fewer than k of them.</p>
   </>} />

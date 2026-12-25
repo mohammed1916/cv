@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -45,7 +46,7 @@ const edgeCases = {
 }
 
 export default function PartitionsMaxMin() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>The last part of a partition of the first i numbers starts at some j, and it is valid only when max minus min is at most k.</p>
     <p>Moving j to the left only widens the part, so the scan can stop at the first invalid start.</p>
   </>} />

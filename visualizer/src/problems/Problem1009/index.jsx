@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import authoredExamples from '../../config/examples/collection--1009.js'
@@ -20,7 +21,7 @@ const definition = {
 }
 
 export default function ComplementBase10() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const s = step.state
     const cells = s.bits.split('')
     return <>

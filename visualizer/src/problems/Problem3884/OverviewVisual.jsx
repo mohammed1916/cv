@@ -1,11 +1,48 @@
+const CSS = `
+.ov3884{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3884 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3884-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3884-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3884-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3884-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3884-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3884-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3884-s{opacity:0;animation:ov3884-w 16s infinite}
+.ov3884-c0{animation-delay:0s}
+.ov3884-c1{animation-delay:4s}
+.ov3884-c2{animation-delay:8s}
+.ov3884-c3{animation-delay:12s}
+@keyframes ov3884-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3884 *{animation:none!important}.ov3884-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
+  const s = ['a', 'b', 'c', 'b', 'a']
   return (
-    <figure className="ov-3884" aria-label={"Overview of problem 3884: First matching pair from the two ends"}>
-      <style>{".ov-3884{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3884 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3884 .ov3884-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3884 .ov3884-hl{fill:var(--primary);opacity:.25}\n.ov-3884 .ov3884-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3884 .ov3884-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3884 .ov3884-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3884 .ov3884-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3884 .ov3884-bar{fill:var(--primary);opacity:.8}\n.ov-3884 .ov3884-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3884 .ov3884-edge,.ov-3884 .ov3884-axis,.ov-3884 .ov3884-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3884 .ov3884-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3884 .ov3884-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3884 .ov3884-n0,.ov-3884 .ov3884-n1,.ov-3884 .ov3884-n2,.ov-3884 .ov3884-n3,.ov-3884 .ov3884-n4,.ov-3884 .ov3884-n5,.ov-3884 .ov3884-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3884 *{animation:none!important}}\n@keyframes ov3884-walk{0%{transform:translateX(0px)}20%{transform:translateX(44px)}40%{transform:translateX(88px)}60%{transform:translateX(132px)}80%{transform:translateX(176px)}100%{transform:translateX(0)}}.ov3884-hl{animation:ov3884-walk 6.6s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <g><rect x="52" y="30" width="40" height="30" rx="5" className="ov3884-cell"/><text x="72" y="50" className="ov3884-t">{"c"}</text><rect x="96" y="30" width="40" height="30" rx="5" className="ov3884-cell"/><text x="116" y="50" className="ov3884-t">{"a"}</text><rect x="140" y="30" width="40" height="30" rx="5" className="ov3884-cell"/><text x="160" y="50" className="ov3884-t">{"d"}</text><rect x="184" y="30" width="40" height="30" rx="5" className="ov3884-cell"/><text x="204" y="50" className="ov3884-t">{"a"}</text><rect x="228" y="30" width="40" height="30" rx="5" className="ov3884-cell"/><text x="248" y="50" className="ov3884-t">{"c"}</text></g><rect x="48" y="26" width="48" height="38" rx="7" className="ov3884-hl ov3884-ring"/><text x="160" y="140" className="ov3884-cap">{"compare both ends inward"}</text>
+    <figure className="ov3884" aria-label="Two pointers compare mirror characters from both ends until the first equal pair">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 170" role="img" aria-hidden="true">
+        {s.map((ch, i) => (
+          <g key={i}>
+            <rect className="ov3884-b" x={34 + i * 56} y={50} width={44} height={36} rx={7} />
+            <text className="ov3884-t" x={56 + i * 56} y={68}>{ch}</text>
+            <text className="ov3884-d" x={56 + i * 56} y={100}>{i}</text>
+          </g>
+        ))}
+        <path className="ov3884-ln ov3884-s ov3884-c0" d="M56 40 Q160 10 300 40" />
+        <rect className="ov3884-hi ov3884-s ov3884-c0" x={34} y={50} width={44} height={36} rx={7} />
+        <rect className="ov3884-hi ov3884-s ov3884-c0" x={258} y={50} width={44} height={36} rx={7} />
+        <path className="ov3884-ln ov3884-s ov3884-c1" d="M112 40 Q160 22 244 40" />
+        <rect className="ov3884-hi ov3884-s ov3884-c1" x={90} y={50} width={44} height={36} rx={7} />
+        <rect className="ov3884-hi ov3884-s ov3884-c1" x={202} y={50} width={44} height={36} rx={7} />
+        <text className="ov3884-cap ov3884-s ov3884-c0" x={160} y={126}>a and a match at the outer ends</text>
+        <text className="ov3884-cap ov3884-s ov3884-c1" x={160} y={126}>Next mirror pair: b and b match</text>
+        <text className="ov3884-cap ov3884-s ov3884-c2" x={160} y={126}>Middle c has no partner: stop at the first equal pair</text>
+        <text className="ov3884-cap ov3884-s ov3884-c3 ov3884-e" x={160} y={126}>Goal: the first index whose mirror matches</text>
+        <text className="ov3884-d" x={160} y={154}>Compare s[i] with the character at the mirror position</text>
       </svg>
-      <figcaption>{"First matching pair from the two ends"}</figcaption>
+      <figcaption>Compare each index with its mirror position from the other end; the first equal pair is the answer.</figcaption>
     </figure>
   )
 }

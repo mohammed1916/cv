@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, sql, phases } from './algorithm'
 import { meta } from './meta'
@@ -52,7 +53,7 @@ const edgeCases = {
 }
 
 export default function Problem3421() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Sorting each pair by date turns "first" and "latest" into the first and last positions, so no extra self-join is needed in the teaching model.</p>
     <p>A student with a single exam date has nothing to compare, and an equal first and latest score is not an improvement.</p>
   </>} />

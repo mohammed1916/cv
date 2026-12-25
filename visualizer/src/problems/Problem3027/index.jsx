@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import CoordinatePlane from '../../components/shared/CoordinatePlane'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -57,7 +58,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function PlacePeopleII() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Sorting by column means that when Bob is checked, every blocker that could sit inside Alice's fence has already been seen.</p>
     <p>Only the highest such blocker matters: Bob's height must be strictly above it to leave the fence empty.</p>
   </>} />

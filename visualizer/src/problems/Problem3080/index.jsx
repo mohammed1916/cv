@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function MarkElements() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each query marks one index if it is unmarked, then marks the k smallest unmarked values. Ties go to the smaller index.</p>
     <p>The running total is updated as each element is marked, so the sum after each query is read without rescanning.</p>
   </>} />

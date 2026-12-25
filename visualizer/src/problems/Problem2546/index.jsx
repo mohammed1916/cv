@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
 
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function MakeStringsEqual() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>An operation sets s[i] to the OR of the pair, so any 1 keeps at least one 1 in the string. A string with no 1 never changes.</p>
     <p>Therefore the strings match when they are already equal, or when both contain a 1 and the other positions can be shaped freely.</p>
   </>} />

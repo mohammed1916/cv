@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '1414',
@@ -50,7 +51,7 @@ const edgeCases = {
 }
 
 export default function FibonacciSumCount() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} renderVisual={renderVisual}
     renderReasoning={() => <>
       <p><strong>Take the largest fit.</strong> Fibonacci values grow fast, so the largest value not above the remainder leaves the smallest remainder to cover.</p>
       <p><strong>Why this is fewest.</strong> The remainder after each pick is smaller than the value before the pick, and this property is what makes the greedy count the minimum.</p>

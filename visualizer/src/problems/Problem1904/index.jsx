@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual';
 
 const clock = slot => `${String(Math.floor(slot / 4)).padStart(2, '0')}:${String((slot % 4) * 15).padStart(2, '0')}`
 
@@ -43,7 +44,8 @@ const edgeCases = {
 }
 
 export default function FullRounds() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A round starts on a quarter hour and lasts fifteen minutes. The first round you can finish starts at the first quarter hour at or after login.</p>
     <p>Logout after midnight is handled by adding a day to the logout time, then counting each round that ends before logout.</p>
   </>} />

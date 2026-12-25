@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -43,7 +44,7 @@ const edgeCases = {
 }
 
 export default function MinimizeMaxPairDifference() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Once the numbers are sorted, the best pairs are always neighbours, so a pair is only worth checking against adjacent values.</p>
     <p>A larger limit never allows fewer disjoint pairs, so the search can narrow to the smallest limit that gives p pairs.</p>
   </>} />

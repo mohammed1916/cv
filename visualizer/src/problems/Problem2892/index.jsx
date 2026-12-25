@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import GroupRunView from './GroupRunView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -40,7 +41,7 @@ const edgeCases = {
 
 export default function MinimizingArrayAfterReplacingPairs() {
   return (
-    <GuidedProblemWorkspace edgeCases={edgeCases}
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases}
       definition={definition}
       renderVisual={renderStep}
       renderReasoning={({ run, step }) => (

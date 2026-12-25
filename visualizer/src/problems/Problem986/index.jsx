@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function IntervalListIntersections() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="List a" length={run.input.a.length} active={step.i} valueAt={i => `[${run.input.a[i]}]`} />
     <IndexedSequence label="List b" length={run.input.b.length} active={step.j} valueAt={i => `[${run.input.b[i]}]`} />
     <output aria-label="Overlaps">{`Overlaps: ${step.result.map(r => `[${r}]`).join(', ') || 'none yet'}`}</output>

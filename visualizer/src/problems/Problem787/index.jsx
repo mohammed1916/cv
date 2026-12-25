@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import WeightedGraphView from '../../components/shared/WeightedGraphView'
@@ -30,7 +31,7 @@ const definition = {
   ],
 }
 export default function CheapestFlights() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <WeightedGraphView {...wgraphState({
       labels: Array.from({ length: run.input.n }, (_, i) => String(i)), edges: run.input.flights, directed: true, title: 'Flight graph (weights are prices; distance = cheapest price found so far, ignoring the stop limit)',
       dist: step.best, active: step.cur && step.phase !== 'push' ? step.cur[2] : -1, ops: step.ops,

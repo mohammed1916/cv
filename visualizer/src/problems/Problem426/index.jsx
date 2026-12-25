@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import authoredExamples0 from '../../config/examples/collection--426.js';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { renderSequenceVisual } from '../families/sequenceStories/SequenceStory';
@@ -22,6 +23,6 @@ const edgeCases = {
 }
 
 export default function Problem426Visualizer() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
     renderReasoning={({ step }) => <><p>{step.message}</p><p>{"An in-order walk visits nodes in sorted order. Linking each node to its predecessor and successor, then closing the two ends, forms the circular list."}</p></>} />
 }

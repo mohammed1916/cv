@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import ShiftMatchView from "./ShiftMatchView";
 import { code, python, parseInput, buildTrace } from "./algorithm.js";
@@ -48,7 +49,7 @@ const edgeCases = {
 
 export default function Problem3400Visualizer() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       edgeCases={edgeCases}
       definition={definition}
       renderVisual={renderVisualStep}

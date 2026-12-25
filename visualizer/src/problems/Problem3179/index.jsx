@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -40,7 +41,7 @@ const edgeCases = {
 }
 
 export default function NthValueAfterKSeconds() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>After one second, each position holds the sum of all values up to it. Repeating this k times makes the last position a binomial coefficient.</p>
     <p>Updating in place from left to right works because index i-1 already holds its new running total when index i reads it.</p>
   </>} />

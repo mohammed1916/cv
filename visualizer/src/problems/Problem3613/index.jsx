@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import WeightedGraphView from '../../components/shared/WeightedGraphView'
@@ -32,7 +33,7 @@ const edgeCases = {
 }
 
 export default function MinimizeMaximumComponentCost() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Only the single largest cost matters, and that is the heaviest edge kept anywhere. So fix a weight limit: keep every edge up to it and see whether the component count is within k.</p>
     <p>Raising the limit can only merge more, so the smallest working limit can be found by adding edges from lightest to heaviest. The moment the count reaches k, the edge just added is the answer.</p>
     <p>An edge inside one component can stay without changing the answer, because it was lighter than the current edge, but it does not reduce the count.</p>

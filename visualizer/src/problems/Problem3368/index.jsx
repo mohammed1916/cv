@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, sql, phases } from './algorithm'
 import { meta } from './meta'
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function Problem3368() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Lowercasing everything first means the only uppercase letter left is the one we place on purpose.</p>
     <p>LEFT takes the first character and SUBSTRING takes everything after it, so the two pieces can be transformed separately and joined with CONCAT.</p>
   </>} />

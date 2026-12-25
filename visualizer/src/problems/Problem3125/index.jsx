@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { template } from "./templates";
 import LargestPartnerView from "./LargestPartnerView";
@@ -48,7 +49,7 @@ const edgeCases = {
 
 export default function MaximumNumberZeroAndPartner() {
   return (
-    <GuidedProblemWorkspace edgeCases={edgeCases} template={template}
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} template={template}
       definition={definition}
       renderVisual={renderVisualStep}
       renderReasoning={({ run }) => (

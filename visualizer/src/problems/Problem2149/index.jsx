@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual';
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -48,6 +49,7 @@ const edgeCases = {
 export default function Problem2149Visualizer() {
   return (
     <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />}
       definition={definition} edgeCases={edgeCases}
       renderVisual={renderVisual}
       renderReasoning={({ step }) => <p>{step.message} Positive and negative values are written into the even and odd slots by two independent pointers, so each sign keeps its encounter order.</p>}

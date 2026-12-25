@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -56,7 +57,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function SetAfterRemovals() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Values that only one array contains can only be kept through that array, so they are kept first, up to half of each array.</p>
     <p>Shared values can be kept through either array, so they fill whatever slots remain.</p>
   </>} />

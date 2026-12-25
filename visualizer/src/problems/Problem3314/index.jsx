@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -48,7 +49,7 @@ const edgeCases = {
 }
 
 export default function MinimumBitwiseArrayI() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Let low be the lowest bit that is 0 in p. Clearing the bit just below low gives the smallest x whose trailing ones, plus one, reproduce p under OR.</p>
     <p>If the check fails, no x works and the answer is -1, which happens for 2.</p>
   </>} />

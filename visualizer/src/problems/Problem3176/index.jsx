@@ -1,4 +1,5 @@
 import IndexedSequence from '../../components/shared/IndexedSequence'
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
@@ -45,7 +46,7 @@ const edgeCases = {
 }
 
 export default function GoodSubsequenceI() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A position with c changes so far can follow any earlier position: the same value keeps the change count, a different value uses one more change.</p>
   </>} />
 }

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import MatrixGrid from '../../components/shared/MatrixGrid'
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function MinimumAsciiDeleteSum() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="s1 (rows)" length={run.input.s1.length} valueAt={k => run.input.s1[k]} active={step.phase === 'done' ? -1 : step.row - 1} />
     <IndexedSequence label="s2 (columns)" length={run.input.s2.length} valueAt={k => run.input.s2[k]} active={step.phase === 'done' ? -1 : step.column - 1} />
     <MatrixGrid label="dp table: rows follow s1, columns follow s2" matrix={step.table}

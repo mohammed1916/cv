@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -51,7 +52,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function MaximumXorProduct() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>The product is largest when the two values are as large as possible and as close as possible.</p>
     <p>Where both values have a 0, flipping x makes both 1, which adds the most. Where they differ, x only chooses which value gets the 1, so the choice keeps their difference small.</p>
   </>} />

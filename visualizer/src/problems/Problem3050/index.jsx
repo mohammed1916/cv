@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { meta } from './meta'
@@ -49,5 +50,5 @@ const edgeCases = {
 }
 
 export default function SqlStageVisual() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <p>Ordering the topping names lets each set of three appear exactly once. The costs are added for each trio, and the finished pizzas are sorted by total cost, then by name.</p>} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <p>Ordering the topping names lets each set of three appear exactly once. The costs are added for each trio, and the finished pizzas are sorted by total cost, then by name.</p>} />
 }

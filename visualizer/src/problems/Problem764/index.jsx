@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -25,7 +26,7 @@ const definition = {
 }
 
 export default function LargestPlusSign() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <MatrixGrid label="Grid (1 = open, 0 = mine)" matrix={step.grid}
       activeCell={step.cell ? { row: step.cell[0], col: step.cell[1] } : null}
       highlightedCells={step.bestCell && step.phase === 'done' ? [{ row: step.bestCell[0], col: step.bestCell[1] }] : []} />

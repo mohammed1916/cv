@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -43,7 +44,7 @@ const edgeCases = {
 }
 
 export default function LongestPalindromeAfterOps() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A palindrome is built from pairs of characters placed around a center. Each pair costs the cyclic distance between its letters, so the table tracks the remaining budget.</p>
     <p>An interval either drops one end or pairs its two ends and recurses inside with the leftover budget.</p>
   </>} />

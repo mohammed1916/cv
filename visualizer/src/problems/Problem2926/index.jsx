@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -45,7 +46,7 @@ const edgeCases = {
 }
 
 export default function BalancedSum() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>The rule that consecutive picks satisfy nums[b] - nums[a] at least b - a is the same as key[a] at most key[b], with key[i] = nums[i] - i.</p>
     <p>So the best balanced subsequence ending at i extends the best one ending at an earlier index with a smaller or equal key.</p>
   </>} />

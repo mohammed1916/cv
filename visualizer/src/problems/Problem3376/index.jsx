@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -43,7 +44,7 @@ const edgeCases = {
 }
 
 export default function MinimumTimeToBreakLocksI() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>After breaking a set of locks, the energy gain per minute is fixed by how many were broken, not by their order. That makes the set itself a complete state.</p>
     <p>Each state keeps the least time found for it, and every lock not yet in the set is a possible next lock.</p>
   </>} />

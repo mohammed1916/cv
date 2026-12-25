@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -42,7 +43,7 @@ const edgeCases = {
 }
 
 export default function SmallestIdenticalSubstringOne() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each character is either kept or flipped. A dynamic program tracks the cheapest way to end at each character with each final run length, so no run exceeds the candidate.</p>
     <p>The cheapest count is exact for each candidate, and a longer allowed run never needs more flips, so binary search applies.</p>
   </>} />

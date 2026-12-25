@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/minimum-moves-to-equal-array-elements-ii.js';
@@ -22,7 +23,7 @@ const definition = {
 }
 
 function Problem462Visualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <Problem462Scene run={run} step={step} />} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <Problem462Scene run={run} step={step} />} />
 }
 
 export default Problem462Visualizer;

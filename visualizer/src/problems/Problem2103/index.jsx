@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual';
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -45,6 +46,7 @@ const edgeCases = {
 export default function Problem2103Visualizer() {
   return (
     <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />}
       definition={definition} edgeCases={edgeCases}
       renderVisual={renderVisual}
       renderReasoning={({ step }) => <p>{step.message} {"Give each rod a set of the colours placed on it, then count the rods whose set has all three colours."}</p>}

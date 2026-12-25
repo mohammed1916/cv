@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -42,7 +43,7 @@ const edgeCases = {
 }
 
 export default function MinimumOperationsEqualII() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Each operation moves k units from one entry to another, so every difference must be a multiple of k.</p>
     <p>The increases and decreases must cancel. Each unit of increase is paired with one unit of decrease, so the count of increases is the answer.</p>
   </>} />

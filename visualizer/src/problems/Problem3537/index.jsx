@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import SpecialGridView from './SpecialGridView'
@@ -17,7 +18,7 @@ const edgeCases = {
 }
 
 export default function FillASpecialGrid() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition}
     renderVisual={renderVisualStep}
     renderReasoning={() => <>
       <p>{meta.description}</p>

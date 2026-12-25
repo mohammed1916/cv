@@ -1,11 +1,39 @@
+const CSS = `
+.ov3972{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3972 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3972-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3972-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3972-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3972-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3972-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3972-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3972-s{opacity:0;animation:ov3972-w 16s infinite}
+.ov3972-c0{animation-delay:0s}
+.ov3972-c1{animation-delay:4s}
+.ov3972-c2{animation-delay:8s}
+.ov3972-c3{animation-delay:12s}
+@keyframes ov3972-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3972 *{animation:none!important}.ov3972-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
   return (
-    <figure className="ov-3972" aria-label={"Overview of problem 3972: Count subarrays with matching digits"}>
-      <style>{".ov-3972{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3972 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3972 .ov3972-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3972 .ov3972-hl{fill:var(--primary);opacity:.25}\n.ov-3972 .ov3972-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3972 .ov3972-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3972 .ov3972-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3972 .ov3972-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3972 .ov3972-bar{fill:var(--primary);opacity:.8}\n.ov-3972 .ov3972-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3972 .ov3972-edge,.ov-3972 .ov3972-axis,.ov-3972 .ov3972-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3972 .ov3972-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3972 .ov3972-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3972 .ov3972-n0,.ov-3972 .ov3972-n1,.ov-3972 .ov3972-n2,.ov-3972 .ov3972-n3,.ov-3972 .ov3972-n4,.ov-3972 .ov3972-n5,.ov-3972 .ov3972-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3972 *{animation:none!important}}\n@keyframes ov3972-walk{0%{transform:translateX(0px)}33.33%{transform:translateX(44px)}66.67%{transform:translateX(88px)}100%{transform:translateX(0)}}.ov3972-hl{animation:ov3972-walk 4.2s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <g><rect x="96" y="30" width="40" height="30" rx="5" className="ov3972-cell"/><text x="116" y="50" className="ov3972-t">{"3"}</text><rect x="140" y="30" width="40" height="30" rx="5" className="ov3972-cell"/><text x="160" y="50" className="ov3972-t">{"4"}</text><rect x="184" y="30" width="40" height="30" rx="5" className="ov3972-cell"/><text x="204" y="50" className="ov3972-t">{"1"}</text></g><rect x="92" y="26" width="48" height="38" rx="7" className="ov3972-hl ov3972-ring"/><text x="160" y="140" className="ov3972-cap">{"first and last digit match"}</text>
+    <figure className="ov3972" aria-label="Positive subarray sums compared by their decimal digits at the first and last position">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        <rect className="ov3972-b" x={40} y={34} width={240} height={36} rx={8} />
+        <text className="ov3972-t" x={160} y={52}>subarray with sum 1 2 3 4 digits</text>
+        <rect className="ov3972-hi ov3972-s ov3972-c1" x={40} y={34} width={36} height={36} rx={8} />
+        <rect className="ov3972-hi ov3972-s ov3972-c1" x={244} y={34} width={36} height={36} rx={8} />
+        <text className="ov3972-d ov3972-s ov3972-c1" x={160} y={90}>first digit 1 and last digit 4: no match</text>
+        <text className="ov3972-d ov3972-s ov3972-c2" x={160} y={110}>sum 5 ... 5: first and last digit equal, counted</text>
+        <text className="ov3972-cap ov3972-s ov3972-c0" x={160} y={150}>Only positive sums can count</text>
+        <text className="ov3972-cap ov3972-s ov3972-c1" x={160} y={150}>Compare the first and last decimal digit of the sum</text>
+        <text className="ov3972-cap ov3972-s ov3972-c2" x={160} y={150}>Count the subarrays where they match</text>
+        <text className="ov3972-cap ov3972-s ov3972-c3 ov3972-e" x={160} y={172}>Goal: total count of matching subarrays</text>
       </svg>
-      <figcaption>{"Count subarrays with matching digits"}</figcaption>
+      <figcaption>Count the subarrays whose positive sum has the same digit at its first and last position, comparing sums through their decimal digits.</figcaption>
     </figure>
   )
 }

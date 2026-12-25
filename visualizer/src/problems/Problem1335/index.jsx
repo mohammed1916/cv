@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python, phases, examples } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   question: "Split jobs into d days in order and minimize the total of each day's hardest job.",
@@ -14,7 +15,7 @@ const definition = {
 }
 
 export default function JobScheduleVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ step }) => {
     const s = step.snapshot
     return <>
       <DPTable title="dp[day][jobs finished] (rows are days, columns are jobs done)" values={s.table}

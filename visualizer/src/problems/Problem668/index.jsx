@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function KthMultiplication() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const { m, n, k } = run.input
     const hasMid = step.mid !== null && step.mid !== undefined
     return <>

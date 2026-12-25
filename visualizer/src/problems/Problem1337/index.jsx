@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python, phases, examples } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   question: "Return the indices of the k rows with the fewest soldiers, in order of strength.",
@@ -15,7 +16,7 @@ const definition = {
 }
 
 export default function WeakestRowsVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => {
     const s = step.snapshot
     const rows = s.strength.map(r => ({ row: r.row, soldiers: r.soldiers, rank: s.sorted ? s.sorted.indexOf(r.row) + 1 : '' }))
     const picked = s.picked ?? []

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import SqlStageBoard from './SqlStageBoard'
 import { meta } from './meta'
@@ -60,7 +61,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function ClassPerformanceVisual() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Each student’s total is the sum of the three assignment columns in that row.</p>
     <p>The answer is the highest total minus the lowest total, so one pass for the totals and one comparison pass are enough.</p>
   </>} />

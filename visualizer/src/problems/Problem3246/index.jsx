@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -47,7 +48,7 @@ const edgeCases = {
 }
 
 export default function PremierLeagueTableRanking() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each team earns 3 points per win and 1 point per draw. The points expression is computed once per team.</p>
     <p>RANK() gives tied teams the same position and skips the following positions. Two teams tied for first are both 1, and the next team is 3.</p>
   </>} />

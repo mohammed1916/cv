@@ -1,5 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -65,7 +66,7 @@ function StageTable({ run, step, phases }) {
 }
 
 export default function TravellerTotals() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => <>
     <StageTable caption={step.message} columns={step.columns} rows={step.rows} previous={run.frames[Math.max(0, run.frames.indexOf(step) - 1)].rows} phaseId={step.phase} />
   </>} renderReasoning={() => <>
     <p>A left join keeps every user, so a user without rides still appears. Summing a missing distance would give null, so coalesce turns it into zero.</p>

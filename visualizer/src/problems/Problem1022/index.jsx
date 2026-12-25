@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import Problem1022Scene from './Problem1022Scene'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function Problem1022Visualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <Problem1022Scene run={run} step={step} />} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <Problem1022Scene run={run} step={step} />} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Each step down a branch moves the path number one binary place to the left and adds the new node's value.</p>
   </>} />

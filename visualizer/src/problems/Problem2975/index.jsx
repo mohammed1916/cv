@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -47,7 +48,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function MaximumSquareAreaByRemovingFencesFromAField() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>A square is possible when one side length is a gap between two horizontal lines and also a gap between two vertical lines.</p>
     <p>Removing fences only deletes gaps, so using every fence gives the largest possible set of sides.</p>
   </>} />

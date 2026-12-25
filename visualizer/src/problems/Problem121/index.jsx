@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import StockStory from "./StockStory";
@@ -45,7 +46,7 @@ const edgeCases = {
 
 export default function BestTimeBuySellStockVisualizer() {
   return (
-    <GuidedProblemWorkspace edgeCases={edgeCases}
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases}
       definition={definition}
       template={template}
       renderVisual={renderVisualStep}

@@ -3,6 +3,7 @@ import edgeCaseData from './edgeCaseData.json'
 import SqlStages from './SqlStages'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
+import OverviewVisual from './OverviewVisual';
 
 const inputLabel = 'Object with a Relations table (user_id, follower_id)'
 const complexity = 'O(u^2 * f) time for u users and f followers per user in this walkthrough. The visualizer caps Relations at 12 rows.'
@@ -49,7 +50,8 @@ const edgeCases = {
 }
 
 export default function AllPairsMaximumCommonFollowers() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The self-join pairs every two users that follow a common account, so the count of shared followers is the number of matching rows.</p>
     <p>Pairs with no shared follower never appear in this join, so they are not candidates in this walkthrough. Only the pairs whose count equals the maximum are returned.</p>
   </>} />

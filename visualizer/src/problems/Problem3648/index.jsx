@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -56,7 +57,7 @@ const edgeCases = {
 }
 
 export default function MinimumSensorsGrid() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>A sensor covers every cell within Chebyshev distance k, which is a square of side 2k+1 centred on it.</p>
     <p>Squares of that side tile the grid, and the rows and columns can be counted separately, so the count is a product of two ceiling divisions.</p>
   </>} />

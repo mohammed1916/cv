@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -45,7 +46,7 @@ const edgeCases = {
 }
 
 export default function TrionicArray() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>The first rise must end at a peak p, and the fall from p must end at a valley q. Both are forced by the greedy scan.</p>
     <p>Trionic needs 0 less than p, p less than q, and q before the last index, so the tail has at least two values to rise through.</p>
   </>} />

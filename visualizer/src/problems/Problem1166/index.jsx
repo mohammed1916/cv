@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { parseInput, buildTrace, code, python } from './algorithm'
 
@@ -54,7 +55,7 @@ const definition = {
 }
 
 export default function DesignFileSystem() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => <>
     <FolderTree entries={step.entries} />
     <output aria-label="Current step">{step.message}</output>
   </>} renderReasoning={() => <>

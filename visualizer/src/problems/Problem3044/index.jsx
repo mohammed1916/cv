@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -43,7 +44,7 @@ const edgeCases = {
 }
 
 export default function MostFrequentPrime() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Every straight run of digits from each cell counts as one number. Runs are formed in all eight directions, and only primes above ten are kept.</p>
     <p>The answer is the prime seen most often; on a tie the larger prime wins.</p>
   </>} />

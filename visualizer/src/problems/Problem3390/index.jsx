@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import PassLanes from './PassLanes'
 import { buildTrace, parseInput, code, python, sql, phases } from './algorithm'
@@ -37,7 +38,7 @@ const edgeCases = {
 }
 
 export default function LongestTeamPassStreak() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A run belongs to the team that sends the ball, so each team keeps its own counter. A pass by a rival sits in another lane and does not touch this team's counter; only this team losing the ball resets it.</p>
     <p>The SQL tab reaches the same answer with a window sum: counting lost passes so far gives every kept pass a run number, then grouping by that number gives each run's size. A team that never kept a pass produces no row.</p>
   </>} />

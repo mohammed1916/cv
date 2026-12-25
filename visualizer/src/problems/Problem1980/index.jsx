@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual';
 
 const definition = {
   number: '1980',
@@ -52,5 +53,6 @@ const edgeCases = {
 }
 
 export default function FindUniqueBinaryString() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <p>Bit i of the answer differs from bit i of row i, so the answer cannot equal row i for any i.</p>} />
+  return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <p>Bit i of the answer differs from bit i of row i, so the answer cannot equal row i for any i.</p>} />
 }

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -45,7 +46,7 @@ const edgeCases = {
 }
 
 export default function MaximumProductOfTwoDigits() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The best product uses the two largest digits in different positions. Tracking those two values while reading the digits once gives the answer without sorting.</p>
     <p>A digit that is not above the second largest cannot change the product, so it is skipped.</p>
   </>} />

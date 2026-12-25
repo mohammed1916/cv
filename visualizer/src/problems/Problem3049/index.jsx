@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import MarkingScheduleView from './MarkingScheduleView'
@@ -37,7 +38,7 @@ const edgeCases = {
 }
 
 export default function EarliestSecondToMarkIndicesII() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A later deadline can only help, since extra seconds can sit idle, so the deadline can be binary searched. Each candidate then needs a yes or no answer.</p>
     <p>An index cleared by decrements costs its value plus one second to mark it. A reset costs two seconds, the reset and the mark, so it is worth most for large values, and only an index's earliest reset chance matters because it leaves the most room for the mark.</p>
     <p>The mark has to come after the reset, which is why the test walks backward: free then counts seconds later than the current one. Each reset takes one of those for its mark.</p>

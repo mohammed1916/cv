@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -49,7 +50,7 @@ const edgeCases = {
 }
 
 export default function AdjacentIncreasingSubarraysDetectionII() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A pair of adjacent subarrays of length k is two increasing blocks of length k placed side by side.</p>
     <p>Both blocks lie inside increasing runs. Either both come from one run, which gives length divided by two, or they straddle a boundary between neighboring runs, which gives the smaller run length.</p>
   </>} />

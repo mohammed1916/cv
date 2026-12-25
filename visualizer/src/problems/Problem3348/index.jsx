@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -62,7 +63,7 @@ const edgeCases = {
 }
 
 export default function SmallestDivisibleDigitProduct() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The answer keeps the longest possible prefix of num. Raising one digit beats any longer-prefix choice only when it is the first difference, so the scan goes from the longest prefix down.</p>
     <p>Only the exponents of 2, 3, 5 and 7 matter, and a digit of 1 contributes nothing, so the rest can be filled greedily with the smallest digit that still leaves room.</p>
   </>} />

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { parseInput, buildTrace, code, python } from './algorithm'
 
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function DesignBoundedBlockingQueue() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const capacity = run.input.capacity
     const slots = Array.from({ length: capacity }, (_, i) => step.state[i])
     const waiting = step.phase === 'blocked'

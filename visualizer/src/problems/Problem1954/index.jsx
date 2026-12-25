@@ -3,6 +3,7 @@ import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
 import storyGuide from './storyGuide.json'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
+import OverviewVisual from './OverviewVisual';
 
 const definition = {
   number: '1954',
@@ -51,6 +52,7 @@ const edgeCases = {
 export default function Problem1954Visualizer() {
   return (
     <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />}
       definition={definition} edgeCases={edgeCases}
       renderVisual={renderVisual}
       renderReasoning={({ step }) => <>

@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function MinimumArrayChanges() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Only the gap between each mirrored pair matters, so every pair is judged against one common target difference.</p>
     <p>A pair needs no change when its gap already equals the target, one change when one element can move to create the target gap within 0 to k, and two changes otherwise.</p>
   </>} />

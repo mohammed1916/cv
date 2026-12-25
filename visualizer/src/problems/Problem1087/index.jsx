@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import BraceExpansionView from "./BraceExpansionView";
 import { code, python, parseInput, buildTrace, phases, inputLabel, complexity, examples } from "./algorithm.js";
@@ -20,7 +21,7 @@ const definition = {
 
 export default function Problem1087Visualizer() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={({ run, step }) => <BraceExpansionView run={run} step={step} />}
       renderReasoning={({ step }) => (

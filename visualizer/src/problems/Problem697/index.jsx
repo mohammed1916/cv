@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function DegreeOfArray() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Array" length={run.input.length} active={step.index ?? -1} valueAt={i => run.input[i]}
       roleAt={i => (step.index !== null && i === step.index ? 'now' : '')} />
     <RecordStateTable label="Count, first and last index" columns={['value', 'count', 'first', 'last']}

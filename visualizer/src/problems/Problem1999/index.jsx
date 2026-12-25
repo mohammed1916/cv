@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import edgeCaseData from './edgeCaseData.json'
 import DigitQueueView from './DigitQueueView'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual';
 
 const definition = {
   phases: [
@@ -42,7 +43,8 @@ const edgeCases = {
 }
 
 export default function SmallestGreaterMultipleTwoDigits() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Candidates are built by appending digits in ascending order, so the queue always holds numbers from smallest to largest. The first multiple of k above k is therefore the first one the queue produces.</p>
   </>} />

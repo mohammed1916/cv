@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import CacheTreeView from './CacheTreeView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -37,7 +38,7 @@ const edgeCases = {
 }
 
 export default function MemoizeII() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Turning arguments into a string breaks here: two separate objects would serialize alike and wrongly share an answer, and 1 and "1" could collide.</p>
     <p>A tree of maps avoids serializing at all. Each level reads one argument and each map compares keys the way === does, apart from NaN, which the task rules out. A path from the root therefore names one exact argument sequence.</p>
     <p>The value sits on the node where the path ends, not on the leaves only. That is why (3) and (3, 4) can both be cached, even though one path is a prefix of the other, and why a call with no arguments stores its value on the root.</p>

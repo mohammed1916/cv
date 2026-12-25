@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/local--80.js';
@@ -36,7 +37,7 @@ const edgeCases = {
 }
 
 export default function RemoveDuplicatesIIVisualizer() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Two copies of a value may stay, so a value is kept only when it is larger than the value two slots back in the accepted prefix.</p>
   </>} />

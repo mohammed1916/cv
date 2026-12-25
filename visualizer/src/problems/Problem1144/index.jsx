@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases, examples, complexity, inputLabel, idea } from './algorithm'
@@ -15,7 +16,7 @@ const definition = {
 }
 
 export default function ZigzagDecrementsVisual() {
-  return <GuidedProblemWorkspace definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition}
     renderVisual={({ run, step }) => {
       const s = step.snapshot
       const values = s.nums

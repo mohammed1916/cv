@@ -1,11 +1,44 @@
+const CSS = `
+.ov3922{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3922 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3922-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3922-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3922-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3922-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3922-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3922-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3922-s{opacity:0;animation:ov3922-w 16s infinite}
+.ov3922-c0{animation-delay:0s}
+.ov3922-c1{animation-delay:4s}
+.ov3922-c2{animation-delay:8s}
+.ov3922-c3{animation-delay:12s}
+@keyframes ov3922-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3922 *{animation:none!important}.ov3922-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
+  const s = ['0', '1', '1', '0', '1']
   return (
-    <figure className="ov-3922" aria-label={"Overview of problem 3922: Fewest flips so greedy matching succeeds"}>
-      <style>{".ov-3922{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3922 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3922 .ov3922-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3922 .ov3922-hl{fill:var(--primary);opacity:.25}\n.ov-3922 .ov3922-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3922 .ov3922-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3922 .ov3922-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3922 .ov3922-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3922 .ov3922-bar{fill:var(--primary);opacity:.8}\n.ov-3922 .ov3922-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3922 .ov3922-edge,.ov-3922 .ov3922-axis,.ov-3922 .ov3922-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3922 .ov3922-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3922 .ov3922-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3922 .ov3922-n0,.ov-3922 .ov3922-n1,.ov-3922 .ov3922-n2,.ov-3922 .ov3922-n3,.ov-3922 .ov3922-n4,.ov-3922 .ov3922-n5,.ov-3922 .ov3922-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3922 *{animation:none!important}}\n@keyframes ov3922-walk{0%{transform:translateX(0px)}20%{transform:translateX(44px)}40%{transform:translateX(88px)}60%{transform:translateX(132px)}80%{transform:translateX(176px)}100%{transform:translateX(0)}}.ov3922-hl{animation:ov3922-walk 6.6s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <g><rect x="52" y="30" width="40" height="30" rx="5" className="ov3922-cell"/><text x="72" y="50" className="ov3922-t">{"0"}</text><rect x="96" y="30" width="40" height="30" rx="5" className="ov3922-cell"/><text x="116" y="50" className="ov3922-t">{"1"}</text><rect x="140" y="30" width="40" height="30" rx="5" className="ov3922-cell"/><text x="160" y="50" className="ov3922-t">{"1"}</text><rect x="184" y="30" width="40" height="30" rx="5" className="ov3922-cell"/><text x="204" y="50" className="ov3922-t">{"0"}</text><rect x="228" y="30" width="40" height="30" rx="5" className="ov3922-cell"/><text x="248" y="50" className="ov3922-t">{"1"}</text></g><rect x="48" y="26" width="48" height="38" rx="7" className="ov3922-hl ov3922-ring"/><text x="160" y="140" className="ov3922-cap">{"flip bits for 011 and 110"}</text>
+    <figure className="ov3922" aria-label="Two greedy progress counters track matches for 011 and 110 while the string is scanned">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        {s.map((ch, i) => (
+          <g key={i}>
+            <rect className="ov3922-b" x={34 + i * 56} y={40} width={44} height={36} rx={6} />
+            <text className="ov3922-t" x={56 + i * 56} y={58}>{ch}</text>
+          </g>
+        ))}
+        <rect className="ov3922-hi ov3922-s ov3922-c0" x={30} y={36} width={52} height={44} rx={8} />
+        <rect className="ov3922-hi ov3922-s ov3922-c2" x={142} y={36} width={52} height={44} rx={8} />
+        <text className="ov3922-t ov3922-s ov3922-c1" x={160} y={104}>progress 011: 1, progress 110: 0</text>
+        <text className="ov3922-t ov3922-s ov3922-c2" x={160} y={122}>progress 011: 2, progress 110: 1</text>
+        <text className="ov3922-cap ov3922-s ov3922-c0" x={160} y={160}>Start: no progress toward either pattern</text>
+        <text className="ov3922-cap ov3922-s ov3922-c1" x={160} y={160}>Each character advances the matching counters</text>
+        <text className="ov3922-cap ov3922-s ov3922-c2" x={160} y={160}>Keep the fewest flips for each progress pair</text>
+        <text className="ov3922-cap ov3922-s ov3922-c3 ov3922-e" x={160} y={160}>Goal: the fewest flips to make the string coherent</text>
       </svg>
-      <figcaption>{"Fewest flips so greedy matching succeeds"}</figcaption>
+      <figcaption>Track how far the greedy subsequence matches for 011 and 110 at once, keeping the fewest flips for each pair of progress values.</figcaption>
     </figure>
   )
 }

@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -44,7 +45,7 @@ const edgeCases = {
 }
 
 export default function SquareFree() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A square-free product uses each prime at most once. So each number is a set of primes, and a subset is counted by the prime pattern it uses.</p>
     <p>The DP keeps how many subsets use each prime pattern. A number joins a pattern only when the two share no prime. The answer excludes the empty subset.</p>
   </>} />

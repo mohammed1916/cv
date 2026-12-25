@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -51,7 +52,7 @@ const edgeCases = {
 }
 
 export default function CountPossibleRoots() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Rooting at 0 gives a starting count. Moving the root from a parent p to its child v flips only the edge between them: the guess p to v stops being correct and v to p becomes correct.</p>
     <p>Every vertex is therefore scored in constant time from its parent, so all roots are checked in one pass.</p>
   </>} />

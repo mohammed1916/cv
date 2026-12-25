@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import { LevelOrderScene } from "./BinaryTreeLevelOrderVisualizer";
@@ -34,7 +35,7 @@ const definition = {
 
 export default function BinaryTreeLevelOrderWorkspace() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={({ step }) => <LevelOrderScene step={step} />}
       renderReasoning={({ step }) => <>

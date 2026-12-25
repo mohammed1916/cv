@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import IntervalView from '../../components/shared/IntervalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function MinimumTaps() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Garden metres (watered = filled)" length={run.input.n} valueAt={i => (i < step.covered ? 'wet' : 'dry')} active={Math.min(step.covered, run.input.n - 1)} roleAt={i => (i < step.covered ? 'watered' : '')} />
     <IntervalView title="Each tap's watered span" closed={false} marker={step.covered} markerLabel="watered up to"
       intervals={run.input.ranges.map((r, i) => ({ start: Math.max(0, i - r), end: Math.min(run.input.n, i + r), label: `tap ${i}`, role: Math.max(0, i - r) <= step.covered && Math.min(run.input.n, i + r) > step.covered ? 'active' : 'pending' }))} />

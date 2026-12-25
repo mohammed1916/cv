@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import DPDependencyView from '../../components/shared/DPDependencyView'
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function DeleteColumnsIII() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Columns" length={run.cols} active={step.column ?? -1} valueAt={i => `col ${i}`} />
     <IndexedSequence label="Longest kept chain ending at each column" length={run.cols} active={step.column ?? -1} valueAt={i => step.dp[i]} />
     {step.column !== null && <DPDependencyView title="Chain ending at this column" shape="linear" values={step.dp} target={step.column}

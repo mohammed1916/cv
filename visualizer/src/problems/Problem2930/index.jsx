@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -54,7 +55,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function LeetRearrange() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>A string can be rearranged to contain leet exactly when it has at least one l, two e, and one t.</p>
     <p>The counts above the requirement do not matter, so each count is capped, which keeps the state space at 12.</p>
   </>} />

@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, pythonLineMap, examples } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   question: "Filter restaurants by vegan, price and distance limits, then sort by rating.",
@@ -20,7 +21,7 @@ const definition = {
 }
 
 export default function FilterRestaurants() {
-  return <GuidedProblemWorkspace definition={definition}
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />}
     renderVisual={({ run, step }) => <>
       <IndexedSequence label="restaurants" length={run.input.restaurants.length}
         valueAt={i => `#${run.input.restaurants[i][0]} r${run.input.restaurants[i][1]}`} active={step.i}

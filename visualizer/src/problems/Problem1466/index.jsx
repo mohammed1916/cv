@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -50,7 +51,7 @@ const edgeCases = {
 }
 
 export default function ReorderRoutes() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => (
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={renderVisualStep} renderReasoning={() => (
     <>
       <p>Searching outward from city zero, each road is crossed exactly once. A road crossed in its drawn direction points away from zero and must be reversed.</p>
       <p>The search reaches every city because the roads form a tree, so each road is counted exactly once.</p>

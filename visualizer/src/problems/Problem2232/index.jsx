@@ -1,5 +1,6 @@
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual';
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -51,6 +52,7 @@ const edgeCases = {
 
 export default function MinimizeWithParentheses() {
   return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+      renderOverview={() => <OverviewVisual />}
     <p>The parentheses must open somewhere in the left number and close somewhere in the right number. Each choice gives a product of the outer digits with a sum in the middle.</p>
     <p>A prefix of the left number multiplies the group, and a suffix of the right number multiplies it too. An empty prefix or suffix counts as the factor 1.</p>
   </>} />

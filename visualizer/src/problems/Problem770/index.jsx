@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -26,7 +27,7 @@ const definition = {
   ],
 }
 export default function BasicCalculatorIV() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Tokens" length={run.input.tokens.length} active={step.phase === 'start' ? -1 : Math.min(step.pos - 1, run.input.tokens.length - 1)} valueAt={i => run.input.tokens[i]} roleAt={i => (i < step.pos ? 'consumed' : '')} />
     <output aria-label="Current polynomial">Current polynomial (depth {step.depth}): {step.poly || '-'}</output>
     {step.phase === 'done' && <output aria-label="Answer">Answer: {JSON.stringify(run.result)}</output>}

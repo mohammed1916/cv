@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import DistanceMatrixView from '../../components/shared/DistanceMatrixView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -43,7 +44,7 @@ const edgeCases = {
 }
 
 export default function CourseReachability() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>A prerequisite chain can be long, so the check is transitive. Floyd-Warshall closes the relation: after pivot k, any pair linked through k is marked, and each query is a single lookup.</p>
   </>} />

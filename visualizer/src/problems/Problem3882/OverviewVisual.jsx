@@ -1,11 +1,44 @@
+const CSS = `
+.ov3882{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3882 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3882-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3882-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3882-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3882-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3882-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3882-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3882-s{opacity:0;animation:ov3882-w 16s infinite}
+.ov3882-c0{animation-delay:0s}
+.ov3882-c1{animation-delay:4s}
+.ov3882-c2{animation-delay:8s}
+.ov3882-c3{animation-delay:12s}
+@keyframes ov3882-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3882 *{animation:none!important}.ov3882-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
+  const cells = [[3, 1, 2], [0, 2, 1], [1, 3, 0]]
   return (
-    <figure className="ov-3882" aria-label={"Overview of problem 3882: Cheapest XOR route across the grid"}>
-      <style>{".ov-3882{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3882 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3882 .ov3882-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3882 .ov3882-hl{fill:var(--primary);opacity:.25}\n.ov-3882 .ov3882-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3882 .ov3882-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3882 .ov3882-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3882 .ov3882-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3882 .ov3882-bar{fill:var(--primary);opacity:.8}\n.ov-3882 .ov3882-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3882 .ov3882-edge,.ov-3882 .ov3882-axis,.ov-3882 .ov3882-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3882 .ov3882-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3882 .ov3882-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3882 .ov3882-n0,.ov-3882 .ov3882-n1,.ov-3882 .ov3882-n2,.ov-3882 .ov3882-n3,.ov-3882 .ov3882-n4,.ov-3882 .ov3882-n5,.ov-3882 .ov3882-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3882 *{animation:none!important}}\n@keyframes ov3882-lit0{0%{opacity:.15}0%{opacity:.15}4%{opacity:1}100%{opacity:1}}.ov3882-l0{animation:ov3882-lit0 7.4s linear infinite}@keyframes ov3882-lit1{0%{opacity:.15}16.67%{opacity:.15}20.67%{opacity:1}100%{opacity:1}}.ov3882-l1{animation:ov3882-lit1 7.4s linear infinite}@keyframes ov3882-lit2{0%{opacity:.15}33.33%{opacity:.15}37.33%{opacity:1}100%{opacity:1}}.ov3882-l2{animation:ov3882-lit2 7.4s linear infinite}@keyframes ov3882-lit3{0%{opacity:.15}50%{opacity:.15}54%{opacity:1}100%{opacity:1}}.ov3882-l3{animation:ov3882-lit3 7.4s linear infinite}@keyframes ov3882-lit4{0%{opacity:.15}66.67%{opacity:.15}70.67%{opacity:1}100%{opacity:1}}.ov3882-l4{animation:ov3882-lit4 7.4s linear infinite}@keyframes ov3882-lit5{0%{opacity:.15}83.33%{opacity:.15}87.33%{opacity:1}100%{opacity:1}}.ov3882-l5{animation:ov3882-lit5 7.4s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <rect x="81" y="15" width="38" height="38" rx="3" className="ov3882-cell"/><rect x="121" y="15" width="38" height="38" rx="3" className="ov3882-cell"/><rect x="161" y="15" width="38" height="38" rx="3" className="ov3882-cell"/><rect x="201" y="15" width="38" height="38" rx="3" className="ov3882-cell"/><rect x="81" y="55" width="38" height="38" rx="3" className="ov3882-cell"/><rect x="121" y="55" width="38" height="38" rx="3" className="ov3882-cell"/><rect x="161" y="55" width="38" height="38" rx="3" className="ov3882-cell"/><rect x="201" y="55" width="38" height="38" rx="3" className="ov3882-cell"/><rect x="81" y="95" width="38" height="38" rx="3" className="ov3882-cell"/><rect x="121" y="95" width="38" height="38" rx="3" className="ov3882-cell"/><rect x="161" y="95" width="38" height="38" rx="3" className="ov3882-cell"/><rect x="201" y="95" width="38" height="38" rx="3" className="ov3882-cell"/><rect x="84" y="18" width="32" height="32" rx="3" className="ov3882-hl ov3882-l0"/><rect x="124" y="18" width="32" height="32" rx="3" className="ov3882-hl ov3882-l1"/><rect x="124" y="58" width="32" height="32" rx="3" className="ov3882-hl ov3882-l2"/><rect x="164" y="58" width="32" height="32" rx="3" className="ov3882-hl ov3882-l3"/><rect x="164" y="98" width="32" height="32" rx="3" className="ov3882-hl ov3882-l4"/><rect x="204" y="98" width="32" height="32" rx="3" className="ov3882-hl ov3882-l5"/><text x="160" y="140" className="ov3882-cap">{"right or down steps"}</text>
+    <figure className="ov3882" aria-label="A 3 by 3 grid where every reachable XOR value is kept at each cell along right and down moves">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        {cells.map((row, r) => row.map((v, c) => (
+          <g key={r + '-' + c}>
+            <rect className="ov3882-b" x={60 + c * 60} y={14 + r * 46} width={50} height={38} rx={6} />
+            <text className="ov3882-t" x={85 + c * 60} y={33 + r * 46}>{v}</text>
+          </g>
+        )))}
+        <rect className="ov3882-hi ov3882-s ov3882-c0" x={56} y={10} width={58} height={46} rx={7} />
+        <rect className="ov3882-hi ov3882-s ov3882-c1" x={116} y={10} width={58} height={46} rx={7} />
+        <rect className="ov3882-hi ov3882-s ov3882-c2" x={56} y={56} width={58} height={46} rx={7} />
+        <rect className="ov3882-hi ov3882-s ov3882-c3" x={176} y={102} width={58} height={46} rx={7} />
+        <text className="ov3882-cap ov3882-s ov3882-c0" x={160} y={160}>Start cell 3: XOR set {'{3}'}</text>
+        <text className="ov3882-cap ov3882-s ov3882-c1" x={160} y={160}>Right to 1: XOR set {'{2, 0}'} (3 xor 1 = 2)</text>
+        <text className="ov3882-cap ov3882-s ov3882-c2" x={160} y={160}>Keep every value, not only the smallest one</text>
+        <text className="ov3882-cap ov3882-s ov3882-c3 ov3882-e" x={160} y={160}>Goal: the smallest XOR in the bottom-right set</text>
       </svg>
-      <figcaption>{"Cheapest XOR route across the grid"}</figcaption>
+      <figcaption>Track every XOR value that reaches each cell, since a smaller partial XOR does not guarantee a smaller final one.</figcaption>
     </figure>
   )
 }

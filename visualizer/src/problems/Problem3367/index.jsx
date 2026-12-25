@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import RootedTreeDiagram from '../../components/shared/RootedTreeDiagram'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -48,7 +49,7 @@ const edgeCases = {
 }
 
 export default function MaximizeSumOfWeights() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>For each node, track two totals: the best subtree weight when the edge to its parent is removed, and when it is kept. Keeping the parent edge leaves one fewer slot for child edges.</p>
     <p>At each node, the child edges worth keeping are the largest positive gains, taken up to the slot limit.</p>
   </>} />

@@ -1,11 +1,40 @@
+const CSS = `
+.ov3928{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3928 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3928-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3928-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3928-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3928-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3928-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3928-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3928-s{opacity:0;animation:ov3928-w 16s infinite}
+.ov3928-c0{animation-delay:0s}
+.ov3928-c1{animation-delay:4s}
+.ov3928-c2{animation-delay:8s}
+.ov3928-c3{animation-delay:12s}
+@keyframes ov3928-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3928 *{animation:none!important}.ov3928-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
   return (
-    <figure className="ov-3928" aria-label={"Overview of problem 3928: Cheapest total for buying apples across shops"}>
-      <style>{".ov-3928{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3928 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3928 .ov3928-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3928 .ov3928-hl{fill:var(--primary);opacity:.25}\n.ov-3928 .ov3928-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3928 .ov3928-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3928 .ov3928-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3928 .ov3928-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3928 .ov3928-bar{fill:var(--primary);opacity:.8}\n.ov-3928 .ov3928-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3928 .ov3928-edge,.ov-3928 .ov3928-axis,.ov-3928 .ov3928-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3928 .ov3928-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3928 .ov3928-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3928 .ov3928-n0,.ov-3928 .ov3928-n1,.ov-3928 .ov3928-n2,.ov-3928 .ov3928-n3,.ov-3928 .ov3928-n4,.ov-3928 .ov3928-n5,.ov-3928 .ov3928-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3928 *{animation:none!important}}\n@keyframes ov3928-nd0{0%{opacity:.35}0%{opacity:.35}5%{opacity:1}100%{opacity:1}}.ov3928-n0{animation:ov3928-nd0 8.5s linear infinite}@keyframes ov3928-nd1{0%{opacity:.35}14.29%{opacity:.35}19.29%{opacity:1}100%{opacity:1}}.ov3928-n1{animation:ov3928-nd1 8.5s linear infinite}@keyframes ov3928-nd2{0%{opacity:.35}28.57%{opacity:.35}33.57%{opacity:1}100%{opacity:1}}.ov3928-n2{animation:ov3928-nd2 8.5s linear infinite}@keyframes ov3928-nd3{0%{opacity:.35}42.86%{opacity:.35}47.86%{opacity:1}100%{opacity:1}}.ov3928-n3{animation:ov3928-nd3 8.5s linear infinite}@keyframes ov3928-nd4{0%{opacity:.35}57.14%{opacity:.35}62.14%{opacity:1}100%{opacity:1}}.ov3928-n4{animation:ov3928-nd4 8.5s linear infinite}@keyframes ov3928-nd5{0%{opacity:.35}71.43%{opacity:.35}76.43%{opacity:1}100%{opacity:1}}.ov3928-n5{animation:ov3928-nd5 8.5s linear infinite}@keyframes ov3928-nd6{0%{opacity:.35}85.71%{opacity:.35}90.71%{opacity:1}100%{opacity:1}}.ov3928-n6{animation:ov3928-nd6 8.5s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <line x1="160" y1="24" x2="90" y2="64" className="ov3928-edge"/><line x1="160" y1="24" x2="230" y2="64" className="ov3928-edge"/><line x1="90" y1="64" x2="55" y2="108" className="ov3928-edge"/><line x1="90" y1="64" x2="125" y2="108" className="ov3928-edge"/><line x1="230" y1="64" x2="195" y2="108" className="ov3928-edge"/><line x1="230" y1="64" x2="265" y2="108" className="ov3928-edge"/><circle cx="160" cy="24" r="15" className="ov3928-cell ov3928-n0"/><text x="160" y="28" className="ov3928-t">{"0"}</text><circle cx="90" cy="64" r="15" className="ov3928-cell ov3928-n1"/><text x="90" y="68" className="ov3928-t">{"1"}</text><circle cx="230" cy="64" r="15" className="ov3928-cell ov3928-n2"/><text x="230" y="68" className="ov3928-t">{"2"}</text><circle cx="55" cy="108" r="15" className="ov3928-cell ov3928-n3"/><text x="55" y="112" className="ov3928-t">{"3"}</text><circle cx="125" cy="108" r="15" className="ov3928-cell ov3928-n4"/><text x="125" y="112" className="ov3928-t">{"4"}</text><circle cx="195" cy="108" r="15" className="ov3928-cell ov3928-n5"/><text x="195" y="112" className="ov3928-t">{"5"}</text><circle cx="265" cy="108" r="15" className="ov3928-cell ov3928-n6"/><text x="265" y="112" className="ov3928-t">{"6"}</text><text x="160" y="140" className="ov3928-cap">{"empty trips out, loaded back"}</text>
+    <figure className="ov3928" aria-label="For each start shop, an empty trip out and a loaded trip back to a purchase shop are priced and the cheapest total kept">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        <circle className="ov3928-b" cx={50} cy={90} r={20} /><text className="ov3928-t" x={50} y={90}>S</text>
+        <circle className="ov3928-b" cx={160} cy={40} r={20} /><text className="ov3928-t" x={160} y={40}>A</text>
+        <circle className="ov3928-b" cx={270} cy={90} r={20} /><text className="ov3928-t" x={270} y={90}>B</text>
+        <path className="ov3928-ln" d="M70 84 L140 48 M180 40 L250 84 M250 100 L70 100" />
+        <path className="ov3928-hi ov3928-s ov3928-c1" d="M70 84 L140 48 M180 40 L250 84" fill="none" strokeWidth={3} />
+        <path className="ov3928-hi ov3928-s ov3928-c2" d="M250 100 L70 100" fill="none" strokeWidth={3} />
+        <text className="ov3928-d ov3928-s ov3928-c2" x={160} y={122}>loaded trip back to the start</text>
+        <text className="ov3928-cap ov3928-s ov3928-c0" x={160} y={160}>Start at shop S: an empty trip out to a purchase shop</text>
+        <text className="ov3928-cap ov3928-s ov3928-c1" x={160} y={160}>Price the outbound leg through a neighbour</text>
+        <text className="ov3928-cap ov3928-s ov3928-c2" x={160} y={160}>Add the cheapest loaded trip back</text>
+        <text className="ov3928-cap ov3928-s ov3928-c3 ov3928-e" x={160} y={160}>Goal: the lowest total across all start shops</text>
       </svg>
-      <figcaption>{"Cheapest total for buying apples across shops"}</figcaption>
+      <figcaption>For each start shop, add the cheapest empty trip out and the cheapest loaded trip back to a purchase shop, then keep the lowest total.</figcaption>
     </figure>
   )
 }

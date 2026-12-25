@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/k-diff-pairs-in-array.js';
@@ -36,6 +37,6 @@ const edgeCases = {
 }
 
 export default function KDiffPairsInArrayVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
     renderReasoning={({ step }) => <><p>{step.message}</p><p>{"Sort the values and count each distinct pair once, using a set or a hash map to check for the partner value."}</p></>} />
 }

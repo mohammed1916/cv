@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
 import { meta } from './meta'
@@ -82,7 +83,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function KnowledgeDerivedSqlProblem() {
-  return <GuidedProblemWorkspace definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition}
     renderVisual={renderStep} edgeCases={edgeCases}
     renderReasoning={() => <>
       <p>{meta.description}</p>

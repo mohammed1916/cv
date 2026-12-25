@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { parseInput, buildTrace, code, python } from './algorithm'
 
@@ -45,7 +46,7 @@ const edgeCases = {
 }
 
 export default function CounterII() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>The three methods are closures over the same local variable, so a change made by one is visible to the others.</p>
     <p>reset does not remember the history; it only restores the number captured when the counter was created.</p>
   </>} />

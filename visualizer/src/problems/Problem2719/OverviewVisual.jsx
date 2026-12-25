@@ -1,29 +1,34 @@
 const css = `
-.ov2719{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2719 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2719 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2719 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2719-pulse 2.4s ease-in-out infinite}
-.ov2719 .arrow{color:var(--text-dim)}
-.ov2719 .lbl{color:var(--text-dim);font-size:12px}
-.ov2719 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2719 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2719 .move{animation:ov2719-move 2.6s ease-in-out infinite}
-.ov2719 .drop{animation:ov2719-drop 2.6s ease-in infinite}
-.ov2719 .blink{animation:ov2719-blink 2s steps(2,start) infinite}
-@keyframes ov2719-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2719-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2719-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2719-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2719 *{animation:none!important}}
+.ov2719{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2719 .goal{color:var(--text-dim);font-size:12px}
+.ov2719 .stack{display:grid;justify-items:center}
+.ov2719 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2719 .digits{display:flex;gap:4px;font-family:monospace;font-size:15px}
+.ov2719 .d{width:24px;height:26px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:4px;background:var(--surface2)}
+.ov2719 .tight{border-color:var(--primary);color:var(--primary);animation:ov2719-tight 9s infinite}
+.ov2719 .free{animation:ov2719-free 9s infinite}
+.ov2719 .s1{animation:ov2719-s1 9s infinite}
+.ov2719 .s2{animation:ov2719-s2 9s infinite}
+.ov2719 .s3{animation:ov2719-s3 9s infinite}
+@keyframes ov2719-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2719-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2719-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2719-tight{0%,30%{opacity:.4}40%,100%{opacity:1}}
+@keyframes ov2719-free{0%,50%{opacity:1}60%,100%{opacity:.5}}
+@media (prefers-reduced-motion: reduce){.ov2719 *{animation:none!important}.ov2719 .s2,.ov2719 .s3{display:none}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2719" role="img" aria-label="Count integers between two digit-sum bounds">
+    <div className="ov2719" role="img" aria-label="Digit DP walking the digits of a bound while tracking whether the sum is still tight">
       <style>{css}</style>
-      <div className="r"><span className="c ">low</span><span className="c hot">123</span><span className="c ">high</span></div>
-      <div className="r"><span className="c move">digit sum</span><span className="c ">in range</span></div>
-      <div className="lbl">count numbers whose digit sum lies in the interval</div>
+      <div className="stack">
+        <div className="s1">Read the bound digit by digit from the left</div>
+        <div className="s2">While the prefix matches the bound, the next digit is capped (tight); once below, any digit is free</div>
+        <div className="s3">Count the numbers with a digit sum in range, then subtract the lower bound's count</div>
+      </div>
+      <div className="digits"><span className="d tight">1</span><span className="d tight">2</span><span className="d free">?</span></div>
+      <div className="goal">Goal: how many integers in [num1, num2] have a digit sum in [min, max]</div>
     </div>
   )
 }

@@ -1,29 +1,32 @@
 const css = `
-.ov2741{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2741 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2741 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2741 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2741-pulse 2.4s ease-in-out infinite}
-.ov2741 .arrow{color:var(--text-dim)}
-.ov2741 .lbl{color:var(--text-dim);font-size:12px}
-.ov2741 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2741 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2741 .move{animation:ov2741-move 2.6s ease-in-out infinite}
-.ov2741 .drop{animation:ov2741-drop 2.6s ease-in infinite}
-.ov2741 .blink{animation:ov2741-blink 2s steps(2,start) infinite}
-@keyframes ov2741-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2741-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2741-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2741-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2741 *{animation:none!important}}
+.ov2741{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2741 .goal{color:var(--text-dim);font-size:12px}
+.ov2741 .stack{display:grid;justify-items:center}
+.ov2741 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2741 .perm{display:flex;gap:6px;font-size:13px;align-items:center}
+.ov2741 .c{padding:4px 8px;border:1px solid var(--border);border-radius:5px;background:var(--surface2)}
+.ov2741 .ok{border-color:var(--primary);color:var(--primary);font-weight:600;animation:ov2741-ok 9s infinite}
+.ov2741 .s1{animation:ov2741-s1 9s infinite}
+.ov2741 .s2{animation:ov2741-s2 9s infinite}
+.ov2741 .s3{animation:ov2741-s3 9s infinite}
+@keyframes ov2741-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2741-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2741-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2741-ok{0%,30%{opacity:.4}40%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2741 *{animation:none!important}.ov2741 .s2,.ov2741 .s3{display:none}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2741" role="img" aria-label="Special permutations with divisibility">
+    <div className="ov2741" role="img" aria-label="Building permutations where neighbours divide one another, with a bitmask of used numbers">
       <style>{css}</style>
-      <div className="r"><div className="r"><span className="c hot ">2</span><span className="c hot ">4</span><span className="c hot ">8</span></div></div>
-      <div className="r"><span className="c move">neighbours divide each other</span></div>
-      <div className="lbl">count orders where each neighbour pair divides</div>
+      <div className="stack">
+        <div className="s1">Place numbers one at a time into the permutation</div>
+        <div className="s2">Each new number must divide, or be divided by, the one before it</div>
+        <div className="s3">Remember which numbers are used and the last one placed</div>
+      </div>
+      <div className="perm"><span className="c">2</span><span>→</span><span className="c">4</span><span>→</span><span className="c ok">8</span><span>✓</span></div>
+      <div className="goal">Goal: the number of valid permutations, modulo 1e9+7</div>
     </div>
   )
 }

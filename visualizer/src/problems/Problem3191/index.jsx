@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -44,7 +45,7 @@ const edgeCases = {
 }
 
 export default function FlipThreeToOnes() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Position 0 can only be fixed by a window that starts there, so a zero at the start of the scan forces a flip.</p>
     <p>Every window starting at the left is therefore forced, and the scan stops with -1 if a zero is left in the last two positions.</p>
   </>} />

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function CheckCompleteness() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const roles = {}
     for (const id of step.visited) roles[id] = 'visited'
     if (step.node !== null) roles[step.node] = step.phase === 'fail' ? 'pruned' : 'active'

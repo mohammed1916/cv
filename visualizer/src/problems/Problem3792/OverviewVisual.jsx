@@ -1,47 +1,39 @@
-// Overview visual for Problem 3792: a looping picture of the task, with invented labels only.
-const T = ["1","2","3","4"]
-const INPUT = "block lengths"
-const GOAL = "Sum of increasing product blocks"
+// Overview visual for Problem 3792: build blocks of growing length from consecutive integers, multiply each block, and add the products modulo a prime.
+const GOAL = 'Build growing blocks of consecutive integers, multiply each, and add the products mod a prime'
+
+const BLOCKS = [[1], [2, 3], [4, 5, 6]]
 
 export default function OverviewVisual() {
   return (
     <div className="ov3792" role="img" aria-label={GOAL}>
       <style>{`
-.ov3792{display:grid;gap:10px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13px}
-.ov3792 .in{justify-self:start;font-family:monospace;color:var(--text-dim);border:1px dashed var(--border);border-radius:6px;padding:2px 8px}
-.ov3792 .stage{display:flex;justify-content:center;min-height:60px;align-items:center}
+.ov3792{display:grid;gap:8px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13px}
+.ov3792 svg{width:100%;max-width:440px;height:auto;justify-self:center}
+.ov3792 .cell{fill:var(--surface);stroke:var(--border)}
+.ov3792 .blk{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);animation:ov3792-blk 9s steps(1,end) infinite;opacity:.3}
+.ov3792 .b1{animation-delay:0s}.ov3792 .b2{animation-delay:3s}.ov3792 .b3{animation-delay:6s}
+@keyframes ov3792-blk{0%{opacity:.3}5%,28%{opacity:1}33%,100%{opacity:.3}}
+.ov3792 .txt{font:600 13px monospace;fill:var(--text);text-anchor:middle;dominant-baseline:middle}
+.ov3792 .lbl{font:12px sans-serif;fill:var(--text-dim);text-anchor:middle}
+.ov3792 .cap{text-align:center;color:var(--text-dim);min-height:1.4em}
 .ov3792 .goal{color:var(--primary);font-weight:600;text-align:center}
-.ov3792 .chip{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:30px;padding:0 6px;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-family:monospace;font-size:12px;box-sizing:border-box}
-@keyframes ov3792-on{0%,100%{background:var(--surface);border-color:var(--border)}20%,50%{background:color-mix(in srgb,var(--primary) 35%,transparent);border-color:var(--primary)}}
-.ov3792 .row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center;position:relative}
-.ov3792 .on{animation:ov3792-on 3.40s ease-in-out infinite}
-.ov3792 .col{display:flex;flex-direction:column-reverse;gap:6px;align-items:center}
-.ov3792 .col .chip{min-width:80px}
-.ov3792 .grid{display:grid;gap:6px;justify-content:center}
-.ov3792 .tree{display:flex;flex-direction:column;gap:6px;align-items:center}
-.ov3792 .lvl{display:flex;gap:10px;justify-content:center}
-.ov3792 .arr{color:var(--text-dim)}
-.ov3792 .dot{position:absolute;left:0;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--primary);animation:ov3792-dot 3.40s linear infinite}
-.ov3792 .row{position:relative}
-@keyframes ov3792-dot{from{left:0%}to{left:95%}}
-.ov3792 .col2{display:flex;flex-direction:column;gap:8px;align-items:center}
-.ov3792 .mid{color:var(--text-dim);font-size:12px}
-.ov3792 .piece{display:inline-block;padding:4px 8px;border-radius:6px;background:color-mix(in srgb,var(--primary) 18%,transparent);border:1px solid var(--primary);font-family:monospace;font-size:12px;animation:ov3792-split 3.40s ease-in-out infinite}
-@keyframes ov3792-split{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes ov3792-push{0%{opacity:0;transform:translateY(-10px)}12%,70%{opacity:1;transform:none}85%,100%{opacity:.15;transform:none}}
-.ov3792 .bar{display:flex;align-items:center;gap:8px;width:100%}
-.ov3792 .bl{min-width:44px;font-family:monospace;font-size:12px;color:var(--text-dim)}
-.ov3792 .bfill{display:block;height:10px;border-radius:5px;background:var(--primary)}
-@keyframes ov3792-grow{0%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}
-.ov3792 .bfill{transform-origin:left}
-.ov3792 .zig{display:flex;align-items:flex-end;gap:8px;height:90px}
-.ov3792 .zcol{display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%}
-.ov3792 .zbar{display:block;width:18px;background:var(--primary);border-radius:4px;animation:ov3792-zig 3.40s ease-in-out infinite;transform-origin:bottom}
-@keyframes ov3792-zig{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
-@media (prefers-reduced-motion: reduce){.ov3792 *{animation:none!important}}
+@media (prefers-reduced-motion: reduce){.ov3792 *{animation:none!important}.ov3792 .blk{opacity:1}}
 `}</style>
-      <div className="in">{INPUT}</div>
-      <div className="stage"><div className="col">{T.map((t, i) => <div key={i} className="bar"><span className="bl">{t}</span><span className="bfill" style={{width:(30 + ((i * 37 + 11) % 6) * 12) + '%', animation:'ov3792-grow 3.80s ease-out infinite'}} /></div>)}</div></div>
+      <svg viewBox="0 0 440 150" aria-hidden="true">
+        <text className="lbl" x="220" y="14">Block 1 has 1 number, block 2 has 2, block 3 has 3; each block is multiplied</text>
+        {BLOCKS.map((b, r) => (
+          <g key={r} className={`blk b${r + 1}`}>
+            {b.map((v, i) => (
+              <g key={v}>
+                <rect className="cell" x={40 + i * 60 + r * 0} y={36 + r * 32} width="50" height="26" rx="5" />
+                <text className="txt" x={65 + i * 60} y={49 + r * 32}>{v}</text>
+              </g>
+            ))}
+          </g>
+        ))}
+        <text className="lbl" x="220" y="132">Products 1, 6, 120 add up; reduce modulo the prime after each step</text>
+      </svg>
+      <div className="cap">Each block's product is added to the running total, reduced modulo the prime each time.</div>
       <div className="goal">{GOAL}</div>
     </div>
   )

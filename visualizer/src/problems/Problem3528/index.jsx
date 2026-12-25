@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -44,7 +45,7 @@ const edgeCases = {
 }
 
 export default function UnitConversionI() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The arrows form a tree rooted at unit 0. Walking outward with a queue means each unit's answer is final when it is first reached, because it is its parent's answer times one factor.</p>
     <p>Values are kept modulo 1000000007 at every multiplication, so the numbers stay small.</p>
   </>} />

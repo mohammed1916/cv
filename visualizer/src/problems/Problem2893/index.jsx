@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases, sql, sample } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -60,5 +61,5 @@ const edgeCases = {
 }
 
 export default function CalculateOrdersWithinEachInterval() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => reasoning} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => reasoning} />
 }

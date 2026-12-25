@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/transpose-file.js';
@@ -22,7 +23,7 @@ const definition = {
 };
 
 function TransposeFileVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <TransposeFileScene run={run} step={step} />} />;
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <TransposeFileScene run={run} step={step} />} />;
 }
 
 export default TransposeFileVisualizer;

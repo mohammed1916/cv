@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
 
@@ -44,7 +45,7 @@ const edgeCases = {
 }
 
 export default function IncrementSubmatrices() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Adding one to a rectangle is the same as adding one at its corners of a two-dimensional difference grid.</p>
     <p>Two-dimensional prefix sums then recover the count for every cell in one pass.</p>
   </>} />

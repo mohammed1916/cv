@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -42,7 +43,7 @@ const edgeCases = {
 }
 
 export default function MaxFish() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Two water cells belong to the same patch when a chain of side-adjacent water cells joins them. A fisher who starts anywhere in a patch can collect all of its fish.</p>
     <p>The answer is the largest total over all patches, or zero when there is no water.</p>
   </>} />

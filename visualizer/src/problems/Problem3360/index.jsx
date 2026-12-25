@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -45,7 +46,7 @@ const edgeCases = {
 }
 
 export default function StoneRemovalGame() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Alice removes 10, then Bob removes 9, then Alice removes 8, and so on. A player who cannot remove the required amount loses.</p>
     <p>Every move is forced, so the game is a fixed sequence of removals. The first player who cannot remove the required count loses; simulating the turns finds that player.</p>
   </>} />

@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python, phases, examples } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   question: "Count the steps to reduce a number to zero, halving if even and subtracting one otherwise.",
@@ -14,7 +15,7 @@ const definition = {
 }
 
 export default function StepsToZeroVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ step }) => {
     const s = step.snapshot
     return <>
       <StackLane title="Current value" items={[String(s.value)]} note={s.rule ? `last rule: ${s.rule}` : undefined} />

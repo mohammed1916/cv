@@ -1,11 +1,41 @@
+const CSS = `
+.ov4008{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov4008 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov4008-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4008-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4008-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov4008-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov4008-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov4008-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov4008-s{opacity:0;animation:ov4008-w 16s infinite}
+.ov4008-c0{animation-delay:0s}
+.ov4008-c1{animation-delay:4s}
+.ov4008-c2{animation-delay:8s}
+.ov4008-c3{animation-delay:12s}
+@keyframes ov4008-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov4008 *{animation:none!important}.ov4008-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
   return (
-    <figure className="ov-4008" aria-label={"Overview of problem 4008: Smallest start strength for all monsters"}>
-      <style>{".ov-4008{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-4008 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-4008 .ov4008-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-4008 .ov4008-hl{fill:var(--primary);opacity:.25}\n.ov-4008 .ov4008-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-4008 .ov4008-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-4008 .ov4008-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-4008 .ov4008-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-4008 .ov4008-bar{fill:var(--primary);opacity:.8}\n.ov-4008 .ov4008-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-4008 .ov4008-edge,.ov-4008 .ov4008-axis,.ov-4008 .ov4008-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-4008 .ov4008-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-4008 .ov4008-cursor{stroke:var(--primary);stroke-width:2}\n.ov-4008 .ov4008-n0,.ov-4008 .ov4008-n1,.ov-4008 .ov4008-n2,.ov-4008 .ov4008-n3,.ov-4008 .ov4008-n4,.ov-4008 .ov4008-n5,.ov-4008 .ov4008-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-4008 *{animation:none!important}}\n@keyframes ov4008-fl0{0%{opacity:.3}0%{opacity:.3}6%{opacity:1}100%{opacity:1}}.ov4008-f0{animation:ov4008-fl0 4.1s linear infinite}@keyframes ov4008-fl1{0%{opacity:.3}33.33%{opacity:.3}39.33%{opacity:1}100%{opacity:1}}.ov4008-f1{animation:ov4008-fl1 4.1s linear infinite}@keyframes ov4008-fl2{0%{opacity:.3}66.67%{opacity:.3}72.67%{opacity:1}100%{opacity:1}}.ov4008-f2{animation:ov4008-fl2 4.1s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <rect x="12" y="48" width="88" height="48" rx="6" className="ov4008-cell ov4008-f0"/><text x="56" y="76" className="ov4008-t">{"Start strength"}</text><path d="M101 72 h8" className="ov4008-arrow"/><rect x="110" y="48" width="88" height="48" rx="6" className="ov4008-cell ov4008-f1"/><text x="154" y="76" className="ov4008-t">{"Boost in range"}</text><path d="M199 72 h8" className="ov4008-arrow"/><rect x="208" y="48" width="88" height="48" rx="6" className="ov4008-cell ov4008-f2"/><text x="252" y="76" className="ov4008-t">{"Defeat monster"}</text><text x="160" y="124" className="ov4008-cap">{"step by step"}</text>
+    <figure className="ov4008" aria-label="Binary search over the starting strength, each guess replayed through the monsters to see if it passes">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        <line className="ov4008-ln" x1={30} y1={80} x2={290} y2={80} />
+        {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((x) => (
+          <text key={x} className="ov4008-d" x={30 + x * 28} y={98}>{x * 10}</text>
+        ))}
+        <rect className="ov4008-hi ov4008-s ov4008-c1" x={30} y={56} width={112} height={44} rx={8} />
+        <text className="ov4008-d ov4008-s ov4008-c1" x={86} y={48}>guess 30 fails: replay stops early</text>
+        <rect className="ov4008-hi ov4008-s ov4008-c2" x={142} y={56} width={112} height={44} rx={8} />
+        <text className="ov4008-d ov4008-s ov4008-c2" x={198} y={122}>guess 60 passes: search lower</text>
+        <text className="ov4008-cap ov4008-s ov4008-c0" x={160} y={150}>Binary search the starting strength</text>
+        <text className="ov4008-cap ov4008-s ov4008-c1" x={160} y={150}>Replay the monsters for each guess</text>
+        <text className="ov4008-cap ov4008-s ov4008-c2" x={160} y={150}>Halve the range by the pass or fail result</text>
+        <text className="ov4008-cap ov4008-s ov4008-c3 ov4008-e" x={160} y={172}>Goal: the least strength that defeats all monsters</text>
       </svg>
-      <figcaption>{"Smallest start strength for all monsters"}</figcaption>
+      <figcaption>Binary search the starting strength. Each guess replays the monsters, adding temporary boosts only to the comparison, and the least passing guess wins.</figcaption>
     </figure>
   )
 }

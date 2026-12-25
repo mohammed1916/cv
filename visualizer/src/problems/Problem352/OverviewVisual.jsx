@@ -1,30 +1,43 @@
 export default function OverviewVisual() {
+  const x = (v) => 20 + v * 40;
   return (
-    <div className="ov352" role="img" aria-label={"Disjoint interval ranges"}>
+    <div className="ov352" role="img" aria-label="Keep sorted disjoint ranges; a new value can join a range, extend one, bridge two neighbours, or start its own range">
       <style>{`
-.ov352 { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px; color: var(--text); font-size: 14px; }
-.ov352-title { font-weight: 600; }
-.ov352-board { display: flex; flex-direction: column; gap: 6px; align-items: center; }
-.ov352-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; }
-.ov352-c { min-width: 34px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface2); font-family: ui-monospace, monospace; text-align: center; animation: ov352-lit 4.0s infinite; }
-.ov352-arr { color: var(--text-dim); }
-.ov352-caps { display: grid; justify-items: center; min-height: 1.5em; color: var(--text-dim); }
-.ov352-cap { grid-area: 1 / 1; opacity: 0; animation: ov352-cap 4.0s infinite; }
-.ov352-goal { color: var(--primary); font-weight: 600; }
-@keyframes ov352-lit { 0% { background: color-mix(in srgb, var(--primary) 40%, transparent); border-color: var(--primary); } 10.0% { background: color-mix(in srgb, var(--primary) 40%, transparent); border-color: var(--primary); } 11.0%, 100% { background: var(--surface2); border-color: var(--border); } }
-@keyframes ov352-cap { 0% { opacity: 1; } 30% { opacity: 1; } 34%, 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .ov352 .ov352-c, .ov352 .ov352-cap { animation: none; } .ov352 .ov352-cap { opacity: 0; } .ov352 .ov352-cap:first-child { opacity: 1; } }
+.ov352 { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px; color: var(--text); font-size: 13px; }
+.ov352 svg { width: 100%; max-width: 520px; height: auto; overflow: visible; }
+.ov352 .tx { fill: var(--text); font: 600 13px ui-monospace, monospace; text-anchor: middle; }
+.ov352 .dm { fill: var(--text-dim); font: 11px system-ui, sans-serif; text-anchor: middle; }
+.ov352 .bx { fill: var(--surface2); stroke: var(--border); stroke-width: 1.5; }
+.ov352 .ln { stroke: var(--text-dim); stroke-width: 1.5; fill: none; }
+.ov352 .hl { fill: color-mix(in srgb, var(--primary) 35%, transparent); stroke: var(--primary); stroke-width: 2; opacity: 0.35; animation: ov352-hl 6s infinite; }
+.ov352 .k0 { animation-delay: 0s; } .ov352 .k1 { animation-delay: 2s; } .ov352 .k2 { animation-delay: 4s; }
+.ov352 .mv { fill: var(--primary); animation: ov352-hl 6s infinite; opacity: 0.35; }
+.ov352-caps { display: grid; justify-items: center; min-height: 1.4em; }
+.ov352-cap { grid-area: 1 / 1; opacity: 0; color: var(--text-dim); text-align: center; animation: ov352-cap 6s infinite; }
+.ov352-cap.k1 { animation-delay: 2s; } .ov352-cap.k2 { animation-delay: 4s; }
+.ov352-goal { color: var(--primary); font-weight: 600; text-align: center; }
+@keyframes ov352-hl { 0% { opacity: 0.35; } 5%, 28% { opacity: 1; } 33%, 100% { opacity: 0.35; } }
+@keyframes ov352-cap { 0% { opacity: 0; } 2%, 28% { opacity: 1; } 33%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ov352 .hl, .ov352 .mv, .ov352-cap { animation: none; }
+  .ov352 .hl, .ov352 .mv { opacity: 1; }
+  .ov352-caps { display: flex; flex-direction: column; }
+  .ov352-cap { grid-area: auto; opacity: 1; }
+}
 `}</style>
-      <div className="ov352-title">{"Disjoint interval ranges"}</div>
-      <div className="ov352-board">
-          <div className="ov352-row"><span className="ov352-c" style={{ animationDelay: "-3.50s" }}>{"1"}</span><span className="ov352-c" style={{ animationDelay: "-3.00s" }}>{"3"}</span><span className="ov352-c" style={{ animationDelay: "-2.50s" }}>{"7"}</span><span className="ov352-c" style={{ animationDelay: "-2.00s" }}>{"2"}</span><span className="ov352-c" style={{ animationDelay: "-1.50s" }}>{"6"}</span></div>
-      </div>
+      <svg viewBox="0 0 380 150">
+        <line className="ln" x1="20" y1="90" x2="360" y2="90" />
+        <rect className="hl k0" x={x(1) - 8} y="66" width="16" height="16" rx="8" />
+        <rect className="hl k1" x={x(1) - 8} y="66" width={x(3) - x(1) + 16} height="16" rx="8" />
+        <rect className="hl k2" x={x(6) - 8} y="66" width={x(7) - x(6) + 16} height="16" rx="8" />
+        {[1, 2, 3, 6, 7].map(v => <text key={v} className="dm" x={x(v)} y="112">{v}</text>)}
+      </svg>
       <div className="ov352-caps">
-        <span className="ov352-cap" style={{ animationDelay: "-0.00s" }}>{"Insert value into sorted ranges"}</span>
-        <span className="ov352-cap" style={{ animationDelay: "-2.67s" }}>{"Merge touching neighbours"}</span>
-        <span className="ov352-cap" style={{ animationDelay: "-1.33s" }}>{"Report disjoint ranges"}</span>
+        <span className="ov352-cap">Value 1 starts the range [1, 1]</span>
+        <span className="ov352-cap k1">Values 3 and then 2 bridge the gap: the ranges merge into [1, 3]</span>
+        <span className="ov352-cap k2">Value 6 then 7 form the second range [6, 7]</span>
       </div>
-      <div className="ov352-goal">{"Goal: Sorted ranges so far"}</div>
+      <div className="ov352-goal">Goal: summary of the stream as sorted disjoint intervals</div>
     </div>
   );
 }

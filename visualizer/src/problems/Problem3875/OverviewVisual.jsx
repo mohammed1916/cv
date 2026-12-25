@@ -1,11 +1,52 @@
+const CSS = `
+.ov3875{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3875 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3875-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3875-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3875-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3875-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3875-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3875-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3875-s{opacity:0;animation:ov3875-w 16s infinite}
+.ov3875-c0{animation-delay:0s}
+.ov3875-c1{animation-delay:4s}
+.ov3875-c2{animation-delay:8s}
+.ov3875-c3{animation-delay:12s}
+@keyframes ov3875-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3875 *{animation:none!important}.ov3875-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
   return (
-    <figure className="ov-3875" aria-label={"Overview of problem 3875: Give every slot one shared parity"}>
-      <style>{".ov-3875{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3875 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3875 .ov3875-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3875 .ov3875-hl{fill:var(--primary);opacity:.25}\n.ov-3875 .ov3875-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3875 .ov3875-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3875 .ov3875-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3875 .ov3875-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3875 .ov3875-bar{fill:var(--primary);opacity:.8}\n.ov-3875 .ov3875-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3875 .ov3875-edge,.ov-3875 .ov3875-axis,.ov-3875 .ov3875-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3875 .ov3875-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3875 .ov3875-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3875 .ov3875-n0,.ov-3875 .ov3875-n1,.ov-3875 .ov3875-n2,.ov-3875 .ov3875-n3,.ov-3875 .ov3875-n4,.ov-3875 .ov3875-n5,.ov-3875 .ov3875-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3875 *{animation:none!important}}\n@keyframes ov3875-walk{0%{transform:translateX(0px)}33.33%{transform:translateX(44px)}66.67%{transform:translateX(88px)}100%{transform:translateX(0)}}.ov3875-hl{animation:ov3875-walk 4.2s linear infinite}@keyframes ov3875-fade{0%,35%{opacity:0}60%,100%{opacity:1}}.ov3875-out{animation:ov3875-fade 4.2s ease-in-out infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <g><rect x="96" y="30" width="40" height="30" rx="5" className="ov3875-cell"/><text x="116" y="50" className="ov3875-t">{"3"}</text><rect x="140" y="30" width="40" height="30" rx="5" className="ov3875-cell"/><text x="160" y="50" className="ov3875-t">{"4"}</text><rect x="184" y="30" width="40" height="30" rx="5" className="ov3875-cell"/><text x="204" y="50" className="ov3875-t">{"7"}</text></g><rect x="92" y="26" width="48" height="38" rx="7" className="ov3875-hl ov3875-ring"/><g className="ov3875-out"><rect x="96" y="84" width="40" height="30" rx="5" className="ov3875-cell ov3875-done"/><text x="116" y="104" className="ov3875-t">{"3"}</text><rect x="140" y="84" width="40" height="30" rx="5" className="ov3875-cell ov3875-done"/><text x="160" y="104" className="ov3875-t">{"4"}</text><rect x="184" y="84" width="40" height="30" rx="5" className="ov3875-cell ov3875-done"/><text x="204" y="104" className="ov3875-t">{"7"}</text></g><text x="160" y="140" className="ov3875-cap">{"keep or subtract an odd helper"}</text>
+    <figure className="ov3875" aria-label="Four values, each either kept or reduced by another value from the list, until all share one parity">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 170" role="img" aria-hidden="true">
+        {[3, 6, 5, 8].map((v, i) => (
+          <g key={i}>
+            <rect className="ov3875-b" x={40 + i * 66} y={36} width={48} height={36} rx={7} />
+            <text className="ov3875-t" x={64 + i * 66} y={55}>{v}</text>
+            <text className="ov3875-d" x={64 + i * 66} y={84}>{v % 2 ? 'odd' : 'even'}</text>
+          </g>
+        ))}
+        <g className="ov3875-s ov3875-c1">
+          <rect className="ov3875-hi" x={40} y={36} width={48} height={36} rx={7} />
+          <path className="ov3875-ln" d="M64 22 L64 14" />
+          <text className="ov3875-t" x={64} y={112}>3 minus a different 5 = -2</text>
+          <rect className="ov3875-b" x={40} y={118} width={48} height={26} rx={7} />
+          <text className="ov3875-t" x={64} y={131}>-2</text>
+        </g>
+        <g className="ov3875-s ov3875-c2">
+          {[0, 1, 2, 3].map((i) => (
+            <rect key={i} className="ov3875-hi" x={40 + i * 66} y={36} width={48} height={36} rx={7} />
+          ))}
+        </g>
+        <text className="ov3875-cap ov3875-s ov3875-c0" x={160} y={150}>Mixed parities: 3, 6, 5, 8</text>
+        <text className="ov3875-cap ov3875-s ov3875-c1" x={160} y={150}>Replace 3 with 3 minus 5 = -2 (even)</text>
+        <text className="ov3875-cap ov3875-s ov3875-c2" x={160} y={150}>Every value now shares one parity</text>
+        <text className="ov3875-cap ov3875-s ov3875-c3 ov3875-e" x={160} y={150}>Goal: all values end with the same parity</text>
       </svg>
-      <figcaption>{"Give every slot one shared parity"}</figcaption>
+      <figcaption>Each position keeps its value or takes away another value from the list; the goal is one shared parity.</figcaption>
     </figure>
   )
 }

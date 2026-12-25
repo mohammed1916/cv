@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { template } from './templates'
@@ -44,7 +45,7 @@ const edgeCases = {
 }
 
 export default function ApplyOperationsToMakeStringEmpty() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} template={template} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} template={template} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Every round removes the first remaining copy of each letter, so a letter with count c is gone after c rounds.</p>
     <p>The round before the last one contains exactly the letters with the largest count, each at its last original position.</p>
   </>} />

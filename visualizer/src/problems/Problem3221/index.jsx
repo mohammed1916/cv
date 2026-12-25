@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json';
 import AnswerRangeBar from "../../components/shared/AnswerRangeBar";
 import HullLinesView from "./HullLinesView";
@@ -44,7 +45,7 @@ const edgeCases = {
 
 export default function MaximumArrayHoppingScoreII() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition} edgeCases={edgeCases}
       renderVisual={renderVisualStep}
       renderReasoning={({ run, step }) => (

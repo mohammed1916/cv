@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -42,7 +43,7 @@ const edgeCases = {
 }
 
 export default function VowelsGame() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>With an odd number of vowels, Alice removes the whole string and Bob has no move. With an even, positive number, Alice removes a single vowel substring and leaves Bob with a position that has the same winning pattern.</p>
     <p>Without any vowel, Alice has no move at all, so she loses.</p>
   </>} />

@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import OverviewVisual from './OverviewVisual'
 import GridRemovalView from "./GridRemovalView";
 import { code, python, parseInput, buildTrace } from "./algorithm";
 import edgeCaseData from './edgeCaseData.json'
@@ -50,7 +51,7 @@ const edgeCases = {
 
 export default function DeleteGreatestValueVisualizer() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       edgeCases={edgeCases}
       renderVisual={renderVisualStep}

@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -48,7 +49,7 @@ const edgeCases = {
 }
 
 export default function PseudoPalindromicPaths() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A multiset of digits can be arranged as a palindrome when at most one digit appears an odd number of times.</p>
     <p>A 10-bit mask records the parity of each digit along the path, so toggling a digit is one XOR and the test is a single bit check.</p>
   </>} />

@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual';
 
 const definition = {
   phases: [
@@ -39,7 +40,8 @@ const edgeCases = {
 }
 
 export default function ValidMoveCombinations() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each piece either stays put or moves along its lines, and a combination is valid only if no two pieces share a square at the same second.</p>
     <p>Choices are made piece by piece, and a clash with any earlier choice removes that branch.</p>
   </>} />

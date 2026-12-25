@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import ClassroomSearchView from './ClassroomSearchView'
@@ -36,7 +37,7 @@ const edgeCases = {
 }
 
 export default function MinimumMovesToCleanTheClassroom() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>The same cell can mean very different things: standing there with no energy and all litter left is not the same as standing there refilled with one piece left. So the search runs over states, made of the cell, the energy left and the set of litter left.</p>
     <p>Every step costs exactly one move, so a queue visits states in order of moves. The first time the last litter goes, no shorter route can exist.</p>
     <p>The small number in a cell is the most energy it has been reached with for the current litter set. Anything arriving later has used at least as many moves, so with no more energy than that it cannot do better and is dropped. That is why the purple numbers only ever go up.</p>

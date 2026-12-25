@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -31,7 +32,7 @@ const definition = {
 }
 
 export default function ShoppingOffers() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const names = run.input.price.map((_, i) => ITEM_NAMES[i])
     const fits = offer => offer.slice(0, -1).every((c, i) => c <= step.needs[i])
     return <>

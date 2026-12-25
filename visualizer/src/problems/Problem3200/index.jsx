@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -43,7 +44,7 @@ const edgeCases = {
 }
 
 export default function MaximumHeightTriangle() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Row r has r balls, all of one colour, and adjacent rows differ. Odd rows take the chosen starting colour and even rows take the other, so each row is paid from that colour's remaining balls.</p>
     <p>Trying both starting colors and growing the triangle while the totals fit gives the answer.</p>
   </>} />

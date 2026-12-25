@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -49,7 +50,7 @@ const edgeCases = {
 }
 
 export default function MaximizeAmountAfterTwoDays() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Day one and day two are independent legs of the same trip. For a middle currency c, the best outcome is the best day one amount of c times the best day two return from c.</p>
     <p>Each leg is a path problem where the value is multiplied at every hop, so the relaxation keeps the largest product rather than the smallest.</p>
   </>} />

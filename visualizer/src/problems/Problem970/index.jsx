@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { parseInput, buildTrace, code, python, phases } from './algorithm'
 
@@ -31,7 +32,7 @@ const CELL_STYLE = {
 }
 
 export default function Problem970() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => <>
     <table aria-label="Pairs of powers" style={{ borderCollapse: 'collapse', width: 'max-content' }}>
       <thead><tr><th scope="col">x^i \ y^j</th>{step.cols.map((b, j) => <th key={j} scope="col" style={{ padding: 6, color: 'var(--text-muted)' }}>{b}</th>)}</tr></thead>
       <tbody>{step.rows.map((a, i) => <tr key={i}>

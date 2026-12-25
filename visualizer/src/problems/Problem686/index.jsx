@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function RepeatedStringMatch() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => {
     const roleAt = i => (step.at >= 0 && i >= step.at && i < step.at + (step.matchLength ?? 0) ? 'b' : '')
     return <>
       <IndexedSequence label={`Repeated text after ${step.count} cop${step.count === 1 ? 'y' : 'ies'}`} length={step.text.length} active={-1}

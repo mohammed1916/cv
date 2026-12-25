@@ -1,5 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, sql, python, phases, sample } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases, parse: parseInput, build: buildTrace, code, sql, python,
@@ -28,7 +29,7 @@ function RowTable({ rows }) {
 }
 
 export default function RunningTotalForDifferentGenders() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ step }) => <>
     <h3>Daily and running totals</h3>
     <RowTable rows={step.rows} />
   </>} renderReasoning={() => <>

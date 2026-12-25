@@ -1,30 +1,34 @@
 const css = `
-.ov2776{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2776 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2776 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2776 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2776-pulse 2.4s ease-in-out infinite}
-.ov2776 .arrow{color:var(--text-dim)}
-.ov2776 .lbl{color:var(--text-dim);font-size:12px}
-.ov2776 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2776 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2776 .move{animation:ov2776-move 2.6s ease-in-out infinite}
-.ov2776 .drop{animation:ov2776-drop 2.6s ease-in infinite}
-.ov2776 .blink{animation:ov2776-blink 2s steps(2,start) infinite}
-@keyframes ov2776-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2776-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2776-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2776-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2776 *{animation:none!important}}
+.ov2776{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2776 .goal{color:var(--text-dim);font-size:12px}
+.ov2776 .stack{display:grid;justify-items:center}
+.ov2776 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2776 .row{display:flex;gap:8px;align-items:center;font-size:12px}
+.ov2776 .box{padding:6px 10px;border:1px solid var(--border);border-radius:6px;background:var(--surface2)}
+.ov2776 .ok{color:var(--primary);font-weight:600;opacity:0;animation:ov2776-ok 9s infinite}
+.ov2776 .err{color:var(--text-dim);font-weight:600;opacity:0;animation:ov2776-err 9s infinite}
+.ov2776 .s1{animation:ov2776-s1 9s infinite}
+.ov2776 .s2{animation:ov2776-s2 9s infinite}
+.ov2776 .s3{animation:ov2776-s3 9s infinite}
+@keyframes ov2776-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2776-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2776-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2776-ok{0%,40%{opacity:0}50%,100%{opacity:1}}
+@keyframes ov2776-err{0%,55%{opacity:0}65%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2776 *{animation:none!important}.ov2776 .s2,.ov2776 .s3{display:none}.ov2776 .ok{opacity:1}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2776" role="img" aria-label="Callback function turned into a promise">
+    <div className="ov2776" role="img" aria-label="Wrapping a callback function so it returns a promise that resolves or rejects">
       <style>{css}</style>
-      <div className="r"><span className="c ">fn(cb)</span><span className="arrow">→</span><span className="c move">promise</span></div>
-      <div className="r"><span className="c ">err → reject</span></div>
-      <div className="r"><span className="c hot">value → resolve</span></div>
-      <div className="lbl">the error argument rejects, the value resolves</div>
+      <div className="stack">
+        <div className="s1">The original takes a value and a callback</div>
+        <div className="s2">The wrapper hands the callback's error to reject and its value to resolve</div>
+        <div className="s3">Callers use the promise without touching the callback</div>
+      </div>
+      <div className="row"><span className="box">fn(x, cb)</span><span className="ok">→ resolve(value)</span><span className="err">→ reject(error)</span></div>
+      <div className="goal">Goal: a promise-returning version of the callback function</div>
     </div>
   )
 }

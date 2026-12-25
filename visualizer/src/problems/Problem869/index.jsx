@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import authoredExamples0 from '../../config/examples/collection--869.js';
 
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
@@ -6,7 +7,7 @@ import { definitions } from '../families/collectionStories/definitionGroups/base
 
 const definition = { ...definitions[869], examples: authoredExamples0 };
 function Visualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => renderSequenceVisual(step, definition)}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => renderSequenceVisual(step, definition)}
     renderReasoning={() => <><h3>What this achieves</h3><p>{definition.strategy}</p></>} />;
 }
 export default Visualizer;

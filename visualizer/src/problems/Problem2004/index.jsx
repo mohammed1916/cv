@@ -3,6 +3,7 @@ import edgeCaseData from './edgeCaseData.json'
 import SqlStages from './SqlStages'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
+import OverviewVisual from './OverviewVisual';
 
 const inputLabel = 'Object with a Candidates table (employee_id, experience, salary)'
 const complexity = 'O(c log c) time for c candidates, from sorting each group. The visualizer caps Candidates at 12 rows. The budget is fixed at 70000.'
@@ -50,7 +51,8 @@ const edgeCases = {
 }
 
 export default function SeniorsAndJuniorsJoin() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Seniors come first because the budget is spent on them before juniors are considered. Within each group, sorting by salary and taking a running total hires the longest affordable prefix.</p>
     <p>A group can accept zero candidates, so both rows are always returned. Candidates with equal salary are ordered by employee_id; the counts do not depend on that order.</p>
   </>} />

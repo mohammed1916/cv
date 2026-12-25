@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function TwoKeysKeyboard() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const rows = run.frames.slice(0, run.frames.indexOf(step) + 1).filter(f => f.phase === 'factor')
       .map(f => ({ factor: f.factor, 'operations added': f.factor, 'copies left to find': f.rest, total: f.steps }))
     return <>

@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { template } from './templates'
 import edgeCaseData from './edgeCaseData.json'
@@ -49,7 +50,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function FindIndicesOfStableMountains() {
-  return <GuidedProblemWorkspace template={template} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} template={template} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Index 0 can never be stable because there is no mountain before it.</p>
     <p>Every other index is checked once against the mountain immediately before it.</p>
   </>} />

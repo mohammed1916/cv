@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -42,7 +43,7 @@ const edgeCases = {
 }
 
 export default function MonkeyCollisions() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>If no two monkeys share a vertex, each vertex receives exactly one monkey, which forces all monkeys to face the same way.</p>
     <p>So only the all-clockwise and all-anticlockwise choices avoid collisions, and the answer is 2^n - 2.</p>
   </>} />

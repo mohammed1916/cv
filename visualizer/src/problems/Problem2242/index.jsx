@@ -1,5 +1,6 @@
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual';
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -70,6 +71,7 @@ const edgeCases = {
 
 export default function NodeSequenceScore() {
   return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+      renderOverview={() => <OverviewVisual />}
     <p>A four-node path needs one middle edge u - v, with one more node attached to each end. Try every edge in both directions and pair the best end node from each side.</p>
     <p>Only the three best neighbours of a node can matter, because a path needs at most one of them to be excluded as a repeat.</p>
   </>} />

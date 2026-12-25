@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -24,7 +25,7 @@ const definition = {
 }
 
 export default function ConnectingCities() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const { cities, roads } = run.input
     const { parent, joined, total, current } = step.snapshot
     const rootOf = c => { let x = c; while (parent[x - 1] !== x) x = parent[x - 1]; return x }

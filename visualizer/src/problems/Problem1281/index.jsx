@@ -1,6 +1,7 @@
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '1281',
@@ -23,7 +24,7 @@ const definition = {
 }
 
 export default function DigitProductAndSum() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => {
     const { digits, index, digit, product, total } = step.snapshot
     return <>
       <IndexedSequence label="Digits of n, read left to right" length={digits.length} active={index}

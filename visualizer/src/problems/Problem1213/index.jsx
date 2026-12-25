@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases, inputLabel, complexity, examples } from './algorithm'
 
@@ -14,7 +15,7 @@ const POINTER = ['i', 'j', 'k']
 const cell = { display: 'inline-grid', justifyItems: 'center', minWidth: 40, padding: '2px 6px', marginRight: 4, border: '1px solid var(--border)', borderRadius: 4, fontFamily: 'monospace' }
 
 export default function IntersectionOfThreeSortedArrays() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const arrays = [['a', run.input.a], ['b', run.input.b], ['c', run.input.c]]
     const { common, pos, low, moved = [] } = step.snapshot
     return <>

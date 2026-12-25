@@ -4,6 +4,7 @@ import PrefixChain from '../../components/shared/PrefixChain'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import { productTutorial } from './tutorial'
 import { examples } from './presets.js'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -51,7 +52,7 @@ const definition = {
 }
 
 export default function ProductOfLastKNumbers() {
-  return <GuidedProblemWorkspace definition={definition} tutorial={productTutorial} tutorialModes={['off', 'why']} narration="1352" renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} tutorial={productTutorial} tutorialModes={['off', 'why']} narration="1352" renderVisual={({ run, step }) => <>
     <IndexedSequence label="numbers" length={step.stream.length} valueAt={index => step.stream[index]} active={step.index}
       roleAt={index => step.window && index >= step.window[0] && index <= step.window[1] ? 'in product' : ''} />
     <PrefixChain values={step.stream} query={step.k !== undefined ? { k: step.k, answer: step.phase === 'return' ? step.product : undefined } : null} />

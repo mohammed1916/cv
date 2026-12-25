@@ -1,38 +1,62 @@
 const css = `
 .ov1690-root { display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--text); }
-.ov1690-root svg { width: 100%; max-width: 400px; height: auto; overflow: visible; }
-.ov1690-c { fill: var(--surface2); stroke: var(--border); stroke-width: 1.2; }
-.ov1690-h { fill: var(--primary); fill-opacity: .25; stroke: var(--primary); stroke-width: 1.6; }
-.ov1690-d { opacity: .35; }
-.ov1690-lb { fill: var(--text-dim); font: 600 12px system-ui, sans-serif; text-anchor: middle; dominant-baseline: middle; }
-.ov1690-lbl { fill: var(--text-dim); font: 600 12px system-ui, sans-serif; text-anchor: end; dominant-baseline: middle; }
-.ov1690-tx { fill: var(--text); font: 600 13px system-ui, sans-serif; text-anchor: middle; dominant-baseline: middle; }
-.ov1690-ln { stroke: var(--border); stroke-width: 1.5; }
-.ov1690-cap { margin: 0; font-size: .9rem; color: var(--text-dim); text-align: center; }
-.ov1690-cap b { color: var(--text); }
-@media (prefers-reduced-motion: reduce) { .ov1690-root * { animation: none !important; } }
-@keyframes ov1690-tr0 { 0.0% { transform: translate(0.0px, 0.0px); } 25.0% { transform: translate(44.0px, 0.0px); } 50.0% { transform: translate(88.0px, 0.0px); } 75.0% { transform: translate(132.0px, 0.0px); } 100% { transform: translate(0px, 0px); } }
-.ov1690-tr0 { animation: ov1690-tr0 6.2s linear infinite; }
+.ov1690-root svg { width: 100%; max-width: 460px; height: auto; overflow: visible; }
+.ov1690-st { opacity: 0; animation: ov1690-fade 12s linear infinite; }
+.ov1690-st1 { animation-delay: 3s; }
+.ov1690-st2 { animation-delay: 6s; }
+.ov1690-st3 { animation-delay: 9s; }
+@keyframes ov1690-fade { 0% { opacity: 1; } 24% { opacity: 1; } 25% { opacity: 0; } 100% { opacity: 0; } }
+.ov1690-s { fill: var(--surface2); stroke: var(--border); stroke-width: 1.2; }
+.ov1690-in { fill: var(--primary); fill-opacity: .3; stroke: var(--primary); stroke-width: 1.8; }
+.ov1690-out { fill: none; stroke: var(--border); stroke-dasharray: 4 3; }
+.ov1690-arrow { fill: none; stroke: var(--primary); stroke-width: 1.8; }
+.ov1690-tx { fill: var(--text); font: 700 14px system-ui, sans-serif; text-anchor: middle; dominant-baseline: middle; }
+.ov1690-lb { fill: var(--text-dim); font: 600 11px system-ui, sans-serif; text-anchor: middle; }
+.ov1690-cap { fill: var(--text-dim); font: 500 12px system-ui, sans-serif; text-anchor: middle; }
+.ov1690-big { fill: var(--text); font: 700 22px system-ui, sans-serif; text-anchor: middle; }
+.ov1690-goal { margin: 0; font-size: .9rem; color: var(--text-dim); text-align: center; }
+.ov1690-goal b { color: var(--text); }
+@media (prefers-reduced-motion: reduce) {
+  .ov1690-st { animation: none; opacity: 0; }
+  .ov1690-st3 { opacity: 1; }
+}
 `
+
+// stones = [5, 3, 1]. A player removes an end stone and scores the rest, minus the best the opponent then gets.
+const stones = [5, 3, 1]
+const Row = ({ cls = () => 'ov1690-s' }) => stones.map((v, i) => (
+  <g key={i}>
+    <rect className={cls(i)} x={36 + i * 70} y={34} width={56} height={44} rx={8} />
+    <text className="ov1690-tx" x={64 + i * 70} y={56}>{v}</text>
+  </g>
+))
 
 export default function OverviewVisual() {
   return (
-    <div className="ov1690-root" role="img" aria-label={"Remove an end stone; score the rest of the sum."}>
+    <div className="ov1690-root" role="img" aria-label="Remove an end stone each turn; the score is what remains minus the best the opponent can then take. Fill the table of sub-rows from short to long.">
       <style>{css}</style>
-      <svg viewBox="0 0 360 74" aria-hidden="true">
-        <text className={"ov1690-lbl"} x={113.0} y={33.0}>{"stones"}</text>
-        <rect className={"ov1690-c ov1690-d"} x={121.0} y={14.0} width={38} height={38} rx={6} />
-        <text className={"ov1690-tx"} x={140.0} y={33.0} fontSize={13}>{"5"}</text>
-        <rect className={"ov1690-c"} x={165.0} y={14.0} width={38} height={38} rx={6} />
-        <text className={"ov1690-tx"} x={184.0} y={33.0} fontSize={13}>{"3"}</text>
-        <rect className={"ov1690-c"} x={209.0} y={14.0} width={38} height={38} rx={6} />
-        <text className={"ov1690-tx"} x={228.0} y={33.0} fontSize={13}>{"1"}</text>
-        <rect className={"ov1690-c"} x={253.0} y={14.0} width={38} height={38} rx={6} />
-        <text className={"ov1690-tx"} x={272.0} y={33.0} fontSize={13}>{"4"}</text>
-        <rect className={"ov1690-tr"} x={118.0} y={11.0} width={44} height={44} rx={8} />
+      <svg viewBox="0 0 320 180" aria-hidden="true">
+        <g className="ov1690-st ov1690-st0">
+          <Row />
+          <text className="ov1690-cap" x={160} y={110}>Single stones: nothing left to take, so the value is 0.</text>
+          <text className="ov1690-cap" x={160} y={128}>Fill the table for longer and longer runs of stones.</text>
+        </g>
+        <g className="ov1690-st ov1690-st1">
+          <Row cls={i => (i >= 1 ? 'ov1690-in' : 'ov1690-out')} />
+          <text className="ov1690-cap" x={160} y={100}>Run [3, 1]: take 3 leaves 1 (score 1), take 1 leaves 3 (score 3).</text>
+          <text className="ov1690-cap" x={160} y={118}>Best for this run = 3.</text>
+        </g>
+        <g className="ov1690-st ov1690-st2">
+          <Row />
+          <text className="ov1690-cap" x={160} y={100}>Full row: take 5 leaves [3, 1] = 4, minus their best 3 = 1.</text>
+          <text className="ov1690-cap" x={160} y={118}>Take 1 leaves [5, 3] = 8, minus their best 5 = 3. Best = 3.</text>
+        </g>
+        <g className="ov1690-st ov1690-st3">
+          <text className="ov1690-big" x={160} y={96}>3</text>
+          <text className="ov1690-cap" x={160} y={118}>Goal: first player's best score difference, here 3.</text>
+        </g>
       </svg>
-      <p className="ov1690-cap"><b>Goal:</b> {"Remove an end stone; score the rest of the sum."}</p>
-      <p className="ov1690-cap"><b>Step:</b> {"Difference of scores under best play, by interval DP."}</p>
+      <p className="ov1690-goal"><b>Goal:</b> return the best score difference the first player can force from a row of stones.</p>
     </div>
   )
 }

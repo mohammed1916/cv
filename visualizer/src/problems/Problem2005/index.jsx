@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import edgeCaseData from './edgeCaseData.json'
 import FibonacciTreeView from './FibonacciTreeView'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual';
 
 const definition = {
   phases: [
@@ -39,7 +40,8 @@ const edgeCases = {
 }
 
 export default function SubtreeRemovalFibonacciTree() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Removing a branch never affects the other branches, so a tree's value is the XOR of its child branch values. A branch whose subtree has value v contributes v plus 1, and a value of 0 for the whole tree means the first player loses.</p>
   </>} />

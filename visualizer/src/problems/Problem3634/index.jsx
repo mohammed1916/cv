@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -48,7 +49,7 @@ const edgeCases = {
 }
 
 export default function MinimumRemovalsToBalanceArray() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>After sorting, a run is balanced exactly when the spread between its largest and smallest value stays within k times the smallest, so the largest value may reach (k + 1) times the smallest. The smallest value is the left end, so the right end only moves forward.</p>
     <p>Each value is passed by the right pointer at most once, so the whole scan is linear after the sort.</p>
   </>} />

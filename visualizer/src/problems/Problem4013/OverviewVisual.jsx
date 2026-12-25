@@ -1,11 +1,43 @@
+const CSS = `
+.ov4013{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov4013 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov4013-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4013-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4013-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov4013-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov4013-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov4013-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov4013-s{opacity:0;animation:ov4013-w 16s infinite}
+.ov4013-c0{animation-delay:0s}
+.ov4013-c1{animation-delay:4s}
+.ov4013-c2{animation-delay:8s}
+.ov4013-c3{animation-delay:12s}
+@keyframes ov4013-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov4013 *{animation:none!important}.ov4013-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
+  const pre = [0, 1, -1, 2, 0]
   return (
-    <figure className="ov-4013" aria-label={"Overview of problem 4013: Count subarrays passing a ratio test"}>
-      <style>{".ov-4013{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-4013 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-4013 .ov4013-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-4013 .ov4013-hl{fill:var(--primary);opacity:.25}\n.ov-4013 .ov4013-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-4013 .ov4013-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-4013 .ov4013-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-4013 .ov4013-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-4013 .ov4013-bar{fill:var(--primary);opacity:.8}\n.ov-4013 .ov4013-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-4013 .ov4013-edge,.ov-4013 .ov4013-axis,.ov-4013 .ov4013-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-4013 .ov4013-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-4013 .ov4013-cursor{stroke:var(--primary);stroke-width:2}\n.ov-4013 .ov4013-n0,.ov-4013 .ov4013-n1,.ov-4013 .ov4013-n2,.ov-4013 .ov4013-n3,.ov-4013 .ov4013-n4,.ov-4013 .ov4013-n5,.ov-4013 .ov4013-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-4013 *{animation:none!important}}\n@keyframes ov4013-fl0{0%{opacity:.3}0%{opacity:.3}6%{opacity:1}100%{opacity:1}}.ov4013-f0{animation:ov4013-fl0 4.1s linear infinite}@keyframes ov4013-fl1{0%{opacity:.3}33.33%{opacity:.3}39.33%{opacity:1}100%{opacity:1}}.ov4013-f1{animation:ov4013-fl1 4.1s linear infinite}@keyframes ov4013-fl2{0%{opacity:.3}66.67%{opacity:.3}72.67%{opacity:1}100%{opacity:1}}.ov4013-f2{animation:ov4013-fl2 4.1s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <rect x="12" y="48" width="88" height="48" rx="6" className="ov4013-cell ov4013-f0"/><text x="56" y="76" className="ov4013-t">{"Running score"}</text><path d="M101 72 h8" className="ov4013-arrow"/><rect x="110" y="48" width="88" height="48" rx="6" className="ov4013-cell ov4013-f1"/><text x="154" y="76" className="ov4013-t">{"Ratio test"}</text><path d="M199 72 h8" className="ov4013-arrow"/><rect x="208" y="48" width="88" height="48" rx="6" className="ov4013-cell ov4013-f2"/><text x="252" y="76" className="ov4013-t">{"Count subarrays"}</text><text x="160" y="124" className="ov4013-cap">{"step by step"}</text>
+    <figure className="ov4013" aria-label="Running prefix scores; each new prefix counts earlier prefixes that are low enough">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        {pre.map((x, i) => (
+          <g key={i}>
+            <rect className="ov4013-b" x={24 + i * 56} y={40} width={44} height={36} rx={6} />
+            <text className="ov4013-t" x={46 + i * 56} y={58}>{x}</text>
+          </g>
+        ))}
+        <rect className="ov4013-hi ov4013-s ov4013-c1" x={24 + 3 * 56} y={36} width={44} height={44} rx={8} />
+        <path className="ov4013-hi ov4013-s ov4013-c2" d="M46 82 Q 130 112 214 82" fill="none" strokeWidth={2} />
+        <text className="ov4013-d ov4013-s ov4013-c2" x={130} y={116}>earlier scores large enough are counted</text>
+        <text className="ov4013-cap ov4013-s ov4013-c0" x={160} y={150}>Turn the ratio test into a running score</text>
+        <text className="ov4013-cap ov4013-s ov4013-c1" x={160} y={150}>Each new prefix score is compared to the past</text>
+        <text className="ov4013-cap ov4013-s ov4013-c2" x={160} y={150}>Count earlier prefixes that are large enough</text>
+        <text className="ov4013-cap ov4013-s ov4013-c3 ov4013-e" x={160} y={172}>Goal: number of qualifying subarrays</text>
       </svg>
-      <figcaption>{"Count subarrays passing a ratio test"}</figcaption>
+      <figcaption>Turn the ratio test into a running score and count earlier prefix scores that are large enough.</figcaption>
     </figure>
   )
 }

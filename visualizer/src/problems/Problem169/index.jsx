@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -26,7 +27,7 @@ const definition = {
 }
 
 export default function MajorityElementVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const { index, candidate, count } = step.snapshot
     return <>
       <IndexedSequence label="Input array (pointer i marks the value being read)" length={run.input.length}

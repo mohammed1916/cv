@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -52,7 +53,7 @@ const edgeCases = {
 }
 
 export default function LongestPalindromicPath() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>A palindrome is grown from its centre outward. Each step adds one node at each end, so the two ends must carry the same letter.</p>
     <p>A bitmask records the nodes already on the path, so no node is reused and the result is a simple path.</p>
   </>} />

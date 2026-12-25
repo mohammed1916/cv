@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -55,7 +56,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function DoubleModularExponentiation() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>The expression is ((a^b mod 10)^c) mod m. Taking the power modulo 10 first keeps the numbers small, and the second power is then reduced modulo m.</p>
     <p>A modulus of one makes every value zero, which the reduction handles without a special case.</p>
   </>} />

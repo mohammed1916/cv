@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { template } from './templates'
 import edgeCaseData from './edgeCaseData.json'
@@ -48,7 +49,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function DfsPalindromes() {
-  return <GuidedProblemWorkspace template={template} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} template={template} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Children are visited in increasing order, so each node string is its children's strings followed by its own letter.</p>
   </>} />

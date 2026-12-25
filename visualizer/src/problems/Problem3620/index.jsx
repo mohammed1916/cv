@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import NetworkRecoveryView from './NetworkRecoveryView'
@@ -38,7 +39,7 @@ const edgeCases = {
 }
 
 export default function NetworkRecoveryPathways() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Two goals pull against each other: a high minimum edge and a low total cost. Fixing the minimum first separates them. With a floor chosen, the only remaining question is the cheapest route using edges at or above that floor.</p>
     <p>Raising the floor only removes edges, so once a floor fails every higher floor fails too. That ordering is what makes binary search valid, and the answer is always the cost of some edge, so only real costs are tried.</p>
     <p>The graph has no cycles, so processing nodes in topological order settles each node before anything leaves it. One pass finds the cheapest route, with no priority queue needed.</p>

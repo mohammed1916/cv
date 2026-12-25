@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import FrequencyCountTable from '../../components/shared/FrequencyCountTable'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases, parse: parseInput, build: buildTrace, code, python, pythonLineMap,
@@ -24,7 +25,7 @@ const definition = {
 }
 
 export default function IncreasingDecreasingString() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Output so far" length={step.snapshot.out.length} valueAt={i => step.snapshot.out[i]}
       active={step.snapshot.out.length - 1} roleAt={() => ''} />
     <FrequencyCountTable title="Copies left" entries={Object.entries(step.snapshot.remaining)} />

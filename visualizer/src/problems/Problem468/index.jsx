@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/validate-ip-address.js';
@@ -21,7 +22,7 @@ const definition = {
 }
 
 function Problem468Visualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <Problem468Scene run={run} step={step} />} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <Problem468Scene run={run} step={step} />} />
 }
 
 export default Problem468Visualizer;

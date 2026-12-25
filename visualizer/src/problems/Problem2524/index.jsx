@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import FrequencyWindowView from './FrequencyWindowView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -46,7 +47,7 @@ const edgeCases = {
 
 export default function MaximumFrequencyScoreOfASubarray() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={renderVisualStep} edgeCases={edgeCases}
       renderReasoning={({ step }) => <p>{step.message} Adding one more copy of a value raises its term from v^c to v^(c+1); removing one lowers it again.</p>}

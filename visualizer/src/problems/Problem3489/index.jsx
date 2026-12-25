@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function ZeroArrayTransformationIV() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Within one query, each index independently either drops by val or does not. So an index can reach a value exactly when that value is a subset sum of the vals covering it so far.</p>
     <p>Adding queries only adds options, so the first k that works is found by growing k one query at a time and stopping early.</p>
   </>} />

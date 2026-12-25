@@ -1,11 +1,45 @@
+const CSS = `
+.ov3950{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3950 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3950-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3950-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3950-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3950-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3950-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3950-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3950-s{opacity:0;animation:ov3950-w 16s infinite}
+.ov3950-c0{animation-delay:0s}
+.ov3950-c1{animation-delay:4s}
+.ov3950-c2{animation-delay:8s}
+.ov3950-c3{animation-delay:12s}
+@keyframes ov3950-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3950 *{animation:none!important}.ov3950-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
+  const bits = [1, 1, 0, 1, 1, 0, 0]
   return (
-    <figure className="ov-3950" aria-label={"Overview of problem 3950: Count adjacent set-bit pairs in binary"}>
-      <style>{".ov-3950{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3950 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3950 .ov3950-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3950 .ov3950-hl{fill:var(--primary);opacity:.25}\n.ov-3950 .ov3950-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3950 .ov3950-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3950 .ov3950-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3950 .ov3950-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3950 .ov3950-bar{fill:var(--primary);opacity:.8}\n.ov-3950 .ov3950-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3950 .ov3950-edge,.ov-3950 .ov3950-axis,.ov-3950 .ov3950-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3950 .ov3950-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3950 .ov3950-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3950 .ov3950-n0,.ov-3950 .ov3950-n1,.ov-3950 .ov3950-n2,.ov-3950 .ov3950-n3,.ov-3950 .ov3950-n4,.ov-3950 .ov3950-n5,.ov-3950 .ov3950-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3950 *{animation:none!important}}\n@keyframes ov3950-walk{0%{transform:translateX(0px)}25%{transform:translateX(44px)}50%{transform:translateX(88px)}75%{transform:translateX(132px)}100%{transform:translateX(0)}}.ov3950-hl{animation:ov3950-walk 5.4s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <g><rect x="74" y="30" width="40" height="30" rx="5" className="ov3950-cell"/><text x="94" y="50" className="ov3950-t">{"1"}</text><rect x="118" y="30" width="40" height="30" rx="5" className="ov3950-cell"/><text x="138" y="50" className="ov3950-t">{"1"}</text><rect x="162" y="30" width="40" height="30" rx="5" className="ov3950-cell"/><text x="182" y="50" className="ov3950-t">{"0"}</text><rect x="206" y="30" width="40" height="30" rx="5" className="ov3950-cell"/><text x="226" y="50" className="ov3950-t">{"1"}</text></g><rect x="70" y="26" width="48" height="38" rx="7" className="ov3950-hl ov3950-ring"/><text x="160" y="140" className="ov3950-cap">{"scan bits low to high"}</text>
+    <figure className="ov3950" aria-label="Bits scanned from the lowest end, marking each place where two set bits sit next to each other">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        {bits.map((b, i) => (
+          <g key={i}>
+            <rect className="ov3950-b" x={24 + i * 42} y={40} width={34} height={34} rx={6} />
+            <text className="ov3950-t" x={41 + i * 42} y={57}>{b}</text>
+            <text className="ov3950-d" x={41 + i * 42} y={90}>{'bit ' + i}</text>
+          </g>
+        ))}
+        <rect className="ov3950-hi ov3950-s ov3950-c1" x={20} y={36} width={80} height={42} rx={8} />
+        <rect className="ov3950-hi ov3950-s ov3950-c2" x={104} y={36} width={80} height={42} rx={8} />
+        <text className="ov3950-d ov3950-s ov3950-c1" x={60} y={108}>pair 0-1: both set</text>
+        <text className="ov3950-d ov3950-s ov3950-c2" x={144} y={108}>pair 3-4: both set</text>
+        <text className="ov3950-cap ov3950-s ov3950-c0" x={160} y={146}>Scan the bits of n from the lowest end</text>
+        <text className="ov3950-cap ov3950-s ov3950-c1" x={160} y={146}>Count each place with two adjacent 1s</text>
+        <text className="ov3950-cap ov3950-s ov3950-c2" x={160} y={146}>Adjacent pairs are counted once each</text>
+        <text className="ov3950-cap ov3950-s ov3950-c3 ov3950-e" x={160} y={172}>Goal: number of adjacent set-bit pairs</text>
       </svg>
-      <figcaption>{"Count adjacent set-bit pairs in binary"}</figcaption>
+      <figcaption>Scan the bits of n from the lowest end, counting each place where two set bits sit next to each other.</figcaption>
     </figure>
   )
 }

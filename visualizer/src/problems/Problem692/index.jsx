@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function TopKFrequentWords() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => <>
     <RecordStateTable label="Words, counts and rank" columns={['word', 'count', 'chosen']}
       rows={step.entries.map(e => ({ word: e.word, count: e.count, chosen: step.chosen.includes(e.word) ? 'yes' : '' }))} />
   </>} renderReasoning={({ step }) => <>

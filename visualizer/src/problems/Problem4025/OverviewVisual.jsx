@@ -1,11 +1,42 @@
+const CSS = `
+.ov4025{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov4025 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov4025-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4025-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4025-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov4025-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov4025-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov4025-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov4025-s{opacity:0;animation:ov4025-w 16s infinite}
+.ov4025-c0{animation-delay:0s}
+.ov4025-c1{animation-delay:4s}
+.ov4025-c2{animation-delay:8s}
+.ov4025-c3{animation-delay:12s}
+@keyframes ov4025-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov4025 *{animation:none!important}.ov4025-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
   return (
-    <figure className="ov-4025" aria-label={"Overview of problem 4025: Longest green and car waits"}>
-      <style>{".ov-4025{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-4025 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-4025 .ov4025-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-4025 .ov4025-hl{fill:var(--primary);opacity:.25}\n.ov-4025 .ov4025-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-4025 .ov4025-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-4025 .ov4025-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-4025 .ov4025-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-4025 .ov4025-bar{fill:var(--primary);opacity:.8}\n.ov-4025 .ov4025-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-4025 .ov4025-edge,.ov-4025 .ov4025-axis,.ov-4025 .ov4025-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-4025 .ov4025-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-4025 .ov4025-cursor{stroke:var(--primary);stroke-width:2}\n.ov-4025 .ov4025-n0,.ov-4025 .ov4025-n1,.ov-4025 .ov4025-n2,.ov-4025 .ov4025-n3,.ov-4025 .ov4025-n4,.ov-4025 .ov4025-n5,.ov-4025 .ov4025-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-4025 *{animation:none!important}}\n@keyframes ov4025-grow{0%{transform:scaleY(.15)}45%,75%{transform:scaleY(1)}100%{transform:scaleY(.15)}}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <rect x="76" y="67.6" width="48" height="50.4" rx="4" className="ov4025-bar" style={{transformOrigin:'100px 118px',animation:'ov4025-grow 4.300000000000001s 0s ease-in-out infinite'}}/><text x="100" y="132" className="ov4025-t">{"car 1"}</text><rect x="136" y="34" width="48" height="84" rx="4" className="ov4025-bar" style={{transformOrigin:'160px 118px',animation:'ov4025-grow 4.300000000000001s 0.25s ease-in-out infinite'}}/><text x="160" y="132" className="ov4025-t">{"car 2"}</text><rect x="196" y="84.4" width="48" height="33.6" rx="4" className="ov4025-bar" style={{transformOrigin:'220px 118px',animation:'ov4025-grow 4.300000000000001s 0.5s ease-in-out infinite'}}/><text x="220" y="132" className="ov4025-t">{"car 3"}</text><text x="160" y="16" className="ov4025-cap">{"longest green wins"}</text>
+    <figure className="ov4025" aria-label="Cars at synchronized lights, each choosing a light where it finds green, minimising the longest wait">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        {[0, 1, 2].map((i) => (
+          <g key={i}>
+            <circle className="ov4025-b" cx={70 + i * 90} cy={60} r={20} />
+            <text className="ov4025-d" x={70 + i * 90} y={96}>{'light ' + i}</text>
+          </g>
+        ))}
+        <circle className="ov4025-hi ov4025-s ov4025-c1" cx={160} cy={60} r={20} />
+        <text className="ov4025-d ov4025-s ov4025-c1" x={160} y={34}>a car arrives on the green</text>
+        <text className="ov4025-d ov4025-s ov4025-c2" x={160} y={124}>no green light: wait for the cycle rest</text>
+        <text className="ov4025-cap ov4025-s ov4025-c0" x={160} y={156}>Each car may use any light</text>
+        <text className="ov4025-cap ov4025-s ov4025-c1" x={160} y={156}>Zero wait if some light is green at its time</text>
+        <text className="ov4025-cap ov4025-s ov4025-c2" x={160} y={156}>Otherwise wait until the cycle rest ends</text>
+        <text className="ov4025-cap ov4025-s ov4025-c3 ov4025-e" x={160} y={176}>Goal: smallest possible maximum wait</text>
       </svg>
-      <figcaption>{"Longest green and car waits"}</figcaption>
+      <figcaption>Each car can use any light, so it waits zero when some light is green at its remainder and otherwise waits until the cycle rest.</figcaption>
     </figure>
   )
 }

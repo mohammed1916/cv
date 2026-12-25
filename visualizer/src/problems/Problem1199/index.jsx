@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MergeLedgerView from './MergeLedgerView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -29,7 +30,7 @@ const definition = {
 
 export default function MinimumTimeToBuildBlocks() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={({ run, step }) => <MergeLedgerView run={run} step={step} />}
       renderReasoning={({ run, step }) => (

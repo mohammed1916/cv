@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import WineryPipelineView from './WineryPipelineView'
 import { meta } from './meta'
@@ -59,7 +60,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function TopThreeWineries() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>A winery can have many rows, so totals come first. Ranking the raw rows would compare single rows instead of whole wineries.</p>
     <p>Ranking runs inside each country, using total descending and then name. Grouping leaves each winery once per country, so this order has no ties and every place is unique.</p>
     <p>The last step turns up to three rows per country into one row with three columns. Grouping by country and picking each place with a conditional keeps countries with fewer wineries, and an absent place becomes NULL, which is replaced by the fixed phrase.</p>

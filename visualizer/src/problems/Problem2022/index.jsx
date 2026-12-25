@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual';
 
 const definition = {
   number: '2022',
@@ -53,6 +54,7 @@ const edgeCases = {
 export default function Convert1dTo2d() {
   return (
     <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />}
       definition={definition}
       edgeCases={edgeCases}
       renderVisual={renderVisual}

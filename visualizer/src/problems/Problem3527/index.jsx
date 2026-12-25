@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import DailyCountView from './DailyCountView'
@@ -36,7 +37,7 @@ const edgeCases = {
 }
 
 export default function FindTheMostCommonResponse() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The seen set is reset each day, so the count of an answer is really the number of days it appeared on, however many times it was repeated.</p>
     <p>Once the table is full, a single scan finds the winner. Comparing the count first and the word second means a tie always resolves to the alphabetically earliest answer, whatever order the table happens to be in.</p>
   </>} />

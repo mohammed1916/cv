@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import StackOperationView from '../../components/shared/StackOperationView'
@@ -31,7 +32,7 @@ const definition = {
 }
 
 export default function AsteroidCollision() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Asteroids in order (the current one is marked)" length={run.input.length} active={step.index}
       valueAt={i => run.input[i]}
       roleAt={i => (i < step.index ? 'done' : '')} />

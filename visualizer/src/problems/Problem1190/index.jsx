@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import authoredExamples0 from '../../config/examples/collection--1190.js';
 
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
@@ -17,7 +18,7 @@ const definition = {
 };
 
 function ReverseInParentheses() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const s = step.snapshot;
     const text = run.input.s;
     return <>

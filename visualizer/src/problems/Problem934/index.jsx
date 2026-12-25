@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
@@ -33,7 +34,7 @@ const definition = {
 const show = v => v === 0 ? '.' : v === 1 ? 'B' : v === 2 ? 'A' : `~${-v}`
 
 export default function ShortestBridge() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const rows = step.grid.length, cols = step.grid[0].length, cells = (test) => step.grid.flatMap((row, r) => row.map((v, c) => (test(v) ? [r, c] : null)).filter(Boolean))
     const layer = step.phase === 'expand' || step.phase === 'found' ? cells(v => v === -(step.flips + 1)) : step.phase === 'flood' ? cells(v => v === 2) : []
     const prev = run.frames[run.frames.indexOf(step) - 1]

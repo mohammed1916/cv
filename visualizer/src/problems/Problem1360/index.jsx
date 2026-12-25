@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python, phases, examples } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   question: "Count the days between two calendar dates.",
@@ -14,7 +15,7 @@ const definition = {
 }
 
 export default function DateGapVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ step }) => {
     const s = step.snapshot
     return <>
       <StackLane title="Dates" items={[`first ${s.first}`, `second ${s.second}`]} />

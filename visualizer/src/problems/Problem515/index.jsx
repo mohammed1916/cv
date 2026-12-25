@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/find-largest-value-each-row.js';
@@ -23,7 +24,7 @@ const definition = {
 }
 
 function FindLargestValueEachRowVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderReasoning={() => <p>{"Initialize each level maximum from an actual value or negative infinity so all-negative levels are handled."}</p>} renderVisual={({ run, step }) => <FindLargestValueEachRowScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderReasoning={() => <p>{"Initialize each level maximum from an actual value or negative infinity so all-negative levels are handled."}</p>} renderVisual={({ run, step }) => <FindLargestValueEachRowScene run={run} step={step} />} />
 }
 
 export default FindLargestValueEachRowVisualizer;

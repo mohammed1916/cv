@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import RootedTreeDiagram from '../../components/shared/RootedTreeDiagram'
@@ -59,7 +60,7 @@ const edgeCases = {
 }
 
 export default function Problem3482() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The top manager is level 1. Each employee's level comes from counting the managers above them, which is the climb through the chain.</p>
     <p>Team size and budget come from the people whose chain of managers passes through the employee, so the employee's own salary is added to theirs.</p>
   </>} />

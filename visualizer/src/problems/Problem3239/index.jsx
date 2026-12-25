@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { template } from './templates'
 import edgeCaseData from './edgeCaseData.json'
@@ -51,7 +52,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function MinFlipsPalindromic() {
-  return <GuidedProblemWorkspace template={template} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} template={template} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>A row is a palindrome when each cell matches its mirror across the middle. Each mismatched pair costs one flip, so the row cost is the number of mismatched pairs in all rows.</p>
     <p>The same count run down the columns gives the column cost, and the answer is the smaller of the two.</p>
   </>} />

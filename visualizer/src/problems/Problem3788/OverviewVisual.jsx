@@ -1,47 +1,38 @@
-// Overview visual for Problem 3788: a looping picture of the task, with invented labels only.
-const T = ["3","-1","4","2"]
-const INPUT = "integers"
-const GOAL = "Maximum prefix sum minus smallest suffix"
+// Overview visual for Problem 3788: split nums into a nonempty prefix and suffix; the score is the prefix sum minus the smallest suffix value.
+const GOAL = 'Split into a prefix and suffix; score the prefix sum minus the smallest suffix value'
+
+const VALS = [4, 1, 6, 2]
 
 export default function OverviewVisual() {
   return (
     <div className="ov3788" role="img" aria-label={GOAL}>
       <style>{`
-.ov3788{display:grid;gap:10px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13px}
-.ov3788 .in{justify-self:start;font-family:monospace;color:var(--text-dim);border:1px dashed var(--border);border-radius:6px;padding:2px 8px}
-.ov3788 .stage{display:flex;justify-content:center;min-height:60px;align-items:center}
+.ov3788{display:grid;gap:8px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13px}
+.ov3788 svg{width:100%;max-width:440px;height:auto;justify-self:center}
+.ov3788 .cell{fill:var(--surface);stroke:var(--border)}
+.ov3788 .pre{fill:color-mix(in srgb,var(--primary) 30%,transparent);stroke:var(--primary)}
+.ov3788 .low{fill:var(--surface2);stroke:var(--text-dim);stroke-dasharray:3 2}
+.ov3788 .cut{stroke:var(--primary);stroke-width:2;stroke-dasharray:4 3;animation:ov3788-cut 8s steps(1,end) infinite}
+@keyframes ov3788-cut{0%{transform:translateX(0)}33%{transform:translateX(76px)}66%{transform:translateX(152px)}100%{transform:translateX(0)}}
+.ov3788 .txt{font:600 13px monospace;fill:var(--text);text-anchor:middle;dominant-baseline:middle}
+.ov3788 .lbl{font:12px sans-serif;fill:var(--text-dim);text-anchor:middle}
+.ov3788 .cap{text-align:center;color:var(--text-dim);min-height:1.4em}
 .ov3788 .goal{color:var(--primary);font-weight:600;text-align:center}
-.ov3788 .chip{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:30px;padding:0 6px;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-family:monospace;font-size:12px;box-sizing:border-box}
-@keyframes ov3788-on{0%,100%{background:var(--surface);border-color:var(--border)}20%,50%{background:color-mix(in srgb,var(--primary) 35%,transparent);border-color:var(--primary)}}
-.ov3788 .row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center;position:relative}
-.ov3788 .on{animation:ov3788-on 3.40s ease-in-out infinite}
-.ov3788 .col{display:flex;flex-direction:column-reverse;gap:6px;align-items:center}
-.ov3788 .col .chip{min-width:80px}
-.ov3788 .grid{display:grid;gap:6px;justify-content:center}
-.ov3788 .tree{display:flex;flex-direction:column;gap:6px;align-items:center}
-.ov3788 .lvl{display:flex;gap:10px;justify-content:center}
-.ov3788 .arr{color:var(--text-dim)}
-.ov3788 .dot{position:absolute;left:0;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--primary);animation:ov3788-dot 3.40s linear infinite}
-.ov3788 .row{position:relative}
-@keyframes ov3788-dot{from{left:0%}to{left:95%}}
-.ov3788 .col2{display:flex;flex-direction:column;gap:8px;align-items:center}
-.ov3788 .mid{color:var(--text-dim);font-size:12px}
-.ov3788 .piece{display:inline-block;padding:4px 8px;border-radius:6px;background:color-mix(in srgb,var(--primary) 18%,transparent);border:1px solid var(--primary);font-family:monospace;font-size:12px;animation:ov3788-split 3.40s ease-in-out infinite}
-@keyframes ov3788-split{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes ov3788-push{0%{opacity:0;transform:translateY(-10px)}12%,70%{opacity:1;transform:none}85%,100%{opacity:.15;transform:none}}
-.ov3788 .bar{display:flex;align-items:center;gap:8px;width:100%}
-.ov3788 .bl{min-width:44px;font-family:monospace;font-size:12px;color:var(--text-dim)}
-.ov3788 .bfill{display:block;height:10px;border-radius:5px;background:var(--primary)}
-@keyframes ov3788-grow{0%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}
-.ov3788 .bfill{transform-origin:left}
-.ov3788 .zig{display:flex;align-items:flex-end;gap:8px;height:90px}
-.ov3788 .zcol{display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%}
-.ov3788 .zbar{display:block;width:18px;background:var(--primary);border-radius:4px;animation:ov3788-zig 3.40s ease-in-out infinite;transform-origin:bottom}
-@keyframes ov3788-zig{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
 @media (prefers-reduced-motion: reduce){.ov3788 *{animation:none!important}}
 `}</style>
-      <div className="in">{INPUT}</div>
-      <div className="stage"><div className="row">{T.map((t, i) => <span key={i} className="piece" style={{animationDelay:(i * 0.25).toFixed(2)+'s'}}>{t}</span>)}</div></div>
+      <svg viewBox="0 0 440 150" aria-hidden="true">
+        <text className="lbl" x="220" y="14">Cut after each position; prefix sum minus the smallest value on the right</text>
+        {VALS.map((v, i) => (
+          <g key={i}>
+            <rect className={i < 2 ? 'pre' : 'low'} x={40 + i * 76} y="40" width="60" height="36" rx="6" />
+            <text className="txt" x={70 + i * 76} y="58">{v}</text>
+          </g>
+        ))}
+        <line className="cut" x1="104" y1="32" x2="104" y2="84" />
+        <text className="lbl" x="220" y="108">Cut after 4, 1: prefix sum 5, suffix minimum 2, score 3</text>
+        <text className="lbl" x="220" y="132">Try every cut and keep the best score</text>
+      </svg>
+      <div className="cap">Each cut needs the prefix total and the minimum of the suffix; the best cut wins.</div>
       <div className="goal">{GOAL}</div>
     </div>
   )

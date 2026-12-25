@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import SortedTreeStory from "../../components/shared/SortedTreeStory.jsx";
@@ -32,7 +33,7 @@ const definition = {
 
 export default function ConvertSortedArrayToBinarySearchTreeWorkspace() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={({ run, step }) => <>
         <IndexedSequence label="Sorted values" length={run.input.length} valueAt={i => run.input[i]} active={step.mid ?? -1}

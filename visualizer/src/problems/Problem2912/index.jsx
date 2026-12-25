@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import GridClassView from './GridClassView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -40,7 +41,7 @@ const edgeCases = {
 }
 
 export default function NumberOfWaysToReachDestinationInTheGrid() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition}
     renderVisual={renderStep}
     renderReasoning={({ step }) => <>
       <p>{step.message}</p>

@@ -1,11 +1,38 @@
+const CSS = `
+.ov4016{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov4016 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov4016-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4016-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4016-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov4016-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov4016-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov4016-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov4016-s{opacity:0;animation:ov4016-w 16s infinite}
+.ov4016-c0{animation-delay:0s}
+.ov4016-c1{animation-delay:4s}
+.ov4016-c2{animation-delay:8s}
+.ov4016-c3{animation-delay:12s}
+@keyframes ov4016-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov4016 *{animation:none!important}.ov4016-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
   return (
-    <figure className="ov-4016" aria-label={"Overview of problem 4016: Count square blocks of ones"}>
-      <style>{".ov-4016{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-4016 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-4016 .ov4016-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-4016 .ov4016-hl{fill:var(--primary);opacity:.25}\n.ov-4016 .ov4016-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-4016 .ov4016-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-4016 .ov4016-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-4016 .ov4016-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-4016 .ov4016-bar{fill:var(--primary);opacity:.8}\n.ov-4016 .ov4016-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-4016 .ov4016-edge,.ov-4016 .ov4016-axis,.ov-4016 .ov4016-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-4016 .ov4016-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-4016 .ov4016-cursor{stroke:var(--primary);stroke-width:2}\n.ov-4016 .ov4016-n0,.ov-4016 .ov4016-n1,.ov-4016 .ov4016-n2,.ov-4016 .ov4016-n3,.ov-4016 .ov4016-n4,.ov-4016 .ov4016-n5,.ov-4016 .ov4016-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-4016 *{animation:none!important}}\n@keyframes ov4016-lit0{0%{opacity:.15}0%{opacity:.15}4%{opacity:1}100%{opacity:1}}.ov4016-l0{animation:ov4016-lit0 5.2s linear infinite}@keyframes ov4016-lit1{0%{opacity:.15}25%{opacity:.15}29%{opacity:1}100%{opacity:1}}.ov4016-l1{animation:ov4016-lit1 5.2s linear infinite}@keyframes ov4016-lit2{0%{opacity:.15}50%{opacity:.15}54%{opacity:1}100%{opacity:1}}.ov4016-l2{animation:ov4016-lit2 5.2s linear infinite}@keyframes ov4016-lit3{0%{opacity:.15}75%{opacity:.15}79%{opacity:1}100%{opacity:1}}.ov4016-l3{animation:ov4016-lit3 5.2s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <rect x="81" y="15" width="38" height="38" rx="3" className="ov4016-cell"/><rect x="121" y="15" width="38" height="38" rx="3" className="ov4016-cell"/><rect x="161" y="15" width="38" height="38" rx="3" className="ov4016-cell"/><rect x="201" y="15" width="38" height="38" rx="3" className="ov4016-cell"/><rect x="81" y="55" width="38" height="38" rx="3" className="ov4016-cell"/><rect x="121" y="55" width="38" height="38" rx="3" className="ov4016-cell"/><rect x="161" y="55" width="38" height="38" rx="3" className="ov4016-cell"/><rect x="201" y="55" width="38" height="38" rx="3" className="ov4016-cell"/><rect x="81" y="95" width="38" height="38" rx="3" className="ov4016-cell"/><rect x="121" y="95" width="38" height="38" rx="3" className="ov4016-cell"/><rect x="161" y="95" width="38" height="38" rx="3" className="ov4016-cell"/><rect x="201" y="95" width="38" height="38" rx="3" className="ov4016-cell"/><rect x="84" y="18" width="32" height="32" rx="3" className="ov4016-hl ov4016-l0"/><rect x="124" y="18" width="32" height="32" rx="3" className="ov4016-hl ov4016-l1"/><rect x="84" y="58" width="32" height="32" rx="3" className="ov4016-hl ov4016-l2"/><rect x="124" y="58" width="32" height="32" rx="3" className="ov4016-hl ov4016-l3"/><text x="160" y="140" className="ov4016-cap">{"count all square blocks"}</text>
+    <figure className="ov4016" aria-label="Largest all-one squares tried from the biggest side down, with two non-overlapping squares found">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        {[0, 1, 2, 3].map((r) => [0, 1, 2, 3].map((c) => (
+          <rect key={r + '-' + c} className="ov4016-b" x={70 + c * 34} y={12 + r * 30} width={30} height={26} rx={3} />
+        )))}
+        <rect className="ov4016-hi ov4016-s ov4016-c1" x={70} y={12} width={64} height={56} rx={5} />
+        <rect className="ov4016-hi ov4016-s ov4016-c2" x={172} y={80} width={62} height={56} rx={5} />
+        <text className="ov4016-d ov4016-s ov4016-c2" x={160} y={160}>two squares share no cell</text>
+        <text className="ov4016-cap ov4016-s ov4016-c0" x={160} y={172}>Try the largest side first</text>
+        <text className="ov4016-cap ov4016-s ov4016-c1" x={160} y={172}>List squares of ones at each side</text>
+        <text className="ov4016-cap ov4016-s ov4016-c3 ov4016-e" x={160} y={172}>Goal: largest area of two disjoint squares</text>
       </svg>
-      <figcaption>{"Count square blocks of ones"}</figcaption>
+      <figcaption>Try the largest side first. For each side, list the all-one squares and look for two that do not share a cell; the answer is that side squared times two.</figcaption>
     </figure>
   )
 }

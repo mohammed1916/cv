@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
 
@@ -44,7 +45,7 @@ function StageStrip({ phases, current }) {
 }
 
 export default function AverageSellingPrice() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <StageStrip phases={phases} current={step.phase} />
     <RowTable label={`Working rows (${step.phase})`} columns={step.columns} rows={step.rows} />
     {step.phase === 'done' && <RowTable label="Result" columns={run.columns} rows={run.result} />}

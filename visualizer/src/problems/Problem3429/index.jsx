@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import RecurrenceGrid from '../../components/shared/RecurrenceGrid'
 import { code, python, parseInput, buildTrace } from './algorithm'
@@ -45,7 +46,7 @@ const edgeCases = {
 }
 
 export default function PaintHouseIV() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>The houses are processed in mirror pairs, so the only constraints between pairs are the two adjacent sides; each pair keeps its two colors distinct.</p>
   </>} />

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -45,7 +46,7 @@ const edgeCases = {
 }
 
 export default function SubarraysDistinctSquares() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Fix the left end, then extend the right end one value at a time. The set of values seen is exactly the distinct values of the current subarray.</p>
     <p>Each subarray contributes the square of its distinct count, so the running total adds that square at every right end.</p>
   </>} />

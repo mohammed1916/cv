@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import SpanTextView from './SpanTextView'
 import { buildTrace, parseInput, code, python } from './algorithm.js'
@@ -39,7 +40,7 @@ const definition = {
 
 export default function IndexPairsOfAString() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={({ run, step }) => <SpanTextView run={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.message} Every start position is tried against every word, so overlapping occurrences are all found; the final sort puts the spans in order.</p>}

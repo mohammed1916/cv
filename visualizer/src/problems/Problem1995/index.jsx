@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
 import { edgeExamples } from './learningSteps'
+import OverviewVisual from './OverviewVisual';
 
 const definition = {
   number: '1995',
@@ -53,7 +54,8 @@ const edgeCases = {
 }
 
 export default function CountSpecialQuadruplets() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases}
+  return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases}
     renderVisual={renderVisual}
     renderReasoning={() => <p>Each quadruplet is one index tuple, so the three earlier indices must be distinct and ordered. Every choice of d and an earlier triple is compared once.</p>} />
 }

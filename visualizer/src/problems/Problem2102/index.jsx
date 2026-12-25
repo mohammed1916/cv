@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual';
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import OperationLog from '../../components/shared/OperationLog'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -48,6 +49,7 @@ const edgeCases = {
 export default function Problem2102Visualizer() {
   return (
     <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />}
       definition={definition} edgeCases={edgeCases}
       renderVisual={renderVisual}
       renderReasoning={({ step }) => <p>{step.message} {"Keep the list sorted by binary search on every add, and let a counter point at the entry the next get should return."}</p>}

@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -48,7 +49,7 @@ const edgeCases = {
 }
 
 export default function ShiftDistanceBetweenTwoStrings() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Positions do not interact, so the answer is a sum. Each position needs the cheaper of two walks around a 26-letter circle.</p>
     <p>Forward walks cost the next-step values; backward walks cost the previous-step values.</p>
   </>} />

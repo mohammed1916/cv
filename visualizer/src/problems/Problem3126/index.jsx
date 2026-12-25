@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import IntervalView from '../../components/shared/IntervalView'
 import { meta } from './meta'
@@ -55,7 +56,7 @@ const edgeCases = {
 }
 
 export default function ServerUptimeSqlVisual() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Walk each server's events in time order. A stop closes the most recent open start on that server, so nested sessions close inside out. A start with no later stop is left out of the total.</p>
     <p>The seconds of the matched sessions are added together across all servers, then integer division by 86400 gives whole days.</p>
   </>} />

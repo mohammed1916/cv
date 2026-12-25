@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/coin-change-2.js';
@@ -23,7 +24,7 @@ const definition = {
 }
 
 function CoinChange2Visualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderReasoning={() => <p>{"Count combinations rather than permutations by fixing coin order; amount zero has one empty combination."}</p>} renderVisual={({ run, step }) => <CoinChange2Scene run={run} step={step} />} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderReasoning={() => <p>{"Count combinations rather than permutations by fixing coin order; amount zero has one empty combination."}</p>} renderVisual={({ run, step }) => <CoinChange2Scene run={run} step={step} />} />
 }
 
 export default CoinChange2Visualizer;

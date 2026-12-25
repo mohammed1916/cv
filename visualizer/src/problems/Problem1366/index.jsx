@@ -1,5 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -27,7 +28,7 @@ const definition = {
 }
 
 export default function RankTeamsByVotes() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ step }) => {
     const teams = Object.keys(step.counts)
     const places = teams.length ? step.counts[teams[0]].length : 0
     return <>

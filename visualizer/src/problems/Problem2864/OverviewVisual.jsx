@@ -1,29 +1,32 @@
 const css = `
-.ov2864{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2864 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2864 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2864 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2864-pulse 2.4s ease-in-out infinite}
-.ov2864 .arrow{color:var(--text-dim)}
-.ov2864 .lbl{color:var(--text-dim);font-size:12px}
-.ov2864 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2864 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2864 .move{animation:ov2864-move 2.6s ease-in-out infinite}
-.ov2864 .drop{animation:ov2864-drop 2.6s ease-in infinite}
-.ov2864 .blink{animation:ov2864-blink 2s steps(2,start) infinite}
-@keyframes ov2864-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2864-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2864-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2864-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2864 *{animation:none!important}}
+.ov2864{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2864 .goal{color:var(--text-dim);font-size:12px}
+.ov2864 .stack{display:grid;justify-items:center}
+.ov2864 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2864 .row{display:flex;gap:6px;align-items:center;font-size:13px;font-family:monospace}
+.ov2864 .c{width:24px;padding:4px 0;text-align:center;border:1px solid var(--border);border-radius:4px;background:var(--surface2)}
+.ov2864 .one{border-color:var(--primary);color:var(--primary);font-weight:600;animation:ov2864-one 9s infinite}
+.ov2864 .s1{animation:ov2864-s1 9s infinite}
+.ov2864 .s2{animation:ov2864-s2 9s infinite}
+.ov2864 .s3{animation:ov2864-s3 9s infinite}
+@keyframes ov2864-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2864-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2864-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2864-one{0%,30%{opacity:.4}40%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2864 *{animation:none!important}.ov2864 .s2,.ov2864 .s3{display:none}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2864" role="img" aria-label="Maximum odd binary number">
+    <div className="ov2864" role="img" aria-label="Putting all ones but one at the front, zeros next, and a single one last to keep the number odd">
       <style>{css}</style>
-      <div className="r"><span className="c ">1</span></div>
-      <div className="r"><span className="c move">ones first, zeros, one at end</span></div>
-      <div className="lbl">keep one 1 at the end so the number is odd</div>
+      <div className="stack">
+        <div className="s1">Count the ones and zeros in the string</div>
+        <div className="s2">Hold back one 1 for the last place, so the number stays odd</div>
+        <div className="s3">Fill the front with the remaining 1s, then all the 0s</div>
+      </div>
+      <div className="row"><span className="c">1</span><span className="c">1</span><span className="c">0</span><span className="c one">1</span></div>
+      <div className="goal">Goal: the largest odd binary number from the same bits</div>
     </div>
   )
 }

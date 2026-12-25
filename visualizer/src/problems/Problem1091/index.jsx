@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function ShortestPathBinaryMatrix() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const { grid } = run.input
     const view = { rows: grid.length, cols: grid.length, text: () => '', blocked: (r, c) => grid[r][c] === 1 }
     return <>

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -42,7 +43,7 @@ function statusRows(source, frames, current) {
 }
 
 export default function RemoveComments() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const current = run.frames.indexOf(step)
     const rows = statusRows(run.input, run.frames, current)
     return <>

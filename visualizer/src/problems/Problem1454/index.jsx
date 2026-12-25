@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, sql, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const phases = [
   { id: 'load', label: 'Accounts', description: 'Read the accounts in id order.' },
@@ -75,7 +76,7 @@ const edgeCases = {
 }
 
 export default function ActiveUsers() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Sample tables are invented for this walkthrough.</p>
     <p>Repeated logins on one day are merged. Consecutive days are measured as calendar-day differences, so a run can cross a month or leap day.</p>
   </>} />

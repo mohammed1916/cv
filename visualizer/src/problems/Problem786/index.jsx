@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import HeapView from '../../components/shared/HeapView'
@@ -27,7 +28,7 @@ const definition = {
   ],
 }
 export default function KthSmallestPrimeFraction() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="arr" length={run.input.arr.length} valueAt={i => run.input.arr[i]} roleAt={i => step.current ? (i === step.current[0] ? 'numerator' : i === step.current[1] ? 'denominator' : '') : ''} />
     {step.heapState && <HeapView {...step.heapState} />}
     <IndexedSequence label="Popped in order" length={Math.max(step.popped.length, 1)} valueAt={i => step.popped[i] ?? ' '} indexOffset={1} />

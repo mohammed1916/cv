@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { template } from './templates'
@@ -45,7 +46,7 @@ const edgeCases = {
 }
 
 export default function CountPrefixSuffixPairsII() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} template={template} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} template={template} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A word is a prefix and suffix of another word exactly when its letter pairs, read from the outside in, match the start of the other word’s pairs.</p>
     <p>The trie stores each earlier word’s pair path with a count of words ending there, so one walk collects every match.</p>
   </>} />

@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python, phases, examples } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   question: "Check whether a string can be split into k palindromes.",
@@ -15,7 +16,7 @@ const definition = {
 }
 
 export default function KPalindromeVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ step }) => {
     const s = step.snapshot
     return <>
       <RecordStateTable label="Letter counts (odd counts need a center)" columns={['letter', 'count', 'odd']} rows={s.rows}

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,7 +27,7 @@ const definition = {
 }
 
 export default function BulbSwitcherII() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => <>
     <output aria-label="Distinct states">{step.depth} press{step.depth === 1 ? '' : 'es'} · {step.states.length} distinct state{step.states.length === 1 ? '' : 's'}</output>
     <div aria-label="States as bulbs" style={{ display: 'grid', gap: 6, gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))' }}>
       {step.states.map(s => <div key={s} style={{ border: '1px solid var(--border)', padding: 6, color: 'var(--text)' }}>

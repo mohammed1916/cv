@@ -3,6 +3,7 @@ import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import { bfsTutorial } from './tutorial'
 import {bfsVisuals} from './visuals'
+import OverviewVisual from './OverviewVisual';
 
 const definition = {
   number: '1971',
@@ -40,6 +41,7 @@ const edgeCases = {
 
 export default function Problem1971Visualizer() {
   return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />}
     definition={definition}
     edgeCases={edgeCases}
     tutorial={bfsTutorial}

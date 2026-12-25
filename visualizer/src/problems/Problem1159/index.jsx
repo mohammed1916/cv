@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import TableView from './TableView'
 import { buildTrace, parseInput, code, sql, python, phases, inputLabel, complexity, examples } from './algorithm'
@@ -22,7 +23,7 @@ const definition = {
 }
 
 export default function KnowledgeDerivedTableProblem() {
-  return <GuidedProblemWorkspace definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition}
     renderVisual={({ run, step }) => <TableView run={run} step={step} />}
     renderReasoning={() => <>
       <p>{meta.description}</p>

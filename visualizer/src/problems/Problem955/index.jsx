@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function DeleteColumnsII() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const m = run.input[0].length
     const labels = Array.from({ length: m }, (_, c) => step.deleted.includes(c) ? `${c} X` : String(c))
     const related = step.col >= 0 ? run.input.map((_, r) => ({ row: r, column: step.col })) : []

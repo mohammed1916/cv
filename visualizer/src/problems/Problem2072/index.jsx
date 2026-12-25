@@ -3,6 +3,7 @@ import edgeCaseData from './edgeCaseData.json'
 import SqlStages from './SqlStages'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
+import OverviewVisual from './OverviewVisual';
 
 const inputLabel = 'Object with NewYork and California tables (student_id, score)'
 const complexity = 'Linear in the number of scores. The visualizer caps each table at 16 rows.'
@@ -52,7 +53,8 @@ const edgeCases = {
 }
 
 export default function WinnerUniversity() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each university is reduced to one number: how many of its scores reach the cutoff.</p>
     <p>The two numbers are compared once at the end. Equal counts produce the tie label rather than a winner.</p>
   </>} />

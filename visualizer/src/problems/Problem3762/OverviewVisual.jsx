@@ -1,48 +1,36 @@
-// Overview visual for Problem 3762: a looping picture of the task, with invented labels only.
-const T = ["2","4","6","8"]
-const INPUT = "windows and steps k"
-const GOAL = "Fewest operations per query window"
+// Overview visual for Problem 3762: values only meet within one remainder class mod k; dividing by k turns each class into levels, and the median level is the target.
+const GOAL = 'Group values by remainder mod k, then move each class to its median level'
+
+const CLASS = [[2, 0], [5, 1], [8, 2]]
 
 export default function OverviewVisual() {
   return (
     <div className="ov3762" role="img" aria-label={GOAL}>
       <style>{`
-.ov3762{display:grid;gap:10px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13px}
-.ov3762 .in{justify-self:start;font-family:monospace;color:var(--text-dim);border:1px dashed var(--border);border-radius:6px;padding:2px 8px}
-.ov3762 .stage{display:flex;justify-content:center;min-height:60px;align-items:center}
+.ov3762{display:grid;gap:8px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13px}
+.ov3762 svg{width:100%;max-width:440px;height:auto;justify-self:center}
+.ov3762 .cell{fill:var(--surface);stroke:var(--border)}
+.ov3762 .med{fill:color-mix(in srgb,var(--primary) 32%,transparent);stroke:var(--primary);animation:ov3762-med 7s steps(1,end) infinite}
+@keyframes ov3762-med{0%,50%{opacity:.4}55%,100%{opacity:1}}
+.ov3762 .txt{font:600 13px monospace;fill:var(--text);text-anchor:middle;dominant-baseline:middle}
+.ov3762 .lbl{font:12px sans-serif;fill:var(--text-dim);text-anchor:middle}
+.ov3762 .cap{text-align:center;color:var(--text-dim);min-height:1.4em}
 .ov3762 .goal{color:var(--primary);font-weight:600;text-align:center}
-.ov3762 .chip{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:30px;padding:0 6px;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-family:monospace;font-size:12px;box-sizing:border-box}
-.ov3762 .row{position:relative;display:flex}
-.ov3762 .row .chip{flex:1;border-radius:0}
-.ov3762 .hl{position:absolute;top:-3px;bottom:-3px;width:25.00%;border:2px solid var(--primary);border-radius:6px;animation:ov3762-sweep 3.40s linear infinite}
-@keyframes ov3762-sweep{from{left:0%}to{left:75.00%}}
-.ov3762 .col{display:flex;flex-direction:column-reverse;gap:6px;align-items:center}
-.ov3762 .col .chip{min-width:80px}
-.ov3762 .grid{display:grid;gap:6px;justify-content:center}
-.ov3762 .tree{display:flex;flex-direction:column;gap:6px;align-items:center}
-.ov3762 .lvl{display:flex;gap:10px;justify-content:center}
-.ov3762 .arr{color:var(--text-dim)}
-.ov3762 .dot{position:absolute;left:0;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--primary);animation:ov3762-dot 3.40s linear infinite}
-.ov3762 .row{position:relative}
-@keyframes ov3762-dot{from{left:0%}to{left:95%}}
-.ov3762 .col2{display:flex;flex-direction:column;gap:8px;align-items:center}
-.ov3762 .mid{color:var(--text-dim);font-size:12px}
-.ov3762 .piece{display:inline-block;padding:4px 8px;border-radius:6px;background:color-mix(in srgb,var(--primary) 18%,transparent);border:1px solid var(--primary);font-family:monospace;font-size:12px;animation:ov3762-split 3.40s ease-in-out infinite}
-@keyframes ov3762-split{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes ov3762-push{0%{opacity:0;transform:translateY(-10px)}12%,70%{opacity:1;transform:none}85%,100%{opacity:.15;transform:none}}
-.ov3762 .bar{display:flex;align-items:center;gap:8px;width:100%}
-.ov3762 .bl{min-width:44px;font-family:monospace;font-size:12px;color:var(--text-dim)}
-.ov3762 .bfill{display:block;height:10px;border-radius:5px;background:var(--primary)}
-@keyframes ov3762-grow{0%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}
-.ov3762 .bfill{transform-origin:left}
-.ov3762 .zig{display:flex;align-items:flex-end;gap:8px;height:90px}
-.ov3762 .zcol{display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%}
-.ov3762 .zbar{display:block;width:18px;background:var(--primary);border-radius:4px;animation:ov3762-zig 3.40s ease-in-out infinite;transform-origin:bottom}
-@keyframes ov3762-zig{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
-@media (prefers-reduced-motion: reduce){.ov3762 *{animation:none!important}}
+@media (prefers-reduced-motion: reduce){.ov3762 *{animation:none!important}.ov3762 .med{opacity:1}}
 `}</style>
-      <div className="in">{INPUT}</div>
-      <div className="stage"><div className="row">{T.map((t, i) => <span key={i} className="chip">{t}</span>)}<span className="hl" /></div></div>
+      <svg viewBox="0 0 440 150" aria-hidden="true">
+        <text className="lbl" x="220" y="14">Remainder class mod 3: values 2, 5, 8 sit at levels 0, 1, 2 after dividing</text>
+        {CLASS.map(([v, lvl], i) => (
+          <g key={v}>
+            <rect className={lvl === 1 ? 'med' : 'cell'} x={60 + i * 120} y="40" width="70" height="36" rx="6" />
+            <text className="txt" x={95 + i * 120} y="58">{v}</text>
+            <text className="lbl" x={95 + i * 120} y="94">level {lvl}</text>
+          </g>
+        ))}
+        <text className="lbl" x="220" y="120">Median level 1 is the target for moves within this class</text>
+        <text className="lbl" x="220" y="142">Each unit of level change costs one step</text>
+      </svg>
+      <div className="cap">Only values in the same class can meet; the median level minimises the total moves.</div>
       <div className="goal">{GOAL}</div>
     </div>
   )

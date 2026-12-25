@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
 import storyGuide from './storyGuide.json'
+import OverviewVisual from './OverviewVisual';
 
 const MAX = 20
 const definition = {
@@ -67,6 +68,7 @@ const edgeCases = {
 export default function Problem1943Visualizer() {
   return (
     <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />}
       definition={definition} edgeCases={edgeCases}
       renderVisual={renderVisual}
       renderReasoning={({ step }) => <>

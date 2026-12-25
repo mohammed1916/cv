@@ -1,29 +1,32 @@
 const css = `
-.ov2799{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2799 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2799 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2799 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2799-pulse 2.4s ease-in-out infinite}
-.ov2799 .arrow{color:var(--text-dim)}
-.ov2799 .lbl{color:var(--text-dim);font-size:12px}
-.ov2799 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2799 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2799 .move{animation:ov2799-move 2.6s ease-in-out infinite}
-.ov2799 .drop{animation:ov2799-drop 2.6s ease-in infinite}
-.ov2799 .blink{animation:ov2799-blink 2s steps(2,start) infinite}
-@keyframes ov2799-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2799-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2799-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2799-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2799 *{animation:none!important}}
+.ov2799{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2799 .goal{color:var(--text-dim);font-size:12px}
+.ov2799 .stack{display:grid;justify-items:center}
+.ov2799 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2799 .str{display:flex;gap:4px;font-family:monospace;font-size:14px}
+.ov2799 .c{width:24px;height:26px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:4px;background:var(--surface2)}
+.ov2799 .win{border-color:var(--primary);color:var(--primary);font-weight:600;animation:ov2799-win 9s infinite}
+.ov2799 .s1{animation:ov2799-s1 9s infinite}
+.ov2799 .s2{animation:ov2799-s2 9s infinite}
+.ov2799 .s3{animation:ov2799-s3 9s infinite}
+@keyframes ov2799-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2799-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2799-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2799-win{0%,30%{opacity:.4}40%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2799 *{animation:none!important}.ov2799 .s2,.ov2799 .s3{display:none}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2799" role="img" aria-label="Complete subarrays with all distinct values">
+    <div className="ov2799" role="img" aria-label="Finding the shortest window that holds every distinct value and counting longer ends">
       <style>{css}</style>
-      <div className="r"><div className="r"><span className="c hot move">1</span><span className="c hot move">2</span><span className="c hot move">1</span><span className="c hot move">2</span></div></div>
-      <div className="r"><span className="c hot">must hold every value present</span></div>
-      <div className="lbl">count subarrays containing all distinct values</div>
+      <div className="stack">
+        <div className="s1">Find the shortest window from each start that holds every distinct value</div>
+        <div className="s2">Any longer end from that start also works</div>
+        <div className="s3">Add the count of valid ends for each start</div>
+      </div>
+      <div className="str"><span className="c win">1</span><span className="c win">2</span><span className="c win">1</span><span className="c">3</span></div>
+      <div className="goal">Goal: the number of complete subarrays</div>
     </div>
   )
 }

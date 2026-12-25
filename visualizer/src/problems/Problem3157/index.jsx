@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json';
 import TreeLevelView from "./TreeLevelView";
 import { code, python, parseInput, buildTrace } from "./algorithm.js";
@@ -48,7 +49,7 @@ const edgeCases = {
 
 export default function LevelWithMinimumSumVisualizer() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition} edgeCases={edgeCases}
       renderVisual={renderVisualStep}
       renderReasoning={({ run }) => (

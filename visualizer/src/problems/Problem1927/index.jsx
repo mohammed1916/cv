@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual';
 
 const definition = {
   phases: [
@@ -46,7 +47,8 @@ const edgeCases = {
 }
 
 export default function SumGame() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Alice fills one question mark per turn and Bob fills another. If the count of question marks is odd, Alice makes the final move and can always make the halves differ.</p>
     <p>If the count is even, Bob can answer each move, and the only remaining question is whether the fixed sums can be pushed to equal; the formula compares the two halves directly.</p>
   </>} />

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
@@ -56,5 +57,5 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function KnowledgeDerivedSqlVisual() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <p>The calendar is built first, so every Friday appears even without purchases. Each Friday then receives its total, with zero as the default, and the rows are returned in date order.</p>} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <p>The calendar is built first, so every Friday appears even without purchases. Each Friday then receives its total, with zero as the default, and the rows are returned in date order.</p>} />
 }

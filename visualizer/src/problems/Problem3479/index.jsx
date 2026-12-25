@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import SegtreeView from '../../components/shared/SegtreeView'
@@ -43,7 +44,7 @@ const edgeCases = {
 }
 
 export default function FruitsIntoBasketsIII() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The largest capacity over a range decides whether any basket in it fits; the leftmost fit is found by narrowing a prefix search.</p>
     <p>A used basket is set to zero, so it can never fit a later fruit.</p>
   </>} />

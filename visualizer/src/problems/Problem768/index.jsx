@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
@@ -25,7 +26,7 @@ const definition = {
   ],
 }
 export default function MaxChunksII() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Array" length={run.input.length} active={step.index} valueAt={i => run.input[i]} roleAt={i => (i < step.index ? 'seen' : '')} />
     <StackLane title="Chunk maxima stack" items={step.stack} note={step.held !== undefined ? `held: ${step.held}` : undefined} />
     <output aria-label="Chunk count">{step.phase === 'done' ? 'Maximum chunks' : 'Chunks so far'}: {step.stack.length}</output>

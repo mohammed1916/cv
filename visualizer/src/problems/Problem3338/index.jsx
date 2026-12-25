@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import { buildTrace, parseInput, code, python, sql, phases } from './algorithm'
 import { meta } from './meta'
 import edgeCaseData from './edgeCaseData.json'
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function Problem3338() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Dense ranking gives equal salaries the same rank, so the second distinct salary is always rank 2 even when several people tie at the top.</p>
     <p>Departments with a single distinct salary never receive rank 2, which is why they disappear from the result.</p>
   </>} />

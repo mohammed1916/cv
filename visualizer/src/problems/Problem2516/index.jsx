@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -44,7 +45,7 @@ const edgeCases = {
 }
 
 export default function TakeKOfEachCharacter() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Taking from the two ends is the same as keeping one contiguous middle block. Minimizing the minutes means maximizing the removed middle.</p>
     <p>The removed middle is valid while, for every letter, the removed part holds no more than total minus k of it.</p>
   </>} />

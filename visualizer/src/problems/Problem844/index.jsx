@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace"
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -38,7 +39,7 @@ function Pointer({ label, text, pointer, name, erased }) {
 }
 
 export default function BackspaceCompare() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <Pointer label="s (pointer i)" text={run.input.s} pointer={step.i} name="i" erased={step.erased?.s} />
     <Pointer label="t (pointer j)" text={run.input.t} pointer={step.j} name="j" erased={step.erased?.t} />
     <output aria-label="Step">{step.message}</output>

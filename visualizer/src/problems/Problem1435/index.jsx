@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, sql, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const phases = [
   { id: 'load', label: 'Sessions', description: 'Read the session durations, measured in seconds.' },
@@ -76,7 +77,7 @@ const edgeCases = {
 }
 
 export default function CreateSessionBarChart() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Sample tables are invented for this walkthrough.</p>
     <p>A duration in seconds is compared with fixed bin edges. Each bin includes its lower edge and excludes its upper edge, so 300 seconds starts the second bin and 900 seconds starts the 15 or more bin.</p>
   </>} />

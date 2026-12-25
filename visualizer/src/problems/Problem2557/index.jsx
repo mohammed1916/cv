@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GapBudgetView from "./GapBudgetView";
 import { buildTrace, code, parseInput, phases, python } from "./algorithm.js";
@@ -39,7 +40,7 @@ const edgeCases = {
 
 export default function MaxIntegersFromRangeII() {
   return (
-    <GuidedProblemWorkspace edgeCases={edgeCases}
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases}
       definition={definition}
       renderVisual={renderVisualStep}
       renderReasoning={({ run, step }) => (

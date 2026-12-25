@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, sql, python, phases, examples, complexity, inputLabel, reasoning } from './algorithm'
 import { meta } from './meta'
+import OverviewVisual from './OverviewVisual'
 
 const definition = { number: meta.number, phases, parse: parseInput, build: buildTrace, code, sql, python, inputLabel, complexity, examples }
 
@@ -20,7 +21,7 @@ function TableView({ view }) {
 }
 
 export default function AlgorithmPage() {
-  return <GuidedProblemWorkspace definition={definition}
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />}
     renderVisual={({ step }) => <TableView view={step.view} />}
     renderReasoning={() => reasoning.map(text => <p key={text}>{text}</p>)} />
 }

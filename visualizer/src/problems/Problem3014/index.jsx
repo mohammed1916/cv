@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -46,7 +47,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function MinimumPushesTypeWord() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Keys 2 to 9 each hold up to eight letters, and the press count of a letter is its position on its key.</p>
     <p>Frequent letters should be pressed least, so the letters are ranked by frequency and each block of eight letters costs one more press than the block before.</p>
   </>} />

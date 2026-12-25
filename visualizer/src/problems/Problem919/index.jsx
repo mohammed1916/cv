@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import OperationLog from '../../components/shared/OperationLog'
@@ -32,7 +33,7 @@ const definition = {
 }
 
 export default function CompleteBinaryTreeInserter() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const roles = {}
     step.candidates.forEach(i => { roles[i] = 'visited' })
     if (step.node >= 0) roles[step.node] = 'active'

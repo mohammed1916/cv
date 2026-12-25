@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -50,7 +51,7 @@ const edgeCases = {
 }
 
 export default function FavoriteCompanies() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each company gets a bit, so a list is a mask. List i is contained in list j exactly when every bit of i is also set in j, which is one AND and one comparison.</p>
     <p>A person is kept only when no other list contains theirs. Two identical lists are never allowed, so a contained list always has a strictly larger partner.</p>
   </>} />

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import OperationLog from '../../components/shared/OperationLog'
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function PrefixAndSuffixSearch() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Words" length={run.input.words.length} active={step.phase === 'insert' ? step.wordIndex : step.phase === 'query' ? step.wordIndex : -1} valueAt={i => run.input.words[i]} />
     {step.keys.length > 0 && <IndexedSequence label="Keys added for the current word (suffix#prefix)" length={step.keys.length} valueAt={i => step.keys[i]} />}
     <OperationLog title="Queries" ops={run.input.queries.map(([p, s], i) => ({ name: 'f', args: [p, s], returned: run.result[i] }))} current={step.queryIndex} through={step.phase === 'done' ? run.input.queries.length - 1 : step.queryIndex} />

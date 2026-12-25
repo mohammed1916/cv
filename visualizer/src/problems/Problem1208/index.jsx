@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { meta } from './meta'
@@ -13,7 +14,7 @@ const definition = {
 }
 
 export default function EqualSubstringVisual() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => {
     const { cost, left, right, window, spent, maxCost, best } = step.snapshot
     const hasWindow = window.length === 2
     const roleAt = i => {

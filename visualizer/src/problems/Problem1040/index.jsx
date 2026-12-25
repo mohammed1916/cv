@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function MovingStones() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => <>
     <IndexedSequence label="Sorted stones" length={step.sorted.length} valueAt={i => step.sorted[i]} active={step.i}
       roleAt={i => (step.i < 0 ? '' : i === step.i ? 'l' : i === step.j ? 'r' : i > step.i && i < step.j ? 'window' : '')} />
     <output aria-label="Result">{`Window from l to r holds ${step.j >= 0 && step.i >= 0 ? step.j - step.i + 1 : 0} stones. Fewest so far: ${step.least ?? '-'}. Most: ${step.most ?? '-'}.`}</output>

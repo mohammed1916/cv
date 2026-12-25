@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { parseInput, buildTrace, code, python, phases } from './algorithm'
@@ -26,7 +27,7 @@ const definition = {
 }
 
 export default function Problem962() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Values" length={run.input.nums.length} active={step.right ?? -1}
       valueAt={index => run.input.nums[index]}
       roleAt={index => (index === step.left ? 'l (start)' : index === step.right ? 'r (end)' : step.stack.includes(index) ? 'candidate' : '')} />

@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { code, python, parseInput, buildTrace } from './algorithm'
@@ -52,7 +53,7 @@ const edgeCases = {
 }
 
 export default function ManhattanDistancesOfArrangements() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Two pieces at cells a and b are in the same arrangement exactly when the other k − 2 pieces fill the remaining cells, so each pair's distance is counted C(mn − 2, k − 2) times.</p>
   </>} />

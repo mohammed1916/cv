@@ -1,29 +1,33 @@
 const css = `
-.ov2694{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2694 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2694 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2694 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2694-pulse 2.4s ease-in-out infinite}
-.ov2694 .arrow{color:var(--text-dim)}
-.ov2694 .lbl{color:var(--text-dim);font-size:12px}
-.ov2694 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2694 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2694 .move{animation:ov2694-move 2.6s ease-in-out infinite}
-.ov2694 .drop{animation:ov2694-drop 2.6s ease-in infinite}
-.ov2694 .blink{animation:ov2694-blink 2s steps(2,start) infinite}
-@keyframes ov2694-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2694-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2694-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2694-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2694 *{animation:none!important}}
+.ov2694{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2694 .goal{color:var(--text-dim);font-size:12px}
+.ov2694 .stack{display:grid;justify-items:center}
+.ov2694 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2694 .row{display:flex;gap:10px;align-items:center;font-size:12px}
+.ov2694 .ev{padding:5px 10px;border:1px solid var(--border);border-radius:6px;background:var(--surface2)}
+.ov2694 .list{display:flex;flex-direction:column;gap:4px;font-size:12px}
+.ov2694 .fire{color:var(--primary);animation:ov2694-fire 9s infinite;opacity:.35}
+.ov2694 .s1{animation:ov2694-s1 9s infinite}
+.ov2694 .s2{animation:ov2694-s2 9s infinite}
+.ov2694 .s3{animation:ov2694-s3 9s infinite}
+@keyframes ov2694-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2694-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2694-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2694-fire{0%,40%{opacity:.35}50%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2694 *{animation:none!important}.ov2694 .s2,.ov2694 .s3{display:none}.ov2694 .fire{opacity:1}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2694" role="img" aria-label="Subscribe, emit, unsubscribe">
+    <div className="ov2694" role="img" aria-label="Emitting an event to every listener subscribed to it">
       <style>{css}</style>
-      <div className="r"><span className="c hot">subscribe</span><span className="c move">emit</span><span className="c ">unsubscribe</span></div>
-      <div className="r"><span className="c ">listener 1</span><span className="c move">listener 2</span><span className="c ">listener 3</span></div>
-      <div className="lbl">emit calls listeners in order for that event name</div>
+      <div className="stack">
+        <div className="s1">Listeners subscribe to an event name</div>
+        <div className="s2">emit('tick', 3) walks that event's listener list in order</div>
+        <div className="s3">Each listener runs with the arguments, and the return values are collected</div>
+      </div>
+      <div className="row"><span className="ev">'tick'</span><span className="list"><span>listener A(3)</span><span className="fire">listener B(3)</span><span>listener C(3)</span></span></div>
+      <div className="goal">Goal: every subscriber for the event runs once, in subscription order</div>
     </div>
   )
 }

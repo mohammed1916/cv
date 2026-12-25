@@ -1,46 +1,39 @@
-// Overview visual for Problem 3764: a looping picture of the task, with invented labels only.
-const INPUT = "course pairs"
-const GOAL = "Most common course pairs"
+// Overview visual for Problem 3764: keep users with at least five completed courses and a mean rating of four or more, then order each user's courses.
+const GOAL = 'Keep users with enough completed courses and a high mean rating, then order their courses'
+
+const USERS = [
+  { name: 'Ana', done: 6, mean: 4.5, keep: true },
+  { name: 'Ben', done: 3, mean: 4.8, keep: false },
+  { name: 'Cy', done: 5, mean: 3.9, keep: false },
+]
 
 export default function OverviewVisual() {
   return (
     <div className="ov3764" role="img" aria-label={GOAL}>
       <style>{`
-.ov3764{display:grid;gap:10px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13px}
-.ov3764 .in{justify-self:start;font-family:monospace;color:var(--text-dim);border:1px dashed var(--border);border-radius:6px;padding:2px 8px}
-.ov3764 .stage{display:flex;justify-content:center;min-height:60px;align-items:center}
+.ov3764{display:grid;gap:8px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13px}
+.ov3764 svg{width:100%;max-width:440px;height:auto;justify-self:center}
+.ov3764 .cell{fill:var(--surface);stroke:var(--border)}
+.ov3764 .keep{fill:color-mix(in srgb,var(--primary) 30%,transparent);stroke:var(--primary)}
+.ov3764 .drop{opacity:.35}
+.ov3764 .txt{font:600 12px monospace;fill:var(--text);dominant-baseline:middle}
+.ov3764 .lbl{font:12px sans-serif;fill:var(--text-dim);text-anchor:middle}
+.ov3764 .cap{text-align:center;color:var(--text-dim);min-height:1.4em}
 .ov3764 .goal{color:var(--primary);font-weight:600;text-align:center}
-.ov3764 .chip{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:30px;padding:0 6px;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-family:monospace;font-size:12px;box-sizing:border-box}
-@keyframes ov3764-on{0%,100%{background:var(--surface);border-color:var(--border)}20%,50%{background:color-mix(in srgb,var(--primary) 35%,transparent);border-color:var(--primary)}}
-.ov3764 .row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center;position:relative}
-.ov3764 .on{animation:ov3764-on 3.00s ease-in-out infinite}
-.ov3764 .col{display:flex;flex-direction:column-reverse;gap:6px;align-items:center}
-.ov3764 .col .chip{min-width:80px}
-.ov3764 .grid{display:grid;gap:6px;justify-content:center}
-.ov3764 .tree{display:flex;flex-direction:column;gap:6px;align-items:center}
-.ov3764 .lvl{display:flex;gap:10px;justify-content:center}
-.ov3764 .arr{color:var(--text-dim)}
-.ov3764 .dot{position:absolute;left:0;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--primary);animation:ov3764-dot 3.00s linear infinite}
-.ov3764 .row{position:relative}
-@keyframes ov3764-dot{from{left:0%}to{left:95%}}
-.ov3764 .col2{display:flex;flex-direction:column;gap:8px;align-items:center}
-.ov3764 .mid{color:var(--text-dim);font-size:12px}
-.ov3764 .piece{display:inline-block;padding:4px 8px;border-radius:6px;background:color-mix(in srgb,var(--primary) 18%,transparent);border:1px solid var(--primary);font-family:monospace;font-size:12px;animation:ov3764-split 3.00s ease-in-out infinite}
-@keyframes ov3764-split{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes ov3764-push{0%{opacity:0;transform:translateY(-10px)}12%,70%{opacity:1;transform:none}85%,100%{opacity:.15;transform:none}}
-.ov3764 .bar{display:flex;align-items:center;gap:8px;width:100%}
-.ov3764 .bl{min-width:44px;font-family:monospace;font-size:12px;color:var(--text-dim)}
-.ov3764 .bfill{display:block;height:10px;border-radius:5px;background:var(--primary)}
-@keyframes ov3764-grow{0%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}
-.ov3764 .bfill{transform-origin:left}
-.ov3764 .zig{display:flex;align-items:flex-end;gap:8px;height:90px}
-.ov3764 .zcol{display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%}
-.ov3764 .zbar{display:block;width:18px;background:var(--primary);border-radius:4px;animation:ov3764-zig 3.00s ease-in-out infinite;transform-origin:bottom}
-@keyframes ov3764-zig{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
 @media (prefers-reduced-motion: reduce){.ov3764 *{animation:none!important}}
 `}</style>
-      <div className="in">{INPUT}</div>
-      <div className="stage"><div className="col2"><div className="row">{["A-B","C-A","B-C"].map((t, i) => <span key={i} className="chip on" style={{animationDelay:(i * 0.4).toFixed(2)+'s'}}>{t}</span>)}</div><span className="mid">⇅ match</span><div className="row">{["B-C","C-A","A-B"].map((t, i) => <span key={i} className="chip on" style={{animationDelay:(i * 0.4 + 0.2).toFixed(2)+'s'}}>{t}</span>)}</div></div></div>
+      <svg viewBox="0 0 440 150" aria-hidden="true">
+        <text className="lbl" x="220" y="14">Filter: at least 5 completed courses AND mean rating at least 4</text>
+        {USERS.map((u, i) => (
+          <g key={u.name} className={u.keep ? undefined : 'drop'}>
+            <rect className={u.keep ? 'keep' : 'cell'} x="40" y={30 + i * 34} width="360" height="26" rx="5" />
+            <text className="txt" x="52" y={43 + i * 34}>{u.name}   done {u.done}   mean {u.mean}</text>
+          </g>
+        ))}
+        <text className="lbl" x="220" y="128">Only Ana passes both tests; the rest are dropped</text>
+        <text className="lbl" x="220" y="144">Kept users' courses are then listed in order</text>
+      </svg>
+      <div className="cap">Both thresholds must hold; a user failing either one is removed before ordering.</div>
       <div className="goal">{GOAL}</div>
     </div>
   )

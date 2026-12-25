@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases, examples, complexity, inputLabel } from './algorithm'
@@ -17,7 +18,7 @@ const definition = {
 }
 
 export default function SqlStageVisual() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) =>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) =>
     <SqlStages phases={phases} step={step} resultCount={run.result.length} />}
   renderReasoning={() => <p>Each stage shows the rows the query holds at that moment: the load, the grouping or join, the filter, then the output. Shaded rows are kept; struck rows are dropped.</p>} />
 }

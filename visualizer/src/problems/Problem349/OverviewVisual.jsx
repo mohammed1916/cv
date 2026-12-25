@@ -1,31 +1,43 @@
 export default function OverviewVisual() {
+  const a = [4, 9, 5];
+  const b = [9, 4, 9, 8, 4];
   return (
-    <div className="ov349" role="img" aria-label={"Distinct shared values"}>
+    <div className="ov349" role="img" aria-label="Put the first array in a set, then keep each value of the second array that the set contains; a result set drops repeats">
       <style>{`
-.ov349 { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px; color: var(--text); font-size: 14px; }
-.ov349-title { font-weight: 600; }
-.ov349-board { display: flex; flex-direction: column; gap: 6px; align-items: center; }
-.ov349-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; }
-.ov349-c { min-width: 34px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface2); font-family: ui-monospace, monospace; text-align: center; animation: ov349-lit 4.0s infinite; }
-.ov349-arr { color: var(--text-dim); }
-.ov349-caps { display: grid; justify-items: center; min-height: 1.5em; color: var(--text-dim); }
-.ov349-cap { grid-area: 1 / 1; opacity: 0; animation: ov349-cap 4.0s infinite; }
-.ov349-goal { color: var(--primary); font-weight: 600; }
-@keyframes ov349-lit { 0% { background: color-mix(in srgb, var(--primary) 40%, transparent); border-color: var(--primary); } 10.0% { background: color-mix(in srgb, var(--primary) 40%, transparent); border-color: var(--primary); } 11.0%, 100% { background: var(--surface2); border-color: var(--border); } }
-@keyframes ov349-cap { 0% { opacity: 1; } 30% { opacity: 1; } 34%, 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .ov349 .ov349-c, .ov349 .ov349-cap { animation: none; } .ov349 .ov349-cap { opacity: 0; } .ov349 .ov349-cap:first-child { opacity: 1; } }
+.ov349 { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px; color: var(--text); font-size: 13px; }
+.ov349 svg { width: 100%; max-width: 520px; height: auto; overflow: visible; }
+.ov349 .tx { fill: var(--text); font: 600 13px ui-monospace, monospace; text-anchor: middle; }
+.ov349 .dm { fill: var(--text-dim); font: 11px system-ui, sans-serif; text-anchor: middle; }
+.ov349 .bx { fill: var(--surface2); stroke: var(--border); stroke-width: 1.5; }
+.ov349 .ln { stroke: var(--text-dim); stroke-width: 1.5; fill: none; }
+.ov349 .hl { fill: color-mix(in srgb, var(--primary) 35%, transparent); stroke: var(--primary); stroke-width: 2; opacity: 0.35; animation: ov349-hl 6s infinite; }
+.ov349 .k0 { animation-delay: 0s; } .ov349 .k1 { animation-delay: 2s; } .ov349 .k2 { animation-delay: 4s; }
+.ov349 .mv { fill: var(--primary); animation: ov349-hl 6s infinite; opacity: 0.35; }
+.ov349-caps { display: grid; justify-items: center; min-height: 1.4em; }
+.ov349-cap { grid-area: 1 / 1; opacity: 0; color: var(--text-dim); text-align: center; animation: ov349-cap 6s infinite; }
+.ov349-cap.k1 { animation-delay: 2s; } .ov349-cap.k2 { animation-delay: 4s; }
+.ov349-goal { color: var(--primary); font-weight: 600; text-align: center; }
+@keyframes ov349-hl { 0% { opacity: 0.35; } 5%, 28% { opacity: 1; } 33%, 100% { opacity: 0.35; } }
+@keyframes ov349-cap { 0% { opacity: 0; } 2%, 28% { opacity: 1; } 33%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ov349 .hl, .ov349 .mv, .ov349-cap { animation: none; }
+  .ov349 .hl, .ov349 .mv { opacity: 1; }
+  .ov349-caps { display: flex; flex-direction: column; }
+  .ov349-cap { grid-area: auto; opacity: 1; }
+}
 `}</style>
-      <div className="ov349-title">{"Distinct shared values"}</div>
-      <div className="ov349-board">
-          <div className="ov349-row"><span className="ov349-c" style={{ animationDelay: "-3.50s" }}>{"1"}</span><span className="ov349-c" style={{ animationDelay: "-3.00s" }}>{"2"}</span><span className="ov349-c" style={{ animationDelay: "-2.50s" }}>{"2"}</span><span className="ov349-c" style={{ animationDelay: "-2.00s" }}>{"1"}</span></div>
-          <div className="ov349-row"><span className="ov349-c" style={{ animationDelay: "-1.50s" }}>{"2"}</span><span className="ov349-c" style={{ animationDelay: "-1.00s" }}>{"2"}</span></div>
-      </div>
+      <svg viewBox="0 0 380 150">
+        {a.map((v, i) => <g key={"a" + i}><rect className="bx hl k0" x={10 + i * 60} y="10" width="46" height="32" rx="6" /><text className="tx" x={33 + i * 60} y="32">{v}</text></g>)}
+        {b.map((v, i) => <g key={"b" + i}><rect className={"bx" + (v === 9 || v === 4 ? " hl k1" : "")} x={10 + i * 60} y="66" width="46" height="32" rx="6" /><text className="tx" x={33 + i * 60} y="88">{v}</text></g>)}
+        <rect className="hl k2" x="10" y="112" width="130" height="28" rx="8" />
+        <text className="tx" x="75" y="131">result {"{4, 9}"}</text>
+      </svg>
       <div className="ov349-caps">
-        <span className="ov349-cap" style={{ animationDelay: "-0.00s" }}>{"Store first array values"}</span>
-        <span className="ov349-cap" style={{ animationDelay: "-2.67s" }}>{"Scan second array"}</span>
-        <span className="ov349-cap" style={{ animationDelay: "-1.33s" }}>{"Keep distinct matches"}</span>
+        <span className="ov349-cap">The set holds 4, 9 and 5 from the first array</span>
+        <span className="ov349-cap k1">Scan the second array: 9 and 4 are in the set; 8 is not, and repeats are dropped</span>
+        <span className="ov349-cap k2">Result set {4, 9}: duplicates removed, order not important</span>
       </div>
-      <div className="ov349-goal">{"Goal: Distinct shared values"}</div>
+      <div className="ov349-goal">Goal: distinct values common to both arrays</div>
     </div>
   );
 }

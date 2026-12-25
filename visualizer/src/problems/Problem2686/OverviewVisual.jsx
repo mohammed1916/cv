@@ -1,30 +1,38 @@
 const css = `
-.ov2686{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2686 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2686 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2686 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2686-pulse 2.4s ease-in-out infinite}
-.ov2686 .arrow{color:var(--text-dim)}
-.ov2686 .lbl{color:var(--text-dim);font-size:12px}
-.ov2686 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2686 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2686 .move{animation:ov2686-move 2.6s ease-in-out infinite}
-.ov2686 .drop{animation:ov2686-drop 2.6s ease-in infinite}
-.ov2686 .blink{animation:ov2686-blink 2s steps(2,start) infinite}
-@keyframes ov2686-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2686-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2686-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2686-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2686 *{animation:none!important}}
+.ov2686{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2686 .goal{color:var(--text-dim);font-size:12px}
+.ov2686 .stack{display:grid;justify-items:center}
+.ov2686 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2686 .row{display:flex;gap:4px;align-items:center;font-size:12px}
+.ov2686 .cell{width:50px;padding:3px 0;text-align:center;border:1px solid var(--border);border-radius:5px;background:var(--surface2)}
+.ov2686 .hit{border-color:var(--primary);color:var(--primary);animation:ov2686-hit 9s infinite}
+.ov2686 .tally{font-size:14px;font-weight:600;color:var(--primary)}
+.ov2686 .bar{width:200px;height:10px;border-radius:5px;border:1px solid var(--border);background:var(--surface2);overflow:hidden}
+.ov2686 .fill{height:100%;background:var(--primary);width:0;animation:ov2686-fill 9s ease-in-out infinite}
+.ov2686 .s1{animation:ov2686-s1 9s infinite}
+.ov2686 .s2{animation:ov2686-s2 9s infinite}
+.ov2686 .s3{animation:ov2686-s3 9s infinite}
+@keyframes ov2686-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2686-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2686-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2686-hit{0%,30%{background:var(--surface2)}40%,100%{background:var(--primary-glow)}}
+@keyframes ov2686-fill{0%,64%{width:0}90%,100%{width:67%}}
+@media (prefers-reduced-motion: reduce){.ov2686 *{animation:none!important}.ov2686 .s2,.ov2686 .s3{display:none}.ov2686 .fill{width:67%}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2686" role="img" aria-label="Share of same-day deliveries per order date">
+    <div className="ov2686" role="img" aria-label="Same-day delivery share for each order date">
       <style>{css}</style>
-      <div className="lbl">Group orders by date, then count the ones delivered on the preferred day</div>
-      <div className="r"><div style={{display: 'flex', flexDirection: 'column', gap: 6, alignItems: 'center'}}><div className="r"><span className="c ">Mon</span><span className="c hot ">✓</span><span className="c hot ">✓</span><span className="c ">·</span></div></div><span className="arrow">→</span><div className="bar"><i style={{width: '67%'}}></i></div></div>
-      <div className="r"><div style={{display: 'flex', flexDirection: 'column', gap: 6, alignItems: 'center'}}><div className="r"><span className="c ">Tue</span><span className="c ">·</span><span className="c hot ">✓</span></div></div><span className="arrow">→</span><div className="bar"><i style={{width: '33%'}}></i></div></div>
-      <div className="lbl">immediate ÷ all orders for that date</div>
+      <div className="stack">
+        <div className="s1">Group each order by its order date</div>
+        <div className="s2">Immediate = order date equals the preferred delivery date</div>
+        <div className="s3">Share = immediate orders ÷ all orders on that date</div>
+      </div>
+      <div className="row"><span className="cell">Mon 1</span><span className="cell hit">Mon 1</span><span className="cell hit">Mon 1</span></div>
+      <div className="row"><span className="cell">Tue 2</span><span className="cell">Tue 3</span><span className="cell hit">Tue 2</span></div>
+      <div className="bar"><div className="fill" /></div>
+      <div className="goal">Goal: one percentage per order date</div>
     </div>
   )
 }

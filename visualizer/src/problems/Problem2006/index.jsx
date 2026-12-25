@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual';
 
 const definition = {
   number: '2006',
@@ -48,6 +49,7 @@ const edgeCases = {
 export default function CountPairsWithDifferenceK() {
   return (
     <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />}
       definition={definition}
       edgeCases={edgeCases}
       renderVisual={renderVisual}

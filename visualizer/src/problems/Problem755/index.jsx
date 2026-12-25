@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -24,7 +25,7 @@ const definition = {
 }
 
 export default function PourWater() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Ground height (k marked by the run's drop index)" length={step.heights.length} active={step.index ?? run.input.k}
       valueAt={i => step.heights[i]} roleAt={i => (i === run.input.k ? 'read' : '')} />
     <output aria-label="Drop">{step.drop ? `Unit ${step.drop} of ${run.input.volume}` : 'Before the first unit'}</output>

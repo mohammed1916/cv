@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -61,7 +62,7 @@ const edgeCases = {
 }
 
 export default function FrogJumpII() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The frog visits the even-indexed stones on the way out and the odd-indexed stones on the way back, so the jumps that matter skip exactly one stone.</p>
     <p>The largest such gap, together with the first jump, is the smallest possible maximum jump.</p>
   </>} />

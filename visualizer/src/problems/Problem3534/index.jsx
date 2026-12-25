@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import PathLiftingView from './PathLiftingView'
@@ -45,7 +46,7 @@ const edgeCases = {
 }
 
 export default function PathExistenceQueriesInAGraphII() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Moving toward a larger value, the best hop is always the furthest one allowed. Anything a shorter hop could reach next, the further hop can reach too, because it sits closer in value.</p>
     <p>So each sorted position has one best move, and those moves form a chain. Walking it one hop at a time is too slow for many queries, so the table stores where 1, 2, 4, 8 hops land.</p>
     <p>Taking the largest jumps that stop short of b, from big to small, lands on the last position before b can be reached. One more hop then finishes the path, or shows a gap wider than maxDiff blocks it.</p>

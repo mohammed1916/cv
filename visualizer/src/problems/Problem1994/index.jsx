@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual';
 
 const definition = {
   number: '1994',
@@ -49,7 +50,8 @@ const edgeCases = {
 }
 
 export default function NumberOfGoodSubsets() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases}
+  return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases}
     renderVisual={renderVisual}
     renderReasoning={() => <p>A good subset's product is squarefree and above 1, so each value adds at most one of its copies and its primes must be unused so far. Tracking used primes as a bit mask counts these subsets.</p>} />
 }

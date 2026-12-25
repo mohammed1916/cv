@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -56,7 +57,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function MaximumNumberPrice() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>The total price of 1 through n never decreases as n grows, so the set of affordable numbers is a prefix.</p>
     <p>Each bit position contributes a closed-form count of numbers with that bit set, so every price check is fast.</p>
   </>} />

@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import ChainGraphView from './ChainGraphView'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
@@ -38,7 +39,7 @@ const edgeCases = {
 }
 
 export default function FindCircularGiftExchangeChains() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each employee gives at most once and receives at most once, so following gifts can never branch. The arrows split into separate loops and open lines.</p>
     <p>The recursive query starts a walk from every row and follows the next gift. A walk that returns to its own start has traced a complete loop, carrying its length and total.</p>
     <p>A loop of L people is found L times, once from each member, all with the same length and total. DISTINCT removes those repeats, and it also merges different loops that happen to match, which the task asks for.</p>

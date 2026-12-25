@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import DisjointSetView from '../../components/shared/DisjointSetView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -31,7 +32,7 @@ const definition = {
 }
 
 export default function RedundantConnectionII() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const n = run.input.length
     const parent = step.dsu.map(x => x - 1)
     const size = Array(n).fill(0)

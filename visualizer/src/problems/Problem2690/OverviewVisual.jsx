@@ -1,29 +1,39 @@
 const css = `
-.ov2690{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2690 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2690 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2690 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2690-pulse 2.4s ease-in-out infinite}
-.ov2690 .arrow{color:var(--text-dim)}
-.ov2690 .lbl{color:var(--text-dim);font-size:12px}
-.ov2690 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2690 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2690 .move{animation:ov2690-move 2.6s ease-in-out infinite}
-.ov2690 .drop{animation:ov2690-drop 2.6s ease-in infinite}
-.ov2690 .blink{animation:ov2690-blink 2s steps(2,start) infinite}
-@keyframes ov2690-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2690-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2690-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2690-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2690 *{animation:none!important}}
+.ov2690{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2690 .goal{color:var(--text-dim);font-size:12px}
+.ov2690 .stack{display:grid;justify-items:center}
+.ov2690 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2690 .flow{display:flex;gap:8px;align-items:center;font-size:12px}
+.ov2690 .box{padding:6px 10px;border:1px solid var(--border);border-radius:6px;background:var(--surface2)}
+.ov2690 .trap{border-color:var(--primary);color:var(--primary);animation:ov2690-trap 9s infinite}
+.ov2690 .name{font-family:monospace;color:var(--primary);opacity:0;animation:ov2690-name 9s infinite}
+.ov2690 .s1{animation:ov2690-s1 9s infinite}
+.ov2690 .s2{animation:ov2690-s2 9s infinite}
+.ov2690 .s3{animation:ov2690-s3 9s infinite}
+@keyframes ov2690-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2690-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2690-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2690-trap{0%,30%{opacity:.5}40%,100%{opacity:1}}
+@keyframes ov2690-name{0%,55%{opacity:0}62%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2690 *{animation:none!important}.ov2690 .s2,.ov2690 .s3{display:none}.ov2690 .name{opacity:1}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2690" role="img" aria-label="Proxy that answers any method name">
+    <div className="ov2690" role="img" aria-label="A proxy answers any method name with that name">
       <style>{css}</style>
-      <div className="r"><span className="c hot">obj</span><span className="arrow">→</span><span className="c move">.anything()</span></div>
-      <div className="r"><span className="c ">returns</span><span className="arrow">→</span><span className="c blink">"anything"</span></div>
-      <div className="lbl">the name you call becomes the return value</div>
+      <div className="stack">
+        <div className="s1">Start with an empty object wrapped in a Proxy</div>
+        <div className="s2">The caller reads any property name, even one never declared</div>
+        <div className="s3">The get trap returns a function that returns that name</div>
+      </div>
+      <div className="flow">
+        <span className="box">obj.anything</span>
+        <span className="box trap">get trap</span>
+        <span className="box">() =&gt; name</span>
+      </div>
+      <div className="name">obj.anything() → "anything"</div>
+      <div className="goal">Goal: every method name answers with itself</div>
     </div>
   )
 }

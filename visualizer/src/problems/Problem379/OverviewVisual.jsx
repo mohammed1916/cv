@@ -1,30 +1,40 @@
 export default function OverviewVisual() {
+  const log = [["get", "0"], ["get", "1"], ["get", "2"], ["release", "1"], ["get", "1"]];
   return (
-    <div className="ov379" role="img" aria-label={"Phone number directory"}>
+    <div className="ov379" role="img" aria-label="Keep a pool of free numbers: get takes a released number first, otherwise the next fresh one; release puts a number back into the pool">
       <style>{`
-.ov379 { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px; color: var(--text); font-size: 14px; }
-.ov379-title { font-weight: 600; }
-.ov379-board { display: flex; flex-direction: column; gap: 6px; align-items: center; }
-.ov379-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; }
-.ov379-c { min-width: 34px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface2); font-family: ui-monospace, monospace; text-align: center; animation: ov379-lit 4.0s infinite; }
-.ov379-arr { color: var(--text-dim); }
-.ov379-caps { display: grid; justify-items: center; min-height: 1.5em; color: var(--text-dim); }
-.ov379-cap { grid-area: 1 / 1; opacity: 0; animation: ov379-cap 4.0s infinite; }
-.ov379-goal { color: var(--primary); font-weight: 600; }
-@keyframes ov379-lit { 0% { background: color-mix(in srgb, var(--primary) 40%, transparent); border-color: var(--primary); } 10.0% { background: color-mix(in srgb, var(--primary) 40%, transparent); border-color: var(--primary); } 11.0%, 100% { background: var(--surface2); border-color: var(--border); } }
-@keyframes ov379-cap { 0% { opacity: 1; } 30% { opacity: 1; } 34%, 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .ov379 .ov379-c, .ov379 .ov379-cap { animation: none; } .ov379 .ov379-cap { opacity: 0; } .ov379 .ov379-cap:first-child { opacity: 1; } }
+.ov379 { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px; color: var(--text); font-size: 13px; }
+.ov379 svg { width: 100%; max-width: 520px; height: auto; overflow: visible; }
+.ov379 .tx { fill: var(--text); font: 600 13px ui-monospace, monospace; text-anchor: middle; }
+.ov379 .dm { fill: var(--text-dim); font: 11px system-ui, sans-serif; text-anchor: middle; }
+.ov379 .bx { fill: var(--surface2); stroke: var(--border); stroke-width: 1.5; }
+.ov379 .ln { stroke: var(--text-dim); stroke-width: 1.5; fill: none; }
+.ov379 .hl { fill: color-mix(in srgb, var(--primary) 35%, transparent); stroke: var(--primary); stroke-width: 2; opacity: 0.35; animation: ov379-hl 6s infinite; }
+.ov379 .k0 { animation-delay: 0s; } .ov379 .k1 { animation-delay: 2s; } .ov379 .k2 { animation-delay: 4s; }
+.ov379 .mv { fill: var(--primary); animation: ov379-hl 6s infinite; opacity: 0.35; }
+.ov379-caps { display: grid; justify-items: center; min-height: 1.4em; }
+.ov379-cap { grid-area: 1 / 1; opacity: 0; color: var(--text-dim); text-align: center; animation: ov379-cap 6s infinite; }
+.ov379-cap.k1 { animation-delay: 2s; } .ov379-cap.k2 { animation-delay: 4s; }
+.ov379-goal { color: var(--primary); font-weight: 600; text-align: center; }
+@keyframes ov379-hl { 0% { opacity: 0.35; } 5%, 28% { opacity: 1; } 33%, 100% { opacity: 0.35; } }
+@keyframes ov379-cap { 0% { opacity: 0; } 2%, 28% { opacity: 1; } 33%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ov379 .hl, .ov379 .mv, .ov379-cap { animation: none; }
+  .ov379 .hl, .ov379 .mv { opacity: 1; }
+  .ov379-caps { display: flex; flex-direction: column; }
+  .ov379-cap { grid-area: auto; opacity: 1; }
+}
 `}</style>
-      <div className="ov379-title">{"Phone number directory"}</div>
-      <div className="ov379-board">
-          <div className="ov379-row"><span className="ov379-c" style={{ animationDelay: "-3.50s" }}>{"0"}</span><span className="ov379-c" style={{ animationDelay: "-3.00s" }}>{"1"}</span><span className="ov379-c" style={{ animationDelay: "-2.50s" }}>{"2"}</span></div>
-      </div>
+      <svg viewBox="0 0 380 150">
+        {log.map((e, i) => <g key={i}><rect className={"bx hl k" + Math.min(2, i < 3 ? 0 : i === 3 ? 1 : 2)} x={10 + i * 72} y="24" width="62" height="44" rx="8" /><text className="dm" x={41 + i * 72} y="40">{e[0]}</text><text className="tx" x={41 + i * 72} y="58">{e[1]}</text></g>)}
+        <text className="dm" x="190" y="100">released 1 goes back to the pool and is handed out again</text>
+      </svg>
       <div className="ov379-caps">
-        <span className="ov379-cap" style={{ animationDelay: "-0.00s" }}>{"Track free slots"}</span>
-        <span className="ov379-cap" style={{ animationDelay: "-2.67s" }}>{"Check if number free"}</span>
-        <span className="ov379-cap" style={{ animationDelay: "-1.33s" }}>{"Return released numbers"}</span>
+        <span className="ov379-cap">get returns 0, 1, then 2: fresh numbers from the counter</span>
+        <span className="ov379-cap k1">release puts 1 back into the pool of free numbers</span>
+        <span className="ov379-cap k2">The next get returns 1 first, before any new number</span>
       </div>
-      <div className="ov379-goal">{"Goal: Available numbers"}</div>
+      <div className="ov379-goal">Goal: phone directory with O(1) get, release and check</div>
     </div>
   );
 }

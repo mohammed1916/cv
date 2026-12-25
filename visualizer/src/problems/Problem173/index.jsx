@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/local--173.js';
@@ -28,7 +29,7 @@ const definition = {
 }
 
 function BSTIteratorVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <BSTIteratorScene run={run} step={step} />} renderReasoning={({ step }) => <p>{step.why}</p>} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <BSTIteratorScene run={run} step={step} />} renderReasoning={({ step }) => <p>{step.why}</p>} />
 }
 
 export default BSTIteratorVisualizer;

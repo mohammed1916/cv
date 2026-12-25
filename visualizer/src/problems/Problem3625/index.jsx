@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import ParallelSegmentsView from './ParallelSegmentsView'
@@ -38,7 +39,7 @@ const edgeCases = {
 }
 
 export default function CountNumberOfTrapezoidsII() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Checking every four points is far too slow, so count from the parallel sides instead. Two segments with the same direction on different lines always bound a convex trapezoid, so each such pair of segments is one shape.</p>
     <p>Segments on the same line cannot be paired: their four points would be collinear. That is why segments are grouped by line within each direction, and only pairs across different lines count.</p>
     <p>A parallelogram has two pairs of parallel sides, so it was counted twice and must lose one. Its diagonals are the only pairing that shares a midpoint with different directions, which gives exactly one subtraction per parallelogram.</p>

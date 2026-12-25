@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, SAMPLE_TEXT } from './algorithm'
@@ -62,7 +63,7 @@ const edgeCases = {
 }
 
 export default function FindStudentsWithStudySpiralPattern() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>A session is a repeat when its subject matches the one three sessions earlier. A run of repeats extends the pattern.</p>
     <p>The spiral length counts the three opening sessions plus the repeats in the longest run.</p>
   </>} />

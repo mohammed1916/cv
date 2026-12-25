@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import StreamWindowView from './StreamWindowView'
 import './StreamWindowView.css'
@@ -54,7 +55,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function FindPatternInStreamI() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>The window holds only the most recent m bits, so memory stays at m bits no matter how long the stream runs.</p>
   </>} />

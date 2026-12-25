@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import TreeDeleteView from './TreeDeleteView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm.js'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '1273',
@@ -31,6 +32,7 @@ export default function Problem1273Visualizer() {
   return (
     <GuidedProblemWorkspace
       definition={definition}
+      renderOverview={() => <OverviewVisual />}
       renderVisual={({ run, step }) => <TreeDeleteView run={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.message}</p>}
     />

@@ -1,11 +1,43 @@
+const CSS = `
+.ov3881{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3881 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3881-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3881-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3881-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3881-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3881-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3881-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3881-s{opacity:0;animation:ov3881-w 16s infinite}
+.ov3881-c0{animation-delay:0s}
+.ov3881-c1{animation-delay:4s}
+.ov3881-c2{animation-delay:8s}
+.ov3881-c3{animation-delay:12s}
+@keyframes ov3881-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3881 *{animation:none!important}.ov3881-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
   return (
-    <figure className="ov-3881" aria-label={"Overview of problem 3881: Count direction plans that see k people"}>
-      <style>{".ov-3881{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3881 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3881 .ov3881-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3881 .ov3881-hl{fill:var(--primary);opacity:.25}\n.ov-3881 .ov3881-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3881 .ov3881-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3881 .ov3881-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3881 .ov3881-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3881 .ov3881-bar{fill:var(--primary);opacity:.8}\n.ov-3881 .ov3881-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3881 .ov3881-edge,.ov-3881 .ov3881-axis,.ov-3881 .ov3881-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3881 .ov3881-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3881 .ov3881-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3881 .ov3881-n0,.ov-3881 .ov3881-n1,.ov-3881 .ov3881-n2,.ov-3881 .ov3881-n3,.ov-3881 .ov3881-n4,.ov-3881 .ov3881-n5,.ov-3881 .ov3881-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3881 *{animation:none!important}}\n@keyframes ov3881-fl0{0%{opacity:.3}0%{opacity:.3}6%{opacity:1}100%{opacity:1}}.ov3881-f0{animation:ov3881-fl0 5.2s linear infinite}@keyframes ov3881-fl1{0%{opacity:.3}25%{opacity:.3}31%{opacity:1}100%{opacity:1}}.ov3881-f1{animation:ov3881-fl1 5.2s linear infinite}@keyframes ov3881-fl2{0%{opacity:.3}50%{opacity:.3}56%{opacity:1}100%{opacity:1}}.ov3881-f2{animation:ov3881-fl2 5.2s linear infinite}@keyframes ov3881-fl3{0%{opacity:.3}75%{opacity:.3}81%{opacity:1}100%{opacity:1}}.ov3881-f3{animation:ov3881-fl3 5.2s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <rect x="12" y="48" width="64" height="48" rx="6" className="ov3881-cell ov3881-f0"/><text x="44" y="76" className="ov3881-t">{"Fix one seat"}</text><path d="M77 72 h8" className="ov3881-arrow"/><rect x="86" y="48" width="64" height="48" rx="6" className="ov3881-cell ov3881-f1"/><text x="118" y="76" className="ov3881-t">{"Assign left side"}</text><path d="M151 72 h8" className="ov3881-arrow"/><rect x="160" y="48" width="64" height="48" rx="6" className="ov3881-cell ov3881-f2"/><text x="192" y="76" className="ov3881-t">{"Assign right side"}</text><path d="M225 72 h8" className="ov3881-arrow"/><rect x="234" y="48" width="64" height="48" rx="6" className="ov3881-cell ov3881-f3"/><text x="266" y="76" className="ov3881-t">{"Match exactly k"}</text><text x="160" y="124" className="ov3881-cap">{"step by step"}</text>
+    <figure className="ov3881" aria-label="A line of people each facing left or right, with one chosen person counting who they can see">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 170" role="img" aria-hidden="true">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <g key={i}>
+            <circle className="ov3881-b" cx={50 + i * 55} cy={55} r={16} />
+            <text className="ov3881-t" x={50 + i * 55} y={55}>{i}</text>
+          </g>
+        ))}
+        <rect className="ov3881-hi ov3881-s ov3881-c0" x={106} y={33} width={32} height={44} rx={16} />
+        <path className="ov3881-ln ov3881-s ov3881-c1" d="M100 86 L 56 86 M 112 86 L 160 86" />
+        <text className="ov3881-t ov3881-s ov3881-c1" x={80} y={100}>left: 1</text>
+        <text className="ov3881-t ov3881-s ov3881-c1" x={140} y={100}>right: 2</text>
+        <text className="ov3881-t ov3881-s ov3881-c2" x={160} y={124}>1 + 2 = 3 visible: the k target fixes the sides</text>
+        <text className="ov3881-t ov3881-s ov3881-c3 ov3881-e" x={160} y={124}>Goal: count direction choices giving exactly k visible</text>
+        <text className="ov3881-cap ov3881-s ov3881-c0" x={160} y={148}>Choose the person in the middle of the line</text>
+        <text className="ov3881-d" x={160} y={164}>Each side contributes a count; the answer doubles the symmetric pattern</text>
       </svg>
-      <figcaption>{"Count direction plans that see k people"}</figcaption>
+      <figcaption>Count direction choices for a line of people so that a chosen position sees exactly k others.</figcaption>
     </figure>
   )
 }

@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import RecurrenceGrid from '../../components/shared/RecurrenceGrid'
 import { code, python, parseInput, buildTrace } from './algorithm'
@@ -55,7 +56,7 @@ const edgeCases = {
 
 export default function WinningSequencesVisualizer() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={renderVisualStep} edgeCases={edgeCases}
       renderReasoning={({ step }) => <p>{step.explanation}</p>}

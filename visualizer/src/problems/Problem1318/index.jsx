@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python, phases, examples } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   question: "Find the fewest bit flips that make a OR b equal c.",
@@ -15,7 +16,7 @@ const definition = {
 }
 
 export default function FlipBitsVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => {
     const s = step.snapshot
     return <>
       <RecordStateTable label={`Bits of a = ${run.input.a}, b = ${run.input.b}, c = ${run.input.c}, from the lowest position`}

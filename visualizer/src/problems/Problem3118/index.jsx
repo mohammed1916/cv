@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
@@ -50,7 +51,7 @@ const edgeCases = {
 }
 
 export default function FridayPurchaseSqlVisual() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Every week and membership pair must appear in the output, so the query builds the full grid of weeks and memberships first and then attaches only the Premium and VIP Friday purchases from November.</p>
     <p>A pair with no surviving purchase still gets a row, and COALESCE turns its empty sum into zero.</p>
   </>} />

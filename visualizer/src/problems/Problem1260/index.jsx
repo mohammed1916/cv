@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -35,7 +36,7 @@ function Table({ rows, label, highlight }) {
 }
 
 export default function Shift2DGrid() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => {
     const { source, result, index, target, complete } = step.snapshot
     const n = source[0].length
     const at = i => (i === undefined || i < 0 ? null : [Math.floor(i / n), i % n])

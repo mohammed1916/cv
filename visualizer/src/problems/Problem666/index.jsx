@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import RecordStateTable from '../../components/shared/RecordStateTable'
@@ -44,7 +45,7 @@ function toTree(items) {
 }
 
 export default function PathSumIV() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const root = toTree(run.input)
     const roles = {}
     const find = (node, key) => (!node ? null : node.key === key ? node : find(node.left, key) ?? find(node.right, key))

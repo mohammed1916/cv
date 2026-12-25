@@ -3,6 +3,7 @@ import edgeCaseData from './edgeCaseData.json'
 import SqlStages from './SqlStages'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
+import OverviewVisual from './OverviewVisual';
 
 const inputLabel = 'Object with a Problems table (problem_id, likes, dislikes)'
 const complexity = 'O(p log p) time for p problems, from sorting the kept ids. The visualizer caps Problems at 12 rows.'
@@ -46,7 +47,8 @@ const edgeCases = {
 }
 
 export default function LowQualityProblems() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The percentage is likes times 100 divided by total votes. The division uses a decimal factor so the result is not truncated to a whole number.</p>
     <p>Problems with no votes have no defined percentage and are skipped. The comparison is strict, so exactly 60 percent is not kept.</p>
   </>} />

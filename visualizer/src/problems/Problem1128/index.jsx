@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -24,7 +25,7 @@ const definition = {
 }
 
 export default function EquivalentDominoPairs() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const s = step.snapshot
     const dominoes = run.input.map(([a, b]) => `${a}-${b}`)
     const pointers = s.index >= 0 && s.index < dominoes.length ? { domino: s.index } : {}

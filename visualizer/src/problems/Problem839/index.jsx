@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import DisjointSetView from '../../components/shared/DisjointSetView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function SimilarStringGroups() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <DisjointSetView parent={step.parent} size={step.size} labels={run.labels} />
     <output aria-label="Groups">{`Groups: ${step.groups}`}</output>
     <p role="status">{step.message}</p>

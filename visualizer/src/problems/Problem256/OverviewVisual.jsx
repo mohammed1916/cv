@@ -1,32 +1,44 @@
 export default function OverviewVisual() {
+  const costs = [[1, 5, 3], [2, 9, 4]];
+  const dp = [[1, 5, 3], [5, 10, 5]];
   return (
-    <div className="ov256" role="img" aria-label={"Paint houses in three colours"}>
+    <div className="ov256" role="img" aria-label="Paint each house in a colour that differs from the previous house; each cell keeps the cheapest total ending in that colour">
       <style>{`
-.ov256 { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px; color: var(--text); font-size: 14px; }
-.ov256-title { font-weight: 600; }
-.ov256-board { display: flex; flex-direction: column; gap: 6px; align-items: center; }
-.ov256-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; }
-.ov256-c { min-width: 34px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface2); font-family: ui-monospace, monospace; text-align: center; animation: ov256-lit 5.5s infinite; }
-.ov256-arr { color: var(--text-dim); }
-.ov256-caps { display: grid; justify-items: center; min-height: 1.5em; color: var(--text-dim); }
-.ov256-cap { grid-area: 1 / 1; opacity: 0; animation: ov256-cap 5.5s infinite; }
-.ov256-goal { color: var(--primary); font-weight: 600; }
-@keyframes ov256-lit { 0% { background: color-mix(in srgb, var(--primary) 40%, transparent); border-color: var(--primary); } 7.27% { background: color-mix(in srgb, var(--primary) 40%, transparent); border-color: var(--primary); } 8.27%, 100% { background: var(--surface2); border-color: var(--border); } }
-@keyframes ov256-cap { 0% { opacity: 1; } 30% { opacity: 1; } 34%, 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .ov256 .ov256-c, .ov256 .ov256-cap { animation: none; } .ov256 .ov256-cap { opacity: 0; } .ov256 .ov256-cap:first-child { opacity: 1; } }
+.ov256 { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px; color: var(--text); font-size: 13px; }
+.ov256 svg { width: 100%; max-width: 520px; height: auto; overflow: visible; }
+.ov256 .tx { fill: var(--text); font: 600 13px ui-monospace, monospace; text-anchor: middle; }
+.ov256 .dm { fill: var(--text-dim); font: 11px system-ui, sans-serif; text-anchor: middle; }
+.ov256 .bx { fill: var(--surface2); stroke: var(--border); stroke-width: 1.5; }
+.ov256 .ln { stroke: var(--text-dim); stroke-width: 1.5; fill: none; }
+.ov256 .hl { fill: color-mix(in srgb, var(--primary) 35%, transparent); stroke: var(--primary); stroke-width: 2; opacity: 0.35; animation: ov256-hl 6s infinite; }
+.ov256 .k0 { animation-delay: 0s; } .ov256 .k1 { animation-delay: 2s; } .ov256 .k2 { animation-delay: 4s; }
+.ov256 .mv { fill: var(--primary); animation: ov256-hl 6s infinite; opacity: 0.35; }
+.ov256-caps { display: grid; justify-items: center; min-height: 1.4em; }
+.ov256-cap { grid-area: 1 / 1; opacity: 0; color: var(--text-dim); text-align: center; animation: ov256-cap 6s infinite; }
+.ov256-cap.k1 { animation-delay: 2s; } .ov256-cap.k2 { animation-delay: 4s; }
+.ov256-goal { color: var(--primary); font-weight: 600; text-align: center; }
+@keyframes ov256-hl { 0% { opacity: 0.35; } 5%, 28% { opacity: 1; } 33%, 100% { opacity: 0.35; } }
+@keyframes ov256-cap { 0% { opacity: 0; } 2%, 28% { opacity: 1; } 33%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ov256 .hl, .ov256 .mv, .ov256-cap { animation: none; }
+  .ov256 .hl, .ov256 .mv { opacity: 1; }
+  .ov256-caps { display: flex; flex-direction: column; }
+  .ov256-cap { grid-area: auto; opacity: 1; }
+}
 `}</style>
-      <div className="ov256-title">{"Paint houses in three colours"}</div>
-      <div className="ov256-board">
-          <div className="ov256-row"><span className="ov256-c" style={{ animationDelay: "-5.00s" }}>{"14"}</span><span className="ov256-c" style={{ animationDelay: "-4.50s" }}>{"2"}</span><span className="ov256-c" style={{ animationDelay: "-4.00s" }}>{"11"}</span></div>
-          <div className="ov256-row"><span className="ov256-c" style={{ animationDelay: "-3.50s" }}>{"13"}</span><span className="ov256-c" style={{ animationDelay: "-3.00s" }}>{"4"}</span><span className="ov256-c" style={{ animationDelay: "-2.50s" }}>{"19"}</span></div>
-          <div className="ov256-row"><span className="ov256-c" style={{ animationDelay: "-2.00s" }}>{"17"}</span><span className="ov256-c" style={{ animationDelay: "-1.50s" }}>{"8"}</span><span className="ov256-c" style={{ animationDelay: "-1.00s" }}>{"5"}</span></div>
-      </div>
+      <svg viewBox="0 0 380 170">
+        <text className="dm" x="16" y="18">costs</text>
+        {costs.map((r, i) => r.map((v, c) => <g key={"c" + i + c}><rect className="bx" x={60 + c * 90} y={6 + i * 40} width="72" height="32" rx="6" /><text className="tx" x={96 + c * 90} y={27 + i * 40}>{v}</text></g>))}
+        {dp.map((r, i) => r.map((v, c) => <g key={"d" + i + c}><rect className={"hl k" + (i === 0 ? 0 : 1)} x={60 + c * 90} y={100 + i * 40} width="72" height="32" rx="6" /><text className="tx" x={96 + c * 90} y={121 + i * 40}>{v}</text></g>))}
+        <text className="dm" x="16" y="118">dp</text>
+        <text className="dm" x="190" y="164">house 2 red = 2 + min(5, 3) = 5</text>
+      </svg>
       <div className="ov256-caps">
-        <span className="ov256-cap" style={{ animationDelay: "-0.00s" }}>{"Choose a colour per house"}</span>
-        <span className="ov256-cap" style={{ animationDelay: "-3.67s" }}>{"Neighbours must differ"}</span>
-        <span className="ov256-cap" style={{ animationDelay: "-1.83s" }}>{"Keep cheapest running total"}</span>
+        <span className="ov256-cap">House 1: the totals are its own costs: red 1, green 5, blue 3</span>
+        <span className="ov256-cap k1">House 2 red: 2 + cheapest of green and blue (3) = 5; green and blue are computed the same way</span>
+        <span className="ov256-cap k2">Minimum over the last row, 5, is the answer</span>
       </div>
-      <div className="ov256-goal">{"Goal: Minimum painting cost"}</div>
+      <div className="ov256-goal">Goal: the cheapest colouring with no two neighbours in one colour</div>
     </div>
   );
 }

@@ -1,42 +1,71 @@
 const css = `
 .ov1743-root { display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--text); }
-.ov1743-root svg { width: 100%; max-width: 400px; height: auto; overflow: visible; }
-.ov1743-c { fill: var(--surface2); stroke: var(--border); stroke-width: 1.2; }
-.ov1743-h { fill: var(--primary); fill-opacity: .25; stroke: var(--primary); stroke-width: 1.6; }
-.ov1743-d { opacity: .35; }
-.ov1743-lb { fill: var(--text-dim); font: 600 12px system-ui, sans-serif; text-anchor: middle; dominant-baseline: middle; }
-.ov1743-lbl { fill: var(--text-dim); font: 600 12px system-ui, sans-serif; text-anchor: end; dominant-baseline: middle; }
-.ov1743-tx { fill: var(--text); font: 600 13px system-ui, sans-serif; text-anchor: middle; dominant-baseline: middle; }
-.ov1743-ln { stroke: var(--border); stroke-width: 1.5; }
-.ov1743-cap { margin: 0; font-size: .9rem; color: var(--text-dim); text-align: center; }
-.ov1743-cap b { color: var(--text); }
-@media (prefers-reduced-motion: reduce) { .ov1743-root * { animation: none !important; } }
-@keyframes ov1743-f0 { 0%, 0.0% { opacity: .4; } 1.0%, 24.0% { opacity: 1; } 26.0%, 100% { opacity: .4; } }
-@keyframes ov1743-f1 { 0%, 24.0% { opacity: .4; } 26.0%, 49.0% { opacity: 1; } 51.0%, 100% { opacity: .4; } }
-@keyframes ov1743-f2 { 0%, 49.0% { opacity: .4; } 51.0%, 74.0% { opacity: 1; } 76.0%, 100% { opacity: .4; } }
-@keyframes ov1743-f3 { 0%, 74.0% { opacity: .4; } 76.0%, 99.0% { opacity: 1; } 100.0%, 100% { opacity: .4; } }
+.ov1743-root svg { width: 100%; max-width: 440px; height: auto; overflow: visible; }
+.ov1743-st { opacity: 0; animation: ov1743-fade 12s linear infinite; }
+.ov1743-st1 { animation-delay: 3s; }
+.ov1743-st2 { animation-delay: 6s; }
+.ov1743-st3 { animation-delay: 9s; }
+@keyframes ov1743-fade { 0% { opacity: 1; } 24% { opacity: 1; } 25% { opacity: 0; } 100% { opacity: 0; } }
+.ov1743-edge { stroke: var(--border); stroke-width: 2; }
+.ov1743-walk { stroke: var(--primary); stroke-width: 3; }
+.ov1743-n { fill: var(--surface2); stroke: var(--border); stroke-width: 1.2; }
+.ov1743-end { fill: var(--primary); fill-opacity: .35; stroke: var(--primary); stroke-width: 1.8; }
+.ov1743-seen { fill: var(--primary); fill-opacity: .7; stroke: var(--primary); stroke-width: 2; }
+.ov1743-tx { fill: var(--text); font: 700 14px system-ui, sans-serif; text-anchor: middle; dominant-baseline: middle; }
+.ov1743-lb { fill: var(--text-dim); font: 600 11px system-ui, sans-serif; text-anchor: middle; }
+.ov1743-cap { fill: var(--text-dim); font: 500 12px system-ui, sans-serif; text-anchor: middle; }
+.ov1743-big { fill: var(--text); font: 700 18px ui-monospace, monospace; text-anchor: middle; }
+.ov1743-goal { margin: 0; font-size: .9rem; color: var(--text-dim); text-align: center; }
+.ov1743-goal b { color: var(--text); }
+@media (prefers-reduced-motion: reduce) {
+  .ov1743-st { animation: none; opacity: 0; }
+  .ov1743-st3 { opacity: 1; }
+}
 `
+
+// Adjacent pairs: (2, 1), (3, 4), (3, 2). Each value appears in the pairs; the array is a path 4 - 3 - 2 - 1.
+// The two values that appear only once are the ends: 4 and 1.
+const P = { 4: [40, 60], 3: [120, 60], 2: [200, 60], 1: [280, 60] }
+const E = [[4, 3], [3, 2], [2, 1]]
+const Path = ({ cls = () => 'ov1743-n', walk = [] }) => (
+  <g>
+    {E.map(([a, b]) => {
+      const on = walk.some(([x, y]) => (x === a && y === b) || (x === b && y === a))
+      return <line key={`${a}${b}`} className={on ? 'ov1743-walk' : 'ov1743-edge'} x1={P[a][0]} y1={P[a][1]} x2={P[b][0]} y2={P[b][1]} />
+    })}
+    {Object.keys(P).map(k => (
+      <g key={k}>
+        <circle className={cls(Number(k))} cx={P[k][0]} cy={P[k][1]} r={16} />
+        <text className="ov1743-tx" x={P[k][0]} y={P[k][1]}>{k}</text>
+      </g>
+    ))}
+  </g>
+)
 
 export default function OverviewVisual() {
   return (
-    <div className="ov1743-root" role="img" aria-label={"Rebuild an array from unordered adjacent pairs."}>
+    <div className="ov1743-root" role="img" aria-label="Find the two values that appear in only one pair, then walk from one end, always moving to the neighbour not yet visited.">
       <style>{css}</style>
-      <svg viewBox="0 0 360 120" aria-hidden="true">
-        <rect className={"ov1743-h"} x={17.0} y={40} width={71.0} height={60} rx={8} style={{ animation: "ov1743-f0 4.2s linear infinite" }} />
-        <text className={"ov1743-tx"} x={52.5} y={70.0} fontSize={11}>{"pair 1-2"}</text>
-        <line className={"ov1743-ln"} x1={90.0} y1={70.0} x2={100.0} y2={70.0} />
-        <rect className={"ov1743-h"} x={102.0} y={40} width={71.0} height={60} rx={8} style={{ animation: "ov1743-f1 4.2s linear infinite" }} />
-        <text className={"ov1743-tx"} x={137.5} y={70.0} fontSize={11}>{"pair 2-3"}</text>
-        <line className={"ov1743-ln"} x1={175.0} y1={70.0} x2={185.0} y2={70.0} />
-        <rect className={"ov1743-h"} x={187.0} y={40} width={71.0} height={60} rx={8} style={{ animation: "ov1743-f2 4.2s linear infinite" }} />
-        <text className={"ov1743-tx"} x={222.5} y={70.0} fontSize={11}>{"pair 3-4"}</text>
-        <line className={"ov1743-ln"} x1={260.0} y1={70.0} x2={270.0} y2={70.0} />
-        <rect className={"ov1743-h"} x={272.0} y={40} width={71.0} height={60} rx={8} style={{ animation: "ov1743-f3 4.2s linear infinite" }} />
-        <text className={"ov1743-tx"} x={307.5} y={63.0} fontSize={11}>{"read in"}</text>
-        <text className={"ov1743-tx"} x={307.5} y={77.0} fontSize={11}>{"order"}</text>
+      <svg viewBox="0 0 320 130" aria-hidden="true">
+        <g className="ov1743-st ov1743-st0">
+          <Path />
+          <text className="ov1743-cap" x={160} y={112}>Pairs: (2, 1), (3, 4), (3, 2). Each value links to neighbours.</text>
+        </g>
+        <g className="ov1743-st ov1743-st1">
+          <Path cls={k => (k === 4 || k === 1 ? 'ov1743-end' : 'ov1743-n')} />
+          <text className="ov1743-cap" x={160} y={112}>4 and 1 appear in only one pair: they are the two ends.</text>
+        </g>
+        <g className="ov1743-st ov1743-st2">
+          <Path cls={k => (k === 4 || k === 3 ? 'ov1743-seen' : 'ov1743-n')} walk={[[4, 3]]} />
+          <text className="ov1743-cap" x={160} y={112}>Start at 4, then 3, then 2, then 1 (next not yet used).</text>
+        </g>
+        <g className="ov1743-st ov1743-st3">
+          <Path cls={() => 'ov1743-seen'} walk={[[4, 3], [3, 2], [2, 1]]} />
+          <text className="ov1743-big" x={160} y={40}>[4, 3, 2, 1]</text>
+          <text className="ov1743-cap" x={160} y={112}>Goal: rebuild the array from its adjacent pairs.</text>
+        </g>
       </svg>
-      <p className="ov1743-cap"><b>Goal:</b> {"Rebuild an array from unordered adjacent pairs."}</p>
-      <p className="ov1743-cap"><b>Step:</b> {"Chain pairs that share a value."}</p>
+      <p className="ov1743-goal"><b>Goal:</b> rebuild the original array of distinct values from its unordered adjacent pairs.</p>
     </div>
   )
 }

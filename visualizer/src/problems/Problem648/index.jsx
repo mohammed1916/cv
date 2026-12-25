@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function ReplaceWords() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <RecordStateTable label={step.word ? `Prefixes of ${step.word}` : 'Prefixes of the current word'} columns={['prefix', 'is a root']}
       rows={step.prefixes.map(p => ({ prefix: p.prefix, 'is a root': p.isRoot ? 'yes' : 'no' }))} activeRow={step.prefixes.length - 1} />
     <RecordStateTable label="Roots in the dictionary" columns={['root']} rows={[...new Set(run.input.dictionary)].map(root => ({ root }))} />

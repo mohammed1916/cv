@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function ChunkedPalindrome() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Text" length={run.input.text.length} valueAt={i => run.input.text[i]} active={step.left}
       roleAt={i => (i === step.left ? 'l' : i === step.right - 1 ? 'r' : i < step.left || i >= step.right ? 'chunked' : 'open')} />
     <output aria-label="Chunk count">{`Chunks so far: ${step.count}`}</output>

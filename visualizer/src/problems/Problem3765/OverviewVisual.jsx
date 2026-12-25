@@ -1,47 +1,39 @@
-// Overview visual for Problem 3765: a looping picture of the task, with invented labels only.
-const T = ["2","3","5","7"]
-const INPUT = "digit prefixes"
-const GOAL = "Every prefix and suffix is prime"
+// Overview visual for Problem 3765: a number qualifies when every digit prefix and every digit suffix reads as a prime.
+const GOAL = 'Check that every digit prefix and every digit suffix is prime'
+
+const NUM = ['2', '3', '7']
 
 export default function OverviewVisual() {
   return (
     <div className="ov3765" role="img" aria-label={GOAL}>
       <style>{`
-.ov3765{display:grid;gap:10px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13px}
-.ov3765 .in{justify-self:start;font-family:monospace;color:var(--text-dim);border:1px dashed var(--border);border-radius:6px;padding:2px 8px}
-.ov3765 .stage{display:flex;justify-content:center;min-height:60px;align-items:center}
+.ov3765{display:grid;gap:8px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13px}
+.ov3765 svg{width:100%;max-width:440px;height:auto;justify-self:center}
+.ov3765 .cell{fill:var(--surface);stroke:var(--border)}
+.ov3765 .pre{fill:none;stroke:var(--primary);stroke-width:2;animation:ov3765-pre 8s steps(1,end) infinite;opacity:.25}
+.ov3765 .suf{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:4 3;animation:ov3765-suf 8s steps(1,end) infinite;opacity:.25}
+@keyframes ov3765-pre{0%,45%{opacity:1}50%,100%{opacity:.25}}
+@keyframes ov3765-suf{0%,50%{opacity:.25}55%,100%{opacity:1}}
+.ov3765 .txt{font:600 14px monospace;fill:var(--text);text-anchor:middle;dominant-baseline:middle}
+.ov3765 .lbl{font:12px sans-serif;fill:var(--text-dim);text-anchor:middle}
+.ov3765 .cap{text-align:center;color:var(--text-dim);min-height:1.4em}
 .ov3765 .goal{color:var(--primary);font-weight:600;text-align:center}
-.ov3765 .chip{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:30px;padding:0 6px;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-family:monospace;font-size:12px;box-sizing:border-box}
-@keyframes ov3765-on{0%,100%{background:var(--surface);border-color:var(--border)}20%,50%{background:color-mix(in srgb,var(--primary) 35%,transparent);border-color:var(--primary)}}
-.ov3765 .row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center;position:relative}
-.ov3765 .on{animation:ov3765-on 3.40s ease-in-out infinite}
-.ov3765 .col{display:flex;flex-direction:column-reverse;gap:6px;align-items:center}
-.ov3765 .col .chip{min-width:80px}
-.ov3765 .grid{display:grid;gap:6px;justify-content:center}
-.ov3765 .tree{display:flex;flex-direction:column;gap:6px;align-items:center}
-.ov3765 .lvl{display:flex;gap:10px;justify-content:center}
-.ov3765 .arr{color:var(--text-dim)}
-.ov3765 .dot{position:absolute;left:0;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--primary);animation:ov3765-dot 3.40s linear infinite}
-.ov3765 .row{position:relative}
-@keyframes ov3765-dot{from{left:0%}to{left:95%}}
-.ov3765 .col2{display:flex;flex-direction:column;gap:8px;align-items:center}
-.ov3765 .mid{color:var(--text-dim);font-size:12px}
-.ov3765 .piece{display:inline-block;padding:4px 8px;border-radius:6px;background:color-mix(in srgb,var(--primary) 18%,transparent);border:1px solid var(--primary);font-family:monospace;font-size:12px;animation:ov3765-split 3.40s ease-in-out infinite}
-@keyframes ov3765-split{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes ov3765-push{0%{opacity:0;transform:translateY(-10px)}12%,70%{opacity:1;transform:none}85%,100%{opacity:.15;transform:none}}
-.ov3765 .bar{display:flex;align-items:center;gap:8px;width:100%}
-.ov3765 .bl{min-width:44px;font-family:monospace;font-size:12px;color:var(--text-dim)}
-.ov3765 .bfill{display:block;height:10px;border-radius:5px;background:var(--primary)}
-@keyframes ov3765-grow{0%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}
-.ov3765 .bfill{transform-origin:left}
-.ov3765 .zig{display:flex;align-items:flex-end;gap:8px;height:90px}
-.ov3765 .zcol{display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%}
-.ov3765 .zbar{display:block;width:18px;background:var(--primary);border-radius:4px;animation:ov3765-zig 3.40s ease-in-out infinite;transform-origin:bottom}
-@keyframes ov3765-zig{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
-@media (prefers-reduced-motion: reduce){.ov3765 *{animation:none!important}}
+@media (prefers-reduced-motion: reduce){.ov3765 *{animation:none!important}.ov3765 .pre,.ov3765 .suf{opacity:1}}
 `}</style>
-      <div className="in">{INPUT}</div>
-      <div className="stage"><div className="row">{T.map((t, i) => <span key={i} className="piece" style={{animationDelay:(i * 0.25).toFixed(2)+'s'}}>{t}</span>)}</div></div>
+      <svg viewBox="0 0 440 150" aria-hidden="true">
+        <text className="lbl" x="220" y="14">Number 237: prefixes 2, 23, 237 and suffixes 7, 37, 237 (237 = 3 x 79 fails)</text>
+        {NUM.map((d, i) => (
+          <g key={i}>
+            <rect className="cell" x={110 + i * 70} y="36" width="56" height="36" rx="6" />
+            <text className="txt" x={138 + i * 70} y="54">{d}</text>
+          </g>
+        ))}
+        <rect className="pre" x="100" y="28" width="150" height="52" rx="8" />
+        <rect className="suf" x="170" y="28" width="150" height="52" rx="8" />
+        <text className="lbl" x="220" y="108">Left-to-right prefixes all need to be prime, and so do right-to-left suffixes</text>
+        <text className="lbl" x="220" y="130">A single composite prefix or suffix disqualifies the number</text>
+      </svg>
+      <div className="cap">Check each prefix and each suffix against a primality test; one failure rules the number out.</div>
       <div className="goal">{GOAL}</div>
     </div>
   )

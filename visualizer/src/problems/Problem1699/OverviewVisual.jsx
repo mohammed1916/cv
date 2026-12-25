@@ -1,64 +1,64 @@
 const css = `
 .ov1699-root { display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--text); }
-.ov1699-root svg { width: 100%; max-width: 400px; height: auto; overflow: visible; }
-.ov1699-c { fill: var(--surface2); stroke: var(--border); stroke-width: 1.2; }
-.ov1699-h { fill: var(--primary); fill-opacity: .25; stroke: var(--primary); stroke-width: 1.6; }
-.ov1699-d { opacity: .35; }
-.ov1699-lb { fill: var(--text-dim); font: 600 12px system-ui, sans-serif; text-anchor: middle; dominant-baseline: middle; }
-.ov1699-lbl { fill: var(--text-dim); font: 600 12px system-ui, sans-serif; text-anchor: end; dominant-baseline: middle; }
-.ov1699-tx { fill: var(--text); font: 600 13px system-ui, sans-serif; text-anchor: middle; dominant-baseline: middle; }
-.ov1699-ln { stroke: var(--border); stroke-width: 1.5; }
-.ov1699-cap { margin: 0; font-size: .9rem; color: var(--text-dim); text-align: center; }
-.ov1699-cap b { color: var(--text); }
-@media (prefers-reduced-motion: reduce) { .ov1699-root * { animation: none !important; } }
-@keyframes ov1699-fade { 0%, 25% { opacity: 0; } 40%, 100% { opacity: 1; } }
+.ov1699-root svg { width: 100%; max-width: 440px; height: auto; overflow: visible; }
+.ov1699-st { opacity: 0; animation: ov1699-fade 12s linear infinite; }
+.ov1699-st1 { animation-delay: 3s; }
+.ov1699-st2 { animation-delay: 6s; }
+.ov1699-st3 { animation-delay: 9s; }
+@keyframes ov1699-fade { 0% { opacity: 1; } 24% { opacity: 1; } 25% { opacity: 0; } 100% { opacity: 0; } }
+.ov1699-row { fill: var(--surface2); stroke: var(--border); stroke-width: 1; }
+.ov1699-hit { fill: var(--primary); fill-opacity: .3; stroke: var(--primary); stroke-width: 1.5; }
+.ov1699-grp { fill: none; stroke: var(--primary); stroke-width: 1.8; stroke-dasharray: 5 3; }
+.ov1699-tx { fill: var(--text); font: 600 12px ui-monospace, monospace; dominant-baseline: middle; }
+.ov1699-hd { fill: var(--text-dim); font: 700 11px system-ui, sans-serif; dominant-baseline: middle; }
+.ov1699-cap { fill: var(--text-dim); font: 500 12px system-ui, sans-serif; text-anchor: middle; }
+.ov1699-goal { margin: 0; font-size: .9rem; color: var(--text-dim); text-align: center; }
+.ov1699-goal b { color: var(--text); }
+@media (prefers-reduced-motion: reduce) {
+  .ov1699-st { animation: none; opacity: 0; }
+  .ov1699-st3 { opacity: 1; }
+}
 `
+
+// Invented calls: (from, to, duration). Each call is filed under the unordered pair (smaller id, larger id).
+const calls = [[1, 2, 30], [2, 1, 20], [3, 1, 10]]
+const Calls = ({ cls = () => 'ov1699-row', pairs = null }) => calls.map((c, i) => (
+  <g key={i}>
+    <rect className={cls(i)} x={10} y={34 + i * 28} width={300} height={24} rx={5} />
+    <text className="ov1699-tx" x={22} y={46 + i * 28}>{`from ${c[0]}  to ${c[1]}  dur ${c[2]}`}</text>
+    {pairs && <text className="ov1699-tx" x={220} y={46 + i * 28}>{pairs[i]}</text>}
+  </g>
+))
 
 export default function OverviewVisual() {
   return (
-    <div className="ov1699-root" role="img" aria-label={"Count calls for each unordered pair."}>
+    <div className="ov1699-root" role="img" aria-label="Sort each call's two people into a pair, then count the calls and add the durations for each pair.">
       <style>{css}</style>
-      <svg viewBox="0 0 360 94" aria-hidden="true">
-        <rect className={"ov1699-c"} x={8.0} y={14} width={52.7} height={22} />
-        <text className={"ov1699-tx"} x={34.3} y={25.0} fontSize={11}>{"from"}</text>
-        <rect className={"ov1699-c"} x={60.7} y={14} width={52.7} height={22} />
-        <text className={"ov1699-tx"} x={87.0} y={25.0} fontSize={11}>{"to"}</text>
-        <rect className={"ov1699-c"} x={113.3} y={14} width={52.7} height={22} />
-        <text className={"ov1699-tx"} x={139.7} y={25.0} fontSize={11}>{"mins"}</text>
-        <g>
-          <rect className={"ov1699-c"} x={8.0} y={36} width={52.7} height={22} />
-          <text className={"ov1699-tx"} x={34.3} y={47.0} fontSize={11}>{"1"}</text>
-          <rect className={"ov1699-c"} x={60.7} y={36} width={52.7} height={22} />
-          <text className={"ov1699-tx"} x={87.0} y={47.0} fontSize={11}>{"2"}</text>
-          <rect className={"ov1699-c"} x={113.3} y={36} width={52.7} height={22} />
-          <text className={"ov1699-tx"} x={139.7} y={47.0} fontSize={11}>{"30"}</text>
+      <svg viewBox="0 0 320 180" aria-hidden="true">
+        <text className="ov1699-hd" x={22} y={22}>Calls</text>
+        <g className="ov1699-st ov1699-st0">
+          <Calls />
+          <text className="ov1699-cap" x={160} y={130}>Three calls. Call 2 went from 2 to 1.</text>
+          <text className="ov1699-cap" x={160} y={150}>Ignore direction: a call between 1 and 2 is one pair.</text>
         </g>
-        <g>
-          <rect className={"ov1699-c"} x={8.0} y={58} width={52.7} height={22} />
-          <text className={"ov1699-tx"} x={34.3} y={69.0} fontSize={11}>{"2"}</text>
-          <rect className={"ov1699-c"} x={60.7} y={58} width={52.7} height={22} />
-          <text className={"ov1699-tx"} x={87.0} y={69.0} fontSize={11}>{"1"}</text>
-          <rect className={"ov1699-c"} x={113.3} y={58} width={52.7} height={22} />
-          <text className={"ov1699-tx"} x={139.7} y={69.0} fontSize={11}>{"10"}</text>
+        <g className="ov1699-st ov1699-st1">
+          <Calls cls={i => (i === 1 ? 'ov1699-hit' : 'ov1699-row')} pairs={['(1,2)', '(1,2)', '(1,3)']} />
+          <text className="ov1699-cap" x={160} y={130}>Put the smaller id first: (2, 1) becomes (1, 2).</text>
+          <text className="ov1699-cap" x={160} y={150}>Now the rows agree on the pair key.</text>
         </g>
-        <text className={"ov1699-lb"} x={180} y={70}>{"->"}</text>
-        <rect className={"ov1699-c"} x={194.0} y={14} width={52.7} height={22} />
-        <text className={"ov1699-tx"} x={220.3} y={25.0} fontSize={11}>{"pair"}</text>
-        <rect className={"ov1699-c"} x={246.7} y={14} width={52.7} height={22} />
-        <text className={"ov1699-tx"} x={273.0} y={25.0} fontSize={11}>{"calls"}</text>
-        <rect className={"ov1699-c"} x={299.3} y={14} width={52.7} height={22} />
-        <text className={"ov1699-tx"} x={325.7} y={25.0} fontSize={11}>{"total"}</text>
-        <g style={{ animation: "ov1699-fade 4s ease-in-out 0.6s infinite both" }}>
-          <rect className={"ov1699-c"} x={194.0} y={36} width={52.7} height={22} />
-          <text className={"ov1699-tx"} x={220.3} y={47.0} fontSize={11}>{"1-2"}</text>
-          <rect className={"ov1699-c"} x={246.7} y={36} width={52.7} height={22} />
-          <text className={"ov1699-tx"} x={273.0} y={47.0} fontSize={11}>{"2"}</text>
-          <rect className={"ov1699-c"} x={299.3} y={36} width={52.7} height={22} />
-          <text className={"ov1699-tx"} x={325.7} y={47.0} fontSize={11}>{"40"}</text>
+        <g className="ov1699-st ov1699-st2">
+          <Calls cls={i => (i < 2 ? 'ov1699-hit' : 'ov1699-row')} pairs={['(1,2)', '(1,2)', '(1,3)']} />
+          <rect className="ov1699-grp" x={6} y={30} width={308} height={60} rx={8} />
+          <text className="ov1699-cap" x={160} y={130}>Pair (1,2): count 2, total 30 + 20 = 50.</text>
+          <text className="ov1699-cap" x={160} y={150}>Group by the pair, then COUNT and SUM.</text>
+        </g>
+        <g className="ov1699-st ov1699-st3">
+          <text className="ov1699-tx" x={22} y={100}>pair (1,2)   calls 2   total 50</text>
+          <text className="ov1699-tx" x={22} y={122}>pair (1,3)   calls 1   total 10</text>
+          <text className="ov1699-cap" x={160} y={154}>Goal: one row per pair, sorted by person1 then person2.</text>
         </g>
       </svg>
-      <p className="ov1699-cap"><b>Goal:</b> {"Count calls for each unordered pair."}</p>
-      <p className="ov1699-cap"><b>Step:</b> {"Treat (a,b) and (b,a) as the same pair."}</p>
+      <p className="ov1699-goal"><b>Goal:</b> count calls and total their durations for each unordered pair of people.</p>
     </div>
   )
 }

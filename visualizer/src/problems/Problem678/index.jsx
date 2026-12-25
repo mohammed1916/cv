@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -31,7 +32,7 @@ const definition = {
 }
 
 export default function ValidParenthesisString() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Characters" length={run.input.length} active={step.index ?? -1}
       valueAt={i => run.input[i]}
       roleAt={i => (i === step.index ? 'reading' : i < (step.index ?? -1) ? 'read' : '')} />

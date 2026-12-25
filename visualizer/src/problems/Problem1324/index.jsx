@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import IndexedSequence from "../../components/shared/IndexedSequence";
 import { code, python, pythonLineMap, parseInput, buildTrace } from "./algorithm";
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -36,6 +37,7 @@ export default function PrintWordsVerticallyWorkspace() {
   return (
     <GuidedProblemWorkspace
       definition={definition}
+      renderOverview={() => <OverviewVisual />}
       renderVisual={({ step }) => <>
         <IndexedSequence label={step.row === undefined ? "Words" : `Characters for row ${step.row}`}
           length={step.words.length}

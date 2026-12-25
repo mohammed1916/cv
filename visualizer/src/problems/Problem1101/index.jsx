@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases, examples, complexity, inputLabel } from './algorithm'
@@ -20,7 +21,7 @@ function Forest({ snapshot }) {
 }
 
 export default function UnionFindVisual() {
-  return <GuidedProblemWorkspace definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition}
     renderVisual={({ run, step }) => <>
       <Forest snapshot={step.snapshot} />
       <p>Groups remaining: {step.snapshot.groups}{step.snapshot.time !== undefined ? ` · Time ${step.snapshot.time}` : ''}</p>

@@ -1,29 +1,36 @@
 const css = `
-.ov2750{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2750 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2750 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2750 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2750-pulse 2.4s ease-in-out infinite}
-.ov2750 .arrow{color:var(--text-dim)}
-.ov2750 .lbl{color:var(--text-dim);font-size:12px}
-.ov2750 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2750 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2750 .move{animation:ov2750-move 2.6s ease-in-out infinite}
-.ov2750 .drop{animation:ov2750-drop 2.6s ease-in infinite}
-.ov2750 .blink{animation:ov2750-blink 2s steps(2,start) infinite}
-@keyframes ov2750-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2750-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2750-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2750-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2750 *{animation:none!important}}
+.ov2750{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2750 .goal{color:var(--text-dim);font-size:12px}
+.ov2750 .stack{display:grid;justify-items:center}
+.ov2750 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2750 .arr{display:flex;gap:4px;font-family:monospace;font-size:13px;align-items:center}
+.ov2750 .c{width:26px;height:26px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:4px;background:var(--surface2)}
+.ov2750 .one{border-color:var(--primary);color:var(--primary);font-weight:600}
+.ov2750 .gap{width:44px;height:2px;background:var(--primary);opacity:0;animation:ov2750-gap 9s infinite}
+.ov2750 .prod{color:var(--primary);font-weight:600;opacity:0;animation:ov2750-prod 9s infinite}
+.ov2750 .s1{animation:ov2750-s1 9s infinite}
+.ov2750 .s2{animation:ov2750-s2 9s infinite}
+.ov2750 .s3{animation:ov2750-s3 9s infinite}
+@keyframes ov2750-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2750-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2750-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2750-gap{0%,30%{opacity:0}40%,100%{opacity:1}}
+@keyframes ov2750-prod{0%,60%{opacity:0}70%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2750 *{animation:none!important}.ov2750 .s2,.ov2750 .s3{display:none}.ov2750 .gap,.ov2750 .prod{opacity:1}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2750" role="img" aria-label="Split binary array into single-one blocks">
+    <div className="ov2750" role="img" aria-label="Counting splits where each piece has exactly one 1 by multiplying gaps between the 1s">
       <style>{css}</style>
-      <div className="r"><div className="r"><span className="c hot ">1</span><span className="c ">0</span><span className="c hot ">1</span><span className="c ">0</span><span className="c hot ">1</span></div></div>
-      <div className="r"><span className="c move">each block has exactly one 1</span></div>
-      <div className="lbl">count the ways to cut between the ones</div>
+      <div className="stack">
+        <div className="s1">Mark the positions of the 1s; a good piece holds exactly one 1</div>
+        <div className="s2">Each cut can fall in the gap between two neighbouring 1s</div>
+        <div className="s3">Multiply the gap sizes (plus one) to count all splits</div>
+      </div>
+      <div className="arr"><span className="c one">1</span><span className="c">0</span><span className="c">0</span><span className="gap" /><span className="c one">1</span><span className="c">0</span><span className="c one">1</span></div>
+      <div className="prod">3 × 2 = 6 splits</div>
+      <div className="goal">Goal: the number of ways to split into good subarrays, modulo 1e9+7</div>
     </div>
   )
 }

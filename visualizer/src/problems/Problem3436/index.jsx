@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
 
@@ -47,7 +48,7 @@ const edgeCases = {
 }
 
 export default function Problem3436() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each email is judged on its own. The local part must begin with a letter, and only letters, digits, underscores, dots and hyphens may follow.</p>
     <p>The domain test is exact, so another domain or different capitalization fails.</p>
   </>} />

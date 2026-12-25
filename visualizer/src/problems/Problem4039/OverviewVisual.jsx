@@ -1,11 +1,39 @@
+const CSS = `
+.ov4039{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov4039 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov4039-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4039-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4039-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov4039-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov4039-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov4039-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov4039-s{opacity:0;animation:ov4039-w 16s infinite}
+.ov4039-c0{animation-delay:0s}
+.ov4039-c1{animation-delay:4s}
+.ov4039-c2{animation-delay:8s}
+.ov4039-c3{animation-delay:12s}
+@keyframes ov4039-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov4039 *{animation:none!important}.ov4039-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
   return (
-    <figure className="ov-4039" aria-label={"Overview of problem 4039: Sum of decoded powers"}>
-      <style>{".ov-4039{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-4039 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-4039 .ov4039-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-4039 .ov4039-hl{fill:var(--primary);opacity:.25}\n.ov-4039 .ov4039-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-4039 .ov4039-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-4039 .ov4039-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-4039 .ov4039-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-4039 .ov4039-bar{fill:var(--primary);opacity:.8}\n.ov-4039 .ov4039-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-4039 .ov4039-edge,.ov-4039 .ov4039-axis,.ov-4039 .ov4039-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-4039 .ov4039-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-4039 .ov4039-cursor{stroke:var(--primary);stroke-width:2}\n.ov-4039 .ov4039-n0,.ov-4039 .ov4039-n1,.ov-4039 .ov4039-n2,.ov-4039 .ov4039-n3,.ov-4039 .ov4039-n4,.ov-4039 .ov4039-n5,.ov-4039 .ov4039-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-4039 *{animation:none!important}}\n@keyframes ov4039-fl0{0%{opacity:.3}0%{opacity:.3}6%{opacity:1}100%{opacity:1}}.ov4039-f0{animation:ov4039-fl0 4.1s linear infinite}@keyframes ov4039-fl1{0%{opacity:.3}33.33%{opacity:.3}39.33%{opacity:1}100%{opacity:1}}.ov4039-f1{animation:ov4039-fl1 4.1s linear infinite}@keyframes ov4039-fl2{0%{opacity:.3}66.67%{opacity:.3}72.67%{opacity:1}100%{opacity:1}}.ov4039-f2{animation:ov4039-fl2 4.1s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <rect x="12" y="48" width="88" height="48" rx="6" className="ov4039-cell ov4039-f0"/><text x="56" y="76" className="ov4039-t">{"Split code by width"}</text><path d="M101 72 h8" className="ov4039-arrow"/><rect x="110" y="48" width="88" height="48" rx="6" className="ov4039-cell ov4039-f1"/><text x="154" y="76" className="ov4039-t">{"Read x and y"}</text><path d="M199 72 h8" className="ov4039-arrow"/><rect x="208" y="48" width="88" height="48" rx="6" className="ov4039-cell ov4039-f2"/><text x="252" y="76" className="ov4039-t">{"Power modulo"}</text><text x="160" y="124" className="ov4039-cap">{"step by step"}</text>
+    <figure className="ov4039" aria-label="Each code split into its width digit x and value y, with x raised to the power y by repeated squaring">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        <rect className="ov4039-b" x={40} y={30} width={240} height={36} rx={8} />
+        <text className="ov4039-t" x={160} y={48}>code 3 then 2 then 5 ...</text>
+        <rect className="ov4039-hi ov4039-s ov4039-c1" x={40} y={28} width={60} height={40} rx={8} />
+        <text className="ov4039-d ov4039-s ov4039-c1" x={70} y={86}>width digit 3 gives x</text>
+        <text className="ov4039-d ov4039-s ov4039-c2" x={190} y={86}>the rest gives y</text>
+        <text className="ov4039-t ov4039-s ov4039-c2" x={160} y={116}>x to the power y, by squaring</text>
+        <text className="ov4039-cap ov4039-s ov4039-c0" x={160} y={154}>Read the width digit of each code</text>
+        <text className="ov4039-cap ov4039-s ov4039-c1" x={160} y={154}>Split the code into x and y</text>
+        <text className="ov4039-cap ov4039-s ov4039-c2" x={160} y={154}>Repeated squaring reduces modulo 1000000007</text>
+        <text className="ov4039-cap ov4039-s ov4039-c3 ov4039-e" x={160} y={172}>Goal: sum of all decoded powers</text>
       </svg>
-      <figcaption>{"Sum of decoded powers"}</figcaption>
+      <figcaption>Split each code by its width digit into x and y, then add x to the power y modulo 1000000007 using repeated squaring.</figcaption>
     </figure>
   )
 }

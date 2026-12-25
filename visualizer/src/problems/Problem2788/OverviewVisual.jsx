@@ -1,29 +1,34 @@
 const css = `
-.ov2788{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2788 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2788 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2788 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2788-pulse 2.4s ease-in-out infinite}
-.ov2788 .arrow{color:var(--text-dim)}
-.ov2788 .lbl{color:var(--text-dim);font-size:12px}
-.ov2788 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2788 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2788 .move{animation:ov2788-move 2.6s ease-in-out infinite}
-.ov2788 .drop{animation:ov2788-drop 2.6s ease-in infinite}
-.ov2788 .blink{animation:ov2788-blink 2s steps(2,start) infinite}
-@keyframes ov2788-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2788-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2788-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2788-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2788 *{animation:none!important}}
+.ov2788{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2788 .goal{color:var(--text-dim);font-size:12px}
+.ov2788 .stack{display:grid;justify-items:center}
+.ov2788 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2788 .word{display:flex;gap:4px;align-items:center;font-size:13px;font-family:monospace}
+.ov2788 .piece{padding:3px 7px;border:1px solid var(--border);border-radius:4px;background:var(--surface2)}
+.ov2788 .cut{color:var(--primary);font-weight:700;animation:ov2788-cut 9s infinite}
+.ov2788 .empty{text-decoration:line-through;color:var(--text-dim);opacity:0;animation:ov2788-empty 9s infinite}
+.ov2788 .s1{animation:ov2788-s1 9s infinite}
+.ov2788 .s2{animation:ov2788-s2 9s infinite}
+.ov2788 .s3{animation:ov2788-s3 9s infinite}
+@keyframes ov2788-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2788-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2788-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2788-cut{0%,30%{opacity:.4}40%,100%{opacity:1}}
+@keyframes ov2788-empty{0%,55%{opacity:0}65%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2788 *{animation:none!important}.ov2788 .s2,.ov2788 .s3{display:none}.ov2788 .empty{opacity:1}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2788" role="img" aria-label="Split words on a separator">
+    <div className="ov2788" role="img" aria-label="Splitting words at a separator and dropping empty pieces">
       <style>{css}</style>
-      <div className="r"><span className="c ">a,b</span></div>
-      <div className="r"><span className="c hot">drop empty pieces</span></div>
-      <div className="lbl">split on the separator, keep nonempty parts in order</div>
+      <div className="stack">
+        <div className="s1">Each word is scanned for the separator character</div>
+        <div className="s2">Cut the word wherever the separator appears</div>
+        <div className="s3">Empty pieces are dropped; the rest keep their order</div>
+      </div>
+      <div className="word"><span className="piece">a</span><span className="cut">.</span><span className="piece">b</span><span className="cut">.</span><span className="piece empty">·</span></div>
+      <div className="goal">Goal: one flat list of non-empty pieces, in order</div>
     </div>
   )
 }

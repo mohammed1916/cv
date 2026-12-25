@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import HashMapView from '../../components/shared/HashMapView'
@@ -32,7 +33,7 @@ const definition = {
 }
 
 export default function WordSubsets() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="words2 (merged into requirements)" length={run.input.words2.length} active={step.b} valueAt={i => run.input.words2[i]} roleAt={i => i < step.b ? 'merged' : ''} />
     <IndexedSequence label="Required letter counts (max over words2)" length={step.need.length} valueAt={i => `${step.need[i].ch} x${step.need[i].n}`} />
     <HashMapView maps={[{ name: 'need', isSet: false, keyLabel: 'letter', valueLabel: 'required count', entries: step.need.map(x => [x.ch, x.n]) }]} />

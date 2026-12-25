@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function LongestSpecialPathII() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A special path runs from an ancestor down to a descendant. Starting at each lower end and walking up gives every candidate path exactly once.</p>
     <p>Once a second repeat appears, every higher ancestor produces an illegal path too, so the walk can stop there.</p>
     <p>Distance from the root turns any ancestor-to-descendant length into one subtraction.</p>

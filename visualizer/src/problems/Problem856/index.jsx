@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -32,7 +33,7 @@ const definition = {
 }
 
 export default function ScoreOfParentheses() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => <>
     <RecordStateTable label="Stack of open levels (top is the last row)" columns={['level', 'score']}
       rows={step.stack.map((score, level) => ({ level, score }))} activeRow={step.stack.length - 1} />
     <output aria-label="Step">{`Position ${step.pos}: ${step.message}`}</output>

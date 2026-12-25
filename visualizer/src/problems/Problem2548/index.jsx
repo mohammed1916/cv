@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import BagFillView from './BagFillView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -46,7 +47,7 @@ const edgeCases = {
 
 export default function MaximumPriceToFillABag() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={renderVisualStep} edgeCases={edgeCases}
       renderReasoning={({ step }) => <p>{step.message} Each unit of room goes to the item that pays the most per unit, so the greedy order is optimal.</p>}

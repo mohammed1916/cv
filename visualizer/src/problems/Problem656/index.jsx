@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import DPDependencyView from '../../components/shared/DPDependencyView'
@@ -31,7 +32,7 @@ const definition = {
 }
 
 export default function CoinPath() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const n = run.coins.length
     const maxJump = run.input.maxJump
     const filling = step.index !== null && step.index >= 0 && run.coins[step.index] !== -1 && step.phase === 'fill'

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { phases, parseInput, buildTrace, code, python } from './algorithm'
@@ -23,7 +24,7 @@ const definition = {
 }
 
 export default function RelativeSort() {
-  return <GuidedProblemWorkspace definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition}
     renderVisual={({ step }) => {
       const s = step.snapshot
       const pick = s.current === null || s.current === undefined ? -1 : s.listed.indexOf(s.current)

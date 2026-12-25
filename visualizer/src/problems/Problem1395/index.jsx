@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python, pythonLineMap } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -31,7 +32,7 @@ const definition = {
 }
 
 export default function CountNumberOfTeams() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Ratings" length={run.input.rating.length} valueAt={i => run.input.rating[i]}
       active={step.j ?? -1} roleAt={i => (step.j === null || step.j === undefined ? '' : i < step.j ? 'left' : i > step.j ? 'right' : 'middle')} />
     <RecordStateTable label="Counts around each middle soldier" columns={['middle j', 'rating', 'left smaller', 'left larger', 'right smaller', 'right larger', 'teams']}

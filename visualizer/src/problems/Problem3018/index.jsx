@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RemovalLanesView from "./RemovalLanesView";
 import { code, python, parseInput, buildTrace } from "./algorithm.js";
@@ -55,7 +56,7 @@ const edgeCases = usableCases.length ? {
 
 export default function Problem3018Visualizer() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={renderStep} edgeCases={edgeCases}
       renderReasoning={({ step }) => (

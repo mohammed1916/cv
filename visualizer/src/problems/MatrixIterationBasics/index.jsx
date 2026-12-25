@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
@@ -26,7 +27,7 @@ const definition = {
 }
 
 function MatrixIterationBasics() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <MatrixIterationScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <MatrixIterationScene run={run} step={step} />} />
 }
 
 export default withProblemStory(MatrixIterationBasics, storyGuide);

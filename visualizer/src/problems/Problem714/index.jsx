@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -31,7 +32,7 @@ const definition = {
 }
 
 export default function StockWithFee() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="prices by day" length={run.input.prices.length} active={step.day}
       valueAt={i => run.input.prices[i]}
       roleAt={i => (i === step.day ? 'today' : i < step.day ? step.actions[i] ?? '' : '')} />

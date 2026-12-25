@@ -1,29 +1,33 @@
 const css = `
-.ov2880{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2880 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2880 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2880 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2880-pulse 2.4s ease-in-out infinite}
-.ov2880 .arrow{color:var(--text-dim)}
-.ov2880 .lbl{color:var(--text-dim);font-size:12px}
-.ov2880 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2880 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2880 .move{animation:ov2880-move 2.6s ease-in-out infinite}
-.ov2880 .drop{animation:ov2880-drop 2.6s ease-in infinite}
-.ov2880 .blink{animation:ov2880-blink 2s steps(2,start) infinite}
-@keyframes ov2880-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2880-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2880-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2880-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2880 *{animation:none!important}}
+.ov2880{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2880 .goal{color:var(--text-dim);font-size:12px}
+.ov2880 .stack{display:grid;justify-items:center}
+.ov2880 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2880 .tbl{display:grid;grid-template-columns:repeat(3,80px);gap:3px;font-size:12px;text-align:center}
+.ov2880 .tbl span{padding:3px 0;border:1px solid var(--border);border-radius:3px;background:var(--surface2)}
+.ov2880 .keepc{border-color:var(--primary);color:var(--primary);font-weight:600;animation:ov2880-keep 9s infinite}
+.ov2880 .dim{opacity:.35}
+.ov2880 .s1{animation:ov2880-s1 9s infinite}
+.ov2880 .s2{animation:ov2880-s2 9s infinite}
+.ov2880 .s3{animation:ov2880-s3 9s infinite}
+@keyframes ov2880-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2880-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2880-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2880-keep{0%,30%{opacity:.4}40%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2880 *{animation:none!important}.ov2880 .s2,.ov2880 .s3{display:none}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2880" role="img" aria-label="Select name and age for one student">
+    <div className="ov2880" role="img" aria-label="Selecting the name and age columns for the one row whose id matches">
       <style>{css}</style>
-      <div className="r"><span className="c ">student_id</span></div>
-      <div className="r"><span className="c move">filter: id = 101</span></div>
-      <div className="lbl">keep only the wanted columns of one row</div>
+      <div className="stack">
+        <div className="s1">Find the row whose student_id matches</div>
+        <div className="s2">Keep only the name and age columns of that row</div>
+        <div className="s3">Drop the id column from the result</div>
+      </div>
+      <div className="tbl"><span className="dim">student_id</span><span className="keepc">name</span><span className="keepc">age</span><span className="dim">101</span><span className="keepc">Lee</span><span className="keepc">19</span></div>
+      <div className="goal">Goal: the name and age columns for student 101</div>
     </div>
   )
 }

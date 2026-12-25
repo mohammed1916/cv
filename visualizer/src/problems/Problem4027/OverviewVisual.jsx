@@ -1,11 +1,42 @@
+const CSS = `
+.ov4027{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov4027 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov4027-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4027-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4027-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov4027-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov4027-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov4027-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov4027-s{opacity:0;animation:ov4027-w 16s infinite}
+.ov4027-c0{animation-delay:0s}
+.ov4027-c1{animation-delay:4s}
+.ov4027-c2{animation-delay:8s}
+.ov4027-c3{animation-delay:12s}
+@keyframes ov4027-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov4027 *{animation:none!important}.ov4027-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
   return (
-    <figure className="ov-4027" aria-label={"Overview of problem 4027: Earliest finish for served sets"}>
-      <style>{".ov-4027{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-4027 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-4027 .ov4027-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-4027 .ov4027-hl{fill:var(--primary);opacity:.25}\n.ov-4027 .ov4027-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-4027 .ov4027-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-4027 .ov4027-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-4027 .ov4027-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-4027 .ov4027-bar{fill:var(--primary);opacity:.8}\n.ov-4027 .ov4027-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-4027 .ov4027-edge,.ov-4027 .ov4027-axis,.ov-4027 .ov4027-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-4027 .ov4027-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-4027 .ov4027-cursor{stroke:var(--primary);stroke-width:2}\n.ov-4027 .ov4027-n0,.ov-4027 .ov4027-n1,.ov-4027 .ov4027-n2,.ov-4027 .ov4027-n3,.ov-4027 .ov4027-n4,.ov-4027 .ov4027-n5,.ov-4027 .ov4027-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-4027 *{animation:none!important}}\n@keyframes ov4027-fl0{0%{opacity:.3}0%{opacity:.3}6%{opacity:1}100%{opacity:1}}.ov4027-f0{animation:ov4027-fl0 4.1s linear infinite}@keyframes ov4027-fl1{0%{opacity:.3}33.33%{opacity:.3}39.33%{opacity:1}100%{opacity:1}}.ov4027-f1{animation:ov4027-fl1 4.1s linear infinite}@keyframes ov4027-fl2{0%{opacity:.3}66.67%{opacity:.3}72.67%{opacity:1}100%{opacity:1}}.ov4027-f2{animation:ov4027-fl2 4.1s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <rect x="12" y="48" width="88" height="48" rx="6" className="ov4027-cell ov4027-f0"/><text x="56" y="76" className="ov4027-t">{"Serve requests"}</text><path d="M101 72 h8" className="ov4027-arrow"/><rect x="110" y="48" width="88" height="48" rx="6" className="ov4027-cell ov4027-f1"/><text x="154" y="76" className="ov4027-t">{"Track finish time"}</text><path d="M199 72 h8" className="ov4027-arrow"/><rect x="208" y="48" width="88" height="48" rx="6" className="ov4027-cell ov4027-f2"/><text x="252" y="76" className="ov4027-t">{"Count each once"}</text><text x="160" y="124" className="ov4027-cap">{"step by step"}</text>
+    <figure className="ov4027" aria-label="Earliest served times tracked for each set of served requests and each last stop, counting a request once the elevator is on its floor">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        {[0, 1, 2, 3].map((f) => (
+          <g key={f}>
+            <rect className="ov4027-b" x={40} y={24 + f * 30} width={64} height={22} rx={5} />
+            <text className="ov4027-d" x={72} y={38 + f * 30}>{'floor ' + f}</text>
+          </g>
+        ))}
+        <rect className="ov4027-hi ov4027-s ov4027-c1" x={40} y={84} width={64} height={22} rx={5} />
+        <text className="ov4027-d ov4027-s ov4027-c1" x={200} y={96}>request at floor 2 at time 5: counted</text>
+        <text className="ov4027-d ov4027-s ov4027-c2" x={200} y={130}>earlier arrival than its time: not counted</text>
+        <text className="ov4027-cap ov4027-s ov4027-c0" x={160} y={160}>Track the earliest time for each served set</text>
+        <text className="ov4027-cap ov4027-s ov4027-c1" x={160} y={160}>Count a request once the elevator is on its floor</text>
+        <text className="ov4027-cap ov4027-s ov4027-c2" x={160} y={160}>Keep the minimum time for each state</text>
+        <text className="ov4027-cap ov4027-s ov4027-c3 ov4027-e" x={160} y={176}>Goal: earliest finish for all requests</text>
       </svg>
-      <figcaption>{"Earliest finish for served sets"}</figcaption>
+      <figcaption>Track the earliest time for each set of served requests and each last stop; a request counts only once the elevator is on its floor at or after arrival.</figcaption>
     </figure>
   )
 }

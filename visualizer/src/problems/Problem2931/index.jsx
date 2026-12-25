@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -47,7 +48,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function MaximumSpending() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Prices are multiplied by the day they are bought, so the largest multipliers should go to the largest prices and the cheapest items should come first.</p>
     <p>Each shop lists its prices from highest to lowest, so its cheapest remaining item is always at the end and is always available.</p>
   </>} />

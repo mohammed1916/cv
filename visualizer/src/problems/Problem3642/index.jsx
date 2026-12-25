@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, SAMPLE_TEXT } from './algorithm'
@@ -60,7 +61,7 @@ const edgeCases = {
 }
 
 export default function FindBooksWithPolarizedOpinions() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Ratings are grouped into high (4 or 5), middle (3) and low (1 or 2). A polarized book has no middle ratings.</p>
     <p>The review count must reach the minimum, and both the high and the low side must be present.</p>
   </>} />

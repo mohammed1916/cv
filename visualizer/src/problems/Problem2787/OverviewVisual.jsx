@@ -1,29 +1,32 @@
 const css = `
-.ov2787{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2787 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2787 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2787 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2787-pulse 2.4s ease-in-out infinite}
-.ov2787 .arrow{color:var(--text-dim)}
-.ov2787 .lbl{color:var(--text-dim);font-size:12px}
-.ov2787 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2787 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2787 .move{animation:ov2787-move 2.6s ease-in-out infinite}
-.ov2787 .drop{animation:ov2787-drop 2.6s ease-in infinite}
-.ov2787 .blink{animation:ov2787-blink 2s steps(2,start) infinite}
-@keyframes ov2787-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2787-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2787-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2787-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2787 *{animation:none!important}}
+.ov2787{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2787 .goal{color:var(--text-dim);font-size:12px}
+.ov2787 .stack{display:grid;justify-items:center}
+.ov2787 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2787 .row{display:flex;gap:6px;align-items:center;font-size:12px}
+.ov2787 .c{padding:4px 8px;border:1px solid var(--border);border-radius:5px;background:var(--surface2)}
+.ov2787 .take{border-color:var(--primary);color:var(--primary);font-weight:600;animation:ov2787-take 9s infinite}
+.ov2787 .s1{animation:ov2787-s1 9s infinite}
+.ov2787 .s2{animation:ov2787-s2 9s infinite}
+.ov2787 .s3{animation:ov2787-s3 9s infinite}
+@keyframes ov2787-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2787-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2787-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2787-take{0%,30%{opacity:.4}40%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2787 *{animation:none!important}.ov2787 .s2,.ov2787 .s3{display:none}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2787" role="img" aria-label="Ways to write n as sum of powers">
+    <div className="ov2787" role="img" aria-label="Filling a target sum with powers of a base, counting the ways with a 0/1 table">
       <style>{css}</style>
-      <div className="r"><span className="c hot">1^2</span><span className="c blink">2^2</span><span className="c ">3^2</span></div>
-      <div className="r"><span className="c move">0/1 knapsack over bases</span></div>
-      <div className="lbl">count distinct power sums that reach n</div>
+      <div className="stack">
+        <div className="s1">List each base value whose power is at most n</div>
+        <div className="s2">Each base is used once or not at all, like a 0/1 knapsack</div>
+        <div className="s3">Count the ways to reach n exactly</div>
+      </div>
+      <div className="row"><span className="c take">1³</span><span className="c">2³</span><span className="c take">2⁰</span><span>sum = 10 (one way)</span></div>
+      <div className="goal">Goal: the number of ways to write n as a sum of distinct powers of x</div>
     </div>
   )
 }

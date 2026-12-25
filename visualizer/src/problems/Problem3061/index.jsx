@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import RainLandscapeView from './RainLandscapeView'
@@ -37,7 +38,7 @@ const edgeCases = {
 }
 
 export default function CalculateTrappingRainWater() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Water above a bar can only escape over the tallest bar on its left or the tallest bar on its right, so it rises to the lower of those two peaks and no higher.</p>
     <p>SQL has no pointers to move, but a running MAX window computes each peak for every row at once: one window ordered by id and one ordered by id descending.</p>
     <p>Each peak includes the row itself, so the level is never below the bar and the water on a row is never negative.</p>

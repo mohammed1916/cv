@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { template } from './templates'
 import edgeCaseData from './edgeCaseData.json'
@@ -51,7 +52,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function RoadDistances() {
-  return <GuidedProblemWorkspace template={template} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} template={template} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Roads only point forward, so after each addition the shortest path from city 0 to the last city is found by breadth-first search.</p>
     <p>Each query is processed in order, and each answer uses every road added so far.</p>
   </>} />

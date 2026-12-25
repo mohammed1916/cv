@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import DistanceMatrixView from '../../components/shared/DistanceMatrixView'
 import MatrixGrid from '../../components/shared/MatrixGrid'
@@ -47,7 +48,7 @@ const edgeCases = {
 }
 
 export default function LastRoomOne() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Each move takes one second, but the destination room can only be entered once it opens. Arriving earlier at a room never hurts, so Dijkstra with the earliest arrival is exact.</p>
   </>} />

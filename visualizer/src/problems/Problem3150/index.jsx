@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
@@ -47,7 +48,7 @@ const edgeCases = {
 }
 
 export default function InvalidTweetsII() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each tweet is checked against three rules in turn: its character count, its hashtag marks and its mention marks. One rule failing is enough to flag the tweet.</p>
     <p>The SQL counts marks by comparing the text length with the length after removing each mark, which is the same count the Python version takes with str.count.</p>
   </>} />

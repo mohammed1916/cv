@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases, inputLabel, complexity, examples } from './algorithm'
 import { Sequence, Vars } from './SeqKit'
@@ -21,7 +22,7 @@ const definition = {
 }
 
 export default function DuplicateZeros() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => {
     const { arr, n, src, last, value } = step.state
     const pointers = {}
     if (src !== null) pointers.r = src

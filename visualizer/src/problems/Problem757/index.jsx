@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IntervalView from '../../components/shared/IntervalView'
 import { intervalView } from '../../components/shared/intervalModel.js'
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function SetIntersectionSizeTwo() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     {(() => {
       const { interval } = intervalView({ title: 'Intervals sorted by right end, with the points chosen so far', closed: true, note: step.message, marker: step.index >= 0 ? run.sorted[step.index][1] : null, markerLabel: 'current end',
         intervals: [...run.sorted.map(([start, end], i) => ({ start, end, group: 'Sorted intervals', role: i === step.index ? (step.phase === 'skip' ? 'kept' : 'current') : i < step.index ? 'done' : 'pending' })), ...step.chosen.map(p => ({ start: p, end: p, label: String(p), group: 'Chosen points', role: 'merged' }))] })

@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -60,7 +61,7 @@ const edgeCases = {
 }
 
 export default function MinimumDivisionOperationsToMakeArrayNonDecreasing() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Dividing by the greatest proper divisor always lands on the smallest prime factor, so a value can only walk down a fixed chain of smaller values.</p>
     <p>Scanning from the right and lowering each value just enough to fit its right neighbour keeps the most room for the values on its left.</p>
   </>} />

@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual';
 
 const definition = {
   number: '1990',
@@ -54,5 +55,6 @@ const edgeCases = {
 }
 
 export default function CountTheNumberOfExperiments() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <p>The cross join makes every combination exist first. The left join then attaches experiments, so a combination without experiments still appears and counts 0.</p>} />
+  return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <p>The cross join makes every combination exist first. The left join then attaches experiments, so a combination without experiments still appears and counts 0.</p>} />
 }

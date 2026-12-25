@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import edgeCaseData from './edgeCaseData.json'
 import SqlStages from './SqlStages'
 import { buildTrace, parseInput, code, python, sampleText } from './algorithm'
+import OverviewVisual from './OverviewVisual';
 
 const definition = {
   phases: [
@@ -52,7 +53,8 @@ const edgeCases = {
 }
 
 export default function LeetcodifyFriendsRecommendations() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Only songs heard on the same day count. Two users share a day when they both listened to a song on that day.</p>
     <p>For each pair, count the distinct songs they share on each day. A pair qualifies with three or more on at least one day. Friends are removed, and each remaining pair is written in both directions.</p>
   </>} />

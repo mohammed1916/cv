@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import RecordStateTable from '../../components/shared/RecordStateTable'
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function CherryPickup() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <MatrixGrid label={`Grid with walkers after step ${step.k}`} matrix={run.input}
       activeCell={step.walkers[0] ? { row: step.walkers[0][0], col: step.walkers[0][1] } : null}
       highlightedCells={step.walkers.slice(1).map(([row, col]) => ({ row, col }))} />

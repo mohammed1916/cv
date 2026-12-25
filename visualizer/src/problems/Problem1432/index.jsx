@@ -3,6 +3,7 @@ import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -48,7 +49,7 @@ const edgeCases = {
 }
 
 export default function MaxDifferenceChangingInteger() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>One substitution is applied to get the largest value and another to get the smallest; the two are independent.</p>
     <p>For the largest, replace the first digit that is not 9. For the smallest, make the leading digit 1, or if it already is 1, lower the first later digit that is not 0 or 1 to 0.</p>
   </>} />

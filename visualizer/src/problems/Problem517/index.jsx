@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/super-washing-machines.js';
@@ -23,7 +24,7 @@ const definition = {
 }
 
 function SuperWashingMachinesVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderReasoning={() => <p>{"If total load is not divisible by machine count, balancing is impossible; both local surplus and cross-boundary flow constrain moves."}</p>} renderVisual={({ run, step }) => <SuperWashingMachinesScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderReasoning={() => <p>{"If total load is not divisible by machine count, balancing is impossible; both local surplus and cross-boundary flow constrain moves."}</p>} renderVisual={({ run, step }) => <SuperWashingMachinesScene run={run} step={step} />} />
 }
 
 export default SuperWashingMachinesVisualizer;

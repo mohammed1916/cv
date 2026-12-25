@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -50,7 +51,7 @@ const edgeCases = {
 }
 
 export default function PrimeInDiagonal() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Only cells on the main diagonal (row equals column) and the anti-diagonal (row plus column equals n minus 1) can count.</p>
     <p>A centre cell in an odd matrix lies on both diagonals, so it is checked once per row and need not be counted twice.</p>
   </>} />

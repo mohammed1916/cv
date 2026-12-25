@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -34,7 +35,7 @@ const definition = {
 }
 
 export default function NumbersAtMostN() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Digits of n" length={String(run.input.n).length} active={step.pos ?? -1} valueAt={i => String(run.input.n)[i]}
       roleAt={i => i < (step.pos ?? -1) ? 'matched' : ''} />
     <IndexedSequence label="Digit set" length={run.input.digits.length} valueAt={i => run.input.digits[i]}

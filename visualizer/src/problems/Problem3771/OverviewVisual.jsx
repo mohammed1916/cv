@@ -1,48 +1,36 @@
-// Overview visual for Problem 3771: a looping picture of the task, with invented labels only.
-const T = ["5","2","7","1"]
-const INPUT = "rooms"
-const GOAL = "Total score over starting rooms"
+// Overview visual for Problem 3771: starting at each room with full health, walk to the last room, losing each room's damage; the best start is kept.
+const GOAL = 'From each starting room with full health, walk to the end and keep the best start'
+
+const ROOMS = [2, 5, 1, 4]
 
 export default function OverviewVisual() {
   return (
     <div className="ov3771" role="img" aria-label={GOAL}>
       <style>{`
-.ov3771{display:grid;gap:10px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13px}
-.ov3771 .in{justify-self:start;font-family:monospace;color:var(--text-dim);border:1px dashed var(--border);border-radius:6px;padding:2px 8px}
-.ov3771 .stage{display:flex;justify-content:center;min-height:60px;align-items:center}
+.ov3771{display:grid;gap:8px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13px}
+.ov3771 svg{width:100%;max-width:440px;height:auto;justify-self:center}
+.ov3771 .cell{fill:var(--surface);stroke:var(--border)}
+.ov3771 .walk{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);animation:ov3771-walk 9s steps(1,end) infinite;opacity:.2}
+.ov3771 .w1{animation-delay:0s}.ov3771 .w2{animation-delay:2.2s}.ov3771 .w3{animation-delay:4.4s}.ov3771 .w4{animation-delay:6.6s}
+@keyframes ov3771-walk{0%,20%{opacity:1}25%,100%{opacity:.2}}
+.ov3771 .txt{font:600 13px monospace;fill:var(--text);text-anchor:middle;dominant-baseline:middle}
+.ov3771 .lbl{font:12px sans-serif;fill:var(--text-dim);text-anchor:middle}
+.ov3771 .cap{text-align:center;color:var(--text-dim);min-height:1.4em}
 .ov3771 .goal{color:var(--primary);font-weight:600;text-align:center}
-.ov3771 .chip{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:30px;padding:0 6px;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-family:monospace;font-size:12px;box-sizing:border-box}
-.ov3771 .row{position:relative;display:flex}
-.ov3771 .row .chip{flex:1;border-radius:0}
-.ov3771 .hl{position:absolute;top:-3px;bottom:-3px;width:25.00%;border:2px solid var(--primary);border-radius:6px;animation:ov3771-sweep 3.40s linear infinite}
-@keyframes ov3771-sweep{from{left:0%}to{left:75.00%}}
-.ov3771 .col{display:flex;flex-direction:column-reverse;gap:6px;align-items:center}
-.ov3771 .col .chip{min-width:80px}
-.ov3771 .grid{display:grid;gap:6px;justify-content:center}
-.ov3771 .tree{display:flex;flex-direction:column;gap:6px;align-items:center}
-.ov3771 .lvl{display:flex;gap:10px;justify-content:center}
-.ov3771 .arr{color:var(--text-dim)}
-.ov3771 .dot{position:absolute;left:0;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--primary);animation:ov3771-dot 3.40s linear infinite}
-.ov3771 .row{position:relative}
-@keyframes ov3771-dot{from{left:0%}to{left:95%}}
-.ov3771 .col2{display:flex;flex-direction:column;gap:8px;align-items:center}
-.ov3771 .mid{color:var(--text-dim);font-size:12px}
-.ov3771 .piece{display:inline-block;padding:4px 8px;border-radius:6px;background:color-mix(in srgb,var(--primary) 18%,transparent);border:1px solid var(--primary);font-family:monospace;font-size:12px;animation:ov3771-split 3.40s ease-in-out infinite}
-@keyframes ov3771-split{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes ov3771-push{0%{opacity:0;transform:translateY(-10px)}12%,70%{opacity:1;transform:none}85%,100%{opacity:.15;transform:none}}
-.ov3771 .bar{display:flex;align-items:center;gap:8px;width:100%}
-.ov3771 .bl{min-width:44px;font-family:monospace;font-size:12px;color:var(--text-dim)}
-.ov3771 .bfill{display:block;height:10px;border-radius:5px;background:var(--primary)}
-@keyframes ov3771-grow{0%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}
-.ov3771 .bfill{transform-origin:left}
-.ov3771 .zig{display:flex;align-items:flex-end;gap:8px;height:90px}
-.ov3771 .zcol{display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%}
-.ov3771 .zbar{display:block;width:18px;background:var(--primary);border-radius:4px;animation:ov3771-zig 3.40s ease-in-out infinite;transform-origin:bottom}
-@keyframes ov3771-zig{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
-@media (prefers-reduced-motion: reduce){.ov3771 *{animation:none!important}}
+@media (prefers-reduced-motion: reduce){.ov3771 *{animation:none!important}.ov3771 .walk{opacity:1}}
 `}</style>
-      <div className="in">{INPUT}</div>
-      <div className="stage"><div className="row">{T.map((t, i) => <span key={i} className="chip">{t}</span>)}<span className="hl" /></div></div>
+      <svg viewBox="0 0 440 150" aria-hidden="true">
+        <text className="lbl" x="220" y="14">Damage per room; a start at room r walks right, losing each room's damage</text>
+        {ROOMS.map((d, i) => (
+          <g key={i} className={`walk w${i + 1}`}>
+            <rect className="cell" x={40 + i * 96} y="36" width="80" height="36" rx="6" />
+            <text className="txt" x={80 + i * 96} y="54">damage {d}</text>
+          </g>
+        ))}
+        <text className="lbl" x="220" y="108">Starting at room 1 loses 2 + 5 + 1 + 4 along the way</text>
+        <text className="lbl" x="220" y="130">Health must stay positive at every room on the route</text>
+      </svg>
+      <div className="cap">Each possible start is walked to the end; the start that leaves the most health wins.</div>
       <div className="goal">{GOAL}</div>
     </div>
   )

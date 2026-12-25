@@ -1,29 +1,32 @@
 const css = `
-.ov2803{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2803 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2803 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2803 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2803-pulse 2.4s ease-in-out infinite}
-.ov2803 .arrow{color:var(--text-dim)}
-.ov2803 .lbl{color:var(--text-dim);font-size:12px}
-.ov2803 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2803 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2803 .move{animation:ov2803-move 2.6s ease-in-out infinite}
-.ov2803 .drop{animation:ov2803-drop 2.6s ease-in infinite}
-.ov2803 .blink{animation:ov2803-blink 2s steps(2,start) infinite}
-@keyframes ov2803-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2803-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2803-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2803-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2803 *{animation:none!important}}
+.ov2803{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2803 .goal{color:var(--text-dim);font-size:12px}
+.ov2803 .stack{display:grid;justify-items:center}
+.ov2803 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2803 .row{display:flex;gap:8px;align-items:center;font-size:13px}
+.ov2803 .c{padding:4px 8px;border:1px solid var(--border);border-radius:5px;background:var(--surface2);font-family:monospace}
+.ov2803 .next{color:var(--primary);font-weight:600;opacity:0;animation:ov2803-next 9s infinite}
+.ov2803 .s1{animation:ov2803-s1 9s infinite}
+.ov2803 .s2{animation:ov2803-s2 9s infinite}
+.ov2803 .s3{animation:ov2803-s3 9s infinite}
+@keyframes ov2803-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2803-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2803-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2803-next{0%,60%{opacity:0}70%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2803 *{animation:none!important}.ov2803 .s2,.ov2803 .s3{display:none}.ov2803 .next{opacity:1}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2803" role="img" aria-label="Factorial generator">
+    <div className="ov2803" role="img" aria-label="A generator that keeps the previous factorial and multiplies it by the next integer">
       <style>{css}</style>
-      <div className="r"><span className="c ">1</span></div>
-      <div className="r"><span className="c move">× next index</span></div>
-      <div className="lbl">each step multiplies the last value</div>
+      <div className="stack">
+        <div className="s1">Start from 1 and keep the last value</div>
+        <div className="s2">Each call multiplies the stored value by the next integer</div>
+        <div className="s3">No value is recomputed from scratch</div>
+      </div>
+      <div className="row"><span className="c">1</span><span>→</span><span className="c">1 × 2 = 2</span><span>→</span><span className="c next">2 × 3 = 6</span></div>
+      <div className="goal">Goal: the factorials 1!, 2!, 3! ... yielded one by one</div>
     </div>
   )
 }

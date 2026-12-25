@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -42,7 +43,7 @@ const edgeCases = {
 }
 
 export default function SumAtLeastK() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Every element except the first copy is made by a duplicate. The best plan raises one value to x and copies it until the sum reaches k.</p>
     <p>Trying each x gives the answer, because copies of one value give the smallest total cost for a given sum.</p>
   </>} />

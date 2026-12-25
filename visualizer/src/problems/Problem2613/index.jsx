@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import PointSweepView from './PointSweepView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -48,7 +49,7 @@ const edgeCases = {
 
 export default function BeautifulPairs() {
   return (
-    <GuidedProblemWorkspace edgeCases={edgeCases}
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases}
       definition={definition}
       renderVisual={renderVisualStep}
       renderReasoning={({ step }) => <p>{step.message} Points left of the current one are split by height: those below use x + y, those above use x - y.</p>}

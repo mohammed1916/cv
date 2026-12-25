@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -54,7 +55,7 @@ const edgeCases = {
 }
 
 export default function SeparateSquares() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Between two consecutive edge heights, the covered width stays the same, so the area below a line grows linearly inside each strip.</p>
     <p>Overlapping squares count once, so each strip uses the union of its x ranges. The answer is the height where the area below reaches half the total.</p>
   </>} />

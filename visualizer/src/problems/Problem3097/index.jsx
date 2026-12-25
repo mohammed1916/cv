@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { template } from './templates'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -48,7 +49,7 @@ const edgeCases = {
 }
 
 export default function ShortestSubarrayOrII() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} template={template} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} template={template} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>For each right end, the window OR only grows as the window widens, so once it reaches k the left end can move right to look for a shorter window.</p>
     <p>Per-bit counts let the window remove a value on the left without recomputing the OR, since a bit stays set while any value in the window still has it.</p>
   </>} />

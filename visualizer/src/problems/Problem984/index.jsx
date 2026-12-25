@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function StringWithoutTriples() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => <>
     <IndexedSequence label="Letters so far" length={step.s.length} valueAt={k => step.s[k]} active={step.s.length - 1} />
     <StackLane title="String so far" items={[...step.s]} note={`a ${step.left.a} · b ${step.left.b} · c ${step.left.c} left`} />
     <output aria-label="Message">{step.message}</output>

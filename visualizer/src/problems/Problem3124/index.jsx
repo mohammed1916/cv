@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
@@ -50,7 +51,7 @@ const edgeCases = {
 }
 
 export default function LongestCallsSqlVisual() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each call is joined to its contact's first name, then calls are ranked separately inside each type, longest first. Equal durations share a rank, and the next rank skips.</p>
     <p>Only ranks one to three survive. The duration is shown as HH:MM:SS, and the rows are sorted by type, duration and first name, all descending.</p>
   </>} />

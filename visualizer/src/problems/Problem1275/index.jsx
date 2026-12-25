@@ -1,5 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '1275',
@@ -22,7 +23,7 @@ const definition = {
 }
 
 export default function TicTacToeWinner() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ step }) => {
     const { board, move, lines, winner } = step.snapshot
     const lineSet = new Set(lines)
     return <>

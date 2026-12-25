@@ -1,5 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, sql, python, phases, sample } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '1285', phases, parse: parseInput, build: buildTrace, code, sql, python,
@@ -23,7 +24,7 @@ function RowTable({ rows }) {
 }
 
 export default function FindTheStartAndEndNumberOfContinuousRanges() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ step }) => <>
     <h3>Ids and runs</h3>
     <RowTable rows={step.rows} />
   </>} renderReasoning={() => <>

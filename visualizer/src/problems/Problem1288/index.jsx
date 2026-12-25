@@ -1,5 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '1288',
@@ -23,7 +24,7 @@ const definition = {
 }
 
 export default function CoveredIntervals() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => {
     const { order, current, maxEnd, kept, covered } = step.snapshot
     const width = 100 / 101
     return <>

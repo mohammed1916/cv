@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import ReparentView from './ReparentView'
@@ -91,7 +92,7 @@ const edgeCases = {
 }
 
 export default function SubtreeSizesAfterChanges() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} tutorial={sizeTutorial} narration="3331" renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} tutorial={sizeTutorial} narration="3331" renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>A node's new parent is its nearest ancestor with the same letter; if there is none, it keeps its original parent.</p>
     <p>The DFS keeps the latest node for each letter on the current path, so each node's candidate parent is available when it is entered.</p>

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import RootedTreeDiagram from '../../components/shared/RootedTreeDiagram'
@@ -60,7 +61,7 @@ const edgeCases = {
 }
 
 export default function MinimumWeightedSubgraph() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Three nodes in a tree are joined by the union of the paths between them, and each edge in that union is counted twice in the sum of the three pairwise distances.</p>
     <p>So the cheapest subgraph has weight equal to half of d(a,b) + d(b,c) + d(a,c).</p>
   </>} />

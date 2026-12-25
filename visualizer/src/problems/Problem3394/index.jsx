@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -47,7 +48,7 @@ const edgeCases = {
 }
 
 export default function CutIntoSections() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A cut is valid when no rectangle crosses it. Merging rectangles whose spans overlap on one axis finds the sections that cannot be split further.</p>
     <p>Two cuts give three sections exactly when the merge produces at least three groups along one axis.</p>
   </>} />

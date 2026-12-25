@@ -1,5 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { parseInput, buildTrace, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '1274',
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function NumberOfShipsInARectangle() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => {
     const { size, ships } = run.input
     const rect = step.rect ?? null
     const inRect = (r, c) => rect !== null && r >= rect[0] && r <= rect[2] && c >= rect[1] && c <= rect[3]

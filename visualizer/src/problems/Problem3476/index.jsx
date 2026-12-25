@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import SkillLadderView from './SkillLadderView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -41,7 +42,7 @@ const edgeCases = {
 
 export default function MaximizeProfitFromTaskAssignmentVisualizer() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition} edgeCases={edgeCases}
       renderVisual={renderVisualStep}
       renderReasoning={({ step }) => <p>{step.message}</p>}

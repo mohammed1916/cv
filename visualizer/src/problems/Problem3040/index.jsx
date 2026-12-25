@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -47,7 +48,7 @@ const edgeCases = {
 }
 
 export default function SameScoreII() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The first removal fixes the score for every later removal. Each remaining part is a contiguous interval, so storing the answer for each interval avoids repeated work.</p>
     <p>Three possible removals exist at each step: the two front values, the two back values, or one value from each end.</p>
   </>} />

@@ -1,11 +1,45 @@
+const CSS = `
+.ov4004{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov4004 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov4004-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4004-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4004-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov4004-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov4004-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov4004-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov4004-s{opacity:0;animation:ov4004-w 16s infinite}
+.ov4004-c0{animation-delay:0s}
+.ov4004-c1{animation-delay:4s}
+.ov4004-c2{animation-delay:8s}
+.ov4004-c3{animation-delay:12s}
+@keyframes ov4004-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov4004 *{animation:none!important}.ov4004-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
+  const bal = [2, -1, 0, -2, 1]
   return (
-    <figure className="ov-4004" aria-label={"Overview of problem 4004: Fewest moves so nobody is negative"}>
-      <style>{".ov-4004{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-4004 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-4004 .ov4004-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-4004 .ov4004-hl{fill:var(--primary);opacity:.25}\n.ov-4004 .ov4004-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-4004 .ov4004-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-4004 .ov4004-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-4004 .ov4004-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-4004 .ov4004-bar{fill:var(--primary);opacity:.8}\n.ov-4004 .ov4004-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-4004 .ov4004-edge,.ov-4004 .ov4004-axis,.ov-4004 .ov4004-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-4004 .ov4004-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-4004 .ov4004-cursor{stroke:var(--primary);stroke-width:2}\n.ov-4004 .ov4004-n0,.ov-4004 .ov4004-n1,.ov-4004 .ov4004-n2,.ov-4004 .ov4004-n3,.ov-4004 .ov4004-n4,.ov-4004 .ov4004-n5,.ov-4004 .ov4004-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-4004 *{animation:none!important}}\n@keyframes ov4004-walk{0%{transform:translateX(0px)}25%{transform:translateX(44px)}50%{transform:translateX(88px)}75%{transform:translateX(132px)}100%{transform:translateX(0)}}.ov4004-hl{animation:ov4004-walk 5.4s linear infinite}@keyframes ov4004-fade{0%,35%{opacity:0}60%,100%{opacity:1}}.ov4004-out{animation:ov4004-fade 5.4s ease-in-out infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <g><rect x="74" y="30" width="40" height="30" rx="5" className="ov4004-cell"/><text x="94" y="50" className="ov4004-t">{"2"}</text><rect x="118" y="30" width="40" height="30" rx="5" className="ov4004-cell"/><text x="138" y="50" className="ov4004-t">{"-1"}</text><rect x="162" y="30" width="40" height="30" rx="5" className="ov4004-cell"/><text x="182" y="50" className="ov4004-t">{"0"}</text><rect x="206" y="30" width="40" height="30" rx="5" className="ov4004-cell"/><text x="226" y="50" className="ov4004-t">{"3"}</text></g><rect x="70" y="26" width="48" height="38" rx="7" className="ov4004-hl ov4004-ring"/><g className="ov4004-out"><rect x="74" y="84" width="40" height="30" rx="5" className="ov4004-cell ov4004-done"/><text x="94" y="104" className="ov4004-t">{"1"}</text><rect x="118" y="84" width="40" height="30" rx="5" className="ov4004-cell ov4004-done"/><text x="138" y="104" className="ov4004-t">{"1"}</text><rect x="162" y="84" width="40" height="30" rx="5" className="ov4004-cell ov4004-done"/><text x="182" y="104" className="ov4004-t">{"1"}</text><rect x="206" y="84" width="40" height="30" rx="5" className="ov4004-cell ov4004-done"/><text x="226" y="104" className="ov4004-t">{"0"}</text></g><text x="160" y="140" className="ov4004-cap">{"hand one unit to a neighbour"}</text>
+    <figure className="ov4004" aria-label="People in a circle with integer balances; each move hands one unit to a neighbour until nobody is negative">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        <circle cx={160} cy={90} r={62} fill="none" stroke="var(--border)" strokeWidth={1.5} />
+        {bal.map((x, i) => {
+          const a = (i / bal.length) * Math.PI * 2 - Math.PI / 2
+          return (
+            <g key={i}>
+              <circle className={x < 0 ? 'ov4004-hi' : 'ov4004-b'} cx={160 + Math.cos(a) * 62} cy={90 + Math.sin(a) * 62} r={16} />
+              <text className="ov4004-t" x={160 + Math.cos(a) * 62} y={90 + Math.sin(a) * 62}>{x}</text>
+            </g>
+          )
+        })}
+        <text className="ov4004-d ov4004-s ov4004-c1" x={160} y={90}>one unit moves to a neighbour</text>
+        <text className="ov4004-cap ov4004-s ov4004-c0" x={160} y={172}>Negative balances must be filled</text>
+        <text className="ov4004-cap ov4004-s ov4004-c1" x={160} y={172}>Hand exactly 1 unit to an adjacent person</text>
+        <text className="ov4004-cap ov4004-s ov4004-c2" x={160} y={172}>Count the moves; -1 if impossible</text>
+        <text className="ov4004-cap ov4004-s ov4004-c3 ov4004-e" x={160} y={178}>Goal: fewest moves, nobody negative</text>
       </svg>
-      <figcaption>{"Fewest moves so nobody is negative"}</figcaption>
+      <figcaption>People stand in a circle with integer balances, and one move hands exactly 1 unit to an adjacent person. Find the fewest moves that leave nobody negative, or -1 when that cannot happen.</figcaption>
     </figure>
   )
 }

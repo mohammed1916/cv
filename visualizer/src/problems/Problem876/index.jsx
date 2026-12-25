@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import ListPointerView from '../../components/shared/ListPointerView'
 import LinkedListLane from '../../components/shared/LinkedListLane'
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function MiddleOfTheLinkedList() {
-  return <GuidedProblemWorkspace definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition}
     renderVisual={({ run, step }) => {
       const nodes = run.input.map((value, id) => ({ id, value }))
       const pointers = [{ id: step.slow, label: 'slow', tone: 'primary' }]

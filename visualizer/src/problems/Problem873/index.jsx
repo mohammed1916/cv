@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
@@ -31,7 +32,7 @@ const definition = {
 }
 
 export default function LongestFibSubseq() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="arr" length={run.input.length} active={step.k} valueAt={i => run.input[i]} roleAt={i => (i === step.j ? 'left' : i === step.i ? 'right' : '')} />
     <DPTable title="dp[j][k] (rows j, columns k)" values={step.dp} activeCell={step.k >= 0 ? { row: step.j, column: step.k } : null}
       relatedCells={step.i >= 0 && step.i < step.j ? [{ row: step.i, column: step.j }] : []} rowLabels={run.input} columnLabels={run.input} />

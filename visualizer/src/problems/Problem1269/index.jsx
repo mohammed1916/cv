@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -27,7 +28,7 @@ const definition = {
 }
 
 export default function StayInSamePlace() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <DPTable title="Ways by step (rows) and index (columns)" values={step.table}
       activeCell={step.position >= 0 ? { row: step.step, column: step.position } : null} />
     <output aria-label="Result">{step.total === null ? `Steps so far: ${step.step} of ${run.input.steps}` : `Answer: ${step.total}`}</output>

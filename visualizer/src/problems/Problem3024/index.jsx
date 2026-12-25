@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -55,7 +56,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function TypeOfTriangle() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Sorting puts the longest side last. Three sides form a triangle only when the two shorter sides add up to more than the longest.</p>
     <p>After that check, equal sides decide the name: all three equal, exactly two equal, or none equal.</p>
   </>} />

@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python, pythonLineMap, examples } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   question: "Count the steps where the flipped bits form a prefix of ones.",
@@ -20,7 +21,7 @@ const definition = {
 }
 
 export default function NumberOfTimesBinaryStringIsPrefixAligned() {
-  return <GuidedProblemWorkspace definition={definition}
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />}
     renderVisual={({ run, step }) => <>
       <IndexedSequence label="flips" length={run.input.flips.length} valueAt={i => run.input.flips[i]} active={step.i - 1}
         roleAt={i => (i < step.i ? 'flipped' : '')} />

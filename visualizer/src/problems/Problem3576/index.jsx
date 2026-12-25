@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import FlipView from './FlipView'
@@ -37,7 +38,7 @@ const edgeCases = {
 }
 
 export default function TransformArrayToAllEqualElements() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>The final array is all 1 or all -1, so only two targets need checking. Scanning from the left, the first wrong entry can only be fixed by the pair that starts on it, because the pair to its left would break an entry already settled.</p>
     <p>That leaves no choices, so the sweep gives the fewest moves for that target. A move changes two signs at once, so the number of wrong entries keeps its parity; if that number is odd, the last entry ends up wrong however the moves are made.</p>
   </>} />

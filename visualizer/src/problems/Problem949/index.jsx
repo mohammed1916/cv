@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function LargestTime() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => <>
     <IndexedSequence label="Ordering as H H : M M" length={4} valueAt={i => step.perm[i]} roleAt={() => step.phase === 'invalid' ? 'dropped' : step.phase === 'better' ? 'match' : ''} />
     <RecordStateTable label="Current ordering read as HH:MM" columns={['hours', 'minutes', 'valid time']} rows={[(() => {
       const [h1, h2, m1, m2] = step.perm

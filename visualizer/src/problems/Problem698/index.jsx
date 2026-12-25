@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
@@ -31,7 +32,7 @@ const definition = {
 }
 
 export default function PartitionKSubsets() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Numbers in descending order" length={[...run.input.nums].sort((a, b) => b - a).length} active={step.index ?? -1}
       valueAt={i => [...run.input.nums].sort((a, b) => b - a)[i]} roleAt={i => (i === step.index ? 'placing' : '')} />
     <RecordStateTable label={`Buckets (target ${step.target ?? '…'})`} columns={['bucket', 'sum']}

@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import LeagueView from './LeagueView'
 import { buildTrace, parseInput, code, sql, python, phases, inputLabel, complexity, examples, url } from './algorithm'
@@ -17,7 +18,7 @@ const edgeCases = {
 }
 
 export default function PremierLeagueTableRankingII() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep}
    
     renderReasoning={() => <>
       <p>{meta.description}</p>

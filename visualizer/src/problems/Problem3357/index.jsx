@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -59,7 +60,7 @@ const edgeCases = {
 }
 
 export default function MinimizeMaxAdjacentDifference() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each -1 may take either x or y, so the order of choices matters. A dynamic program over positions tracks the lowest largest gap reachable with each choice.</p>
     <p>Clamping x and y into the range of known values never makes the largest gap worse, so only pairs inside that range need checking.</p>
   </>} />

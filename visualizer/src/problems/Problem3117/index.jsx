@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { template } from './templates'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -51,7 +52,7 @@ const edgeCases = {
 }
 
 export default function MinSumOfValues() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} template={template} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} template={template} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>A piece is charged its last element, so a piece that ends at position i pays nums[i - 1] on top of the best cost before it.</p>
   </>} />

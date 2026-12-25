@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -48,7 +49,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function MatrixSimilarity() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Rotating a row by k positions returns it to the start exactly when the values repeat with that period. Even rows move right and odd rows move left, so the matrix is similar only when every row matches its own rotation.</p>
     <p>Only k modulo the row length matters, since a full turn changes nothing.</p>
   </>} />

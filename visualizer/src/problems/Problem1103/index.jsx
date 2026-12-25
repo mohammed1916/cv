@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function DistributeCandies() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Candies per person" length={run.input.numPeople} valueAt={i => step.totals[i]}
       active={step.person} indexOffset={0} roleAt={i => (i === step.person ? 'receiving' : '')} />
     <output aria-label="Candies left">{`Candies left: ${step.left}`}</output>

@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function SortDiagonally() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ step }) => <>
     <MatrixGrid label="Matrix" matrix={step.mat} highlightedCells={step.cells.map(([row, col]) => ({ row, col }))} />
     <output aria-label="Diagonal status">{step.message}</output>
   </>} renderReasoning={() => <>

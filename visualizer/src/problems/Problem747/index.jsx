@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -31,7 +32,7 @@ const definition = {
 }
 
 export default function LargestAtLeastTwice() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="nums (largest and second largest marked)" length={run.input.length} active={step.i}
       valueAt={i => run.input[i]}
       roleAt={i => (i === step.best ? 'largest' : step.second !== null && run.input[i] === step.second && i <= step.i ? 'second' : '')} />

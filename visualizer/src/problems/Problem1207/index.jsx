@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases, inputLabel, complexity, examples } from './algorithm'
@@ -67,7 +68,7 @@ const edgeCases = {
 }
 
 export default function UniqueOccurrencesWorkspace() {
-  return <GuidedProblemWorkspace
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
     definition={definition}
     edgeCases={edgeCases}
     renderVisual={({ step }) => <UniqueOccurrencesVisual step={step} />}

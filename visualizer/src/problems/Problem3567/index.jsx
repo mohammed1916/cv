@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import MatrixGrid from '../../components/shared/MatrixGrid'
@@ -44,7 +45,7 @@ const edgeCases = {
 }
 
 export default function SlidingMinDifference() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Equal values are one value for this problem: the gap is taken between distinct values in the window, so a window of repeated numbers has a gap of 0.</p>
     <p>Sorting the distinct values puts the closest pair next to each other, so only neighboring gaps need checking.</p>
   </>} />

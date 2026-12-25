@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import DebounceView from './DebounceView'
@@ -41,7 +42,7 @@ const edgeCases = {
 }
 
 export default function Debounce() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition}
     renderVisual={renderVisual}
     renderReasoning={() => <>
       <p>Each call cancels the pending run and starts a new wait. Only a call followed by a quiet gap of at least the wait time actually runs.</p>

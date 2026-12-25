@@ -23,6 +23,7 @@ const definition = {
 }
 
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
+import OverviewVisual from './OverviewVisual'
 
 const tile = { minWidth: 52, padding: 12, textAlign: 'center', fontFamily: 'monospace', border: '1px solid var(--border)', borderRadius: 8, color: 'var(--text)', background: 'var(--surface2)' }
 
@@ -37,7 +38,7 @@ function StoneRow({ values, start, take }) {
 }
 
 export default function StoneGameIII() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => {
     const { values, start, take, best, option, winner } = step.snapshot
     const n = values.length
     // Each start depends on the next one to three cells of the table (the table has one extra cell for the empty suffix).

@@ -1,11 +1,41 @@
+const CSS = `
+.ov3939{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3939 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3939-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3939-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3939-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3939-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3939-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3939-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3939-s{opacity:0;animation:ov3939-w 16s infinite}
+.ov3939-c0{animation-delay:0s}
+.ov3939-c1{animation-delay:4s}
+.ov3939-c2{animation-delay:8s}
+.ov3939-c3{animation-delay:12s}
+@keyframes ov3939-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3939 *{animation:none!important}.ov3939-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
   return (
-    <figure className="ov-3939" aria-label={"Overview of problem 3939: Count independent subsets by sum mod k"}>
-      <style>{".ov-3939{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3939 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3939 .ov3939-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3939 .ov3939-hl{fill:var(--primary);opacity:.25}\n.ov-3939 .ov3939-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3939 .ov3939-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3939 .ov3939-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3939 .ov3939-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3939 .ov3939-bar{fill:var(--primary);opacity:.8}\n.ov-3939 .ov3939-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3939 .ov3939-edge,.ov-3939 .ov3939-axis,.ov-3939 .ov3939-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3939 .ov3939-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3939 .ov3939-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3939 .ov3939-n0,.ov-3939 .ov3939-n1,.ov-3939 .ov3939-n2,.ov-3939 .ov3939-n3,.ov-3939 .ov3939-n4,.ov-3939 .ov3939-n5,.ov-3939 .ov3939-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3939 *{animation:none!important}}\n@keyframes ov3939-nd0{0%{opacity:.35}0%{opacity:.35}5%{opacity:1}100%{opacity:1}}.ov3939-n0{animation:ov3939-nd0 8.5s linear infinite}@keyframes ov3939-nd1{0%{opacity:.35}14.29%{opacity:.35}19.29%{opacity:1}100%{opacity:1}}.ov3939-n1{animation:ov3939-nd1 8.5s linear infinite}@keyframes ov3939-nd2{0%{opacity:.35}28.57%{opacity:.35}33.57%{opacity:1}100%{opacity:1}}.ov3939-n2{animation:ov3939-nd2 8.5s linear infinite}@keyframes ov3939-nd3{0%{opacity:.35}42.86%{opacity:.35}47.86%{opacity:1}100%{opacity:1}}.ov3939-n3{animation:ov3939-nd3 8.5s linear infinite}@keyframes ov3939-nd4{0%{opacity:.35}57.14%{opacity:.35}62.14%{opacity:1}100%{opacity:1}}.ov3939-n4{animation:ov3939-nd4 8.5s linear infinite}@keyframes ov3939-nd5{0%{opacity:.35}71.43%{opacity:.35}76.43%{opacity:1}100%{opacity:1}}.ov3939-n5{animation:ov3939-nd5 8.5s linear infinite}@keyframes ov3939-nd6{0%{opacity:.35}85.71%{opacity:.35}90.71%{opacity:1}100%{opacity:1}}.ov3939-n6{animation:ov3939-nd6 8.5s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <line x1="160" y1="24" x2="90" y2="64" className="ov3939-edge"/><line x1="160" y1="24" x2="230" y2="64" className="ov3939-edge"/><line x1="90" y1="64" x2="55" y2="108" className="ov3939-edge"/><line x1="90" y1="64" x2="125" y2="108" className="ov3939-edge"/><line x1="230" y1="64" x2="195" y2="108" className="ov3939-edge"/><line x1="230" y1="64" x2="265" y2="108" className="ov3939-edge"/><circle cx="160" cy="24" r="15" className="ov3939-cell ov3939-n0"/><text x="160" y="28" className="ov3939-t">{"1"}</text><circle cx="90" cy="64" r="15" className="ov3939-cell ov3939-n1"/><text x="90" y="68" className="ov3939-t">{"2"}</text><circle cx="230" cy="64" r="15" className="ov3939-cell ov3939-n2"/><text x="230" y="68" className="ov3939-t">{"3"}</text><circle cx="55" cy="108" r="15" className="ov3939-cell ov3939-n3"/><text x="55" y="112" className="ov3939-t">{"4"}</text><circle cx="125" cy="108" r="15" className="ov3939-cell ov3939-n4"/><text x="125" y="112" className="ov3939-t">{"5"}</text><circle cx="195" cy="108" r="15" className="ov3939-cell ov3939-n5"/><text x="195" y="112" className="ov3939-t">{"6"}</text><circle cx="265" cy="108" r="15" className="ov3939-cell ov3939-n6"/><text x="265" y="112" className="ov3939-t">{"7"}</text><text x="160" y="140" className="ov3939-cap">{"no two picks touch"}</text>
+    <figure className="ov3939" aria-label="A rooted tree processed bottom up, keeping counts of subsets by sum modulo k with and without each node">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        <path className="ov3939-ln" d="M160 30 L90 80 M160 30 L230 80 M90 80 L60 130" />
+        <circle className="ov3939-b" cx={160} cy={30} r={16} /><text className="ov3939-t" x={160} y={30}>R</text>
+        <circle className="ov3939-b" cx={90} cy={80} r={16} /><text className="ov3939-t" x={90} y={80}>A</text>
+        <circle className="ov3939-b" cx={230} cy={80} r={16} /><text className="ov3939-t" x={230} y={80}>B</text>
+        <circle className="ov3939-b" cx={60} cy={130} r={16} /><text className="ov3939-t" x={60} y={130}>C</text>
+        <rect className="ov3939-hi ov3939-s ov3939-c0" x={42} y={116} width={36} height={28} rx={6} />
+        <text className="ov3939-d ov3939-s ov3939-c1" x={130} y={130}>C first: two states, picked and not picked</text>
+        <text className="ov3939-d ov3939-s ov3939-c2" x={180} y={62}>parent may pick a node only if its child is not picked</text>
+        <text className="ov3939-cap ov3939-s ov3939-c0" x={160} y={168}>Leaves start with their own two states</text>
+        <text className="ov3939-cap ov3939-s ov3939-c1" x={160} y={168}>Combine children bottom-up, sums modulo k</text>
+        <text className="ov3939-cap ov3939-s ov3939-c2" x={160} y={168}>No two picked nodes may be adjacent</text>
+        <text className="ov3939-cap ov3939-s ov3939-c3 ov3939-e" x={160} y={168}>Goal: count the valid subsets modulo k</text>
       </svg>
-      <figcaption>{"Count independent subsets by sum mod k"}</figcaption>
+      <figcaption>Process the tree bottom-up, tracking for each node the subset counts by sum modulo k with and without the node picked.</figcaption>
     </figure>
   )
 }

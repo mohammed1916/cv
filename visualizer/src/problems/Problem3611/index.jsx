@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, SAMPLE_TEXT } from './algorithm'
@@ -63,7 +64,7 @@ const edgeCases = {
 }
 
 export default function FindOverbookedEmployees() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Two meetings overlap when each starts before the other ends. Every pair is checked once.</p>
     <p>Touching meetings, where one ends exactly when the next starts, do not count as overlapping.</p>
   </>} />

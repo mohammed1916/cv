@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '1408',
@@ -72,7 +73,7 @@ const edgeCases = {
 }
 
 export default function AlgorithmPage() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Pairs, not self:</strong> a word always contains itself, so the comparison must skip the same entry and use a different word.</p>
     <p><strong>Stop early:</strong> one containing word is enough to record a word, so the inner loop stops at the first match.</p>
     <p><strong>Answer order:</strong> words are recorded in input order, so the result keeps the order the list was given in.</p>

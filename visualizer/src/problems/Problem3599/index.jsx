@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
@@ -43,7 +44,7 @@ const edgeCases = {
 }
 
 export default function PartitionArrayMinimizeXor() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Each piece costs the XOR of its values, and the pieces are contiguous and non-empty.</p>
     <p>The cell for p pieces and e values tries every start for the last piece and adds that piece's XOR to the best split before it.</p>
   </>} />

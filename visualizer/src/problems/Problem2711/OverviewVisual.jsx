@@ -1,29 +1,35 @@
 const css = `
-.ov2711{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2711 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2711 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2711 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2711-pulse 2.4s ease-in-out infinite}
-.ov2711 .arrow{color:var(--text-dim)}
-.ov2711 .lbl{color:var(--text-dim);font-size:12px}
-.ov2711 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2711 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2711 .move{animation:ov2711-move 2.6s ease-in-out infinite}
-.ov2711 .drop{animation:ov2711-drop 2.6s ease-in infinite}
-.ov2711 .blink{animation:ov2711-blink 2s steps(2,start) infinite}
-@keyframes ov2711-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2711-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2711-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2711-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2711 *{animation:none!important}}
+.ov2711{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2711 .goal{color:var(--text-dim);font-size:12px}
+.ov2711 .stack{display:grid;justify-items:center}
+.ov2711 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2711 .grid{display:grid;grid-template-columns:repeat(4,30px);gap:3px}
+.ov2711 .c{height:30px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:3px;background:var(--surface2);font-size:12px}
+.ov2711 .diag{background:var(--primary-glow);border-color:var(--primary);animation:ov2711-diag 9s infinite}
+.ov2711 .cur{outline:2px solid var(--primary);outline-offset:-2px}
+.ov2711 .s1{animation:ov2711-s1 9s infinite}
+.ov2711 .s2{animation:ov2711-s2 9s infinite}
+.ov2711 .s3{animation:ov2711-s3 9s infinite}
+@keyframes ov2711-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2711-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2711-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2711-diag{0%,30%{opacity:.3}40%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2711 *{animation:none!important}.ov2711 .s2,.ov2711 .s3{display:none}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2711" role="img" aria-label="Distinct value counts on diagonals">
+    <div className="ov2711" role="img" aria-label="Counting distinct values on the up-left and down-right diagonals of a cell">
       <style>{css}</style>
-      <div className="r"><div className="r"><span className="c hot ">1</span><span className="c ">2</span><span className="c ">1</span></div><div className="r"><span className="c ">2</span><span className="c hot ">3</span><span className="c ">1</span></div></div>
-      <div className="r"><div className="r"><span className="c hot move">x</span><span className="c hot move">y</span><span className="c hot move">z</span></div></div>
-      <div className="lbl">compare distinct values on each diagonal, cell by cell</div>
+      <div className="stack">
+        <div className="s1">For the highlighted cell, walk the diagonal up and left</div>
+        <div className="s2">Walk the diagonal down and right the other way, counting distinct values</div>
+        <div className="s3">Store |up-left count − down-right count| in that cell's answer</div>
+      </div>
+      <div className="grid">
+        {[1,2,3,4,2,5,6,7,3,8,9,10,4,11,12,13].map((v, i) => <span key={i} className={`c ${i === 5 ? 'cur' : ''} ${[0,1,4].includes(i) || i === 10 || i === 15 ? 'diag' : ''}`}>{v}</span>)}
+      </div>
+      <div className="goal">Goal: a matrix where each cell stores its diagonal difference</div>
     </div>
   )
 }

@@ -2,6 +2,7 @@ import authoredExamples0 from '../../config/examples/collection--2077.js';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { renderSequenceVisual } from '../families/sequenceStories/SequenceStory';
 import { definitions } from '../families/collectionStories/definitionGroups/requestsAndFrequencyBatch.js';
+import OverviewVisual from './OverviewVisual';
 
 const definition = { ...definitions[2077], examples: authoredExamples0 };
 
@@ -9,6 +10,7 @@ const definition = { ...definitions[2077], examples: authoredExamples0 };
 export default function Visualizer() {
   return (
     <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={({ step }) => renderSequenceVisual(step, definition)}
       renderReasoning={() => (

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
@@ -27,7 +28,7 @@ const definition = {
 }
 
 function GameOnGrowingTree() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <GameTreeScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <GameTreeScene run={run} step={step} />} />
 }
 
 export default withProblemStory(GameOnGrowingTree, storyGuide);

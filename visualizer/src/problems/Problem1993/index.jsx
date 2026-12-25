@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual';
 
 const definition = {
   number: '1993',
@@ -56,7 +57,8 @@ const edgeCases = {
 }
 
 export default function OperationsOnTree() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases}
+  return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases}
     renderVisual={renderVisual}
     renderReasoning={() => <p>A lock is local to one node. An upgrade is the only operation that touches descendants: it needs a locked descendant and no locked ancestor, then it releases those descendants and locks the node.</p>} />
 }

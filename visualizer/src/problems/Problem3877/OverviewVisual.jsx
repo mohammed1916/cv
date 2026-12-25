@@ -1,11 +1,43 @@
+const CSS = `
+.ov3877{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3877 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3877-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3877-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3877-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3877-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3877-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3877-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3877-s{opacity:0;animation:ov3877-w 16s infinite}
+.ov3877-c0{animation-delay:0s}
+.ov3877-c1{animation-delay:4s}
+.ov3877-c2{animation-delay:8s}
+.ov3877-c3{animation-delay:12s}
+@keyframes ov3877-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3877 *{animation:none!important}.ov3877-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
   return (
-    <figure className="ov-3877" aria-label={"Overview of problem 3877: Fewest removals to reach a target XOR"}>
-      <style>{".ov-3877{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3877 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3877 .ov3877-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3877 .ov3877-hl{fill:var(--primary);opacity:.25}\n.ov-3877 .ov3877-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3877 .ov3877-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3877 .ov3877-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3877 .ov3877-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3877 .ov3877-bar{fill:var(--primary);opacity:.8}\n.ov-3877 .ov3877-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3877 .ov3877-edge,.ov-3877 .ov3877-axis,.ov-3877 .ov3877-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3877 .ov3877-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3877 .ov3877-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3877 .ov3877-n0,.ov-3877 .ov3877-n1,.ov-3877 .ov3877-n2,.ov-3877 .ov3877-n3,.ov-3877 .ov3877-n4,.ov-3877 .ov3877-n5,.ov-3877 .ov3877-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3877 *{animation:none!important}}\n@keyframes ov3877-fl0{0%{opacity:.3}0%{opacity:.3}6%{opacity:1}100%{opacity:1}}.ov3877-f0{animation:ov3877-fl0 4.1s linear infinite}@keyframes ov3877-fl1{0%{opacity:.3}33.33%{opacity:.3}39.33%{opacity:1}100%{opacity:1}}.ov3877-f1{animation:ov3877-fl1 4.1s linear infinite}@keyframes ov3877-fl2{0%{opacity:.3}66.67%{opacity:.3}72.67%{opacity:1}100%{opacity:1}}.ov3877-f2{animation:ov3877-fl2 4.1s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <rect x="12" y="48" width="88" height="48" rx="6" className="ov3877-cell ov3877-f0"/><text x="56" y="76" className="ov3877-t">{"Fold XOR"}</text><path d="M101 72 h8" className="ov3877-arrow"/><rect x="110" y="48" width="88" height="48" rx="6" className="ov3877-cell ov3877-f1"/><text x="154" y="76" className="ov3877-t">{"Drop items"}</text><path d="M199 72 h8" className="ov3877-arrow"/><rect x="208" y="48" width="88" height="48" rx="6" className="ov3877-cell ov3877-f2"/><text x="252" y="76" className="ov3877-t">{"Hit target"}</text><text x="160" y="124" className="ov3877-cap">{"step by step"}</text>
+    <figure className="ov3877" aria-label="Elements 1 2 4 7 are kept or removed so the kept XOR hits the target 5">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 170" role="img" aria-hidden="true">
+        {[1, 2, 4, 7].map((v, i) => (
+          <g key={i}>
+            <rect className="ov3877-b" x={40 + i * 66} y={30} width={48} height={36} rx={7} />
+            <text className="ov3877-t" x={64 + i * 66} y={48}>{v}</text>
+          </g>
+        ))}
+        <g className="ov3877-s ov3877-c1"><rect className="ov3877-hi" x={40} y={30} width={48} height={36} rx={7} /><text className="ov3877-d" x={64} y={82}>XOR 0 to 1 reachable</text></g>
+        <g className="ov3877-s ov3877-c2"><rect className="ov3877-hi" x={106} y={30} width={48} height={36} rx={7} /><rect className="ov3877-hi" x={172} y={30} width={48} height={36} rx={7} /><text className="ov3877-d" x={160} y={82}>keep 2 and 4 as well</text></g>
+        <g className="ov3877-s ov3877-c3"><path className="ov3877-ln" d="M238 30 L286 66 M286 30 L238 66" /><text className="ov3877-t" x={262} y={82}>7 removed</text></g>
+        <text className="ov3877-cap ov3877-s ov3877-c0" x={160} y={122}>Target XOR is 5; start with the empty subset (XOR 0)</text>
+        <text className="ov3877-cap ov3877-s ov3877-c1" x={160} y={122}>Add 1: new XOR values become reachable</text>
+        <text className="ov3877-cap ov3877-s ov3877-c2" x={160} y={122}>Keep the subset that reaches XOR 5</text>
+        <text className="ov3877-cap ov3877-s ov3877-c3 ov3877-e" x={160} y={122}>Goal: keep the largest such subset, remove the rest</text>
+        <text className="ov3877-d" x={160} y={150}>Kept values are highlighted; removed values are crossed out</text>
       </svg>
-      <figcaption>{"Fewest removals to reach a target XOR"}</figcaption>
+      <figcaption>Keep the largest subset whose XOR equals the target; every other element is removed.</figcaption>
     </figure>
   )
 }

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { template } from './templates'
@@ -47,7 +48,7 @@ const edgeCases = {
 }
 
 export default function KDisjointStrength() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} template={template} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} template={template} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The strength formula alternates signs across the chosen subarrays, and each weight shrinks by one, so the position of a subarray matters.</p>
     <p>Two states per count are enough: whether the current element is inside the latest subarray or not.</p>
   </>} />

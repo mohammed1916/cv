@@ -1,5 +1,6 @@
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import OverviewVisual from './OverviewVisual'
 import IndexedSequence from "../../components/shared/IndexedSequence";
 import TabSwitch from "../../components/shared/TabSwitch";
 import "./MinimumScore.css";
@@ -322,7 +323,7 @@ export default function MinimumScoreVisualizer() {
           { value: "tracker", label: "Solution 2 · Three smallest and largest" },
         ]}
       />
-      <GuidedProblemWorkspace
+      <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
         key={approach}
         edgeCases={edgeCases}
         definition={definition}

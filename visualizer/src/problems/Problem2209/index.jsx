@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual';
 import FloorView from './FloorView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -45,6 +46,7 @@ const edgeCases = {
 export default function Problem2209Visualizer() {
   return (
     <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />}
       definition={definition} edgeCases={edgeCases}
       renderVisual={renderVisual}
       renderReasoning={({ step }) => (

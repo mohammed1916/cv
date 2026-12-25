@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import IntervalView from '../../components/shared/IntervalView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -51,7 +52,7 @@ const edgeCases = {
 }
 
 export default function FindOverlappingShiftsII() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Each shift becomes a start event (+1) and an end event (-1). Ends sort before starts at the same minute, so back-to-back shifts never overlap.</p>
     <p>The running total per employee gives the peak. Each pair where one shift starts before another ends adds the shared minutes to the total.</p>

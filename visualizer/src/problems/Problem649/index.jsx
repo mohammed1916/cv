@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function DotaSenate() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Senate in seat order" length={run.input.length} active={-1}
       valueAt={i => run.input[i]}
       roleAt={i => (step.banned === i ? 'banned' : step.acting === i ? 'acting' : '')} />

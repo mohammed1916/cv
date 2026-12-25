@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import HeapView from '../../components/shared/HeapView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -42,7 +43,7 @@ const edgeCases = {
 }
 
 export default function KthSmallestMatrixSum() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each row is merged into the kept sums with a heap. Each entry is a pair of a kept sum and a column in the row, so the heap always yields the next smallest combination.</p>
     <p>Only k sums are kept per row, because a larger sum can never reach the k-th smallest overall.</p>
   </>} />

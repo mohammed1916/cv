@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import authoredExamples0 from '../../config/examples/collection--1191.js';
 
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
@@ -18,7 +19,7 @@ const definition = {
 const shown = value => (value === null || value === undefined ? 'not computed' : String(value));
 
 function KConcatenationMaximum() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const s = step.snapshot;
     return <>
       <IndexedSequence label="One copy of the array" length={run.input.arr.length} active={s.index ?? -1}

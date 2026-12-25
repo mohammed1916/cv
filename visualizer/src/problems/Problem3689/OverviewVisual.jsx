@@ -1,47 +1,36 @@
-// Overview visual for Problem 3689: a looping picture of the task, with invented labels only.
-const T = ["8","3","9","5"]
-const INPUT = "values and k"
-const GOAL = "Pick k values for the largest total"
+// Overview visual for Problem 3689: no subarray is wider than the whole array, so repeating the full array k times gives the best total.
+const GOAL = 'Choose the whole array k times, since no subarray range beats it'
+
+const VALS = [2, 9, 4]
 
 export default function OverviewVisual() {
   return (
     <div className="ov3689" role="img" aria-label={GOAL}>
       <style>{`
-.ov3689{display:grid;gap:10px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13px}
-.ov3689 .in{justify-self:start;font-family:monospace;color:var(--text-dim);border:1px dashed var(--border);border-radius:6px;padding:2px 8px}
-.ov3689 .stage{display:flex;justify-content:center;min-height:60px;align-items:center}
+.ov3689{display:grid;gap:8px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13px}
+.ov3689 svg{width:100%;max-width:440px;height:auto;justify-self:center}
+.ov3689 .cell{fill:var(--surface);stroke:var(--border)}
+.ov3689 .span{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:5 3;animation:ov3689-span 6s steps(1,end) infinite}
+.ov3689 .txt{font:600 13px monospace;fill:var(--text);text-anchor:middle;dominant-baseline:middle}
+.ov3689 .lbl{font:12px sans-serif;fill:var(--text-dim);text-anchor:middle}
+@keyframes ov3689-span{0%{transform:translateX(0)}50%{transform:translateX(0)}100%{transform:translateX(0)}}
+.ov3689 .cap{text-align:center;color:var(--text-dim);min-height:1.4em}
 .ov3689 .goal{color:var(--primary);font-weight:600;text-align:center}
-.ov3689 .chip{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:30px;padding:0 6px;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-family:monospace;font-size:12px;box-sizing:border-box}
-@keyframes ov3689-on{0%,100%{background:var(--surface);border-color:var(--border)}20%,50%{background:color-mix(in srgb,var(--primary) 35%,transparent);border-color:var(--primary)}}
-.ov3689 .row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center;position:relative}
-.ov3689 .on{animation:ov3689-on 3.40s ease-in-out infinite}
-.ov3689 .col{display:flex;flex-direction:column-reverse;gap:6px;align-items:center}
-.ov3689 .col .chip{min-width:80px}
-.ov3689 .grid{display:grid;gap:6px;justify-content:center}
-.ov3689 .tree{display:flex;flex-direction:column;gap:6px;align-items:center}
-.ov3689 .lvl{display:flex;gap:10px;justify-content:center}
-.ov3689 .arr{color:var(--text-dim)}
-.ov3689 .dot{position:absolute;left:0;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--primary);animation:ov3689-dot 3.40s linear infinite}
-.ov3689 .row{position:relative}
-@keyframes ov3689-dot{from{left:0%}to{left:95%}}
-.ov3689 .col2{display:flex;flex-direction:column;gap:8px;align-items:center}
-.ov3689 .mid{color:var(--text-dim);font-size:12px}
-.ov3689 .piece{display:inline-block;padding:4px 8px;border-radius:6px;background:color-mix(in srgb,var(--primary) 18%,transparent);border:1px solid var(--primary);font-family:monospace;font-size:12px;animation:ov3689-split 3.40s ease-in-out infinite}
-@keyframes ov3689-split{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes ov3689-push{0%{opacity:0;transform:translateY(-10px)}12%,70%{opacity:1;transform:none}85%,100%{opacity:.15;transform:none}}
-.ov3689 .bar{display:flex;align-items:center;gap:8px;width:100%}
-.ov3689 .bl{min-width:44px;font-family:monospace;font-size:12px;color:var(--text-dim)}
-.ov3689 .bfill{display:block;height:10px;border-radius:5px;background:var(--primary)}
-@keyframes ov3689-grow{0%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}
-.ov3689 .bfill{transform-origin:left}
-.ov3689 .zig{display:flex;align-items:flex-end;gap:8px;height:90px}
-.ov3689 .zcol{display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%}
-.ov3689 .zbar{display:block;width:18px;background:var(--primary);border-radius:4px;animation:ov3689-zig 3.40s ease-in-out infinite;transform-origin:bottom}
-@keyframes ov3689-zig{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
 @media (prefers-reduced-motion: reduce){.ov3689 *{animation:none!important}}
 `}</style>
-      <div className="in">{INPUT}</div>
-      <div className="stage"><div className="col">{T.map((t, i) => <span key={i} className="chip on" style={{animation:'ov3689-push 5.10s ease-out ' + (i * 0.9).toFixed(2) + 's infinite both'}}>{t}</span>)}</div></div>
+      <svg viewBox="0 0 440 150" aria-hidden="true">
+        <text className="lbl" x="220" y="14">Widest span is max minus min over the whole array</text>
+        {VALS.map((v, i) => (
+          <g key={i}>
+            <rect className="cell" x={80 + i * 80} y="30" width="54" height="34" rx="6" />
+            <text className="txt" x={107 + i * 80} y="47">{v}</text>
+          </g>
+        ))}
+        <rect className="span" x="70" y="22" width="280" height="50" rx="8" />
+        <text className="lbl" x="220" y="100">Range 9 minus 2 = 7; any smaller piece has a range no larger</text>
+        <text className="lbl" x="220" y="130">Repeat the full array k times: total is k times that range</text>
+      </svg>
+      <div className="cap">The full array has the widest range, so every repeat contributes the maximum.</div>
       <div className="goal">{GOAL}</div>
     </div>
   )

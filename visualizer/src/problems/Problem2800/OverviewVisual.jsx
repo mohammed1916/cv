@@ -1,29 +1,32 @@
 const css = `
-.ov2800{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2800 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2800 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2800 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2800-pulse 2.4s ease-in-out infinite}
-.ov2800 .arrow{color:var(--text-dim)}
-.ov2800 .lbl{color:var(--text-dim);font-size:12px}
-.ov2800 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2800 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2800 .move{animation:ov2800-move 2.6s ease-in-out infinite}
-.ov2800 .drop{animation:ov2800-drop 2.6s ease-in infinite}
-.ov2800 .blink{animation:ov2800-blink 2s steps(2,start) infinite}
-@keyframes ov2800-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2800-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2800-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2800-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2800 *{animation:none!important}}
+.ov2800{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2800 .goal{color:var(--text-dim);font-size:12px}
+.ov2800 .stack{display:grid;justify-items:center}
+.ov2800 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2800 .row{display:flex;gap:6px;align-items:center;font-size:13px;font-family:monospace}
+.ov2800 .c{padding:4px 8px;border:1px solid var(--border);border-radius:5px;background:var(--surface2)}
+.ov2800 .ovl{color:var(--primary);font-weight:600;animation:ov2800-ovl 9s infinite}
+.ov2800 .s1{animation:ov2800-s1 9s infinite}
+.ov2800 .s2{animation:ov2800-s2 9s infinite}
+.ov2800 .s3{animation:ov2800-s3 9s infinite}
+@keyframes ov2800-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2800-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2800-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2800-ovl{0%,30%{opacity:.4}40%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2800 *{animation:none!important}.ov2800 .s2,.ov2800 .s3{display:none}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2800" role="img" aria-label="Shortest string containing three strings">
+    <div className="ov2800" role="img" aria-label="Trying every order of three strings and merging neighbours by their largest overlap">
       <style>{css}</style>
-      <div className="r"><span className="c ">ab</span><span className="c move">bc</span><span className="c ">cd</span></div>
-      <div className="r"><span className="c hot">merge overlaps: abcd</span></div>
-      <div className="lbl">try all orders, merge the largest overlap</div>
+      <div className="stack">
+        <div className="s1">Try all six orders of the three strings</div>
+        <div className="s2">For each order, merge neighbours with their largest overlap</div>
+        <div className="s3">Keep the shortest merged result</div>
+      </div>
+      <div className="row"><span className="c">abc</span><span className="ovl">overlap "c"</span><span className="c">cde</span><span>→ abcde</span></div>
+      <div className="goal">Goal: the shortest string containing all three as substrings</div>
     </div>
   )
 }

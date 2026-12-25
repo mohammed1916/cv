@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, PREDICATES } from './algorithm'
@@ -57,7 +58,7 @@ const edgeCases = {
 }
 
 export default function FilterElementsFromArray() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition}
     renderVisual={renderVisual}
     renderReasoning={({ step }) => <>
       <p>The callback is called once per element with that element and its index. A truthy answer keeps the element; a falsy answer drops it.</p>

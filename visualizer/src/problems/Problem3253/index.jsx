@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import MinCostStringView from "./MinCostStringView";
 import { code, python, parseInput, buildTrace } from "./algorithm.js";
@@ -47,7 +48,7 @@ const edgeCases = {
 
 export default function ConstructStringWithMinimumCost() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep}
      
       renderReasoning={({ run, step }) => (

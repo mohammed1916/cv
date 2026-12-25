@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -23,7 +24,7 @@ const definition = {
 }
 
 export default function SearchSuggestions() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const { sorted, prefix, matches, scan, result } = step.snapshot
     return <>
       <div role="img" aria-label="Sorted products" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>

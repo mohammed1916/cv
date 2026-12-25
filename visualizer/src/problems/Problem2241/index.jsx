@@ -1,5 +1,6 @@
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual';
 import OperationLog from '../../components/shared/OperationLog'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -55,6 +56,7 @@ const edgeCases = {
 
 export default function AtmMachine() {
   return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+      renderOverview={() => <OverviewVisual />}
     <p>The machine always tries the largest note first. Each note value is used as many times as it fits the remaining amount and the stock allows.</p>
     <p>If something is left at the end, the request is refused and the stock stays unchanged. The greedy order is the rule the problem asks for, not the fewest notes overall.</p>
   </>} />

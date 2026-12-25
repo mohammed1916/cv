@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function DesignExcelSum() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <DPTable title="Sheet values" values={step.grid} activeCell={step.cell} relatedCells={step.refs} rowLabels={run.rowLabels} columnLabels={run.columnLabels} />
     <output aria-label="Value">{step.value === null ? 'No value returned by this operation' : `Value: ${step.value}`}</output>
   </>} renderReasoning={() => <>

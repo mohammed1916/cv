@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/random-flip-matrix.js';
@@ -26,7 +27,7 @@ const definition = {
 }
 
 function RandomFlipMatrixVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderReasoning={() => <p>{"Sampling must exclude previously flipped cells until reset; reset restores the full available population."}</p>} renderVisual={({ run, step }) => <RandomFlipMatrixScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderReasoning={() => <p>{"Sampling must exclude previously flipped cells until reset; reset restores the full available population."}</p>} renderVisual={({ run, step }) => <RandomFlipMatrixScene run={run} step={step} />} />
 }
 
 export default RandomFlipMatrixVisualizer;

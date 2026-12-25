@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import authoredExamples0 from '../../config/examples/collection--534.js';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { renderSequenceVisual } from '../families/sequenceStories/SequenceStory';
@@ -22,6 +23,6 @@ const edgeCases = {
 }
 
 export default function Problem534Visualizer() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
     renderReasoning={({ step }) => <><p>{step.message}</p><p>{"Sort each player timeline and keep a running total. The total for a date is the sum of every earlier score, and days without activity add nothing."}</p></>} />
 }

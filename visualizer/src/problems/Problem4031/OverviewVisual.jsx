@@ -1,11 +1,45 @@
+const CSS = `
+.ov4031{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov4031 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov4031-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4031-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4031-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov4031-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov4031-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov4031-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov4031-s{opacity:0;animation:ov4031-w 16s infinite}
+.ov4031-c0{animation-delay:0s}
+.ov4031-c1{animation-delay:4s}
+.ov4031-c2{animation-delay:8s}
+.ov4031-c3{animation-delay:12s}
+@keyframes ov4031-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov4031 *{animation:none!important}.ov4031-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
+  const v = [1, 2, 4, 5, 9]
   return (
-    <figure className="ov-4031" aria-label={"Overview of problem 4031: Missing numbers as merged ranges"}>
-      <style>{".ov-4031{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-4031 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-4031 .ov4031-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-4031 .ov4031-hl{fill:var(--primary);opacity:.25}\n.ov-4031 .ov4031-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-4031 .ov4031-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-4031 .ov4031-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-4031 .ov4031-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-4031 .ov4031-bar{fill:var(--primary);opacity:.8}\n.ov-4031 .ov4031-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-4031 .ov4031-edge,.ov-4031 .ov4031-axis,.ov-4031 .ov4031-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-4031 .ov4031-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-4031 .ov4031-cursor{stroke:var(--primary);stroke-width:2}\n.ov-4031 .ov4031-n0,.ov-4031 .ov4031-n1,.ov-4031 .ov4031-n2,.ov-4031 .ov4031-n3,.ov-4031 .ov4031-n4,.ov-4031 .ov4031-n5,.ov-4031 .ov4031-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-4031 *{animation:none!important}}\n@keyframes ov4031-sweep{0%{transform:translateX(0)}100%{transform:translateX(280px)}}.ov4031-cursor{animation:ov4031-sweep 6s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <line x1="20" y1="120" x2="300" y2="120" className="ov4031-axis"/><rect x="48" y="34" width="28" height="14" rx="6" className="ov4031-cell ov4031-span"/><rect x="160" y="54" width="0" height="14" rx="6" className="ov4031-cell ov4031-span"/><rect x="244" y="74" width="56" height="14" rx="6" className="ov4031-cell ov4031-span"/><line x1="20" y1="24" x2="20" y2="118" className="ov4031-cursor"/><text x="160" y="140" className="ov4031-cap">{"merge consecutive missing"}</text>
+    <figure className="ov4031" aria-label="Present values sorted, then the gaps inside the range merged into consecutive missing ranges">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        <line className="ov4031-ln" x1={20} y1={70} x2={300} y2={70} />
+        {v.map((x, i) => (
+          <g key={x}>
+            <rect className="ov4031-b" x={24 + i * 56} y={52} width={36} height={30} rx={6} />
+            <text className="ov4031-t" x={42 + i * 56} y={67}>{x}</text>
+          </g>
+        ))}
+        <rect className="ov4031-hi ov4031-s ov4031-c1" x={24 + 56 * 2 + 36} y={44} width={14} height={46} rx={4} />
+        <text className="ov4031-d ov4031-s ov4031-c1" x={180} y={36}>missing 3</text>
+        <rect className="ov4031-hi ov4031-s ov4031-c2" x={24 + 56 * 3 + 36} y={44} width={40} height={46} rx={4} />
+        <text className="ov4031-d ov4031-s ov4031-c2" x={232} y={36}>missing 6 to 8 merged</text>
+        <text className="ov4031-cap ov4031-s ov4031-c0" x={160} y={120}>Sort the values that are present</text>
+        <text className="ov4031-cap ov4031-s ov4031-c1" x={160} y={120}>Walk gaps inside the range</text>
+        <text className="ov4031-cap ov4031-s ov4031-c2" x={160} y={120}>Merge consecutive missing numbers into ranges</text>
+        <text className="ov4031-cap ov4031-s ov4031-c3 ov4031-e" x={160} y={160}>Goal: missing ranges in order</text>
       </svg>
-      <figcaption>{"Missing numbers as merged ranges"}</figcaption>
+      <figcaption>Sort the values that are present, then walk the gaps inside [lower, upper] and merge consecutive missing numbers into ranges.</figcaption>
     </figure>
   )
 }

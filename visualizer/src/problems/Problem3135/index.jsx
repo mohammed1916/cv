@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json';
 import CommonRunView from "./CommonRunView";
 import { code, python, parseInput, buildTrace } from "./algorithm.js";
@@ -48,7 +49,7 @@ const edgeCases = {
 
 export default function EqualizeByEndsVisualizer() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition} edgeCases={edgeCases}
       renderVisual={renderVisualStep}
       renderReasoning={({ run, step }) => (

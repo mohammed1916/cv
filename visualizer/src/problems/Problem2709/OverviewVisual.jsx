@@ -1,29 +1,44 @@
 const css = `
-.ov2709{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2709 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2709 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2709 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2709-pulse 2.4s ease-in-out infinite}
-.ov2709 .arrow{color:var(--text-dim)}
-.ov2709 .lbl{color:var(--text-dim);font-size:12px}
-.ov2709 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2709 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2709 .move{animation:ov2709-move 2.6s ease-in-out infinite}
-.ov2709 .drop{animation:ov2709-drop 2.6s ease-in infinite}
-.ov2709 .blink{animation:ov2709-blink 2s steps(2,start) infinite}
-@keyframes ov2709-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2709-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2709-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2709-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2709 *{animation:none!important}}
+.ov2709{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2709 .goal{color:var(--text-dim);font-size:12px}
+.ov2709 .stack{display:grid;justify-items:center}
+.ov2709 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2709 svg{width:280px;height:140px}
+.ov2709 .e{stroke:var(--border);stroke-width:2;stroke-dasharray:80;stroke-dashoffset:80;animation:ov2709-e 9s infinite}
+.ov2709 .e2{animation-delay:1.5s}
+.ov2709 .e3{animation-delay:3s}
+.ov2709 .idx{fill:var(--surface2);stroke:var(--border)}
+.ov2709 .hub{fill:var(--primary-glow);stroke:var(--primary)}
+.ov2709 text{fill:var(--text);font-size:11px;text-anchor:middle;dominant-baseline:middle}
+.ov2709 .s1{animation:ov2709-s1 9s infinite}
+.ov2709 .s2{animation:ov2709-s2 9s infinite}
+.ov2709 .s3{animation:ov2709-s3 9s infinite}
+@keyframes ov2709-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2709-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2709-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2709-e{0%,25%{stroke-dashoffset:80}45%,100%{stroke-dashoffset:0}}
+@media (prefers-reduced-motion: reduce){.ov2709 *{animation:none!important}.ov2709 .s2,.ov2709 .s3{display:none}.ov2709 .e{stroke-dashoffset:0}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2709" role="img" aria-label="Connected indices by shared factor">
+    <div className="ov2709" role="img" aria-label="Indices linked through shared prime factors">
       <style>{css}</style>
-      <div className="r"><span className="c ">6</span></div>
-      <div className="r"><span className="c move">gcd &gt; 1 links two indices</span></div>
-      <div className="lbl">every index must reach every other through shared factors</div>
+      <div className="stack">
+        <div className="s1">Indices 0, 1, 2 hold 6, 10, 15</div>
+        <div className="s2">Each shared prime (2, 5, 3) is a hub that links its indices</div>
+        <div className="s3">All three indices reach each other through hubs, so the answer is true</div>
+      </div>
+      <svg viewBox="0 0 280 140">
+        <line className="e" x1="60" y1="30" x2="140" y2="70" />
+        <line className="e e2" x1="140" y1="70" x2="220" y2="30" />
+        <line className="e e3" x1="60" y1="30" x2="220" y2="30" />
+        <circle className="idx" cx="60" cy="30" r="18" /><text x="60" y="30">6</text>
+        <circle className="idx" cx="220" cy="30" r="18" /><text x="220" y="30">15</text>
+        <circle className="idx" cx="140" cy="100" r="18" /><text x="140" y="100">10</text>
+        <rect className="hub" x="130" y="62" width="20" height="16" rx="3" /><text x="140" y="70" style={{fontSize: 9}}>2</text>
+      </svg>
+      <div className="goal">Goal: can every index be reached from every other one?</div>
     </div>
   )
 }

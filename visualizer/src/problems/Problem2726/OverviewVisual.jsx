@@ -1,29 +1,34 @@
 const css = `
-.ov2726{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2726 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2726 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2726 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2726-pulse 2.4s ease-in-out infinite}
-.ov2726 .arrow{color:var(--text-dim)}
-.ov2726 .lbl{color:var(--text-dim);font-size:12px}
-.ov2726 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2726 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2726 .move{animation:ov2726-move 2.6s ease-in-out infinite}
-.ov2726 .drop{animation:ov2726-drop 2.6s ease-in infinite}
-.ov2726 .blink{animation:ov2726-blink 2s steps(2,start) infinite}
-@keyframes ov2726-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2726-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2726-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2726-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2726 *{animation:none!important}}
+.ov2726{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2726 .goal{color:var(--text-dim);font-size:12px}
+.ov2726 .stack{display:grid;justify-items:center}
+.ov2726 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2726 .chain{display:flex;gap:6px;align-items:center;font-size:13px}
+.ov2726 .v{padding:4px 8px;border:1px solid var(--border);border-radius:5px;background:var(--surface2)}
+.ov2726 .acc{border-color:var(--primary);color:var(--primary);font-weight:600;animation:ov2726-acc 9s infinite}
+.ov2726 .err{color:var(--text-dim);opacity:0;animation:ov2726-err 9s infinite}
+.ov2726 .s1{animation:ov2726-s1 9s infinite}
+.ov2726 .s2{animation:ov2726-s2 9s infinite}
+.ov2726 .s3{animation:ov2726-s3 9s infinite}
+@keyframes ov2726-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2726-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2726-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2726-acc{0%,30%{opacity:.4}40%,100%{opacity:1}}
+@keyframes ov2726-err{0%,55%{opacity:0}65%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2726 *{animation:none!important}.ov2726 .s2,.ov2726 .s3{display:none}.ov2726 .err{opacity:1}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2726" role="img" aria-label="Calculator with chained methods">
+    <div className="ov2726" role="img" aria-label="Chaining calculator methods that each update one running value and refuse division by zero">
       <style>{css}</style>
-      <div className="r"><span className="c hot">new Calc(2)</span><span className="arrow">→</span><span className="c move">.add(3)</span><span className="arrow">→</span><span className="c ">.mul(2)</span></div>
-      <div className="r"><span className="c hot">result 10</span></div>
-      <div className="lbl">every method returns the calculator for chaining</div>
+      <div className="stack">
+        <div className="s1">Start the running value at the given number</div>
+        <div className="s2">Each method returns the calculator, so the next one acts on the updated value</div>
+        <div className="s3">Dividing by zero is refused with an error</div>
+      </div>
+      <div className="chain"><span className="v acc">10</span><span>.add(5)</span><span className="v acc">15</span><span>.divide(0)</span><span className="err">throws</span></div>
+      <div className="goal">Goal: the final value of the chain, or an error on division by zero</div>
     </div>
   )
 }

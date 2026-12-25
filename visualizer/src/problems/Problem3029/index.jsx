@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RevertStrips from './RevertStrips'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -49,7 +50,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function RevertWordI() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>After t seconds the first t times k letters are gone. The word can be restored when the letters left behind equal the start of the word, because the appended letters are free.</p>
     <p>Once t times k reaches the word length, nothing remains to compare, so the answer is t.</p>
   </>} />

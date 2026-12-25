@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual';
 
 const definition = {
   number: '1991',
@@ -50,5 +51,6 @@ const edgeCases = {
 }
 
 export default function FindMiddleIndex() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <p>The right sum is never summed again: it equals the total minus the left sum minus the current value, so each index is checked in constant time.</p>} />
+  return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <p>The right sum is never summed again: it equals the total minus the left sum minus the current value, so each index is checked in constant time.</p>} />
 }

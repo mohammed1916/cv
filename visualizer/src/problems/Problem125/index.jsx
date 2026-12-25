@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import PalindromeStory from "./PalindromeStory";
 import { code, python, parseInput, buildTrace, pythonLineMap } from "./algorithm";
@@ -35,7 +36,7 @@ const definition = {
 
 export default function ValidPalindromeVisualizer() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={({ run, step }) => (
         <PalindromeStory story={run} step={step} />

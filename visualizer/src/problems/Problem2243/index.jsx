@@ -1,5 +1,6 @@
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual';
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -51,6 +52,7 @@ const edgeCases = {
 
 export default function DigitSumRounds() {
   return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+      renderOverview={() => <OverviewVisual />}
     renderVisual={renderVisual} renderReasoning={() => <>
     <p>Each round replaces every group of k digits with its digit sum, keeps the groups in order, and joins them. The string shrinks each round.</p>
     <p>The process stops when the string is no longer longer than k.</p>

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { parseInput, buildTrace, code, python, phases } from './algorithm'
 
@@ -63,7 +64,7 @@ function TreeArray({ tree, current, checked, mismatch }) {
 }
 
 export default function Problem965() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <TreeArray tree={run.input.tree} current={step.current ?? -1} checked={step.checked} mismatch={step.mismatch ?? -1} />
     <p style={{ margin: 0, color: 'var(--text)' }}>Target value from the root: <strong>{step.target}</strong>. Small numbers above each node are positions in the level-order list.</p>
     <p style={{ margin: 0, color: 'var(--text-muted)' }}>Checked nodes are shaded. The node in blue is being compared now.</p>

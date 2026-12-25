@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -47,7 +48,7 @@ const edgeCases = {
 }
 
 export default function MinimizeMaxOfTwoArrays() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Set one may not use multiples of divisor1, and set two may not use multiples of divisor2. Each set needs enough usable numbers, and the two sets together need enough numbers that at least one of them may use.</p>
     <p>These three counts are the whole condition, so checking them for a candidate limit is enough.</p>
   </>} />

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import MatrixGrid from '../../components/shared/MatrixGrid'
@@ -48,7 +49,7 @@ const edgeCases = {
 }
 
 export default function FlipSquareSubmatrix() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Flipping a square vertically reverses the order of its rows. Swapping the outermost pair of rows and moving inward performs that reversal in place.</p>
     <p>Only the k columns inside the square move; cells outside it keep their values.</p>
   </>} />

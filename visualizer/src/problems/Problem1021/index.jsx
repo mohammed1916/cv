@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases, examples, complexity, inputLabel } from './algorithm'
@@ -18,7 +19,7 @@ const cell = { border: '1px solid var(--border)', padding: '4px 8px', fontFamily
 
 // Each character with its depth and whether it is kept; the current character is outlined.
 export default function NestingDepthVisual() {
-  return <GuidedProblemWorkspace definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition}
     renderVisual={({ step }) => {
       const s = step.snapshot.s
       let depth = 0

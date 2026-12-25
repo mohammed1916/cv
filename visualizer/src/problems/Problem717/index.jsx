@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function OneBitTwoBit() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Bits (the character starts are marked)" length={run.input.length} active={step.index}
       valueAt={i => run.input[i]}
       roleAt={i => (step.covers?.includes(i) ? 'covered' : step.starts?.includes(i) ? 'start' : i === run.input.length - 1 ? 'last bit' : '')} />

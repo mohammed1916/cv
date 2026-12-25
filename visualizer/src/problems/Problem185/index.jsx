@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/department-top-three-salaries.js';
@@ -26,7 +27,7 @@ const definition = {
 }
 
 function DepartmentTopThreeSalariesVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <DepartmentTopThreeSalariesScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <DepartmentTopThreeSalariesScene run={run} step={step} />} />
 }
 
 export default DepartmentTopThreeSalariesVisualizer;

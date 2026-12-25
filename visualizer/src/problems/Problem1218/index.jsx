@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases, inputLabel, complexity, examples } from './algorithm'
 
@@ -13,7 +14,7 @@ const definition = {
 const box = { display: 'inline-block', minWidth: 46, padding: '4px 8px', marginRight: 6, marginBottom: 6, border: '1px solid var(--border)', borderRadius: 6, fontFamily: 'monospace', textAlign: 'center' }
 
 export default function LongestArithmeticSubsequence() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const { best, x, predecessor, index, recorded } = step.snapshot
     return <>
       <div aria-label="Input array" style={{ marginBottom: 12 }}>

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -52,7 +53,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function DivideWithMaxDifference() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Once the values are sorted, the three values with the smallest spread are always neighbours, so consecutive triples are the only candidates to check.</p>
     <p>If any triple spans more than k, no arrangement can succeed, and the answer is an empty array.</p>
   </>} />

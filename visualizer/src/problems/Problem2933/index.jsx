@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import AccessTimelineView from './AccessTimelineView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -41,7 +42,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function HighAccessEmployees() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Records arrive out of order and mix employees, so first split them per person and put each person's times in order.</p>
     <p>If any three accesses fit under an hour, then three neighbours in sorted order fit too: the times between the earliest and latest of the trio only pull them closer. So comparing each time with the one two places earlier is enough, and no other trio needs checking.</p>
     <p>The test is strictly under 60, which leaves out times exactly one hour apart. Using minutes since midnight also means 23:55 and 00:10 stay far apart, as the day does not wrap.</p>

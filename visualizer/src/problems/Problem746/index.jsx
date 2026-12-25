@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/min-cost-climbing-stairs.js';
@@ -22,7 +23,7 @@ const definition = {
 }
 
 function MinCostClimbingStairsVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <MinCostClimbingStairsScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <MinCostClimbingStairsScene run={run} step={step} />} />
 }
 
 export default MinCostClimbingStairsVisualizer;

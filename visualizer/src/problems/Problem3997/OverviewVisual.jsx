@@ -1,11 +1,42 @@
+const CSS = `
+.ov3997{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3997 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3997-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3997-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3997-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3997-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3997-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3997-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3997-s{opacity:0;animation:ov3997-w 16s infinite}
+.ov3997-c0{animation-delay:0s}
+.ov3997-c1{animation-delay:4s}
+.ov3997-c2{animation-delay:8s}
+.ov3997-c3{animation-delay:12s}
+@keyframes ov3997-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3997 *{animation:none!important}.ov3997-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
   return (
-    <figure className="ov-3997" aria-label={"Overview of problem 3997: Count nodes that are their subtree maximum"}>
-      <style>{".ov-3997{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3997 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3997 .ov3997-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3997 .ov3997-hl{fill:var(--primary);opacity:.25}\n.ov-3997 .ov3997-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3997 .ov3997-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3997 .ov3997-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3997 .ov3997-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3997 .ov3997-bar{fill:var(--primary);opacity:.8}\n.ov-3997 .ov3997-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3997 .ov3997-edge,.ov-3997 .ov3997-axis,.ov-3997 .ov3997-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3997 .ov3997-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3997 .ov3997-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3997 .ov3997-n0,.ov-3997 .ov3997-n1,.ov-3997 .ov3997-n2,.ov-3997 .ov3997-n3,.ov-3997 .ov3997-n4,.ov-3997 .ov3997-n5,.ov-3997 .ov3997-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3997 *{animation:none!important}}\n@keyframes ov3997-nd0{0%{opacity:.35}0%{opacity:.35}5%{opacity:1}100%{opacity:1}}.ov3997-n0{animation:ov3997-nd0 8.5s linear infinite}@keyframes ov3997-nd1{0%{opacity:.35}14.29%{opacity:.35}19.29%{opacity:1}100%{opacity:1}}.ov3997-n1{animation:ov3997-nd1 8.5s linear infinite}@keyframes ov3997-nd2{0%{opacity:.35}28.57%{opacity:.35}33.57%{opacity:1}100%{opacity:1}}.ov3997-n2{animation:ov3997-nd2 8.5s linear infinite}@keyframes ov3997-nd3{0%{opacity:.35}42.86%{opacity:.35}47.86%{opacity:1}100%{opacity:1}}.ov3997-n3{animation:ov3997-nd3 8.5s linear infinite}@keyframes ov3997-nd4{0%{opacity:.35}57.14%{opacity:.35}62.14%{opacity:1}100%{opacity:1}}.ov3997-n4{animation:ov3997-nd4 8.5s linear infinite}@keyframes ov3997-nd5{0%{opacity:.35}71.43%{opacity:.35}76.43%{opacity:1}100%{opacity:1}}.ov3997-n5{animation:ov3997-nd5 8.5s linear infinite}@keyframes ov3997-nd6{0%{opacity:.35}85.71%{opacity:.35}90.71%{opacity:1}100%{opacity:1}}.ov3997-n6{animation:ov3997-nd6 8.5s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <line x1="160" y1="24" x2="90" y2="64" className="ov3997-edge"/><line x1="160" y1="24" x2="230" y2="64" className="ov3997-edge"/><line x1="90" y1="64" x2="55" y2="108" className="ov3997-edge"/><line x1="90" y1="64" x2="125" y2="108" className="ov3997-edge"/><line x1="230" y1="64" x2="195" y2="108" className="ov3997-edge"/><line x1="230" y1="64" x2="265" y2="108" className="ov3997-edge"/><circle cx="160" cy="24" r="15" className="ov3997-cell ov3997-n0"/><text x="160" y="28" className="ov3997-t">{"5"}</text><circle cx="90" cy="64" r="15" className="ov3997-cell ov3997-n1"/><text x="90" y="68" className="ov3997-t">{"3"}</text><circle cx="230" cy="64" r="15" className="ov3997-cell ov3997-n2"/><text x="230" y="68" className="ov3997-t">{"8"}</text><circle cx="55" cy="108" r="15" className="ov3997-cell ov3997-n3"/><text x="55" y="112" className="ov3997-t">{"1"}</text><circle cx="125" cy="108" r="15" className="ov3997-cell ov3997-n4"/><text x="125" y="112" className="ov3997-t">{"4"}</text><circle cx="195" cy="108" r="15" className="ov3997-cell ov3997-n5"/><text x="195" y="112" className="ov3997-t">{"7"}</text><circle cx="265" cy="108" r="15" className="ov3997-cell ov3997-n6"/><text x="265" y="112" className="ov3997-t">{"9"}</text><text x="160" y="140" className="ov3997-cap">{"max of each subtree"}</text>
+    <figure className="ov3997" aria-label="Complete binary tree worked from the leaves up, marking a node dominant when its value equals its subtree maximum">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        <path className="ov3997-ln" d="M160 26 L100 72 M160 26 L220 72 M100 72 L76 120 M100 72 L124 120 M220 72 L196 120 M220 72 L244 120" />
+        <circle className="ov3997-b" cx={160} cy={26} r={14} /><text className="ov3997-t" x={160} y={26}>5</text>
+        <circle className="ov3997-b" cx={100} cy={72} r={14} /><text className="ov3997-t" x={100} y={72}>3</text>
+        <circle className="ov3997-b" cx={220} cy={72} r={14} /><text className="ov3997-t" x={220} y={72}>7</text>
+        <circle className="ov3997-b" cx={76} cy={120} r={14} /><text className="ov3997-t" x={76} y={120}>1</text>
+        <circle className="ov3997-b" cx={124} cy={120} r={14} /><text className="ov3997-t" x={124} y={120}>4</text>
+        <circle className="ov3997-b" cx={196} cy={120} r={14} /><text className="ov3997-t" x={196} y={120}>8</text>
+        <circle className="ov3997-b" cx={244} cy={120} r={14} /><text className="ov3997-t" x={244} y={120}>2</text>
+        <circle className="ov3997-hi ov3997-s ov3997-c1" cx={220} cy={72} r={16} />
+        <text className="ov3997-d ov3997-s ov3997-c1" x={260} y={80}>7 is not its subtree max 8</text>
+        <circle className="ov3997-hi ov3997-s ov3997-c2" cx={196} cy={120} r={16} />
+        <text className="ov3997-d ov3997-s ov3997-c2" x={160} y={168}>8 equals its own subtree max: dominant</text>
+        <text className="ov3997-cap ov3997-s ov3997-c0" x={160} y={148}>Start at the leaves; each leaf is its own max</text>
       </svg>
-      <figcaption>{"Count nodes that are their subtree maximum"}</figcaption>
+      <figcaption>Work up a complete binary tree from its leaves. Each node carries the largest value in its subtree, and a node is dominant when its own value already equals that largest value.</figcaption>
     </figure>
   )
 }

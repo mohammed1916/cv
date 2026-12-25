@@ -1,11 +1,39 @@
+const CSS = `
+.ov3879{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3879 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3879-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3879-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3879-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3879-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3879-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3879-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3879-s{opacity:0;animation:ov3879-w 16s infinite}
+.ov3879-c0{animation-delay:0s}
+.ov3879-c1{animation-delay:4s}
+.ov3879-c2{animation-delay:8s}
+.ov3879-c3{animation-delay:12s}
+@keyframes ov3879-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3879 *{animation:none!important}.ov3879-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
   return (
-    <figure className="ov-3879" aria-label={"Overview of problem 3879: Largest downward sum with distinct values"}>
-      <style>{".ov-3879{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3879 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3879 .ov3879-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3879 .ov3879-hl{fill:var(--primary);opacity:.25}\n.ov-3879 .ov3879-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3879 .ov3879-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3879 .ov3879-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3879 .ov3879-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3879 .ov3879-bar{fill:var(--primary);opacity:.8}\n.ov-3879 .ov3879-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3879 .ov3879-edge,.ov-3879 .ov3879-axis,.ov-3879 .ov3879-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3879 .ov3879-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3879 .ov3879-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3879 .ov3879-n0,.ov-3879 .ov3879-n1,.ov-3879 .ov3879-n2,.ov-3879 .ov3879-n3,.ov-3879 .ov3879-n4,.ov-3879 .ov3879-n5,.ov-3879 .ov3879-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3879 *{animation:none!important}}\n@keyframes ov3879-nd0{0%{opacity:.35}0%{opacity:.35}5%{opacity:1}100%{opacity:1}}.ov3879-n0{animation:ov3879-nd0 8.5s linear infinite}@keyframes ov3879-nd1{0%{opacity:.35}14.29%{opacity:.35}19.29%{opacity:1}100%{opacity:1}}.ov3879-n1{animation:ov3879-nd1 8.5s linear infinite}@keyframes ov3879-nd2{0%{opacity:.35}28.57%{opacity:.35}33.57%{opacity:1}100%{opacity:1}}.ov3879-n2{animation:ov3879-nd2 8.5s linear infinite}@keyframes ov3879-nd3{0%{opacity:.35}42.86%{opacity:.35}47.86%{opacity:1}100%{opacity:1}}.ov3879-n3{animation:ov3879-nd3 8.5s linear infinite}@keyframes ov3879-nd4{0%{opacity:.35}57.14%{opacity:.35}62.14%{opacity:1}100%{opacity:1}}.ov3879-n4{animation:ov3879-nd4 8.5s linear infinite}@keyframes ov3879-nd5{0%{opacity:.35}71.43%{opacity:.35}76.43%{opacity:1}100%{opacity:1}}.ov3879-n5{animation:ov3879-nd5 8.5s linear infinite}@keyframes ov3879-nd6{0%{opacity:.35}85.71%{opacity:.35}90.71%{opacity:1}100%{opacity:1}}.ov3879-n6{animation:ov3879-nd6 8.5s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <line x1="160" y1="24" x2="90" y2="64" className="ov3879-edge"/><line x1="160" y1="24" x2="230" y2="64" className="ov3879-edge"/><line x1="90" y1="64" x2="55" y2="108" className="ov3879-edge"/><line x1="90" y1="64" x2="125" y2="108" className="ov3879-edge"/><line x1="230" y1="64" x2="195" y2="108" className="ov3879-edge"/><line x1="230" y1="64" x2="265" y2="108" className="ov3879-edge"/><circle cx="160" cy="24" r="15" className="ov3879-cell ov3879-n0"/><text x="160" y="28" className="ov3879-t">{"5"}</text><circle cx="90" cy="64" r="15" className="ov3879-cell ov3879-n1"/><text x="90" y="68" className="ov3879-t">{"2"}</text><circle cx="230" cy="64" r="15" className="ov3879-cell ov3879-n2"/><text x="230" y="68" className="ov3879-t">{"9"}</text><circle cx="55" cy="108" r="15" className="ov3879-cell ov3879-n3"/><text x="55" y="112" className="ov3879-t">{"1"}</text><circle cx="125" cy="108" r="15" className="ov3879-cell ov3879-n4"/><text x="125" y="112" className="ov3879-t">{"4"}</text><circle cx="195" cy="108" r="15" className="ov3879-cell ov3879-n5"/><text x="195" y="112" className="ov3879-t">{"-"}</text><circle cx="265" cy="108" r="15" className="ov3879-cell ov3879-n6"/><text x="265" y="112" className="ov3879-t">{"8"}</text><text x="160" y="140" className="ov3879-cap">{"walk distinct paths"}</text>
+    <figure className="ov3879" aria-label="Binary tree paths grown from each node, refusing any path that repeats a value">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 190" role="img" aria-hidden="true">
+        <path className="ov3879-ln" d="M160 40 L100 90 M160 40 L230 90 M100 90 L60 140" />
+        <circle className="ov3879-b" cx={160} cy={40} r={18} /><text className="ov3879-t" x={160} y={40}>5</text>
+        <circle className="ov3879-b" cx={100} cy={90} r={18} /><text className="ov3879-t" x={100} y={90}>3</text>
+        <circle className="ov3879-b" cx={230} cy={90} r={18} /><text className="ov3879-t" x={230} y={90}>8</text>
+        <circle className="ov3879-b" cx={60} cy={140} r={18} /><text className="ov3879-t" x={60} y={140}>5</text>
+        <path className="ov3879-hi ov3879-s ov3879-c0" d="M160 40 L230 90" stroke="var(--primary)" strokeWidth={4} fill="none" />
+        <g className="ov3879-s ov3879-c1"><path className="ov3879-hi" d="M230 90 L160 40 L100 90" strokeWidth={4} fill="none" stroke="var(--primary)" /></g>
+        <g className="ov3879-s ov3879-c2"><circle className="ov3879-hi" cx={60} cy={140} r={18} /><text className="ov3879-d" x={60} y={172}>repeated 5: path refused</text></g>
+        <g className="ov3879-s ov3879-c3"><path className="ov3879-hi" d="M230 90 L160 40 L100 90" stroke="var(--primary)" strokeWidth={4} fill="none" /><text className="ov3879-d" x={250} y={172}>8+5+3=16</text></g>
+        <text className="ov3879-cap ov3879-s ov3879-c0" x={160} y={184}>Path 8 to 5 to 3 grows from the root</text>
       </svg>
-      <figcaption>{"Largest downward sum with distinct values"}</figcaption>
+      <figcaption>Goal: the largest path sum whose node values never repeat.</figcaption>
     </figure>
   )
 }

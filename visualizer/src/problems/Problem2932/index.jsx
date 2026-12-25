@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -56,7 +57,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function MaximumStrongPairXor() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>A pair (x, y) with x at most y is strong exactly when y is at most twice x. After sorting, the partners of each value form a contiguous window.</p>
     <p>The window's left edge only moves forward as the right edge advances, so the scan stays linear in the window moves.</p>
   </>} />

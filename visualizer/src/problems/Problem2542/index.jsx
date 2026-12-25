@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -45,7 +46,7 @@ const edgeCases = {
 }
 
 export default function MaximumSubsequenceScore() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>The score is the sum of the chosen nums1 values times the smallest chosen nums2. Fixing a pair as the one with the smallest nums2 means every other chosen pair has a larger nums2.</p>
     <p>Sweeping from the largest nums2 down, a min-heap keeps the k largest nums1 values seen so far, so the running total is the best sum for that threshold.</p>
   </>} />

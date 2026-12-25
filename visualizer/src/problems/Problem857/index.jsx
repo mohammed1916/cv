@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import HeapView from '../../components/shared/HeapView'
@@ -33,7 +34,7 @@ const definition = {
 }
 
 export default function MinimumCostToHireKWorkers() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Workers sorted by wage / quality (value = ratio)" length={run.sorted.length} active={step.index}
       valueAt={i => (run.sorted[i].w / run.sorted[i].q).toFixed(2)}
       roleAt={i => i <= step.index ? (i === step.bestIdx ? 'written' : 'shifted') : ''} />

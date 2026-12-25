@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, phases, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases, parse: parseInput, build: buildTrace, code, python,
@@ -24,7 +25,7 @@ const definition = {
 }
 
 export default function SmallerThanCurrent() {
-  return <GuidedProblemWorkspace definition={definition}
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />}
     renderVisual={({ step }) => {
       const { nums, ordered, answer, index, value, pointer } = step.snapshot
       return <>

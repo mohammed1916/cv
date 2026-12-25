@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import edgeCaseData from './edgeCaseData.json'
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases,
@@ -56,6 +57,7 @@ export default function Reformat() {
   return (
     <GuidedProblemWorkspace
       definition={definition}
+      renderOverview={() => <OverviewVisual />}
       edgeCases={edgeCases}
       renderVisual={renderVisual}
       renderReasoning={({ step }) => <>

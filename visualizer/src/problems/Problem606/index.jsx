@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import authoredExamples0 from '../../config/examples/tree--606.js'
 import { definitions } from '../families/treeStories/definitions'
@@ -41,7 +42,7 @@ const edgeCases = {
 
 export default function Problem606Visualizer() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition} edgeCases={edgeCases}
       renderVisual={renderVisual}
       renderReasoning={({ step }) => <>

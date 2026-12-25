@@ -1,29 +1,33 @@
 const css = `
-.ov2841{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2841 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2841 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2841 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2841-pulse 2.4s ease-in-out infinite}
-.ov2841 .arrow{color:var(--text-dim)}
-.ov2841 .lbl{color:var(--text-dim);font-size:12px}
-.ov2841 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2841 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2841 .move{animation:ov2841-move 2.6s ease-in-out infinite}
-.ov2841 .drop{animation:ov2841-drop 2.6s ease-in infinite}
-.ov2841 .blink{animation:ov2841-blink 2s steps(2,start) infinite}
-@keyframes ov2841-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2841-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2841-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2841-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2841 *{animation:none!important}}
+.ov2841{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2841 .goal{color:var(--text-dim);font-size:12px}
+.ov2841 .stack{display:grid;justify-items:center}
+.ov2841 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2841 .row{display:flex;gap:4px;align-items:center;font-size:13px;font-family:monospace}
+.ov2841 .c{width:24px;padding:3px 0;text-align:center;border:1px solid var(--border);border-radius:4px;background:var(--surface2)}
+.ov2841 .win{position:absolute;top:0;height:30px;border:2px solid var(--primary);border-radius:4px;animation:ov2841-win 9s ease-in-out infinite}
+.ov2841 .box{position:relative;height:30px;width:200px}
+.ov2841 .s1{animation:ov2841-s1 9s infinite}
+.ov2841 .s2{animation:ov2841-s2 9s infinite}
+.ov2841 .s3{animation:ov2841-s3 9s infinite}
+@keyframes ov2841-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2841-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2841-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2841-win{0%,100%{left:0;width:96px}50%{left:96px;width:96px}}
+@media (prefers-reduced-motion: reduce){.ov2841 *{animation:none!important}.ov2841 .s2,.ov2841 .s3{display:none}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2841" role="img" aria-label="Maximum sum of almost unique subarray">
+    <div className="ov2841" role="img" aria-label="Sliding a length-k window and tracking its value tallies and distinct count">
       <style>{css}</style>
-      <div className="r"><div className="r"><span className="c hot move">2</span><span className="c hot move">4</span><span className="c hot move">2</span><span className="c move">9</span></div></div>
-      <div className="r"><span className="c hot">window of k with ≥ m distinct</span></div>
-      <div className="lbl">slide the window, track the largest valid sum</div>
+      <div className="stack">
+        <div className="s1">Slide a window of length k across the array</div>
+        <div className="s2">Track each value's count inside the window and the distinct count</div>
+        <div className="s3">If the window has at least m distinct values, keep its sum</div>
+      </div>
+      <div className="box"><div className="row"><span className="c">2</span><span className="c">7</span><span className="c">2</span><span className="c">9</span><span className="c">4</span></div><span className="win" /></div>
+      <div className="goal">Goal: the largest sum of a window with at least m distinct values</div>
     </div>
   )
 }

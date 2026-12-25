@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -26,7 +27,7 @@ const definition = {
 }
 
 export default function CouplesHoldingHands() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Seats (person in each seat; couple = person >> 1)" length={step.seats.length} active={step.pair ? step.pair[0] : -1}
       valueAt={i => step.seats[i]}
       roleAt={i => (step.swapped.includes(i) ? 'swapped' : step.pair && (i === step.pair[0] || i === step.pair[1]) ? 'pair' : '')} />

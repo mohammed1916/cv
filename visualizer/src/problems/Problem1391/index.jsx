@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python, phases, examples } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   question: "Decide whether a grid of street tiles has a valid path from top-left to bottom-right.",
@@ -15,7 +16,7 @@ const definition = {
 }
 
 export default function StreetPathVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => {
     const s = step.snapshot
     const seen = s.seen.map(k => { const [r, c] = k.split(',').map(Number); return { row: r, col: c } })
     const active = s.cell ? { row: s.cell[0], col: s.cell[1] } : null

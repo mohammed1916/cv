@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import ConsecutiveStory from "./ConsecutiveStory";
@@ -33,7 +34,7 @@ const definition = {
 
 export default function LongestConsecutiveVisualizer() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={({ run, step }) => (
         <ConsecutiveStory story={run} step={step} />

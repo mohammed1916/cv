@@ -1,11 +1,43 @@
+const CSS = `
+.ov4040{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov4040 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov4040-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4040-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4040-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov4040-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov4040-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov4040-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov4040-s{opacity:0;animation:ov4040-w 16s infinite}
+.ov4040-c0{animation-delay:0s}
+.ov4040-c1{animation-delay:4s}
+.ov4040-c2{animation-delay:8s}
+.ov4040-c3{animation-delay:12s}
+@keyframes ov4040-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov4040 *{animation:none!important}.ov4040-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
   return (
-    <figure className="ov-4040" aria-label={"Overview of problem 4040: Cheapest subset to hit a sum"}>
-      <style>{".ov-4040{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-4040 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-4040 .ov4040-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-4040 .ov4040-hl{fill:var(--primary);opacity:.25}\n.ov-4040 .ov4040-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-4040 .ov4040-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-4040 .ov4040-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-4040 .ov4040-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-4040 .ov4040-bar{fill:var(--primary);opacity:.8}\n.ov-4040 .ov4040-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-4040 .ov4040-edge,.ov-4040 .ov4040-axis,.ov-4040 .ov4040-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-4040 .ov4040-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-4040 .ov4040-cursor{stroke:var(--primary);stroke-width:2}\n.ov-4040 .ov4040-n0,.ov-4040 .ov4040-n1,.ov-4040 .ov4040-n2,.ov-4040 .ov4040-n3,.ov-4040 .ov4040-n4,.ov-4040 .ov4040-n5,.ov-4040 .ov4040-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-4040 *{animation:none!important}}\n@keyframes ov4040-grow{0%{transform:scaleY(.15)}45%,75%{transform:scaleY(1)}100%{transform:scaleY(.15)}}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <rect x="76" y="76" width="48" height="42" rx="4" className="ov4040-bar" style={{transformOrigin:'100px 118px',animation:'ov4040-grow 4.300000000000001s 0s ease-in-out infinite'}}/><text x="100" y="132" className="ov4040-t">{"v1"}</text><rect x="136" y="34" width="48" height="84" rx="4" className="ov4040-bar" style={{transformOrigin:'160px 118px',animation:'ov4040-grow 4.300000000000001s 0.25s ease-in-out infinite'}}/><text x="160" y="132" className="ov4040-t">{"v2"}</text><rect x="196" y="90" width="48" height="28" rx="4" className="ov4040-bar" style={{transformOrigin:'220px 118px',animation:'ov4040-grow 4.300000000000001s 0.5s ease-in-out infinite'}}/><text x="220" y="132" className="ov4040-t">{"v3"}</text><text x="160" y="16" className="ov4040-cap">{"double or halve at cost"}</text>
+    <figure className="ov4040" aria-label="Values doubled or halved at a cost, filling a sum table to find the cheapest subset that reaches the target">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        {[['4', 'x2 cost 1'], ['6', 'half cost 2']].map(([v, c], i) => (
+          <g key={v}>
+            <rect className="ov4040-b" x={40 + i * 130} y={30} width={100} height={40} rx={8} />
+            <text className="ov4040-t" x={90 + i * 130} y={48}>{'value ' + v}</text>
+            <text className="ov4040-d" x={90 + i * 130} y={62}>{c}</text>
+          </g>
+        ))}
+        <rect className="ov4040-hi ov4040-s ov4040-c1" x={36} y={26} width={108} height={48} rx={9} />
+        <text className="ov4040-d ov4040-s ov4040-c1" x={90} y={92}>sum table: cheapest way to each sum</text>
+        <text className="ov4040-t ov4040-s ov4040-c2" x={160} y={122}>target reached at cost 3</text>
+        <text className="ov4040-cap ov4040-s ov4040-c0" x={160} y={160}>Each value may be doubled or halved</text>
+        <text className="ov4040-cap ov4040-s ov4040-c1" x={160} y={160}>Fill the subset-sum table with costs</text>
+        <text className="ov4040-cap ov4040-s ov4040-c2" x={160} y={160}>Read the cheapest entry for the target</text>
+        <text className="ov4040-cap ov4040-s ov4040-c3 ov4040-e" x={160} y={176}>Goal: minimum operations to reach the sum</text>
       </svg>
-      <figcaption>{"Cheapest subset to hit a sum"}</figcaption>
+      <figcaption>Each value can be doubled and then halved, and each choice has a cost; a sum table finds the cheapest subset that reaches the target.</figcaption>
     </figure>
   )
 }

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import DepthForestView from './DepthForestView'
@@ -38,7 +39,7 @@ const edgeCases = {
 }
 
 export default function NumberOfIntegersWithPopcountDepthEqualToKII() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Popcount shrinks numbers drastically: anything up to 10^15 has at most 50 bits, so one step leaves a number no larger than 50, and only a handful of depths are possible. That small set means one counting structure per depth is affordable.</p>
     <p>A count for depth k over l..r is then just a question to tree k: positions up to r, minus positions before l. Other depths are never looked at.</p>
     <p>An update can move a position from one tree to another, so it subtracts one from the tree of the old depth and adds one to the tree of the new depth, each in logarithmic time. Rescanning the range would be far too slow when both n and q are large.</p>

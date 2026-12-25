@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function TilePossibilities() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => <>
     <IndexedSequence label="Current sequence" length={step.word.length} active={step.word.length - 1}
       valueAt={index => step.word[index]} roleAt={() => 'built'} />
     <output aria-label="Sequences counted">{`Sequence: "${step.word || 'empty'}" · count ${step.total}`}</output>

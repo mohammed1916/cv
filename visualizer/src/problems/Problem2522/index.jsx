@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -51,7 +52,7 @@ const edgeCases = {
 }
 
 export default function PartitionIntoValuesAtMostK() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>A piece is valid when its first digit is not 0 and its value is at most k. Each prefix is split by choosing its last piece.</p>
     <p>The fewest pieces for a prefix is one more than the fewest for the prefix before that last piece. The l and r markers bound the piece being tested.</p>
   </>} />

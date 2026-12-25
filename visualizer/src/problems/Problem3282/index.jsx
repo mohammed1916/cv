@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { template } from './templates'
 import edgeCaseData from './edgeCaseData.json'
@@ -48,7 +49,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function MaxScoreToEnd() {
-  return <GuidedProblemWorkspace template={template} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} template={template} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>A jump from i to j earns (j - i) times the value at i, so every position between two landmarks pays the value of the earlier landmark.</p>
     <p>The best choice is to pay the largest value seen so far at every position, which is a running maximum.</p>
   </>} />

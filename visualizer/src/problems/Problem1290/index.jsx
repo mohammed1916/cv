@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import LinkedListLane from '../../components/shared/LinkedListLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -26,7 +27,7 @@ const definition = {
 }
 
 export default function BinaryListToInteger() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => {
     const nodes = run.input.head.map((value, id) => ({ id, value }))
     const roles = {}
     if (step.k >= 0 && step.k < nodes.length) roles[step.k] = 'active'

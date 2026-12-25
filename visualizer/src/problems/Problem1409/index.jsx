@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '1409',
@@ -61,7 +62,7 @@ const edgeCases = {
 }
 
 export default function AlgorithmPage() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} renderVisual={renderVisual}
     renderReasoning={({ step }) => <>
       <p><strong>{step.message}</strong></p>
       <p>Positions are read before the move, and each move changes the answers to later queries.</p>

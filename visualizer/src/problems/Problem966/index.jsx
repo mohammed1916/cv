@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import HashMapView from '../../components/shared/HashMapView'
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function VowelSpellchecker() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Queries" length={run.input.queries.length} active={step.query === null ? -1 : run.input.queries.indexOf(step.query)}
       valueAt={i => run.input.queries[i]} />
     <HashMapView maps={(() => {

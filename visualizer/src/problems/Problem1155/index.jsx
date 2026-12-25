@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { phases, parseInput, buildTrace, code, python } from './algorithm'
 import DPDependencyView from '../../components/shared/DPDependencyView'
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function DiceRollsVisual() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => {
     const s = step.snapshot
     const done = step.phase === 'done'
     const values = done ? [s.prev] : [s.prev, s.cur ?? s.prev.map(() => null)]

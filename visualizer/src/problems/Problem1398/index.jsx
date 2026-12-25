@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
 import { meta } from './meta'
+import OverviewVisual from './OverviewVisual'
 
 const inputLabel = 'Customers and purchases (JSON)'
 const complexity = 'Time grows with the number of purchase rows.'
@@ -52,7 +53,7 @@ function StageTable({ run, step, phases }) {
 }
 
 export default function AlgorithmPage() {
-  return <GuidedProblemWorkspace definition={definition}
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />}
     renderVisual={({ run, step }) => <StageTable run={run} step={step} phases={definition.phases} />}
     renderReasoning={() => reasoning.map(text => <p key={text}>{text}</p>)} />
 }

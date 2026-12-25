@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '1427',
@@ -53,7 +54,7 @@ const edgeCases = {
 }
 
 export default function PerformStringShifts() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Net first:</strong> a right shift and a left shift cancel by their signed amounts, so only the total matters.</p>
     <p><strong>Modulo once:</strong> rotating by the length of the string returns it unchanged, so the net can be reduced before the single rotation.</p>
   </>} />

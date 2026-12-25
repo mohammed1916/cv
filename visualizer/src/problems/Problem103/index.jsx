@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import ZigzagStory from "./ZigzagStory";
@@ -34,7 +35,7 @@ const definition = {
 
 export default function BinaryTreeZigzagWorkspace() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={({ step }) => <ZigzagStory step={step} />}
       renderReasoning={({ step }) => <p>{step.explanation ?? step.message}</p>}

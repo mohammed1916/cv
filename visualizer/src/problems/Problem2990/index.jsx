@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import SqlStageBoard from './SqlStageBoard'
 import { meta } from './meta'
@@ -60,7 +61,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function LoanTypesVisual() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Other loan types are filtered out first, so they cannot disqualify a user.</p>
     <p>Counting distinct types per user and requiring exactly two checks that both Mortgage and Refinance appear. Repeated loans of one type do not help.</p>
   </>} />

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { meta } from './meta'
@@ -49,5 +50,5 @@ const edgeCases = {
 }
 
 export default function KnowledgeDerivedSqlVisual() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <p>Rows that name other skills are ignored. Each candidate is then counted by distinct required skill, so a repeated skill does not count twice, and only candidates with all three remain.</p>} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <p>Rows that name other skills are ignored. Each candidate is then counted by distinct required skill, so a repeated skill does not count twice, and only candidates with all three remain.</p>} />
 }

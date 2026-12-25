@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -57,7 +58,7 @@ const edgeCases = {
 }
 
 export default function EqualPathCosts() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Paths from a node down to its leaves share everything below it, so the subtrees beneath a node can be balanced independently.</p>
     <p>Raising the cheaper child to the costlier one is forced, and it never hurts the paths above, so the greedy total is minimal.</p>
   </>} />

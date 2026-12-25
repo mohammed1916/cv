@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import HamsterRowVisual from './HamsterRowVisual';
 import { definition } from './definition';
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual';
 
 // Edge cases whose example input parses with this folder's parser; the rest are left out.
 const parseableCases = edgeCaseData.cases.filter(item => {
@@ -19,6 +20,7 @@ const edgeCases = {
 export default function Visualizer() {
   return (
     <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />}
       definition={definition}
       edgeCases={edgeCases}
       renderVisual={renderVisual}

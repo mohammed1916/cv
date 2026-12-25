@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, phases, code, python, pythonLineMap } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '1438',
@@ -75,7 +76,7 @@ const edgeCases = {
 }
 
 export default function LongestWithinAbsoluteLimit() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases}
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} edgeCases={edgeCases}
     renderVisual={({ run, step }) => <WindowVisual step={step} nums={run.input.nums} limit={run.input.limit} />}
     renderReasoning={() => <>
       <p>Each queue's front is the window's current extreme, so the spread can be read in constant time while the window slides.</p>

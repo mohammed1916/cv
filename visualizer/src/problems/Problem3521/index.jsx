@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -78,7 +79,7 @@ const edgeCases = {
 }
 
 export default function FindProductRecommendationPairs() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each product gets a set of buyers. A pair is kept only when both products share a category and at least two different users appear in both buyer sets.</p>
     <p>Counting distinct users, not purchase rows, stops one buyer who purchased a product several times from inflating the count.</p>
   </>} />

@@ -1,11 +1,40 @@
+const CSS = `
+.ov4003{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov4003 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov4003-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4003-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4003-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov4003-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov4003-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov4003-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov4003-s{opacity:0;animation:ov4003-w 16s infinite}
+.ov4003-c0{animation-delay:0s}
+.ov4003-c1{animation-delay:4s}
+.ov4003-c2{animation-delay:8s}
+.ov4003-c3{animation-delay:12s}
+@keyframes ov4003-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov4003 *{animation:none!important}.ov4003-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
   return (
-    <figure className="ov-4003" aria-label={"Overview of problem 4003: Cheapest path with direction penalty"}>
-      <style>{".ov-4003{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-4003 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-4003 .ov4003-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-4003 .ov4003-hl{fill:var(--primary);opacity:.25}\n.ov-4003 .ov4003-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-4003 .ov4003-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-4003 .ov4003-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-4003 .ov4003-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-4003 .ov4003-bar{fill:var(--primary);opacity:.8}\n.ov-4003 .ov4003-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-4003 .ov4003-edge,.ov-4003 .ov4003-axis,.ov-4003 .ov4003-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-4003 .ov4003-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-4003 .ov4003-cursor{stroke:var(--primary);stroke-width:2}\n.ov-4003 .ov4003-n0,.ov-4003 .ov4003-n1,.ov-4003 .ov4003-n2,.ov-4003 .ov4003-n3,.ov-4003 .ov4003-n4,.ov-4003 .ov4003-n5,.ov-4003 .ov4003-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-4003 *{animation:none!important}}\n@keyframes ov4003-lit0{0%{opacity:.15}0%{opacity:.15}4%{opacity:1}100%{opacity:1}}.ov4003-l0{animation:ov4003-lit0 7.4s linear infinite}@keyframes ov4003-lit1{0%{opacity:.15}16.67%{opacity:.15}20.67%{opacity:1}100%{opacity:1}}.ov4003-l1{animation:ov4003-lit1 7.4s linear infinite}@keyframes ov4003-lit2{0%{opacity:.15}33.33%{opacity:.15}37.33%{opacity:1}100%{opacity:1}}.ov4003-l2{animation:ov4003-lit2 7.4s linear infinite}@keyframes ov4003-lit3{0%{opacity:.15}50%{opacity:.15}54%{opacity:1}100%{opacity:1}}.ov4003-l3{animation:ov4003-lit3 7.4s linear infinite}@keyframes ov4003-lit4{0%{opacity:.15}66.67%{opacity:.15}70.67%{opacity:1}100%{opacity:1}}.ov4003-l4{animation:ov4003-lit4 7.4s linear infinite}@keyframes ov4003-lit5{0%{opacity:.15}83.33%{opacity:.15}87.33%{opacity:1}100%{opacity:1}}.ov4003-l5{animation:ov4003-lit5 7.4s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <rect x="81" y="15" width="38" height="38" rx="3" className="ov4003-cell"/><rect x="121" y="15" width="38" height="38" rx="3" className="ov4003-cell"/><rect x="161" y="15" width="38" height="38" rx="3" className="ov4003-cell"/><rect x="201" y="15" width="38" height="38" rx="3" className="ov4003-cell"/><rect x="81" y="55" width="38" height="38" rx="3" className="ov4003-cell"/><rect x="121" y="55" width="38" height="38" rx="3" className="ov4003-cell"/><rect x="161" y="55" width="38" height="38" rx="3" className="ov4003-cell"/><rect x="201" y="55" width="38" height="38" rx="3" className="ov4003-cell"/><rect x="81" y="95" width="38" height="38" rx="3" className="ov4003-cell"/><rect x="121" y="95" width="38" height="38" rx="3" className="ov4003-cell"/><rect x="161" y="95" width="38" height="38" rx="3" className="ov4003-cell"/><rect x="201" y="95" width="38" height="38" rx="3" className="ov4003-cell"/><rect x="84" y="18" width="32" height="32" rx="3" className="ov4003-hl ov4003-l0"/><rect x="124" y="18" width="32" height="32" rx="3" className="ov4003-hl ov4003-l1"/><rect x="124" y="58" width="32" height="32" rx="3" className="ov4003-hl ov4003-l2"/><rect x="164" y="58" width="32" height="32" rx="3" className="ov4003-hl ov4003-l3"/><rect x="164" y="98" width="32" height="32" rx="3" className="ov4003-hl ov4003-l4"/><rect x="204" y="98" width="32" height="32" rx="3" className="ov4003-hl ov4003-l5"/><text x="160" y="140" className="ov4003-cap">{"penalty to break alternation"}</text>
+    <figure className="ov4003" aria-label="Dijkstra over cell and action-parity states, where breaking the alternating direction rule costs a penalty">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        <circle className="ov4003-b" cx={50} cy={90} r={18} /><text className="ov4003-t" x={50} y={90}>s</text>
+        <circle className="ov4003-b" cx={160} cy={50} r={18} /><text className="ov4003-t" x={160} y={50}>p</text>
+        <circle className="ov4003-b" cx={270} cy={90} r={18} /><text className="ov4003-t" x={270} y={90}>t</text>
+        <path className="ov4003-hi ov4003-s ov4003-c1" d="M68 84 L142 56" fill="none" strokeWidth={3} />
+        <text className="ov4003-d ov4003-s ov4003-c1" x={100} y={54}>same direction: no penalty</text>
+        <path className="ov4003-hi ov4003-s ov4003-c2" d="M178 56 L252 84" fill="none" strokeWidth={3} strokeDasharray="5 3" />
+        <text className="ov4003-d ov4003-s ov4003-c2" x={226} y={130}>breaking the alternation: penalty added</text>
+        <text className="ov4003-cap ov4003-s ov4003-c0" x={160} y={164}>Each state is a cell plus action parity</text>
+        <text className="ov4003-cap ov4003-s ov4003-c1" x={160} y={164}>Keep alternating steps cheapest</text>
+        <text className="ov4003-cap ov4003-s ov4003-c2" x={160} y={164}>Broken alternation costs extra</text>
+        <text className="ov4003-cap ov4003-s ov4003-c3 ov4003-e" x={160} y={178}>Goal: minimum total cost to the target</text>
       </svg>
-      <figcaption>{"Cheapest path with direction penalty"}</figcaption>
+      <figcaption>Run Dijkstra over cell and action-parity states, where breaking the alternating direction rule costs a penalty.</figcaption>
     </figure>
   )
 }

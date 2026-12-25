@@ -1,11 +1,43 @@
+const CSS = `
+.ov3905{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3905 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3905-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3905-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3905-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3905-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3905-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3905-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3905-s{opacity:0;animation:ov3905-w 16s infinite}
+.ov3905-c0{animation-delay:0s}
+.ov3905-c1{animation-delay:4s}
+.ov3905-c2{animation-delay:8s}
+.ov3905-c3{animation-delay:12s}
+@keyframes ov3905-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3905 *{animation:none!important}.ov3905-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
+  const cells = [['A', 'A', '.'], ['.', 'B', '.'], ['.', '.', '.']]
   return (
-    <figure className="ov-3905" aria-label={"Overview of problem 3905: Final colour of each cell after spreading"}>
-      <style>{".ov-3905{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3905 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3905 .ov3905-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3905 .ov3905-hl{fill:var(--primary);opacity:.25}\n.ov-3905 .ov3905-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3905 .ov3905-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3905 .ov3905-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3905 .ov3905-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3905 .ov3905-bar{fill:var(--primary);opacity:.8}\n.ov-3905 .ov3905-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3905 .ov3905-edge,.ov-3905 .ov3905-axis,.ov-3905 .ov3905-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3905 .ov3905-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3905 .ov3905-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3905 .ov3905-n0,.ov-3905 .ov3905-n1,.ov-3905 .ov3905-n2,.ov-3905 .ov3905-n3,.ov-3905 .ov3905-n4,.ov-3905 .ov3905-n5,.ov-3905 .ov3905-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3905 *{animation:none!important}}\n@keyframes ov3905-lit0{0%{opacity:.15}0%{opacity:.15}4%{opacity:1}100%{opacity:1}}.ov3905-l0{animation:ov3905-lit0 7.4s linear infinite}@keyframes ov3905-lit1{0%{opacity:.15}16.67%{opacity:.15}20.67%{opacity:1}100%{opacity:1}}.ov3905-l1{animation:ov3905-lit1 7.4s linear infinite}@keyframes ov3905-lit2{0%{opacity:.15}33.33%{opacity:.15}37.33%{opacity:1}100%{opacity:1}}.ov3905-l2{animation:ov3905-lit2 7.4s linear infinite}@keyframes ov3905-lit3{0%{opacity:.15}50%{opacity:.15}54%{opacity:1}100%{opacity:1}}.ov3905-l3{animation:ov3905-lit3 7.4s linear infinite}@keyframes ov3905-lit4{0%{opacity:.15}66.67%{opacity:.15}70.67%{opacity:1}100%{opacity:1}}.ov3905-l4{animation:ov3905-lit4 7.4s linear infinite}@keyframes ov3905-lit5{0%{opacity:.15}83.33%{opacity:.15}87.33%{opacity:1}100%{opacity:1}}.ov3905-l5{animation:ov3905-lit5 7.4s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <rect x="81" y="15" width="38" height="38" rx="3" className="ov3905-cell"/><rect x="121" y="15" width="38" height="38" rx="3" className="ov3905-cell"/><rect x="161" y="15" width="38" height="38" rx="3" className="ov3905-cell"/><rect x="201" y="15" width="38" height="38" rx="3" className="ov3905-cell"/><rect x="81" y="55" width="38" height="38" rx="3" className="ov3905-cell"/><rect x="121" y="55" width="38" height="38" rx="3" className="ov3905-cell"/><rect x="161" y="55" width="38" height="38" rx="3" className="ov3905-cell"/><rect x="201" y="55" width="38" height="38" rx="3" className="ov3905-cell"/><rect x="81" y="95" width="38" height="38" rx="3" className="ov3905-cell"/><rect x="121" y="95" width="38" height="38" rx="3" className="ov3905-cell"/><rect x="161" y="95" width="38" height="38" rx="3" className="ov3905-cell"/><rect x="201" y="95" width="38" height="38" rx="3" className="ov3905-cell"/><rect x="81" y="135" width="38" height="38" rx="3" className="ov3905-cell"/><rect x="121" y="135" width="38" height="38" rx="3" className="ov3905-cell"/><rect x="161" y="135" width="38" height="38" rx="3" className="ov3905-cell"/><rect x="201" y="135" width="38" height="38" rx="3" className="ov3905-cell"/><rect x="84" y="18" width="32" height="32" rx="3" className="ov3905-hl ov3905-l0"/><rect x="124" y="18" width="32" height="32" rx="3" className="ov3905-hl ov3905-l1"/><rect x="124" y="58" width="32" height="32" rx="3" className="ov3905-hl ov3905-l2"/><rect x="164" y="98" width="32" height="32" rx="3" className="ov3905-hl ov3905-l3"/><rect x="204" y="98" width="32" height="32" rx="3" className="ov3905-hl ov3905-l4"/><rect x="204" y="138" width="32" height="32" rx="3" className="ov3905-hl ov3905-l5"/><text x="160" y="140" className="ov3905-cap">{"waves spread and larger wins"}</text>
+    <figure className="ov3905" aria-label="Two sources spread BFS waves at the same time, and the largest colour wins contested cells">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        {cells.map((row, r) => row.map((ch, c) => (
+          <g key={r + '-' + c}>
+            <rect className="ov3905-b" x={80 + c * 50} y={14 + r * 46} width={44} height={40} rx={5} />
+            <text className="ov3905-t" x={102 + c * 50} y={34 + r * 46}>{ch}</text>
+          </g>
+        )))}
+        <rect className="ov3905-hi ov3905-s ov3905-c1" x={176} y={14} width={44} height={40} rx={5} />
+        <rect className="ov3905-hi ov3905-s ov3905-c2" x={126} y={60} width={44} height={40} rx={5} />
+        <text className="ov3905-d ov3905-s ov3905-c2" x={250} y={96}>B and A both claim this cell; A wins as the larger colour</text>
+        <text className="ov3905-cap ov3905-s ov3905-c0" x={160} y={160}>Sources start coloured at time 0</text>
+        <text className="ov3905-cap ov3905-s ov3905-c1" x={160} y={160}>Each time step, uncoloured neighbours receive colours</text>
+        <text className="ov3905-cap ov3905-s ov3905-c2" x={160} y={160}>Contested cells take the maximum colour</text>
+        <text className="ov3905-cap ov3905-s ov3905-c3 ov3905-e" x={160} y={160}>Goal: every cell's colour and arrival time</text>
       </svg>
-      <figcaption>{"Final colour of each cell after spreading"}</figcaption>
+      <figcaption>Spread simultaneous BFS waves, resolve competing colours by maximum, and inspect arrival times in the grid.</figcaption>
     </figure>
   )
 }

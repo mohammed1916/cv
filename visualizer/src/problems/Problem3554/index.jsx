@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -79,7 +80,7 @@ const edgeCases = {
 }
 
 export default function FindCategoryRecommendationPairs() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>First reduce the purchases to one row per user and category. Then each category pair is judged by how many distinct users appear in both categories.</p>
     <p>Pairs are written once with the alphabetically smaller category first, so the same pair is never listed twice.</p>
   </>} />

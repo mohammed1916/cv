@@ -1,11 +1,39 @@
+const CSS = `
+.ov3958{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3958 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3958-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3958-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3958-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3958-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3958-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3958-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3958-s{opacity:0;animation:ov3958-w 16s infinite}
+.ov3958-c0{animation-delay:0s}
+.ov3958-c1{animation-delay:4s}
+.ov3958-c2{animation-delay:8s}
+.ov3958-c3{animation-delay:12s}
+@keyframes ov3958-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3958 *{animation:none!important}.ov3958-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
   return (
-    <figure className="ov-3958" aria-label={"Overview of problem 3958: Minimum cost to split into ones"}>
-      <style>{".ov-3958{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3958 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3958 .ov3958-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3958 .ov3958-hl{fill:var(--primary);opacity:.25}\n.ov-3958 .ov3958-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3958 .ov3958-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3958 .ov3958-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3958 .ov3958-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3958 .ov3958-bar{fill:var(--primary);opacity:.8}\n.ov-3958 .ov3958-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3958 .ov3958-edge,.ov-3958 .ov3958-axis,.ov-3958 .ov3958-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3958 .ov3958-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3958 .ov3958-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3958 .ov3958-n0,.ov-3958 .ov3958-n1,.ov-3958 .ov3958-n2,.ov-3958 .ov3958-n3,.ov-3958 .ov3958-n4,.ov-3958 .ov3958-n5,.ov-3958 .ov3958-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3958 *{animation:none!important}}\n@keyframes ov3958-fl0{0%{opacity:.3}0%{opacity:.3}6%{opacity:1}100%{opacity:1}}.ov3958-f0{animation:ov3958-fl0 4.1s linear infinite}@keyframes ov3958-fl1{0%{opacity:.3}33.33%{opacity:.3}39.33%{opacity:1}100%{opacity:1}}.ov3958-f1{animation:ov3958-fl1 4.1s linear infinite}@keyframes ov3958-fl2{0%{opacity:.3}66.67%{opacity:.3}72.67%{opacity:1}100%{opacity:1}}.ov3958-f2{animation:ov3958-fl2 4.1s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <rect x="12" y="48" width="88" height="48" rx="6" className="ov3958-cell ov3958-f0"/><text x="56" y="76" className="ov3958-t">{"Split total"}</text><path d="M101 72 h8" className="ov3958-arrow"/><rect x="110" y="48" width="88" height="48" rx="6" className="ov3958-cell ov3958-f1"/><text x="154" y="76" className="ov3958-t">{"Pay the product"}</text><path d="M199 72 h8" className="ov3958-arrow"/><rect x="208" y="48" width="88" height="48" rx="6" className="ov3958-cell ov3958-f2"/><text x="252" y="76" className="ov3958-t">{"Repeat to ones"}</text><text x="160" y="124" className="ov3958-cap">{"step by step"}</text>
+    <figure className="ov3958" aria-label="A total broken into two positive parts, each split paying the product of its parts">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        <rect className="ov3958-b" x={40} y={40} width={240} height={30} rx={6} />
+        <text className="ov3958-t" x={160} y={56}>total 6</text>
+        <line className="ov3958-hi ov3958-s ov3958-c1" x1={120} y1={36} x2={120} y2={74} strokeWidth={3} />
+        <text className="ov3958-d ov3958-s ov3958-c1" x={120} y={92}>split 2 and 4: cost 8</text>
+        <line className="ov3958-hi ov3958-s ov3958-c2" x1={80} y1={36} x2={80} y2={74} strokeWidth={3} />
+        <text className="ov3958-d ov3958-s ov3958-c2" x={80} y={112}>split 1 and 5: cost 5, cheaper</text>
+        <text className="ov3958-cap ov3958-s ov3958-c0" x={160} y={150}>Break the total into two positive parts</text>
+        <text className="ov3958-cap ov3958-s ov3958-c1" x={160} y={150}>Each split pays the product of the two parts</text>
+        <text className="ov3958-cap ov3958-s ov3958-c2" x={160} y={150}>Keep the cheapest way to reach all ones</text>
+        <text className="ov3958-cap ov3958-s ov3958-c3 ov3958-e" x={160} y={172}>Goal: lowest total cost to reach all ones</text>
       </svg>
-      <figcaption>{"Minimum cost to split into ones"}</figcaption>
+      <figcaption>Break a total into two positive parts, paying the product of the parts, and keep the cheapest way to reach all ones.</figcaption>
     </figure>
   )
 }

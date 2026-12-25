@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/contiguous-array.js';
@@ -21,7 +22,7 @@ const definition = {
 }
 
 function ContiguousArrayVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderReasoning={() => <p>{"Treat zeros as minus one so equal prefix balances delimit equal-count subarrays; keep the earliest index for maximum length."}</p>} renderVisual={({ run, step }) => <ContiguousArrayScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderReasoning={() => <p>{"Treat zeros as minus one so equal prefix balances delimit equal-count subarrays; keep the earliest index for maximum length."}</p>} renderVisual={({ run, step }) => <ContiguousArrayScene run={run} step={step} />} />
 }
 
 export default ContiguousArrayVisualizer;

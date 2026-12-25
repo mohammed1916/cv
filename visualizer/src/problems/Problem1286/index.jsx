@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -27,7 +28,7 @@ const definition = {
 }
 
 export default function IteratorForCombination() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Characters" length={run.characters.length} valueAt={i => run.characters[i]}
       active={step.moved} roleAt={i => (step.positions.includes(i) ? 'picked' : '')} />
     <IndexedSequence label="Yielded so far" length={step.out.length} valueAt={i => step.out[i]} />

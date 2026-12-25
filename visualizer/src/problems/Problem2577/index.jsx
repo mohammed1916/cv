@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import DistanceMatrixView from '../../components/shared/DistanceMatrixView'
 import MatrixGrid from '../../components/shared/MatrixGrid'
@@ -44,7 +45,7 @@ const edgeCases = {
 }
 
 export default function MinimumTimeToVisitCell() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Because you can step back and forth between two neighbours, you can wait in a cell by two seconds at a time. A cell is therefore reachable at any time with the parity of its row plus column, once it has opened.</p>
   </>} />

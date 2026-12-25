@@ -12,6 +12,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import RecordStateTable from '../../components/shared/RecordStateTable'
 
 import {
+import OverviewVisual from './OverviewVisual'
   buildTrace,
   parseInput,
   code,
@@ -1239,6 +1240,7 @@ export default function DistanceValueBetweenArrays() {
   return (
     <GuidedProblemWorkspace
       definition={definition}
+      renderOverview={() => <OverviewVisual />}
       renderVisual={({ run, step }) => (
         <ConnectedComparison run={run} step={step} />
       )}

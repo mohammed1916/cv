@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import { MaxDepthScene } from "./MaxDepthBinaryTreeVisualizer";
@@ -32,7 +33,7 @@ const definition = {
 
 export default function MaxDepthBinaryTreeWorkspace() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={({ step }) => <MaxDepthScene step={step} />}
       renderReasoning={({ step }) => <p>{step.explanation ?? step.message}</p>}

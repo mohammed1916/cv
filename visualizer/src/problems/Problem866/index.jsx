@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -33,7 +34,7 @@ const definition = {
 }
 
 export default function PrimePalindrome() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const digits = step.p === null || step.p === undefined ? '' : String(step.p)
     const halfLen = step.half === null || step.half === undefined ? 0 : String(step.half).length
     return <>

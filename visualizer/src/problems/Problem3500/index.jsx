@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -45,7 +46,7 @@ const edgeCases = {
 }
 
 export default function MinimumCostToDivideArrayIntoSubarrays() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each subarray is priced by the sum of the prefix of nums up to its end, shifted by k times its position, multiplied by its own cost sum.</p>
     <p>A layer stores, for each end index, the cheapest way to finish that prefix with exactly the layer’s number of subarrays. The answer is the best final entry across layers.</p>
   </>} />

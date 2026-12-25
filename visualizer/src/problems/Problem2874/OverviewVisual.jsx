@@ -1,29 +1,32 @@
 const css = `
-.ov2874{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2874 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2874 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2874 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2874-pulse 2.4s ease-in-out infinite}
-.ov2874 .arrow{color:var(--text-dim)}
-.ov2874 .lbl{color:var(--text-dim);font-size:12px}
-.ov2874 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2874 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2874 .move{animation:ov2874-move 2.6s ease-in-out infinite}
-.ov2874 .drop{animation:ov2874-drop 2.6s ease-in infinite}
-.ov2874 .blink{animation:ov2874-blink 2s steps(2,start) infinite}
-@keyframes ov2874-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2874-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2874-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2874-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2874 *{animation:none!important}}
+.ov2874{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2874 .goal{color:var(--text-dim);font-size:12px}
+.ov2874 .stack{display:grid;justify-items:center}
+.ov2874 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2874 .row{display:flex;gap:6px;align-items:center;font-size:13px;font-family:monospace}
+.ov2874 .c{padding:4px 8px;border:1px solid var(--border);border-radius:5px;background:var(--surface2)}
+.ov2874 .best{border-color:var(--primary);color:var(--primary);font-weight:600;animation:ov2874-best 9s infinite}
+.ov2874 .s1{animation:ov2874-s1 9s infinite}
+.ov2874 .s2{animation:ov2874-s2 9s infinite}
+.ov2874 .s3{animation:ov2874-s3 9s infinite}
+@keyframes ov2874-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2874-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2874-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2874-best{0%,30%{opacity:.4}40%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2874 *{animation:none!important}.ov2874 .s2,.ov2874 .s3{display:none}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2874" role="img" aria-label="Maximum value of an ordered triplet">
+    <div className="ov2874" role="img" aria-label="Scanning from the middle outward with the largest value so far on each side">
       <style>{css}</style>
-      <div className="r"><div className="r"><span className="c hot ">12</span><span className="c hot ">6</span><span className="c hot ">9</span></div></div>
-      <div className="r"><span className="c hot">(i − j) × k with i &lt; j &lt; k</span></div>
-      <div className="lbl">sweep the middle index with prefix and suffix maxima</div>
+      <div className="stack">
+        <div className="s1">Fix the middle index j</div>
+        <div className="s2">Track the largest value before j and the largest value after it</div>
+        <div className="s3">Score the triple (i, j, k) as (left − middle) times right</div>
+      </div>
+      <div className="row"><span className="c best">left 12</span><span className="c">middle 5</span><span className="c best">right 9</span><span>→ 63</span></div>
+      <div className="goal">Goal: the largest triple value over ordered indices</div>
     </div>
   )
 }

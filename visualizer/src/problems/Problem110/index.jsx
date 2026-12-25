@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import { TreeVisualizationPanel, StatePanel } from "./BalancedBinaryTreeVisualizer";
@@ -32,7 +33,7 @@ const definition = {
 
 export default function BalancedBinaryTreeWorkspace() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={({ step }) => <TreeVisualizationPanel step={step} positions={step.positions} edges={step.edges} allNodes={step.allNodes} />}
       renderReasoning={({ step }) => <StatePanel step={step} allNodes={step.allNodes} />}

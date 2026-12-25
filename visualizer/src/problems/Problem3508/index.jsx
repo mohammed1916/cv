@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import OperationLog from '../../components/shared/OperationLog'
@@ -48,7 +49,7 @@ const edgeCases = {
 }
 
 export default function ImplementRouter() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A packet is identified by its source, destination and timestamp. The router keeps stored packets in arrival order and a set of their identities.</p>
     <p>When memory is full, the oldest packet is removed before the new one is stored, so a removed packet no longer blocks a duplicate.</p>
   </>} />

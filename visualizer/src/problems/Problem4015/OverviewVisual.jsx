@@ -1,11 +1,41 @@
+const CSS = `
+.ov4015{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov4015 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov4015-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4015-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4015-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov4015-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov4015-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov4015-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov4015-s{opacity:0;animation:ov4015-w 16s infinite}
+.ov4015-c0{animation-delay:0s}
+.ov4015-c1{animation-delay:4s}
+.ov4015-c2{animation-delay:8s}
+.ov4015-c3{animation-delay:12s}
+@keyframes ov4015-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov4015 *{animation:none!important}.ov4015-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
   return (
-    <figure className="ov-4015" aria-label={"Overview of problem 4015: Sum node weights in a tree"}>
-      <style>{".ov-4015{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-4015 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-4015 .ov4015-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-4015 .ov4015-hl{fill:var(--primary);opacity:.25}\n.ov-4015 .ov4015-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-4015 .ov4015-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-4015 .ov4015-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-4015 .ov4015-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-4015 .ov4015-bar{fill:var(--primary);opacity:.8}\n.ov-4015 .ov4015-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-4015 .ov4015-edge,.ov-4015 .ov4015-axis,.ov-4015 .ov4015-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-4015 .ov4015-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-4015 .ov4015-cursor{stroke:var(--primary);stroke-width:2}\n.ov-4015 .ov4015-n0,.ov-4015 .ov4015-n1,.ov-4015 .ov4015-n2,.ov-4015 .ov4015-n3,.ov-4015 .ov4015-n4,.ov-4015 .ov4015-n5,.ov-4015 .ov4015-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-4015 *{animation:none!important}}\n@keyframes ov4015-nd0{0%{opacity:.35}0%{opacity:.35}5%{opacity:1}100%{opacity:1}}.ov4015-n0{animation:ov4015-nd0 8.5s linear infinite}@keyframes ov4015-nd1{0%{opacity:.35}14.29%{opacity:.35}19.29%{opacity:1}100%{opacity:1}}.ov4015-n1{animation:ov4015-nd1 8.5s linear infinite}@keyframes ov4015-nd2{0%{opacity:.35}28.57%{opacity:.35}33.57%{opacity:1}100%{opacity:1}}.ov4015-n2{animation:ov4015-nd2 8.5s linear infinite}@keyframes ov4015-nd3{0%{opacity:.35}42.86%{opacity:.35}47.86%{opacity:1}100%{opacity:1}}.ov4015-n3{animation:ov4015-nd3 8.5s linear infinite}@keyframes ov4015-nd4{0%{opacity:.35}57.14%{opacity:.35}62.14%{opacity:1}100%{opacity:1}}.ov4015-n4{animation:ov4015-nd4 8.5s linear infinite}@keyframes ov4015-nd5{0%{opacity:.35}71.43%{opacity:.35}76.43%{opacity:1}100%{opacity:1}}.ov4015-n5{animation:ov4015-nd5 8.5s linear infinite}@keyframes ov4015-nd6{0%{opacity:.35}85.71%{opacity:.35}90.71%{opacity:1}100%{opacity:1}}.ov4015-n6{animation:ov4015-nd6 8.5s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <line x1="160" y1="24" x2="90" y2="64" className="ov4015-edge"/><line x1="160" y1="24" x2="230" y2="64" className="ov4015-edge"/><line x1="90" y1="64" x2="55" y2="108" className="ov4015-edge"/><line x1="90" y1="64" x2="125" y2="108" className="ov4015-edge"/><line x1="230" y1="64" x2="195" y2="108" className="ov4015-edge"/><line x1="230" y1="64" x2="265" y2="108" className="ov4015-edge"/><circle cx="160" cy="24" r="15" className="ov4015-cell ov4015-n0"/><text x="160" y="28" className="ov4015-t">{"1"}</text><circle cx="90" cy="64" r="15" className="ov4015-cell ov4015-n1"/><text x="90" y="68" className="ov4015-t">{"2"}</text><circle cx="230" cy="64" r="15" className="ov4015-cell ov4015-n2"/><text x="230" y="68" className="ov4015-t">{"3"}</text><circle cx="55" cy="108" r="15" className="ov4015-cell ov4015-n3"/><text x="55" y="112" className="ov4015-t">{"4"}</text><circle cx="125" cy="108" r="15" className="ov4015-cell ov4015-n4"/><text x="125" y="112" className="ov4015-t">{"5"}</text><circle cx="195" cy="108" r="15" className="ov4015-cell ov4015-n5"/><text x="195" y="112" className="ov4015-t">{"6"}</text><circle cx="265" cy="108" r="15" className="ov4015-cell ov4015-n6"/><text x="265" y="112" className="ov4015-t">{"7"}</text><text x="160" y="140" className="ov4015-cap">{"weight by depth below"}</text>
+    <figure className="ov4015" aria-label="A tree with depths from the root, each node weighted by how many levels lie at or below its depth">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        <path className="ov4015-ln" d="M160 30 L100 80 M160 30 L220 80 M100 80 L100 130" />
+        <circle className="ov4015-b" cx={160} cy={30} r={15} /><text className="ov4015-t" x={160} y={30}>r</text>
+        <circle className="ov4015-b" cx={100} cy={80} r={15} /><text className="ov4015-t" x={100} y={80}>a</text>
+        <circle className="ov4015-b" cx={220} cy={80} r={15} /><text className="ov4015-t" x={220} y={80}>b</text>
+        <circle className="ov4015-b" cx={100} cy={130} r={15} /><text className="ov4015-t" x={100} y={130}>c</text>
+        <text className="ov4015-d ov4015-s ov4015-c0" x={190} y={30}>depth 0</text>
+        <text className="ov4015-d ov4015-s ov4015-c1" x={130} y={80}>a has depth 1</text>
+        <text className="ov4015-d ov4015-s ov4015-c2" x={140} y={130}>c has depth 2</text>
+        <text className="ov4015-cap ov4015-s ov4015-c0" x={160} y={166}>Find each node's depth from the root</text>
+        <text className="ov4015-cap ov4015-s ov4015-c1" x={160} y={166}>Weight each node by the levels at or below it</text>
+        <text className="ov4015-cap ov4015-s ov4015-c2" x={160} y={166}>Sum the weighted values</text>
+        <text className="ov4015-cap ov4015-s ov4015-c3 ov4015-e" x={160} y={180}>Goal: total weighted sum of the tree</text>
       </svg>
-      <figcaption>{"Sum node weights in a tree"}</figcaption>
+      <figcaption>Find each node's depth from the root, then weight it by how many levels lie at or below its depth.</figcaption>
     </figure>
   )
 }

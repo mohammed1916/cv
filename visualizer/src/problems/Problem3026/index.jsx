@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -48,7 +49,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function MaximumGoodSubarraySum() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>A good subarray ends at j and starts at a value that is k below or above nums[j], so only the lowest prefix sum per value is needed.</p>
     <p>The prefix sum of a subarray is the end prefix minus the start prefix, so the lowest start gives the largest sum.</p>
   </>} />

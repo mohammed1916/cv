@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python, phases, examples } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   question: "Count negative numbers in a matrix whose rows and columns are sorted.",
@@ -14,7 +15,7 @@ const definition = {
 }
 
 export default function StaircaseVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => {
     const s = step.snapshot
     const counted = []
     if (s.counted) for (let c = s.c; c < run.input[0].length; c++) counted.push({ row: s.r, col: c })

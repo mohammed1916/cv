@@ -1,30 +1,41 @@
 export default function OverviewVisual() {
+  const s = ["e", "c", "e", "b", "a"];
   return (
-    <div className="ov340" role="img" aria-label={"Longest window with k letters"}>
+    <div className="ov340" role="img" aria-label="Expand a window one character at a time, count the letters inside, and shrink from the left whenever the distinct count goes above k">
       <style>{`
-.ov340 { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px; color: var(--text); font-size: 14px; }
-.ov340-title { font-weight: 600; }
-.ov340-board { display: flex; flex-direction: column; gap: 6px; align-items: center; }
-.ov340-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; }
-.ov340-c { min-width: 34px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface2); font-family: ui-monospace, monospace; text-align: center; animation: ov340-lit 4.0s infinite; }
-.ov340-arr { color: var(--text-dim); }
-.ov340-caps { display: grid; justify-items: center; min-height: 1.5em; color: var(--text-dim); }
-.ov340-cap { grid-area: 1 / 1; opacity: 0; animation: ov340-cap 4.0s infinite; }
-.ov340-goal { color: var(--primary); font-weight: 600; }
-@keyframes ov340-lit { 0% { background: color-mix(in srgb, var(--primary) 40%, transparent); border-color: var(--primary); } 10.0% { background: color-mix(in srgb, var(--primary) 40%, transparent); border-color: var(--primary); } 11.0%, 100% { background: var(--surface2); border-color: var(--border); } }
-@keyframes ov340-cap { 0% { opacity: 1; } 30% { opacity: 1; } 34%, 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .ov340 .ov340-c, .ov340 .ov340-cap { animation: none; } .ov340 .ov340-cap { opacity: 0; } .ov340 .ov340-cap:first-child { opacity: 1; } }
+.ov340 { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px; color: var(--text); font-size: 13px; }
+.ov340 svg { width: 100%; max-width: 520px; height: auto; overflow: visible; }
+.ov340 .tx { fill: var(--text); font: 600 13px ui-monospace, monospace; text-anchor: middle; }
+.ov340 .dm { fill: var(--text-dim); font: 11px system-ui, sans-serif; text-anchor: middle; }
+.ov340 .bx { fill: var(--surface2); stroke: var(--border); stroke-width: 1.5; }
+.ov340 .ln { stroke: var(--text-dim); stroke-width: 1.5; fill: none; }
+.ov340 .hl { fill: color-mix(in srgb, var(--primary) 35%, transparent); stroke: var(--primary); stroke-width: 2; opacity: 0.35; animation: ov340-hl 6s infinite; }
+.ov340 .k0 { animation-delay: 0s; } .ov340 .k1 { animation-delay: 2s; } .ov340 .k2 { animation-delay: 4s; }
+.ov340 .mv { fill: var(--primary); animation: ov340-hl 6s infinite; opacity: 0.35; }
+.ov340-caps { display: grid; justify-items: center; min-height: 1.4em; }
+.ov340-cap { grid-area: 1 / 1; opacity: 0; color: var(--text-dim); text-align: center; animation: ov340-cap 6s infinite; }
+.ov340-cap.k1 { animation-delay: 2s; } .ov340-cap.k2 { animation-delay: 4s; }
+.ov340-goal { color: var(--primary); font-weight: 600; text-align: center; }
+@keyframes ov340-hl { 0% { opacity: 0.35; } 5%, 28% { opacity: 1; } 33%, 100% { opacity: 0.35; } }
+@keyframes ov340-cap { 0% { opacity: 0; } 2%, 28% { opacity: 1; } 33%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ov340 .hl, .ov340 .mv, .ov340-cap { animation: none; }
+  .ov340 .hl, .ov340 .mv { opacity: 1; }
+  .ov340-caps { display: flex; flex-direction: column; }
+  .ov340-cap { grid-area: auto; opacity: 1; }
+}
 `}</style>
-      <div className="ov340-title">{"Longest window with k letters"}</div>
-      <div className="ov340-board">
-          <div className="ov340-row"><span className="ov340-c" style={{ animationDelay: "-3.50s" }}>{"e"}</span><span className="ov340-c" style={{ animationDelay: "-3.00s" }}>{"c"}</span><span className="ov340-c" style={{ animationDelay: "-2.50s" }}>{"e"}</span><span className="ov340-c" style={{ animationDelay: "-2.00s" }}>{"b"}</span><span className="ov340-c" style={{ animationDelay: "-1.50s" }}>{"a"}</span></div>
-      </div>
+      <svg viewBox="0 0 380 150">
+        {s.map((c, i) => <g key={i}><rect className={"bx" + (i < 3 ? " hl k" + Math.min(2, i) : "")} x={10 + i * 70} y="16" width="56" height="34" rx="6" /><text className="tx" x={38 + i * 70} y="39">{c}</text></g>)}
+        <rect className="hl k2" x="10" y="8" width="210" height="50" rx="10" />
+        <text className="dm" x="190" y="92">window "ece" has 2 distinct letters (k = 2): length 3 is the best</text>
+      </svg>
       <div className="ov340-caps">
-        <span className="ov340-cap" style={{ animationDelay: "-0.00s" }}>{"Grow window to the right"}</span>
-        <span className="ov340-cap" style={{ animationDelay: "-2.67s" }}>{"Shrink when too many letters"}</span>
-        <span className="ov340-cap" style={{ animationDelay: "-1.33s" }}>{"Track longest window"}</span>
+        <span className="ov340-cap">Expand the window: "e", then "ec", then "ece" (2 distinct: e and c)</span>
+        <span className="ov340-cap k1">Adding b would make 3 distinct letters, so shrink from the left</span>
+        <span className="ov340-cap k2">The longest valid window with at most 2 distinct letters is "ece", length 3</span>
       </div>
-      <div className="ov340-goal">{"Goal: Longest valid window"}</div>
+      <div className="ov340-goal">Goal: longest substring with at most k distinct characters in O(n)</div>
     </div>
   );
 }

@@ -1,11 +1,44 @@
+const CSS = `
+.ov3921{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3921 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3921-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3921-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3921-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3921-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3921-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3921-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3921-s{opacity:0;animation:ov3921-w 16s infinite}
+.ov3921-c0{animation-delay:0s}
+.ov3921-c1{animation-delay:4s}
+.ov3921-c2{animation-delay:8s}
+.ov3921-c3{animation-delay:12s}
+@keyframes ov3921-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3921 *{animation:none!important}.ov3921-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
+  const tok = ['4', 'W', '1', 'W']
   return (
-    <figure className="ov-3921" aria-label={"Overview of problem 3921: Track a score until the tenth wicket"}>
-      <style>{".ov-3921{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3921 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3921 .ov3921-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3921 .ov3921-hl{fill:var(--primary);opacity:.25}\n.ov-3921 .ov3921-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3921 .ov3921-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3921 .ov3921-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3921 .ov3921-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3921 .ov3921-bar{fill:var(--primary);opacity:.8}\n.ov-3921 .ov3921-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3921 .ov3921-edge,.ov-3921 .ov3921-axis,.ov-3921 .ov3921-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3921 .ov3921-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3921 .ov3921-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3921 .ov3921-n0,.ov-3921 .ov3921-n1,.ov-3921 .ov3921-n2,.ov-3921 .ov3921-n3,.ov-3921 .ov3921-n4,.ov-3921 .ov3921-n5,.ov-3921 .ov3921-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3921 *{animation:none!important}}\n@keyframes ov3921-fl0{0%{opacity:.3}0%{opacity:.3}6%{opacity:1}100%{opacity:1}}.ov3921-f0{animation:ov3921-fl0 5.2s linear infinite}@keyframes ov3921-fl1{0%{opacity:.3}25%{opacity:.3}31%{opacity:1}100%{opacity:1}}.ov3921-f1{animation:ov3921-fl1 5.2s linear infinite}@keyframes ov3921-fl2{0%{opacity:.3}50%{opacity:.3}56%{opacity:1}100%{opacity:1}}.ov3921-f2{animation:ov3921-fl2 5.2s linear infinite}@keyframes ov3921-fl3{0%{opacity:.3}75%{opacity:.3}81%{opacity:1}100%{opacity:1}}.ov3921-f3{animation:ov3921-fl3 5.2s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <rect x="12" y="48" width="64" height="48" rx="6" className="ov3921-cell ov3921-f0"/><text x="44" y="76" className="ov3921-t">{"Add runs"}</text><path d="M77 72 h8" className="ov3921-arrow"/><rect x="86" y="48" width="64" height="48" rx="6" className="ov3921-cell ov3921-f1"/><text x="118" y="76" className="ov3921-t">{"Add extras"}</text><path d="M151 72 h8" className="ov3921-arrow"/><rect x="160" y="48" width="64" height="48" rx="6" className="ov3921-cell ov3921-f2"/><text x="192" y="76" className="ov3921-t">{"Count wickets"}</text><path d="M225 72 h8" className="ov3921-arrow"/><rect x="234" y="48" width="64" height="48" rx="6" className="ov3921-cell ov3921-f3"/><text x="266" y="76" className="ov3921-t">{"Stop at ten"}</text><text x="160" y="124" className="ov3921-cap">{"step by step"}</text>
+    <figure className="ov3921" aria-label="Score tokens read in order, adding runs and stopping at the tenth wicket">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        {tok.map((t, i) => (
+          <g key={i}>
+            <rect className={t === 'W' ? 'ov3921-hi' : 'ov3921-b'} x={34 + i * 60} y={34} width={44} height={36} rx={7} />
+            <text className="ov3921-t" x={56 + i * 60} y={52}>{t}</text>
+          </g>
+        ))}
+        <text className="ov3921-t ov3921-s ov3921-c0" x={160} y={100}>runs 4</text>
+        <text className="ov3921-t ov3921-s ov3921-c1" x={160} y={100}>W: wickets 1</text>
+        <text className="ov3921-t ov3921-s ov3921-c2" x={160} y={100}>runs 5</text>
+        <text className="ov3921-t ov3921-s ov3921-c3" x={160} y={100}>W: wickets 2</text>
+        <text className="ov3921-cap ov3921-s ov3921-c0" x={160} y={144}>Token 4 adds 4 runs</text>
+        <text className="ov3921-cap ov3921-s ov3921-c1" x={160} y={144}>W adds a wicket; the scan keeps going</text>
+        <text className="ov3921-cap ov3921-s ov3921-c2" x={160} y={144}>Counts stay until the tenth wicket</text>
+        <text className="ov3921-cap ov3921-s ov3921-c3 ov3921-e" x={160} y={144}>Goal: the final score when the tenth wicket falls</text>
       </svg>
-      <figcaption>{"Track a score until the tenth wicket"}</figcaption>
+      <figcaption>Walk the event tokens, add runs or extras to the score, and stop the moment the tenth wicket falls.</figcaption>
     </figure>
   )
 }

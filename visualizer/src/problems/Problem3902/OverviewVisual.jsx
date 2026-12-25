@@ -1,11 +1,43 @@
+const CSS = `
+.ov3902{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3902 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3902-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3902-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3902-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3902-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3902-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3902-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3902-s{opacity:0;animation:ov3902-w 16s infinite}
+.ov3902-c0{animation-delay:0s}
+.ov3902-c1{animation-delay:4s}
+.ov3902-c2{animation-delay:8s}
+.ov3902-c3{animation-delay:12s}
+@keyframes ov3902-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3902 *{animation:none!important}.ov3902-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
   return (
-    <figure className="ov-3902" aria-label={"Overview of problem 3902: Zigzag level sums until the pattern breaks"}>
-      <style>{".ov-3902{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3902 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3902 .ov3902-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3902 .ov3902-hl{fill:var(--primary);opacity:.25}\n.ov-3902 .ov3902-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3902 .ov3902-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3902 .ov3902-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3902 .ov3902-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3902 .ov3902-bar{fill:var(--primary);opacity:.8}\n.ov-3902 .ov3902-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3902 .ov3902-edge,.ov-3902 .ov3902-axis,.ov-3902 .ov3902-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3902 .ov3902-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3902 .ov3902-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3902 .ov3902-n0,.ov-3902 .ov3902-n1,.ov-3902 .ov3902-n2,.ov-3902 .ov3902-n3,.ov-3902 .ov3902-n4,.ov-3902 .ov3902-n5,.ov-3902 .ov3902-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3902 *{animation:none!important}}\n@keyframes ov3902-nd0{0%{opacity:.35}0%{opacity:.35}5%{opacity:1}100%{opacity:1}}.ov3902-n0{animation:ov3902-nd0 8.5s linear infinite}@keyframes ov3902-nd1{0%{opacity:.35}14.29%{opacity:.35}19.29%{opacity:1}100%{opacity:1}}.ov3902-n1{animation:ov3902-nd1 8.5s linear infinite}@keyframes ov3902-nd2{0%{opacity:.35}28.57%{opacity:.35}33.57%{opacity:1}100%{opacity:1}}.ov3902-n2{animation:ov3902-nd2 8.5s linear infinite}@keyframes ov3902-nd3{0%{opacity:.35}42.86%{opacity:.35}47.86%{opacity:1}100%{opacity:1}}.ov3902-n3{animation:ov3902-nd3 8.5s linear infinite}@keyframes ov3902-nd4{0%{opacity:.35}57.14%{opacity:.35}62.14%{opacity:1}100%{opacity:1}}.ov3902-n4{animation:ov3902-nd4 8.5s linear infinite}@keyframes ov3902-nd5{0%{opacity:.35}71.43%{opacity:.35}76.43%{opacity:1}100%{opacity:1}}.ov3902-n5{animation:ov3902-nd5 8.5s linear infinite}@keyframes ov3902-nd6{0%{opacity:.35}85.71%{opacity:.35}90.71%{opacity:1}100%{opacity:1}}.ov3902-n6{animation:ov3902-nd6 8.5s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <line x1="160" y1="24" x2="90" y2="64" className="ov3902-edge"/><line x1="160" y1="24" x2="230" y2="64" className="ov3902-edge"/><line x1="90" y1="64" x2="55" y2="108" className="ov3902-edge"/><line x1="90" y1="64" x2="125" y2="108" className="ov3902-edge"/><line x1="230" y1="64" x2="195" y2="108" className="ov3902-edge"/><line x1="230" y1="64" x2="265" y2="108" className="ov3902-edge"/><circle cx="160" cy="24" r="15" className="ov3902-cell ov3902-n0"/><text x="160" y="28" className="ov3902-t">{"1"}</text><circle cx="90" cy="64" r="15" className="ov3902-cell ov3902-n1"/><text x="90" y="68" className="ov3902-t">{"2"}</text><circle cx="230" cy="64" r="15" className="ov3902-cell ov3902-n2"/><text x="230" y="68" className="ov3902-t">{"3"}</text><circle cx="55" cy="108" r="15" className="ov3902-cell ov3902-n3"/><text x="55" y="112" className="ov3902-t">{"4"}</text><circle cx="125" cy="108" r="15" className="ov3902-cell ov3902-n4"/><text x="125" y="112" className="ov3902-t">{"5"}</text><circle cx="195" cy="108" r="15" className="ov3902-cell ov3902-n5"/><text x="195" y="112" className="ov3902-t">{"6"}</text><circle cx="265" cy="108" r="15" className="ov3902-cell ov3902-n6"/><text x="265" y="112" className="ov3902-t">{"7"}</text><text x="160" y="140" className="ov3902-cap">{"alternate level direction"}</text>
+    <figure className="ov3902" aria-label="Binary tree levels summed in alternating directions, stopping at a missing child">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 190" role="img" aria-hidden="true">
+        <path className="ov3902-ln" d="M160 30 L90 80 M160 30 L230 80 M90 80 L60 130 M90 80 L120 130 M230 80 L260 130" />
+        <circle className="ov3902-b" cx={160} cy={30} r={16} /><text className="ov3902-t" x={160} y={30}>4</text>
+        <circle className="ov3902-b" cx={90} cy={80} r={16} /><text className="ov3902-t" x={90} y={80}>1</text>
+        <circle className="ov3902-b" cx={230} cy={80} r={16} /><text className="ov3902-t" x={230} y={80}>7</text>
+        <circle className="ov3902-b" cx={60} cy={130} r={16} /><text className="ov3902-t" x={60} y={130}>2</text>
+        <circle className="ov3902-b" cx={120} cy={130} r={16} /><text className="ov3902-t" x={120} y={130}>3</text>
+        <circle className="ov3902-b" cx={260} cy={130} r={16} /><text className="ov3902-t" x={260} y={130}>9</text>
+        <rect className="ov3902-hi ov3902-s ov3902-c0" x={140} y={12} width={40} height={36} rx={18} />
+        <g className="ov3902-s ov3902-c1"><path className="ov3902-hi" d="M230 80 L 90 80" fill="none" strokeWidth={3} stroke="var(--primary)" /></g>
+        <g className="ov3902-s ov3902-c2"><path className="ov3902-ln" d="M120 130 L 150 150" strokeDasharray="3 3" /><text className="ov3902-d" x={160} y={166}>no child there: stop</text></g>
+        <text className="ov3902-cap ov3902-s ov3902-c0" x={160} y={184}>Level 1 is read first, left to right side</text>
+        <text className="ov3902-cap ov3902-s ov3902-c1" x={160} y={184}>Level 2 is read right to left (alternating)</text>
+        <text className="ov3902-cap ov3902-s ov3902-c2" x={160} y={184}>A missing child in that direction ends the sum</text>
+        <text className="ov3902-cap ov3902-s ov3902-c3 ov3902-e" x={160} y={184}>Goal: the sum of each level read in turn</text>
       </svg>
-      <figcaption>{"Zigzag level sums until the pattern breaks"}</figcaption>
+      <figcaption>Sum each level in alternating directions, stopping at the first node that lacks the child that direction needs.</figcaption>
     </figure>
   )
 }

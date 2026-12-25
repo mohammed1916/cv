@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -25,7 +26,7 @@ const definition = {
 }
 
 export default function BoundedMaximum() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label={`nums (window of valid ends: after bad marker ${step.lastBad}, good marker ${step.lastGood})`} length={run.input.nums.length} active={step.i}
       valueAt={i => run.input.nums[i]}
       roleAt={i => (i === step.lastBad ? 'bad' : i === step.lastGood ? 'good' : i === step.i ? 'r' : i > step.lastBad && i < step.i ? 'window' : '')} />

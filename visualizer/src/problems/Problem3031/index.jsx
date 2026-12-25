@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -47,7 +48,7 @@ const edgeCases = {
 }
 
 export default function RevertWordII() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The Z-array records, for each position, how far the word matches its own beginning. After t seconds, the rest of the word equals the start exactly when the Z value at position t times k covers the rest.</p>
     <p>Building the Z-array once means each second is a single lookup instead of a string comparison.</p>
   </>} />

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import TreeDiagram from '../../components/shared/TreeDiagram';
 import IndexedSequence from '../../components/shared/IndexedSequence';
@@ -38,7 +39,7 @@ function renderTreeVisual(step) {
 }
 
 export default function TreeVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => renderTreeVisual(step)}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => renderTreeVisual(step)}
     renderReasoning={() => <>
       <h3>Goal</h3><p>{definition.goal}</p><h3>Why these steps work</h3><p>{definition.strategy}</p>
       <h3>Boundary cases to compare</h3><ul>{definition.examples.slice(1).map(e => <li key={e.label}>{e.label}</li>)}</ul>

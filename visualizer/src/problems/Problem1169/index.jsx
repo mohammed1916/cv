@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import RecordStateTable from "../../components/shared/RecordStateTable";
 import { Sequence, Vars } from "./SeqKit";
@@ -31,7 +32,7 @@ const definition = {
 
 export default function InvalidTransactionsVisualizer() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={({ run, step }) => {
         const s = step.snapshot

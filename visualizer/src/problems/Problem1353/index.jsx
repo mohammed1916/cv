@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import IntervalView from '../../components/shared/IntervalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function MaxEvents() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => {
     const sorted = run.input.events.map((e, i) => i).sort((a, b) => run.input.events[a][0] - run.input.events[b][0] || run.input.events[a][1] - run.input.events[b][1])
     return <>
       <IndexedSequence label="Events in start-day order" length={sorted.length} valueAt={i => JSON.stringify(run.input.events[sorted[i]])} active={sorted.indexOf(step.index)} roleAt={i => (step.attendedIdx.includes(sorted[i]) ? 'attended' : '')} />

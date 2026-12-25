@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import withProblemStory from '../../components/shared/withProblemStory';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
@@ -25,7 +26,7 @@ const definition = {
 }
 
 function RotateListVisualizer() {
-  return <GuidedProblemWorkspace storyguide={storyGuide} getLearningSteps={getLearningSteps}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} storyguide={storyGuide} getLearningSteps={getLearningSteps}
     renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} definition={definition} renderVisual={({ run, step }) => <RotateListScene run={run} step={step} />} />
 }
 

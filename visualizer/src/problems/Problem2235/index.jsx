@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual';
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -26,6 +27,7 @@ const definition = {
 
 export default function AddTwoIntegers() {
   return <GuidedProblemWorkspace definition={definition}
+      renderOverview={() => <OverviewVisual />}
     renderVisual={({ run, step }) => <>
     <output aria-label="Addition">{`${run.input.num1} + ${run.input.num2}${step.sum === null ? '' : ` = ${step.sum}`}`}</output>
     <p role="status">{step.message}</p>

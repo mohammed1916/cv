@@ -1,11 +1,44 @@
+const CSS = `
+.ov3917{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3917 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3917-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3917-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3917-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3917-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3917-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3917-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3917-s{opacity:0;animation:ov3917-w 16s infinite}
+.ov3917-c0{animation-delay:0s}
+.ov3917-c1{animation-delay:4s}
+.ov3917-c2{animation-delay:8s}
+.ov3917-c3{animation-delay:12s}
+@keyframes ov3917-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3917 *{animation:none!important}.ov3917-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
+  const v = [2, 5, 4, 7]
   return (
-    <figure className="ov-3917" aria-label={"Overview of problem 3917: Count later values of opposite parity"}>
-      <style>{".ov-3917{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3917 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3917 .ov3917-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3917 .ov3917-hl{fill:var(--primary);opacity:.25}\n.ov-3917 .ov3917-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3917 .ov3917-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3917 .ov3917-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3917 .ov3917-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3917 .ov3917-bar{fill:var(--primary);opacity:.8}\n.ov-3917 .ov3917-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3917 .ov3917-edge,.ov-3917 .ov3917-axis,.ov-3917 .ov3917-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3917 .ov3917-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3917 .ov3917-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3917 .ov3917-n0,.ov-3917 .ov3917-n1,.ov-3917 .ov3917-n2,.ov-3917 .ov3917-n3,.ov-3917 .ov3917-n4,.ov-3917 .ov3917-n5,.ov-3917 .ov3917-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3917 *{animation:none!important}}\n@keyframes ov3917-walk{0%{transform:translateX(0px)}25%{transform:translateX(44px)}50%{transform:translateX(88px)}75%{transform:translateX(132px)}100%{transform:translateX(0)}}.ov3917-hl{animation:ov3917-walk 5.4s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <g><rect x="74" y="30" width="40" height="30" rx="5" className="ov3917-cell"/><text x="94" y="50" className="ov3917-t">{"6"}</text><rect x="118" y="30" width="40" height="30" rx="5" className="ov3917-cell"/><text x="138" y="50" className="ov3917-t">{"3"}</text><rect x="162" y="30" width="40" height="30" rx="5" className="ov3917-cell"/><text x="182" y="50" className="ov3917-t">{"8"}</text><rect x="206" y="30" width="40" height="30" rx="5" className="ov3917-cell"/><text x="226" y="50" className="ov3917-t">{"5"}</text></g><rect x="70" y="26" width="48" height="38" rx="7" className="ov3917-hl ov3917-ring"/><text x="160" y="140" className="ov3917-cap">{"look right for opposite parity"}</text>
+    <figure className="ov3917" aria-label="Each index scans forward and tallies later values with a different parity">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        {v.map((x, i) => (
+          <g key={i}>
+            <rect className="ov3917-b" x={34 + i * 70} y={40} width={44} height={36} rx={6} />
+            <text className="ov3917-t" x={56 + i * 70} y={58}>{x}</text>
+            <text className="ov3917-d" x={56 + i * 70} y={92}>{'count ' + [1, 2, 1, 0][i]}</text>
+          </g>
+        ))}
+        <rect className="ov3917-hi ov3917-s ov3917-c0" x={30} y={36} width={52} height={44} rx={8} />
+        <path className="ov3917-hi ov3917-s ov3917-c1" d="M96 58 L 166 58 L 236 58" fill="none" strokeWidth={2} strokeDasharray="4 3" />
+        <text className="ov3917-d ov3917-s ov3917-c1" x={160} y={36}>5 at index 1 has parity different from 2</text>
+        <text className="ov3917-cap ov3917-s ov3917-c0" x={160} y={140}>Index 0 holds 2 (even)</text>
+        <text className="ov3917-cap ov3917-s ov3917-c1" x={160} y={140}>Scan forward: count the odd values later</text>
+        <text className="ov3917-cap ov3917-s ov3917-c2" x={160} y={140}>Repeat for every index</text>
+        <text className="ov3917-cap ov3917-s ov3917-c3 ov3917-e" x={160} y={140}>Goal: a tally per index of opposite-parity values after it</text>
       </svg>
-      <figcaption>{"Count later values of opposite parity"}</figcaption>
+      <figcaption>Scan each index forward and tally the later values whose parity differs from its own.</figcaption>
     </figure>
   )
 }

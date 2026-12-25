@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -49,7 +50,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function Incremovable() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Removing a subarray leaves a prefix and a suffix. Both must be strictly increasing and the prefix end must be below the suffix start in value.</p>
     <p>For each prefix end, the valid suffix starts form a tail of the array, so one moving pointer counts them.</p>
   </>} />

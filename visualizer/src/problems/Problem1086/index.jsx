@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import HighFiveView from './HighFiveView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -28,7 +29,7 @@ const definition = {
 
 export default function HighFiveProblem() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={({ run, step }) => <HighFiveView run={run} step={step} />}
       renderReasoning={({ run, step }) => (

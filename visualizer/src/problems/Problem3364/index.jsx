@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -67,7 +68,7 @@ const edgeCases = {
 }
 
 export default function MinimumPositiveSumSubarray() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Prefix sums turn each window into one subtraction: the window [left, right) sums to prefix[right] - prefix[left].</p>
     <p>A window counts only if its length is between l and r and its sum is positive. The smallest counted sum is kept; if none counts, the answer is -1.</p>
   </>} />

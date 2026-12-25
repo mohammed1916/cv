@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function BstFromPreorder() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Preorder values" length={run.input.preorder.length} valueAt={i => run.input.preorder[i]} active={step.cursor}
       roleAt={i => (i < step.consumed ? 'read' : '')} />
     <BinaryTreeLane title="Tree built so far" root={step.tree}

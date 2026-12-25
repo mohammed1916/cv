@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -23,7 +24,7 @@ const definition = {
 }
 
 export default function ClosedIslands() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const { grid, reach, focus } = step.snapshot
     return <>
       <div aria-label="Grid" style={{ display: 'inline-grid', gridTemplateColumns: `repeat(${grid[0].length}, 34px)`, gap: 3, fontFamily: 'monospace' }}>

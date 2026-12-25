@@ -1,11 +1,40 @@
+const CSS = `
+.ov3890{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3890 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3890-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3890-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3890-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3890-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3890-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3890-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3890-s{opacity:0;animation:ov3890-w 16s infinite}
+.ov3890-c0{animation-delay:0s}
+.ov3890-c1{animation-delay:4s}
+.ov3890-c2{animation-delay:8s}
+.ov3890-c3{animation-delay:12s}
+@keyframes ov3890-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3890 *{animation:none!important}.ov3890-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
   return (
-    <figure className="ov-3890" aria-label={"Overview of problem 3890: Numbers made by two cubes in two ways"}>
-      <style>{".ov-3890{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3890 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3890 .ov3890-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3890 .ov3890-hl{fill:var(--primary);opacity:.25}\n.ov-3890 .ov3890-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3890 .ov3890-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3890 .ov3890-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3890 .ov3890-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3890 .ov3890-bar{fill:var(--primary);opacity:.8}\n.ov-3890 .ov3890-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3890 .ov3890-edge,.ov-3890 .ov3890-axis,.ov-3890 .ov3890-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3890 .ov3890-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3890 .ov3890-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3890 .ov3890-n0,.ov-3890 .ov3890-n1,.ov-3890 .ov3890-n2,.ov-3890 .ov3890-n3,.ov-3890 .ov3890-n4,.ov-3890 .ov3890-n5,.ov-3890 .ov3890-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3890 *{animation:none!important}}\n@keyframes ov3890-fl0{0%{opacity:.3}0%{opacity:.3}6%{opacity:1}100%{opacity:1}}.ov3890-f0{animation:ov3890-fl0 4.1s linear infinite}@keyframes ov3890-fl1{0%{opacity:.3}33.33%{opacity:.3}39.33%{opacity:1}100%{opacity:1}}.ov3890-f1{animation:ov3890-fl1 4.1s linear infinite}@keyframes ov3890-fl2{0%{opacity:.3}66.67%{opacity:.3}72.67%{opacity:1}100%{opacity:1}}.ov3890-f2{animation:ov3890-fl2 4.1s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <rect x="12" y="48" width="88" height="48" rx="6" className="ov3890-cell ov3890-f0"/><text x="56" y="76" className="ov3890-t">{"List cube sums"}</text><path d="M101 72 h8" className="ov3890-arrow"/><rect x="110" y="48" width="88" height="48" rx="6" className="ov3890-cell ov3890-f1"/><text x="154" y="76" className="ov3890-t">{"Find repeats"}</text><path d="M199 72 h8" className="ov3890-arrow"/><rect x="208" y="48" width="88" height="48" rx="6" className="ov3890-cell ov3890-f2"/><text x="252" y="76" className="ov3890-t">{"Keep 2+ ways"}</text><text x="160" y="124" className="ov3890-cap">{"step by step"}</text>
+    <figure className="ov3890" aria-label="Pairs of cubes produce sums; a sum reached by two different pairs is kept">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        <rect className="ov3890-b" x={30} y={30} width={120} height={40} rx={8} />
+        <text className="ov3890-t" x={90} y={50}>1 cubed + 12 cubed</text>
+        <rect className="ov3890-b" x={170} y={30} width={120} height={40} rx={8} />
+        <text className="ov3890-t" x={230} y={50}>9 cubed + 10 cubed</text>
+        <g className="ov3890-s ov3890-c0"><rect className="ov3890-hi" x={30} y={30} width={120} height={40} rx={8} /><text className="ov3890-d" x={90} y={88}>both sums: 1729</text></g>
+        <g className="ov3890-s ov3890-c1"><rect className="ov3890-hi" x={170} y={30} width={120} height={40} rx={8} /><text className="ov3890-d" x={230} y={88}>the same sum 1729 again</text></g>
+        <g className="ov3890-s ov3890-c2"><rect className="ov3890-hi" x={110} y={110} width={100} height={36} rx={8} /><text className="ov3890-t" x={160} y={128}>1729: count 2</text></g>
+        <text className="ov3890-cap ov3890-s ov3890-c0" x={160} y={160}>Enumerate pairs of cubes up to the limit</text>
+        <text className="ov3890-cap ov3890-s ov3890-c1" x={160} y={160}>Count each sum as it appears</text>
+        <text className="ov3890-cap ov3890-s ov3890-c2" x={160} y={160}>Keep sums reached at least twice</text>
+        <text className="ov3890-cap ov3890-s ov3890-c3 ov3890-e" x={160} y={160}>Goal: every sum reached by two different pairs</text>
       </svg>
-      <figcaption>{"Numbers made by two cubes in two ways"}</figcaption>
+      <figcaption>Enumerate every pair of cubes up to the limit, count each sum, and keep the sums reached at least twice.</figcaption>
     </figure>
   )
 }

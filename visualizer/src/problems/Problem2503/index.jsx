@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import RegionView from './RegionView'
 import edgeCaseData from './edgeCaseData.json'
@@ -40,7 +41,7 @@ const edgeCases = {
 }
 
 export default function GridQueries() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>For a query q, the cells that can be collected form the region reachable from the top-left cell through cells below q.</p>
     <p>Queries are processed in increasing order, so the region only grows, and a min heap of frontier cells yields each cell as soon as its value is below the current query.</p>
   </>} />

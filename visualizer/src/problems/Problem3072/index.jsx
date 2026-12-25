@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import FenwickView from '../../components/shared/FenwickView'
@@ -48,7 +49,7 @@ const edgeCases = {
 }
 
 export default function DistributeElementsTwoArrays() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each array's count of larger values is a prefix query on a Fenwick tree indexed by value rank, subtracted from the array length.</p>
     <p>Ties go to the shorter array, so the two arrays stay balanced when the counts are equal.</p>
   </>} />

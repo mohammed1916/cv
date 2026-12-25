@@ -1,11 +1,43 @@
+const CSS = `
+.ov4035{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov4035 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov4035-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4035-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4035-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov4035-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov4035-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov4035-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov4035-s{opacity:0;animation:ov4035-w 16s infinite}
+.ov4035-c0{animation-delay:0s}
+.ov4035-c1{animation-delay:4s}
+.ov4035-c2{animation-delay:8s}
+.ov4035-c3{animation-delay:12s}
+@keyframes ov4035-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov4035 *{animation:none!important}.ov4035-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
+  const v = [6, 4, 9]
   return (
-    <figure className="ov-4035" aria-label={"Overview of problem 4035: Max splits with equal side gcd"}>
-      <style>{".ov-4035{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-4035 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-4035 .ov4035-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-4035 .ov4035-hl{fill:var(--primary);opacity:.25}\n.ov-4035 .ov4035-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-4035 .ov4035-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-4035 .ov4035-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-4035 .ov4035-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-4035 .ov4035-bar{fill:var(--primary);opacity:.8}\n.ov-4035 .ov4035-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-4035 .ov4035-edge,.ov-4035 .ov4035-axis,.ov-4035 .ov4035-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-4035 .ov4035-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-4035 .ov4035-cursor{stroke:var(--primary);stroke-width:2}\n.ov-4035 .ov4035-n0,.ov-4035 .ov4035-n1,.ov-4035 .ov4035-n2,.ov-4035 .ov4035-n3,.ov-4035 .ov4035-n4,.ov-4035 .ov4035-n5,.ov-4035 .ov4035-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-4035 *{animation:none!important}}\n@keyframes ov4035-walk{0%{transform:translateX(0px)}25%{transform:translateX(44px)}50%{transform:translateX(88px)}75%{transform:translateX(132px)}100%{transform:translateX(0)}}.ov4035-hl{animation:ov4035-walk 5.4s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <g><rect x="74" y="30" width="40" height="30" rx="5" className="ov4035-cell"/><text x="94" y="50" className="ov4035-t">{"4"}</text><rect x="118" y="30" width="40" height="30" rx="5" className="ov4035-cell"/><text x="138" y="50" className="ov4035-t">{"6"}</text><rect x="162" y="30" width="40" height="30" rx="5" className="ov4035-cell"/><text x="182" y="50" className="ov4035-t">{"9"}</text><rect x="206" y="30" width="40" height="30" rx="5" className="ov4035-cell"/><text x="226" y="50" className="ov4035-t">{"12"}</text></g><rect x="70" y="26" width="48" height="38" rx="7" className="ov4035-hl ov4035-ring"/><text x="160" y="140" className="ov4035-cap">{"remove one, count gcd splits"}</text>
+    <figure className="ov4035" aria-label="Dropping each element once, then counting split points whose two sides share the same gcd">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        {v.map((x, i) => (
+          <g key={i}>
+            <rect className="ov4035-b" x={30 + i * 56} y={44} width={44} height={34} rx={6} />
+            <text className="ov4035-t" x={52 + i * 56} y={61}>{x}</text>
+          </g>
+        ))}
+        <rect className="ov4035-hi ov4035-s ov4035-c1" x={28} y={40} width={112} height={42} rx={8} />
+        <text className="ov4035-d ov4035-s ov4035-c1" x={84} y={100}>split after 6: sides 6 and 4 gcd 2 and 9 gcd 9</text>
+        <text className="ov4035-d ov4035-s ov4035-c2" x={160} y={120}>each removal candidate is checked the same way</text>
+        <text className="ov4035-cap ov4035-s ov4035-c0" x={160} y={160}>Remove one element, or none</text>
+        <text className="ov4035-cap ov4035-s ov4035-c1" x={160} y={160}>Count cut points with equal side gcds</text>
+        <text className="ov4035-cap ov4035-s ov4035-c2" x={160} y={160}>Keep the best count over removals</text>
+        <text className="ov4035-cap ov4035-s ov4035-c3 ov4035-e" x={160} y={176}>Goal: maximum valid split count</text>
       </svg>
-      <figcaption>{"Max splits with equal side gcd"}</figcaption>
+      <figcaption>Try dropping each element once, or none; for each remaining array count the splits whose two sides share the same gcd.</figcaption>
     </figure>
   )
 }

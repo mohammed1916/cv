@@ -1,49 +1,41 @@
-import React from 'react'
+// Overview visual for Problem 3800: fix mismatched bits with single flips, swaps inside a string, or cross swaps; take the cheapest mix.
+const GOAL = 'Fix mismatched bits with the cheapest mix of flips, in-string swaps and cross swaps'
 
-// Overview visual for Problem 3800: a looping picture of the task, with invented labels only.
-const T = ["0","1","1","0"]
-const INPUT = "two binary strings"
-const GOAL = "Cheapest way to equalize strings"
+const A = ['1', '0', '1', '0']
+const B = ['0', '0', '1', '1']
 
 export default function OverviewVisual() {
   return (
     <div className="ov3800" role="img" aria-label={GOAL}>
       <style>{`
-.ov3800{display:grid;gap:10px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13px}
-.ov3800 .in{justify-self:start;font-family:monospace;color:var(--text-dim);border:1px dashed var(--border);border-radius:6px;padding:2px 8px}
-.ov3800 .stage{display:flex;justify-content:center;min-height:60px;align-items:center}
+.ov3800{display:grid;gap:8px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13px}
+.ov3800 svg{width:100%;max-width:440px;height:auto;justify-self:center}
+.ov3800 .cell{fill:var(--surface);stroke:var(--border)}
+.ov3800 .bad{fill:color-mix(in srgb,var(--primary) 32%,transparent);stroke:var(--primary);animation:ov3800-bad 8s steps(1,end) infinite}
+@keyframes ov3800-bad{0%,40%{opacity:1}45%,100%{opacity:.5}}
+.ov3800 .txt{font:600 13px monospace;fill:var(--text);text-anchor:middle;dominant-baseline:middle}
+.ov3800 .lbl{font:12px sans-serif;fill:var(--text-dim);text-anchor:middle}
+.ov3800 .cap{text-align:center;color:var(--text-dim);min-height:1.4em}
 .ov3800 .goal{color:var(--primary);font-weight:600;text-align:center}
-.ov3800 .chip{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:30px;padding:0 6px;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-family:monospace;font-size:12px;box-sizing:border-box}
-@keyframes ov3800-on{0%,100%{background:var(--surface);border-color:var(--border)}20%,50%{background:color-mix(in srgb,var(--primary) 35%,transparent);border-color:var(--primary)}}
-.ov3800 .row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center;position:relative}
-.ov3800 .on{animation:ov3800-on 3.40s ease-in-out infinite}
-.ov3800 .col{display:flex;flex-direction:column-reverse;gap:6px;align-items:center}
-.ov3800 .col .chip{min-width:80px}
-.ov3800 .grid{display:grid;gap:6px;justify-content:center}
-.ov3800 .tree{display:flex;flex-direction:column;gap:6px;align-items:center}
-.ov3800 .lvl{display:flex;gap:10px;justify-content:center}
-.ov3800 .arr{color:var(--text-dim)}
-.ov3800 .dot{position:absolute;left:0;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--primary);animation:ov3800-dot 3.40s linear infinite}
-.ov3800 .row{position:relative}
-@keyframes ov3800-dot{from{left:0%}to{left:95%}}
-.ov3800 .col2{display:flex;flex-direction:column;gap:8px;align-items:center}
-.ov3800 .mid{color:var(--text-dim);font-size:12px}
-.ov3800 .piece{display:inline-block;padding:4px 8px;border-radius:6px;background:color-mix(in srgb,var(--primary) 18%,transparent);border:1px solid var(--primary);font-family:monospace;font-size:12px;animation:ov3800-split 3.40s ease-in-out infinite}
-@keyframes ov3800-split{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes ov3800-push{0%{opacity:0;transform:translateY(-10px)}12%,70%{opacity:1;transform:none}85%,100%{opacity:.15;transform:none}}
-.ov3800 .bar{display:flex;align-items:center;gap:8px;width:100%}
-.ov3800 .bl{min-width:44px;font-family:monospace;font-size:12px;color:var(--text-dim)}
-.ov3800 .bfill{display:block;height:10px;border-radius:5px;background:var(--primary)}
-@keyframes ov3800-grow{0%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}
-.ov3800 .bfill{transform-origin:left}
-.ov3800 .zig{display:flex;align-items:flex-end;gap:8px;height:90px}
-.ov3800 .zcol{display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%}
-.ov3800 .zbar{display:block;width:18px;background:var(--primary);border-radius:4px;animation:ov3800-zig 3.40s ease-in-out infinite;transform-origin:bottom}
-@keyframes ov3800-zig{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
-@media (prefers-reduced-motion: reduce){.ov3800 *{animation:none!important}}
+@media (prefers-reduced-motion: reduce){.ov3800 *{animation:none!important}.ov3800 .bad{opacity:1}}
 `}</style>
-      <div className="in">{INPUT}</div>
-      <div className="stage"><div className="row">{T.map((t, i) => <React.Fragment key={i}>{i > 0 && <span className="arr">→</span>}<span className="chip on" style={{animationDelay:(i * 0.5).toFixed(2)+'s'}}>{t}</span></React.Fragment>)}<span className="dot" /></div></div>
+      <svg viewBox="0 0 440 150" aria-hidden="true">
+        <text className="lbl" x="220" y="14">Source string (top) against target (bottom); highlighted cells mismatch</text>
+        {A.map((c, i) => {
+          const bad = c !== B[i]
+          return (
+            <g key={'a' + i}>
+              <rect className={bad ? 'bad' : 'cell'} x={60 + i * 90} y="30" width="54" height="30" rx="5" />
+              <text className="txt" x={87 + i * 90} y="45">{c}</text>
+              <rect className={bad ? 'bad' : 'cell'} x={60 + i * 90} y="72" width="54" height="30" rx="5" />
+              <text className="txt" x={87 + i * 90} y="87">{B[i]}</text>
+            </g>
+          )
+        })}
+        <text className="lbl" x="220" y="122">Mismatches at positions 0 and 3 need a fix; a cross swap can clear two at once</text>
+        <text className="lbl" x="220" y="142">Choose the cheapest combination of the three operations</text>
+      </svg>
+      <div className="cap">Each mismatched position is fixed by the cheapest operation that covers it.</div>
       <div className="goal">{GOAL}</div>
     </div>
   )

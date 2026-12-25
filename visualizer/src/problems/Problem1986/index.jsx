@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual';
 
 const definition = {
   number: '1986',
@@ -50,5 +51,6 @@ const edgeCases = {
 }
 
 export default function MinimumWorkSessions() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <p>A subset's best packing is built by removing one task at a time: the last task either fits in the open session or starts a new one.</p>} />
+  return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <p>A subset's best packing is built by removing one task at a time: the last task either fits in the open session or starts a new one.</p>} />
 }

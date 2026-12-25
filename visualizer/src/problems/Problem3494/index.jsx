@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -43,7 +44,7 @@ const edgeCases = {
 }
 
 export default function FindTheMinimumAmountOfTimeToBrewPotions() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each wizard handles one potion at a time, and a potion moves on immediately. So potion j can begin only late enough that, for every wizard, the previous potion has already left that wizard.</p>
     <p>The prefix sums turn each wizard’s workload into a cumulative boundary, so every check is a single expression rather than a simulation.</p>
   </>} />

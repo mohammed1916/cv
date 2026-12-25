@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases, examples, complexity, inputLabel } from './algorithm'
@@ -30,7 +31,7 @@ function ParityRow({ letters }) {
 }
 
 export default function CanMakePalindromeFromSubstring() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const { text, query, letters, need, k, answer, answers, index } = step.snapshot
     const [l, r] = query ?? [-1, -2]
     const chars = [...text]

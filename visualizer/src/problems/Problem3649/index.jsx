@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -44,7 +45,7 @@ const edgeCases = {
 }
 
 export default function NumberOfPerfectPairs() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={({ step }) => <>
     <p>For absolute values p and q, the two quantities |a - b| and |a + b| are |p - q| and p + q in some order, so the test reduces to whether the larger absolute value is at most twice the smaller.</p>
     <p>{step.verdict === null ? 'The visualization still checks each pair directly against the statement inequalities.' : step.verdict ? 'This pair satisfies both inequalities.' : 'This pair fails one of the inequalities.'}</p>
     <p>Each index pair i less than j is counted once, as the statement asks for the number of perfect pairs.</p>

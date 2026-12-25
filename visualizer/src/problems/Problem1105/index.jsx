@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { meta } from './meta'
@@ -28,6 +29,6 @@ const edgeCases = {
 }
 
 export default function BookshelfVisual() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} tutorial={shelfTutorial} visuals={shelfVisuals} renderVisual={renderVisualStep}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} tutorial={shelfTutorial} visuals={shelfVisuals} renderVisual={renderVisualStep}
     renderReasoning={() => <p>Books keep their order. Price each possible last shelf using the solved prefix before it.</p>} />
 }

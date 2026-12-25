@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -53,7 +54,7 @@ const definition = {
 }
 
 export default function MaxConsecutiveOnesII() {
-  return <GuidedProblemWorkspace definition={definition} tutorial={onesTutorial} narration="487" renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} tutorial={onesTutorial} narration="487" renderVisual={({ run, step }) => <>
     <IndexedSequence label="nums" length={step.nums.length} valueAt={index => step.nums[index]} active={step.right}
       roleAt={index => step.right >= 0 && index >= step.left && index <= step.right ? 'in window' : ''} />
     <output aria-label="Window">{`Window [${step.left}, ${step.right}] · zeros ${step.zeros} · best ${step.best}`}</output>

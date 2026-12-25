@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -40,7 +41,7 @@ const edgeCases = {
 }
 
 export default function KthStair() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A down move cannot follow another down move, and an up move by 2^jump only grows the stair, so a state above k + 1 can never return to k.</p>
     <p>The state (stair, jump, down allowed) fully determines the future, so memoising on it avoids recounting the same continuations.</p>
   </>} />

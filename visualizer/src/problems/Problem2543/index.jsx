@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
 
@@ -45,7 +46,7 @@ const edgeCases = {
 }
 
 export default function ReachablePoint() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => (
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => (
     <>
       <p>Subtraction moves keep the gcd of the two coordinates unchanged, and a doubling move can at most double it.</p>
       <p>Starting from (1, 1), the gcd is 1, so every reachable point has a gcd that is a power of two. The converse also holds, so the test is exact.</p>

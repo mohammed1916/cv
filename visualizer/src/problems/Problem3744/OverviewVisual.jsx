@@ -1,48 +1,36 @@
-// Overview visual for Problem 3744: a looping picture of the task, with invented labels only.
-const T = ["ab","cd","e"]
-const INPUT = "words to expand"
-const GOAL = "Character at a position without building it"
+// Overview visual for Problem 3744: walk the expanded words block by block to find one character without building the full string.
+const GOAL = 'Find the character at an index by walking repeated word blocks, without building the string'
+
+const BLOCKS = [['ab', 2], ['c', 3], ['de', 1]]
 
 export default function OverviewVisual() {
   return (
     <div className="ov3744" role="img" aria-label={GOAL}>
       <style>{`
-.ov3744{display:grid;gap:10px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13px}
-.ov3744 .in{justify-self:start;font-family:monospace;color:var(--text-dim);border:1px dashed var(--border);border-radius:6px;padding:2px 8px}
-.ov3744 .stage{display:flex;justify-content:center;min-height:60px;align-items:center}
+.ov3744{display:grid;gap:8px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13px}
+.ov3744 svg{width:100%;max-width:440px;height:auto;justify-self:center}
+.ov3744 .cell{fill:var(--surface);stroke:var(--border)}
+.ov3744 .skip{opacity:.35}
+.ov3744 .hit{fill:color-mix(in srgb,var(--primary) 32%,transparent);stroke:var(--primary);animation:ov3744-hit 8s steps(1,end) infinite}
+@keyframes ov3744-hit{0%,50%{opacity:.4}55%,100%{opacity:1}}
+.ov3744 .txt{font:600 12px monospace;fill:var(--text);text-anchor:middle;dominant-baseline:middle}
+.ov3744 .lbl{font:12px sans-serif;fill:var(--text-dim);text-anchor:middle}
+.ov3744 .cap{text-align:center;color:var(--text-dim);min-height:1.4em}
 .ov3744 .goal{color:var(--primary);font-weight:600;text-align:center}
-.ov3744 .chip{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:30px;padding:0 6px;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-family:monospace;font-size:12px;box-sizing:border-box}
-.ov3744 .row{position:relative;display:flex}
-.ov3744 .row .chip{flex:1;border-radius:0}
-.ov3744 .hl{position:absolute;top:-3px;bottom:-3px;width:33.33%;border:2px solid var(--primary);border-radius:6px;animation:ov3744-sweep 3.00s linear infinite}
-@keyframes ov3744-sweep{from{left:0%}to{left:66.67%}}
-.ov3744 .col{display:flex;flex-direction:column-reverse;gap:6px;align-items:center}
-.ov3744 .col .chip{min-width:80px}
-.ov3744 .grid{display:grid;gap:6px;justify-content:center}
-.ov3744 .tree{display:flex;flex-direction:column;gap:6px;align-items:center}
-.ov3744 .lvl{display:flex;gap:10px;justify-content:center}
-.ov3744 .arr{color:var(--text-dim)}
-.ov3744 .dot{position:absolute;left:0;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--primary);animation:ov3744-dot 3.00s linear infinite}
-.ov3744 .row{position:relative}
-@keyframes ov3744-dot{from{left:0%}to{left:95%}}
-.ov3744 .col2{display:flex;flex-direction:column;gap:8px;align-items:center}
-.ov3744 .mid{color:var(--text-dim);font-size:12px}
-.ov3744 .piece{display:inline-block;padding:4px 8px;border-radius:6px;background:color-mix(in srgb,var(--primary) 18%,transparent);border:1px solid var(--primary);font-family:monospace;font-size:12px;animation:ov3744-split 3.00s ease-in-out infinite}
-@keyframes ov3744-split{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes ov3744-push{0%{opacity:0;transform:translateY(-10px)}12%,70%{opacity:1;transform:none}85%,100%{opacity:.15;transform:none}}
-.ov3744 .bar{display:flex;align-items:center;gap:8px;width:100%}
-.ov3744 .bl{min-width:44px;font-family:monospace;font-size:12px;color:var(--text-dim)}
-.ov3744 .bfill{display:block;height:10px;border-radius:5px;background:var(--primary)}
-@keyframes ov3744-grow{0%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}
-.ov3744 .bfill{transform-origin:left}
-.ov3744 .zig{display:flex;align-items:flex-end;gap:8px;height:90px}
-.ov3744 .zcol{display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%}
-.ov3744 .zbar{display:block;width:18px;background:var(--primary);border-radius:4px;animation:ov3744-zig 3.00s ease-in-out infinite;transform-origin:bottom}
-@keyframes ov3744-zig{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
-@media (prefers-reduced-motion: reduce){.ov3744 *{animation:none!important}}
+@media (prefers-reduced-motion: reduce){.ov3744 *{animation:none!important}.ov3744 .hit{opacity:1}}
 `}</style>
-      <div className="in">{INPUT}</div>
-      <div className="stage"><div className="row">{T.map((t, i) => <span key={i} className="chip">{t}</span>)}<span className="hl" /></div></div>
+      <svg viewBox="0 0 440 150" aria-hidden="true">
+        <text className="lbl" x="220" y="14">Each block adds its length times its repeat; subtract whole blocks until the index lands inside one</text>
+        {BLOCKS.map(([w, r], i) => (
+          <g key={i} className={i === 0 ? undefined : 'skip'}>
+            <rect className={i === 1 ? 'hit' : 'cell'} x={40 + i * 130} y="34" width="116" height="36" rx="6" />
+            <text className="txt" x={98 + i * 130} y="52">{w} x{r}</text>
+          </g>
+        ))}
+        <text className="lbl" x="220" y="100">Index 4 falls in the second block; its offset inside that block picks c</text>
+        <text className="lbl" x="220" y="126">Work only with block lengths, never with the full string</text>
+      </svg>
+      <div className="cap">Skip whole blocks by length, then read the character at the remaining offset.</div>
       <div className="goal">{GOAL}</div>
     </div>
   )

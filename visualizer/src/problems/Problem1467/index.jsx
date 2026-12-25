@@ -3,6 +3,7 @@ import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -49,7 +50,7 @@ const edgeCases = {
 }
 
 export default function TwoBoxesSameDistinct() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Balls of one colour are distinct objects, so a colour with c balls can send k of them to box one in C(c, k) ways.</p>
     <p>Each box is described only by its ball count and how many colours it holds, so the DP stays small and the final probability is the favourable count over C(T, T/2).</p>
   </>} />

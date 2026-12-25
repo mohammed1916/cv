@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import PointerRail from "../../components/shared/PointerRail";
 import WaterContainerStory from "./WaterContainerStory";
@@ -62,7 +63,7 @@ const edgeCases = {
 
 export default function ContainerWithMostWaterVisualizer() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       edgeCases={edgeCases}
       renderVisual={renderVisual}

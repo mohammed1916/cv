@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import DPDependencyView from '../../components/shared/DPDependencyView'
@@ -54,7 +55,7 @@ const edgeCases = {
 }
 
 export default function MinimumStepsToConvertString() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Pieces do not interact, so the best answer for a prefix is the best answer for some shorter prefix plus the price of one last piece. That is a table over prefix lengths.</p>
     <p>Inside a piece, a reverse is all or nothing and can be done at most once, so there are just two cases to price. After that each position either matches or does not. Two wrong positions that want each other's letters are fixed by one swap, and any other wrong position needs its own replace.</p>
   </>} />

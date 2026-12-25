@@ -1,28 +1,32 @@
 const css = `
-.ov2878{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2878 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2878 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2878 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2878-pulse 2.4s ease-in-out infinite}
-.ov2878 .arrow{color:var(--text-dim)}
-.ov2878 .lbl{color:var(--text-dim);font-size:12px}
-.ov2878 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2878 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2878 .move{animation:ov2878-move 2.6s ease-in-out infinite}
-.ov2878 .drop{animation:ov2878-drop 2.6s ease-in infinite}
-.ov2878 .blink{animation:ov2878-blink 2s steps(2,start) infinite}
-@keyframes ov2878-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2878-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2878-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2878-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2878 *{animation:none!important}}
+.ov2878{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2878 .goal{color:var(--text-dim);font-size:12px}
+.ov2878 .stack{display:grid;justify-items:center}
+.ov2878 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2878 .row{display:flex;gap:10px;align-items:center;font-size:13px;font-family:monospace}
+.ov2878 .c{padding:4px 8px;border:1px solid var(--border);border-radius:5px;background:var(--surface2)}
+.ov2878 .pair{border-color:var(--primary);color:var(--primary);font-weight:600;animation:ov2878-pair 9s infinite}
+.ov2878 .s1{animation:ov2878-s1 9s infinite}
+.ov2878 .s2{animation:ov2878-s2 9s infinite}
+.ov2878 .s3{animation:ov2878-s3 9s infinite}
+@keyframes ov2878-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2878-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2878-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2878-pair{0%,30%{opacity:.4}40%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2878 *{animation:none!important}.ov2878 .s2,.ov2878 .s3{display:none}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2878" role="img" aria-label="Size of a table as rows and columns">
+    <div className="ov2878" role="img" aria-label="Reporting a table size as a pair of row count and column count">
       <style>{css}</style>
-      <div className="r"><span className="c hot">3 rows</span><span className="c move">× 2 columns</span></div>
-      <div className="lbl">return the pair (rows, columns)</div>
+      <div className="stack">
+        <div className="s1">Count the rows of the table</div>
+        <div className="s2">Count the columns of the table</div>
+        <div className="s3">Return them as one pair, rows first</div>
+      </div>
+      <div className="row"><span className="c">3 rows</span><span className="c">4 columns</span><span className="pair">[3, 4]</span></div>
+      <div className="goal">Goal: the size of the table as [rows, columns]</div>
     </div>
   )
 }

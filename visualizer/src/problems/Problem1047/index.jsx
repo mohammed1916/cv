@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { phases, parseInput, buildTrace, code, python } from './algorithm'
 
@@ -41,7 +42,7 @@ function Stack({ step }) {
 }
 
 export default function RemoveDuplicatesWorkspace() {
-  return <GuidedProblemWorkspace
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
     definition={definition}
     renderVisual={({ step }) => <Stack step={step} />}
     renderReasoning={({ step }) => <>

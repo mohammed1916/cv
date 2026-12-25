@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -49,7 +50,7 @@ const edgeCases = {
 }
 
 export default function ClosestPrimes() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Only primes matter. Once the primes are listed in order, the closest pair is two neighbours in that list.</p>
     <p>Walking the range once and comparing each prime with the one before it finds that pair. A tie keeps the earlier pair because the comparison is strict.</p>
   </>} />

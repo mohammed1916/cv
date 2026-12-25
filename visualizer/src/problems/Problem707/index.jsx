@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import ListPointerView from '../../components/shared/ListPointerView'
 import OperationLog from '../../components/shared/OperationLog'
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function LinkedListDesign() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => <>
     <ListPointerView {...step.view} />
     <OperationLog title="Operations" ops={step.log ?? []} current={step.op ?? -1} />
   </>} renderReasoning={({ step }) => <>

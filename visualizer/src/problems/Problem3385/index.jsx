@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import LockAssignmentView from './LockAssignmentView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -34,7 +35,7 @@ const edgeCases = {
 }
 
 export default function MinimumTimeToBreakLocksII() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The lock broken while the factor is X takes the strength divided by X, rounded up. Picking an order is the same as giving each lock a different X, so this is an assignment problem on an n by n table of minutes.</p>
     <p>Taking locks from weakest to strongest feels right but can waste slots, because rounding up makes some divisions cost more than they need to. For strengths 2, 3, 4, 5, 7 that order costs 2 + 2 + 2 + 2 + 2 = 10 minutes, while 2, 4, 3, 7, 5 costs 2 + 2 + 1 + 2 + 1 = 8.</p>
     <p>The Hungarian method keeps a price on every lock and every slot, with cost minus both prices never negative. A cell showing tight 0 is one the prices fully pay for. When every lock sits on a tight cell, the total equals the sum of all prices, and no other assignment can cost less than that sum.</p>

@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases, examples } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   question: "Count the groups whose digit sums give the largest group size.",
@@ -15,7 +16,7 @@ const definition = {
 }
 
 export default function LargestGroupVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ step }) => {
     const s = step.snapshot
     return <>
       <RecordStateTable label="Groups by digit sum" columns={['sum', 'size']} rows={s.rows} activeRow={s.rows.findIndex(r => r.sum === s.current)} />

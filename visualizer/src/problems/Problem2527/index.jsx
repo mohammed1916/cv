@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -41,7 +42,7 @@ const edgeCases = {
 }
 
 export default function XorBeauty() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Fix the first two indices. For each bit, the pairs (i, j) whose OR has that bit set are counted by parity, and that parity matches the bit in the xor of every element.</p>
     <p>So the answer is the xor of every element, computed in one pass. The folded cells show what has already been xored in.</p>
   </>} />

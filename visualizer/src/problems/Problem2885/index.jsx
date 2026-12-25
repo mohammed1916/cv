@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RenameColumnsView from './RenameColumnsView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -36,7 +37,7 @@ const edgeCases = {
 }
 
 export default function RenameColumns() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Renaming changes what a column is called, never what it holds. No row moves and no value is copied into a different slot.</p>
     <p>A mapping keyed by the old name is safer than listing four new names in order: if the table arrives with its columns shuffled, every label still lands on the right data. Try the shuffled example to see it.</p>
   </>} />

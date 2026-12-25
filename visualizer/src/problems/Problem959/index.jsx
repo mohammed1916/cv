@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { parseInput, buildTrace, code, python, phases } from './algorithm'
 
@@ -52,7 +53,7 @@ function Cell({ ch, base, parent, active }) {
 }
 
 export default function Problem959() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step, run }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step, run }) => {
     const grid = run.input.grid
     const n = grid.length
     const groups = new Set(step.parent.map((_, i) => rootOf(step.parent, i))).size

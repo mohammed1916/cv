@@ -1,30 +1,41 @@
 export default function OverviewVisual() {
+  const bits = [0, 0, 0, 1, 0];
   return (
-    <div className="ov342" role="img" aria-label={"Power of four check"}>
+    <div className="ov342" role="img" aria-label="A power of four has one set bit, and that bit sits at an even position; a mask 0x55555555 checks the position">
       <style>{`
-.ov342 { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px; color: var(--text); font-size: 14px; }
-.ov342-title { font-weight: 600; }
-.ov342-board { display: flex; flex-direction: column; gap: 6px; align-items: center; }
-.ov342-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; }
-.ov342-c { min-width: 34px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface2); font-family: ui-monospace, monospace; text-align: center; animation: ov342-lit 4.0s infinite; }
-.ov342-arr { color: var(--text-dim); }
-.ov342-caps { display: grid; justify-items: center; min-height: 1.5em; color: var(--text-dim); }
-.ov342-cap { grid-area: 1 / 1; opacity: 0; animation: ov342-cap 4.0s infinite; }
-.ov342-goal { color: var(--primary); font-weight: 600; }
-@keyframes ov342-lit { 0% { background: color-mix(in srgb, var(--primary) 40%, transparent); border-color: var(--primary); } 10.0% { background: color-mix(in srgb, var(--primary) 40%, transparent); border-color: var(--primary); } 11.0%, 100% { background: var(--surface2); border-color: var(--border); } }
-@keyframes ov342-cap { 0% { opacity: 1; } 30% { opacity: 1; } 34%, 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .ov342 .ov342-c, .ov342 .ov342-cap { animation: none; } .ov342 .ov342-cap { opacity: 0; } .ov342 .ov342-cap:first-child { opacity: 1; } }
+.ov342 { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px; color: var(--text); font-size: 13px; }
+.ov342 svg { width: 100%; max-width: 520px; height: auto; overflow: visible; }
+.ov342 .tx { fill: var(--text); font: 600 13px ui-monospace, monospace; text-anchor: middle; }
+.ov342 .dm { fill: var(--text-dim); font: 11px system-ui, sans-serif; text-anchor: middle; }
+.ov342 .bx { fill: var(--surface2); stroke: var(--border); stroke-width: 1.5; }
+.ov342 .ln { stroke: var(--text-dim); stroke-width: 1.5; fill: none; }
+.ov342 .hl { fill: color-mix(in srgb, var(--primary) 35%, transparent); stroke: var(--primary); stroke-width: 2; opacity: 0.35; animation: ov342-hl 6s infinite; }
+.ov342 .k0 { animation-delay: 0s; } .ov342 .k1 { animation-delay: 2s; } .ov342 .k2 { animation-delay: 4s; }
+.ov342 .mv { fill: var(--primary); animation: ov342-hl 6s infinite; opacity: 0.35; }
+.ov342-caps { display: grid; justify-items: center; min-height: 1.4em; }
+.ov342-cap { grid-area: 1 / 1; opacity: 0; color: var(--text-dim); text-align: center; animation: ov342-cap 6s infinite; }
+.ov342-cap.k1 { animation-delay: 2s; } .ov342-cap.k2 { animation-delay: 4s; }
+.ov342-goal { color: var(--primary); font-weight: 600; text-align: center; }
+@keyframes ov342-hl { 0% { opacity: 0.35; } 5%, 28% { opacity: 1; } 33%, 100% { opacity: 0.35; } }
+@keyframes ov342-cap { 0% { opacity: 0; } 2%, 28% { opacity: 1; } 33%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ov342 .hl, .ov342 .mv, .ov342-cap { animation: none; }
+  .ov342 .hl, .ov342 .mv { opacity: 1; }
+  .ov342-caps { display: flex; flex-direction: column; }
+  .ov342-cap { grid-area: auto; opacity: 1; }
+}
 `}</style>
-      <div className="ov342-title">{"Power of four check"}</div>
-      <div className="ov342-board">
-          <div className="ov342-row"><span className="ov342-c" style={{ animationDelay: "-3.50s" }}>{"1"}</span><span className="ov342-c" style={{ animationDelay: "-3.00s" }}>{"4"}</span><span className="ov342-c" style={{ animationDelay: "-2.50s" }}>{"16"}</span></div>
-      </div>
+      <svg viewBox="0 0 380 150">
+        {bits.map((b, i) => <g key={i}><rect className={"bx" + (b ? " hl k2" : "")} x={20 + i * 60} y="20" width="50" height="40" rx="6" /><text className="tx" x={45 + i * 60} y="45">{b}</text><text className="dm" x={45 + i * 60} y="76">{"bit " + i}</text></g>)}
+        <text className="dm" x="190" y="112">16 = 10000: one set bit at position 4 (even)</text>
+        <text className="dm" x="190" y="130">mask 0x55555555 keeps even positions, 16 AND mask ≠ 0</text>
+      </svg>
       <div className="ov342-caps">
-        <span className="ov342-cap" style={{ animationDelay: "-0.00s" }}>{"Divide by four"}</span>
-        <span className="ov342-cap" style={{ animationDelay: "-2.67s" }}>{"Check remainder zero"}</span>
-        <span className="ov342-cap" style={{ animationDelay: "-1.33s" }}>{"Reach exactly one"}</span>
+        <span className="ov342-cap">16 has exactly one set bit, which is a power of two</span>
+        <span className="ov342-cap k1">That bit is at position 4: an even position, so it is a power of four</span>
+        <span className="ov342-cap k2">16 AND mask keeps the bit, so the check passes: return true</span>
       </div>
-      <div className="ov342-goal">{"Goal: Power of four?"}</div>
+      <div className="ov342-goal">Goal: power of four in O(1) bit operations</div>
     </div>
   );
 }

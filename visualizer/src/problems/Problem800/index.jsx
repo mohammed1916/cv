@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -25,7 +26,7 @@ const definition = {
 }
 
 export default function SimilarRgb() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label={`Candidate shorthand values for ${step.channel === null ? 'the channel' : ['red', 'green', 'blue'][step.channel]} (digit d gives 17 * d)`} length={16} active={step.channel === null || step.digit === null ? -1 : step.digit}
       valueAt={d => d * 17} roleAt={d => step.value !== null && d === Math.round(step.value / 17) ? 'closest' : ''} />
     <IndexedSequence label="Chosen digits (red, green, blue)" length={3} active={step.channel ?? -1}

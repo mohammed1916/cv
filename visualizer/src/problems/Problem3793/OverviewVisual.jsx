@@ -1,47 +1,39 @@
-// Overview visual for Problem 3793: a looping picture of the task, with invented labels only.
-const T = ["user","tokens","day"]
-const INPUT = "user rows"
-const GOAL = "Find high-token users"
+// Overview visual for Problem 3793: keep users with at least three prompts whose largest token count equals their exact average, in SQL style rows.
+const GOAL = 'Keep users with at least three prompts whose largest token count matches their average'
+
+const ROWS = [
+  { u: 'p1', counts: [4, 4, 4], keep: true },
+  { u: 'p2', counts: [2, 9], keep: false },
+  { u: 'p3', counts: [3, 5, 7], keep: false },
+]
 
 export default function OverviewVisual() {
   return (
     <div className="ov3793" role="img" aria-label={GOAL}>
       <style>{`
-.ov3793{display:grid;gap:10px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13px}
-.ov3793 .in{justify-self:start;font-family:monospace;color:var(--text-dim);border:1px dashed var(--border);border-radius:6px;padding:2px 8px}
-.ov3793 .stage{display:flex;justify-content:center;min-height:60px;align-items:center}
+.ov3793{display:grid;gap:8px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13px}
+.ov3793 svg{width:100%;max-width:440px;height:auto;justify-self:center}
+.ov3793 .cell{fill:var(--surface);stroke:var(--border)}
+.ov3793 .keep{fill:color-mix(in srgb,var(--primary) 30%,transparent);stroke:var(--primary)}
+.ov3793 .drop{opacity:.35}
+.ov3793 .txt{font:600 12px monospace;fill:var(--text);dominant-baseline:middle}
+.ov3793 .lbl{font:12px sans-serif;fill:var(--text-dim);text-anchor:middle}
+.ov3793 .cap{text-align:center;color:var(--text-dim);min-height:1.4em}
 .ov3793 .goal{color:var(--primary);font-weight:600;text-align:center}
-.ov3793 .chip{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:30px;padding:0 6px;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-family:monospace;font-size:12px;box-sizing:border-box}
-@keyframes ov3793-on{0%,100%{background:var(--surface);border-color:var(--border)}20%,50%{background:color-mix(in srgb,var(--primary) 35%,transparent);border-color:var(--primary)}}
-.ov3793 .row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center;position:relative}
-.ov3793 .on{animation:ov3793-on 3.00s ease-in-out infinite}
-.ov3793 .col{display:flex;flex-direction:column-reverse;gap:6px;align-items:center}
-.ov3793 .col .chip{min-width:80px}
-.ov3793 .grid{display:grid;gap:6px;justify-content:center}
-.ov3793 .tree{display:flex;flex-direction:column;gap:6px;align-items:center}
-.ov3793 .lvl{display:flex;gap:10px;justify-content:center}
-.ov3793 .arr{color:var(--text-dim)}
-.ov3793 .dot{position:absolute;left:0;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--primary);animation:ov3793-dot 3.00s linear infinite}
-.ov3793 .row{position:relative}
-@keyframes ov3793-dot{from{left:0%}to{left:95%}}
-.ov3793 .col2{display:flex;flex-direction:column;gap:8px;align-items:center}
-.ov3793 .mid{color:var(--text-dim);font-size:12px}
-.ov3793 .piece{display:inline-block;padding:4px 8px;border-radius:6px;background:color-mix(in srgb,var(--primary) 18%,transparent);border:1px solid var(--primary);font-family:monospace;font-size:12px;animation:ov3793-split 3.00s ease-in-out infinite}
-@keyframes ov3793-split{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes ov3793-push{0%{opacity:0;transform:translateY(-10px)}12%,70%{opacity:1;transform:none}85%,100%{opacity:.15;transform:none}}
-.ov3793 .bar{display:flex;align-items:center;gap:8px;width:100%}
-.ov3793 .bl{min-width:44px;font-family:monospace;font-size:12px;color:var(--text-dim)}
-.ov3793 .bfill{display:block;height:10px;border-radius:5px;background:var(--primary)}
-@keyframes ov3793-grow{0%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}
-.ov3793 .bfill{transform-origin:left}
-.ov3793 .zig{display:flex;align-items:flex-end;gap:8px;height:90px}
-.ov3793 .zcol{display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%}
-.ov3793 .zbar{display:block;width:18px;background:var(--primary);border-radius:4px;animation:ov3793-zig 3.00s ease-in-out infinite;transform-origin:bottom}
-@keyframes ov3793-zig{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
 @media (prefers-reduced-motion: reduce){.ov3793 *{animation:none!important}}
 `}</style>
-      <div className="in">{INPUT}</div>
-      <div className="stage"><div className="grid" style={{gridTemplateColumns:'repeat(2, auto)'}}>{T.map((t, i) => <span key={i} className="chip on" style={{animationDelay:(i * 0.45).toFixed(2)+'s'}}>{t}</span>)}</div></div>
+      <svg viewBox="0 0 440 150" aria-hidden="true">
+        <text className="lbl" x="220" y="14">Per user: at least 3 prompts, and max token count equals the mean</text>
+        {ROWS.map((r, i) => (
+          <g key={r.u} className={r.keep ? undefined : 'drop'}>
+            <rect className={r.keep ? 'keep' : 'cell'} x="40" y={30 + i * 34} width="360" height="26" rx="5" />
+            <text className="txt" x="52" y={43 + i * 34}>{r.u}   counts {r.counts.join(', ')}</text>
+          </g>
+        ))}
+        <text className="lbl" x="220" y="128">p1 has 3 prompts and max equals mean 4: kept</text>
+        <text className="lbl" x="220" y="144">p2 has too few prompts; p3 max 7 differs from mean 5</text>
+      </svg>
+      <div className="cap">A user is kept only when prompt count and the max-equals-average test both pass.</div>
       <div className="goal">{GOAL}</div>
     </div>
   )

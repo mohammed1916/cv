@@ -1,49 +1,44 @@
-import React from 'react'
+// Overview visual for Problem 3683: each task is a bar from its start to start plus duration; the answer is the earliest bar end.
+const GOAL = 'Return the smallest end time, where each end is start plus duration'
 
-// Overview visual for Problem 3683: a looping picture of the task, with invented labels only.
-const T = ["start","duration"]
-const INPUT = "start and duration"
-const GOAL = "Earliest finish = start + duration"
+const TASKS = [
+  { name: 'T1', start: 0, dur: 5 },
+  { name: 'T2', start: 2, dur: 2 },
+  { name: 'T3', start: 4, dur: 6 },
+]
 
 export default function OverviewVisual() {
   return (
     <div className="ov3683" role="img" aria-label={GOAL}>
       <style>{`
-.ov3683{display:grid;gap:10px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13px}
-.ov3683 .in{justify-self:start;font-family:monospace;color:var(--text-dim);border:1px dashed var(--border);border-radius:6px;padding:2px 8px}
-.ov3683 .stage{display:flex;justify-content:center;min-height:60px;align-items:center}
+.ov3683{display:grid;gap:8px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13px}
+.ov3683 svg{width:100%;max-width:460px;height:auto;justify-self:center}
+.ov3683 .bar{fill:var(--surface);stroke:var(--border)}
+.ov3683 .best{fill:color-mix(in srgb,var(--primary) 32%,transparent);stroke:var(--primary)}
+.ov3683 .txt{font:600 12px monospace;fill:var(--text);dominant-baseline:middle}
+.ov3683 .lbl{font:12px sans-serif;fill:var(--text-dim)}
+.ov3683 .mark{stroke:var(--primary);stroke-width:2;animation:ov3683-sweep 6s linear infinite}
+@keyframes ov3683-sweep{0%{transform:translateX(0)}100%{transform:translateX(300px)}}
+.ov3683 .cap{text-align:center;color:var(--text-dim);min-height:1.4em}
 .ov3683 .goal{color:var(--primary);font-weight:600;text-align:center}
-.ov3683 .chip{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:30px;padding:0 6px;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-family:monospace;font-size:12px;box-sizing:border-box}
-@keyframes ov3683-on{0%,100%{background:var(--surface);border-color:var(--border)}20%,50%{background:color-mix(in srgb,var(--primary) 35%,transparent);border-color:var(--primary)}}
-.ov3683 .row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center;position:relative}
-.ov3683 .on{animation:ov3683-on 3.00s ease-in-out infinite}
-.ov3683 .col{display:flex;flex-direction:column-reverse;gap:6px;align-items:center}
-.ov3683 .col .chip{min-width:80px}
-.ov3683 .grid{display:grid;gap:6px;justify-content:center}
-.ov3683 .tree{display:flex;flex-direction:column;gap:6px;align-items:center}
-.ov3683 .lvl{display:flex;gap:10px;justify-content:center}
-.ov3683 .arr{color:var(--text-dim)}
-.ov3683 .dot{position:absolute;left:0;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--primary);animation:ov3683-dot 3.00s linear infinite}
-.ov3683 .row{position:relative}
-@keyframes ov3683-dot{from{left:0%}to{left:95%}}
-.ov3683 .col2{display:flex;flex-direction:column;gap:8px;align-items:center}
-.ov3683 .mid{color:var(--text-dim);font-size:12px}
-.ov3683 .piece{display:inline-block;padding:4px 8px;border-radius:6px;background:color-mix(in srgb,var(--primary) 18%,transparent);border:1px solid var(--primary);font-family:monospace;font-size:12px;animation:ov3683-split 3.00s ease-in-out infinite}
-@keyframes ov3683-split{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes ov3683-push{0%{opacity:0;transform:translateY(-10px)}12%,70%{opacity:1;transform:none}85%,100%{opacity:.15;transform:none}}
-.ov3683 .bar{display:flex;align-items:center;gap:8px;width:100%}
-.ov3683 .bl{min-width:44px;font-family:monospace;font-size:12px;color:var(--text-dim)}
-.ov3683 .bfill{display:block;height:10px;border-radius:5px;background:var(--primary)}
-@keyframes ov3683-grow{0%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}
-.ov3683 .bfill{transform-origin:left}
-.ov3683 .zig{display:flex;align-items:flex-end;gap:8px;height:90px}
-.ov3683 .zcol{display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%}
-.ov3683 .zbar{display:block;width:18px;background:var(--primary);border-radius:4px;animation:ov3683-zig 3.00s ease-in-out infinite;transform-origin:bottom}
-@keyframes ov3683-zig{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
 @media (prefers-reduced-motion: reduce){.ov3683 *{animation:none!important}}
 `}</style>
-      <div className="in">{INPUT}</div>
-      <div className="stage"><div className="row">{T.map((t, i) => <React.Fragment key={i}>{i > 0 && <span className="arr">→</span>}<span className="chip on" style={{animationDelay:(i * 0.5).toFixed(2)+'s'}}>{t}</span></React.Fragment>)}<span className="dot" /></div></div>
+      <svg viewBox="0 0 460 150" aria-hidden="true">
+        {TASKS.map((t, i) => {
+          const x = 60 + t.start * 30
+          const w = t.dur * 30
+          return (
+            <g key={t.name}>
+              <text className="lbl" x="10" y={34 + i * 32}>{t.name}</text>
+              <rect className={i === 1 ? 'best' : 'bar'} x={x} y={24 + i * 32} width={w} height="20" rx="4" />
+              <text className="txt" x={x + 6} y={34 + i * 32}>{t.start}+{t.dur}={t.start + t.dur}</text>
+            </g>
+          )
+        })}
+        <line className="mark" x1="60" y1="16" x2="60" y2="120" />
+        <text className="lbl" x="230" y="140">Smallest end: T2 finishes at 4, so answer 4</text>
+      </svg>
+      <div className="cap">Each bar ends at start plus duration; a sweep line marks time and the earliest end wins.</div>
       <div className="goal">{GOAL}</div>
     </div>
   )

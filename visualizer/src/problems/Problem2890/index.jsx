@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MeltView from './MeltView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -39,7 +40,7 @@ const edgeCases = {
 }
 
 export default function ReshapeDataMelt() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>In the wide table a quarter is stored in a column name, not in a value. Melting moves that name into the data: every sales cell becomes a row that spells out the product, the quarter and the number.</p>
     <p>The product column stays as an identifier and repeats once per quarter. Walking column by column gives the order pandas produces, so all quarter_1 rows come first.</p>
     <p>In practice this whole loop is one call: <code>pd.melt(report, id_vars=['product'], var_name='quarter', value_name='sales')</code>. The loop is written out here so each cell can be followed.</p>

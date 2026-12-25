@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -65,7 +66,7 @@ const edgeCases = {
 }
 
 export default function CountCoveredBuildings() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A building is covered only if it has a building to its left and right in its row, and one below and one above in its column.</p>
     <p>Those four facts are checked against the outermost buildings of its row and column, so no pair of buildings has to be compared.</p>
   </>} />

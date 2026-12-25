@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
@@ -30,7 +31,7 @@ const definition = {
   ],
 }
 export default function KeysAndRooms() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Room keys" length={run.input.length} active={step.current} valueAt={i => `[${run.input[i].join(',')}]`} roleAt={i => (step.visited[i] ? 'visited' : 'locked')} />
     <StackLane title="Stack of rooms to explore" items={step.stack} note={step.key === undefined ? '' : `key ${step.key}`} />
     <output aria-label="Result">{step.phase === 'done' ? `Result: ${run.result ? 'True' : 'False'}` : `Visited ${step.visited.filter(Boolean).length} of ${run.input.length}`}</output>

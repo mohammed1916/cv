@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import MatrixGrid from '../../components/shared/MatrixGrid'
@@ -48,7 +49,7 @@ const edgeCases = {
 }
 
 export default function FirstPainted() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Each value is painted at a known cell. A row is complete when its count reaches the number of columns, and a column is complete when its count reaches the number of rows.</p>
     <p>Counting instead of rescanning the grid after each paint keeps every step constant time.</p>
   </>} />

@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspa
 import edgeCaseData from './edgeCaseData.json'
 import Problem1908View from "./Problem1908View";
 import { code, python, parseInput, buildTrace, phases } from "./algorithm.js";
+import OverviewVisual from './OverviewVisual';
 
 const definition = {
   number: "1908",
@@ -40,7 +41,8 @@ const edgeCases = {
 
 export default function Problem1908() {
   return (
-    <GuidedProblemWorkspace edgeCases={edgeCases}
+    <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} edgeCases={edgeCases}
       definition={definition}
       renderVisual={renderVisualStep}
       renderReasoning={({ step }) => <p>{step.message}</p>}

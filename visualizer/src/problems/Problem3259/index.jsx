@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { template } from './templates'
 import edgeCaseData from './edgeCaseData.json'
@@ -48,7 +49,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function TwoDrinks() {
-  return <GuidedProblemWorkspace template={template} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} template={template} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Staying on a drink adds its energy to the previous hour. Switching skips the hour in between, so the switch looks two hours back.</p>
   </>} />
 }

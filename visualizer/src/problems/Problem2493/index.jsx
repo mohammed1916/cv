@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -49,7 +50,7 @@ const edgeCases = {
 }
 
 export default function MaxGroups() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Neighbouring nodes must be in adjacent groups, so each connected piece has to be layered like a bipartite graph.</p>
     <p>Starting from every node and counting levels finds the layering with the most groups; a same-level edge means an odd cycle and the answer is -1.</p>
   </>} />

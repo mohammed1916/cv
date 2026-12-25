@@ -1,29 +1,32 @@
 const css = `
-.ov2733{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2733 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2733 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2733 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2733-pulse 2.4s ease-in-out infinite}
-.ov2733 .arrow{color:var(--text-dim)}
-.ov2733 .lbl{color:var(--text-dim);font-size:12px}
-.ov2733 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2733 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2733 .move{animation:ov2733-move 2.6s ease-in-out infinite}
-.ov2733 .drop{animation:ov2733-drop 2.6s ease-in infinite}
-.ov2733 .blink{animation:ov2733-blink 2s steps(2,start) infinite}
-@keyframes ov2733-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2733-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2733-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2733-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2733 *{animation:none!important}}
+.ov2733{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2733 .goal{color:var(--text-dim);font-size:12px}
+.ov2733 .stack{display:grid;justify-items:center}
+.ov2733 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2733 .row{display:flex;gap:6px;align-items:flex-end;font-size:12px}
+.ov2733 .b{width:34px;border:1px solid var(--border);border-radius:4px 4px 0 0;background:var(--surface2);text-align:center;padding-top:2px}
+.ov2733 .pick{border-color:var(--primary);background:var(--primary-glow);color:var(--primary);animation:ov2733-pick 9s infinite}
+.ov2733 .s1{animation:ov2733-s1 9s infinite}
+.ov2733 .s2{animation:ov2733-s2 9s infinite}
+.ov2733 .s3{animation:ov2733-s3 9s infinite}
+@keyframes ov2733-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2733-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2733-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2733-pick{0%,55%{opacity:.35}65%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2733 *{animation:none!important}.ov2733 .s2,.ov2733 .s3{display:none}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2733" role="img" aria-label="Element that is neither minimum nor maximum">
+    <div className="ov2733" role="img" aria-label="Picking a value that is neither the smallest nor the largest">
       <style>{css}</style>
-      <div className="r"><div className="r"><span className="c move">7</span><span className="c move">2</span><span className="c move">9</span><span className="c hot move">4</span></div></div>
-      <div className="r"><span className="c hot">min 2 and max 9 are skipped</span></div>
-      <div className="lbl">return any value strictly between the extremes, else -1</div>
+      <div className="stack">
+        <div className="s1">Find the minimum and the maximum of the array</div>
+        <div className="s2">Any other value is neither of them</div>
+        <div className="s3">Return one such value; the test is a quick scan</div>
+      </div>
+      <div className="row"><span className="b" style={{height: 30}}>1</span><span className="b pick" style={{height: 52}}>3</span><span className="b" style={{height: 70}}>5</span><span className="b" style={{height: 40}}>2</span></div>
+      <div className="goal">Goal: return an element that is not the minimum or the maximum</div>
     </div>
   )
 }

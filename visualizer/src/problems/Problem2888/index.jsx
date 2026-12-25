@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import StackView from './StackView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -36,7 +37,7 @@ const edgeCases = {
 }
 
 export default function ReshapeDataConcatenate() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Vertical stacking adds rows, not columns. Both tables have the same columns, so each row fits straight under the last one.</p>
     <p>Each DataFrame numbers its rows from 0. Without ignore_index the result would hold two rows labelled 0, so the labels are rebuilt from the top.</p>
     <p>Concatenating does no matching or de-duplicating: a student listed in both tables appears twice.</p>

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import HourLanesView from './HourLanesView'
 import { meta } from './meta'
@@ -30,7 +31,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function FindPeakCallingHours() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Only the hour of day matters, so calls from different dates land in the same group. Grouping by both city and hour gives one bar per hour in each city.</p>
     <p>RANK is the right window function because tied counts share rank 1. ROW_NUMBER would keep one tied hour and silently lose the others.</p>
     <p>The partition is per city, so a quiet city still reports its own peak even when another city is far busier.</p>

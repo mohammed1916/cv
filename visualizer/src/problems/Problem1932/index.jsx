@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import edgeCaseData from './edgeCaseData.json'
 import RootedTreeDiagram from '../../components/shared/RootedTreeDiagram'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import OverviewVisual from './OverviewVisual';
 
 const definition = {
   number: '1932',
@@ -52,7 +53,8 @@ const edgeCases = {
 }
 
 export default function Problem1932Visualizer() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases}
+  return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} edgeCases={edgeCases}
     definition={definition}
     renderVisual={renderVisualStep}
     renderReasoning={({ step }) => <>

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import MatrixGrid from '../../components/shared/MatrixGrid'
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function SubmatricesSumToTarget() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const highlighted = []
     if (step.top >= 0) for (let r = step.top; r <= step.bottom; r++) for (let c = 0; c < run.input.matrix[0].length; c++) highlighted.push({ row: r, col: c })
     return <>

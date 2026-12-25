@@ -1,11 +1,43 @@
+const CSS = `
+.ov4005{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov4005 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov4005-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4005-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4005-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov4005-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov4005-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov4005-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov4005-s{opacity:0;animation:ov4005-w 16s infinite}
+.ov4005-c0{animation-delay:0s}
+.ov4005-c1{animation-delay:4s}
+.ov4005-c2{animation-delay:8s}
+.ov4005-c3{animation-delay:12s}
+@keyframes ov4005-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov4005 *{animation:none!important}.ov4005-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
   return (
-    <figure className="ov-4005" aria-label={"Overview of problem 4005: Fewest moves to make all values equal"}>
-      <style>{".ov-4005{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-4005 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-4005 .ov4005-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-4005 .ov4005-hl{fill:var(--primary);opacity:.25}\n.ov-4005 .ov4005-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-4005 .ov4005-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-4005 .ov4005-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-4005 .ov4005-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-4005 .ov4005-bar{fill:var(--primary);opacity:.8}\n.ov-4005 .ov4005-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-4005 .ov4005-edge,.ov-4005 .ov4005-axis,.ov-4005 .ov4005-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-4005 .ov4005-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-4005 .ov4005-cursor{stroke:var(--primary);stroke-width:2}\n.ov-4005 .ov4005-n0,.ov-4005 .ov4005-n1,.ov-4005 .ov4005-n2,.ov-4005 .ov4005-n3,.ov-4005 .ov4005-n4,.ov-4005 .ov4005-n5,.ov-4005 .ov4005-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-4005 *{animation:none!important}}\n@keyframes ov4005-fl0{0%{opacity:.3}0%{opacity:.3}6%{opacity:1}100%{opacity:1}}.ov4005-f0{animation:ov4005-fl0 4.1s linear infinite}@keyframes ov4005-fl1{0%{opacity:.3}33.33%{opacity:.3}39.33%{opacity:1}100%{opacity:1}}.ov4005-f1{animation:ov4005-fl1 4.1s linear infinite}@keyframes ov4005-fl2{0%{opacity:.3}66.67%{opacity:.3}72.67%{opacity:1}100%{opacity:1}}.ov4005-f2{animation:ov4005-fl2 4.1s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <rect x="12" y="48" width="88" height="48" rx="6" className="ov4005-cell ov4005-f0"/><text x="56" y="76" className="ov4005-t">{"Scale up"}</text><path d="M101 72 h8" className="ov4005-arrow"/><rect x="110" y="48" width="88" height="48" rx="6" className="ov4005-cell ov4005-f1"/><text x="154" y="76" className="ov4005-t">{"Divide by exact divisor"}</text><path d="M199 72 h8" className="ov4005-arrow"/><rect x="208" y="48" width="88" height="48" rx="6" className="ov4005-cell ov4005-f2"/><text x="252" y="76" className="ov4005-t">{"Equal values"}</text><text x="160" y="124" className="ov4005-cap">{"step by step"}</text>
+    <figure className="ov4005" aria-label="Values reached from the start by multiplying or dividing by a factor until all match one shared number">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        {[4, 8, 2].map((x, i) => (
+          <g key={i}>
+            <rect className="ov4005-b" x={40 + i * 90} y={36} width={60} height={36} rx={7} />
+            <text className="ov4005-t" x={70 + i * 90} y={54}>{x}</text>
+          </g>
+        ))}
+        <path className="ov4005-hi ov4005-s ov4005-c1" d="M100 54 L 130 54" strokeWidth={2} fill="none" />
+        <text className="ov4005-d ov4005-s ov4005-c1" x={160} y={44}>8 divided by 2 to match 4</text>
+        <path className="ov4005-hi ov4005-s ov4005-c2" d="M190 54 L 220 54" strokeWidth={2} fill="none" />
+        <text className="ov4005-d ov4005-s ov4005-c2" x={236} y={96}>2 multiplied by 2 to match</text>
+        <text className="ov4005-cap ov4005-s ov4005-c0" x={160} y={142}>Each value is a number that can scale</text>
+        <text className="ov4005-cap ov4005-s ov4005-c1" x={160} y={142}>One move scales one value by a factor or divisor</text>
+        <text className="ov4005-cap ov4005-s ov4005-c2" x={160} y={142}>Find the fewest moves to reach a shared number</text>
+        <text className="ov4005-cap ov4005-s ov4005-c3 ov4005-e" x={160} y={168}>Goal: minimum moves to equalise the array</text>
       </svg>
-      <figcaption>{"Fewest moves to make all values equal"}</figcaption>
+      <figcaption>Each move scales one value up by a factor or down by an exact divisor. Find the fewest moves that bring every value in the array to a shared number.</figcaption>
     </figure>
   )
 }

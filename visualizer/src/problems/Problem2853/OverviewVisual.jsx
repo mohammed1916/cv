@@ -1,29 +1,35 @@
 const css = `
-.ov2853{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2853 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2853 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2853 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2853-pulse 2.4s ease-in-out infinite}
-.ov2853 .arrow{color:var(--text-dim)}
-.ov2853 .lbl{color:var(--text-dim);font-size:12px}
-.ov2853 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2853 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2853 .move{animation:ov2853-move 2.6s ease-in-out infinite}
-.ov2853 .drop{animation:ov2853-drop 2.6s ease-in infinite}
-.ov2853 .blink{animation:ov2853-blink 2s steps(2,start) infinite}
-@keyframes ov2853-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2853-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2853-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2853-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2853 *{animation:none!important}}
+.ov2853{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2853 .goal{color:var(--text-dim);font-size:12px}
+.ov2853 .stack{display:grid;justify-items:center}
+.ov2853 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2853 .tbl{display:grid;grid-template-columns:90px 80px;gap:3px 10px;font-size:12px}
+.ov2853 .tbl b{color:var(--text-dim);font-weight:500}
+.ov2853 .top{color:var(--primary);font-weight:600;animation:ov2853-top 9s infinite}
+.ov2853 .diff{color:var(--primary);font-weight:600;opacity:0;animation:ov2853-diff 9s infinite}
+.ov2853 .s1{animation:ov2853-s1 9s infinite}
+.ov2853 .s2{animation:ov2853-s2 9s infinite}
+.ov2853 .s3{animation:ov2853-s3 9s infinite}
+@keyframes ov2853-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2853-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2853-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2853-top{0%,30%{opacity:.4}40%,100%{opacity:1}}
+@keyframes ov2853-diff{0%,60%{opacity:0}70%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2853 *{animation:none!important}.ov2853 .s2,.ov2853 .s3{display:none}.ov2853 .diff{opacity:1}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2853" role="img" aria-label="Salary gap between two departments">
+    <div className="ov2853" role="img" aria-label="Top salary in each department and the gap between the two highest">
       <style>{css}</style>
-      <div className="r"><span className="c hot">dept A: top 90</span><span className="c ">dept B: top 70</span></div>
-      <div className="r"><span className="c move">difference 20</span></div>
-      <div className="lbl">find each top salary, then subtract</div>
+      <div className="stack">
+        <div className="s1">Group the employee rows by department</div>
+        <div className="s2">Find the highest salary inside each group</div>
+        <div className="s3">Subtract the lowest group top from the highest</div>
+      </div>
+      <div className="tbl"><b>department</b><b>top salary</b><span>Ops</span><span className="top">90</span><span>Dev</span><span>72</span></div>
+      <div className="diff">difference: 18</div>
+      <div className="goal">Goal: one number, the gap between the best and worst department top</div>
     </div>
   )
 }

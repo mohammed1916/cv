@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -25,7 +26,7 @@ const definition = {
   ],
 }
 export default function TransformToChessboard() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     {run.input.map((row, i) => <IndexedSequence key={i} label={`Board row ${i}`} length={row.length} active={step.axis === 'row' ? step.index === i ? 0 : -1 : -1}
       valueAt={j => row[j]} roleAt={() => (step.axis === 'row' && step.kinds[i] ? `kind-${step.kinds[i]}` : '')} />)}
     {step.rows && <output aria-label="Row masks">Row masks: {step.rows.join('  ')}</output>}

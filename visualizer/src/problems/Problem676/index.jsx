@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function MagicDictionary() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <RecordStateTable label={step.query ? `Query ${step.query}: wildcard pattern` : 'Query'} columns={['pattern', 'stored words', 'result']}
       rows={step.pattern ? [{ pattern: step.pattern, 'stored words': step.bucket.join(', ') || 'none', result: step.matched ? 'match' : 'no match' }] : []} />
     <RecordStateTable label="Answers so far" columns={['query', 'answer']}

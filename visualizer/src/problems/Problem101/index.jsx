@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import MirrorTreeStory from "./MirrorTreeStory";
@@ -33,7 +34,7 @@ const definition = {
 
 export default function SymmetricTreeWorkspace() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={({ step }) => (
         <MirrorTreeStory positions={step.positions} edges={step.edges} nodes={step.nodes}

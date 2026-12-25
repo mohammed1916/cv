@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import GraphTraversalView from "../../components/shared/GraphTraversalView";
 import { code, python, parseInput, buildTrace } from "./algorithm";
@@ -45,7 +46,7 @@ const edgeCases = {
 }
 
 export default function Problem2924() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases}
     definition={definition}
     renderVisual={renderStep}
     renderReasoning={({ step }) => <p>{step.message}</p>} />;

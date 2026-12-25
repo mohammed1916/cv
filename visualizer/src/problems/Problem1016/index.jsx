@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import Problem1016Scene from './Problem1016Scene'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function Problem1016Visualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <Problem1016Scene step={step} />} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <Problem1016Scene step={step} />} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Every number has one binary spelling. The string passes only if each spelling appears somewhere inside it.</p>
   </>} />

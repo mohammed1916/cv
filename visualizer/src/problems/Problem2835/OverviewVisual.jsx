@@ -1,29 +1,32 @@
 const css = `
-.ov2835{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2835 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2835 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2835 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2835-pulse 2.4s ease-in-out infinite}
-.ov2835 .arrow{color:var(--text-dim)}
-.ov2835 .lbl{color:var(--text-dim);font-size:12px}
-.ov2835 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2835 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2835 .move{animation:ov2835-move 2.6s ease-in-out infinite}
-.ov2835 .drop{animation:ov2835-drop 2.6s ease-in infinite}
-.ov2835 .blink{animation:ov2835-blink 2s steps(2,start) infinite}
-@keyframes ov2835-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2835-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2835-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2835-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2835 *{animation:none!important}}
+.ov2835{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2835 .goal{color:var(--text-dim);font-size:12px}
+.ov2835 .stack{display:grid;justify-items:center}
+.ov2835 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2835 .row{display:flex;gap:6px;align-items:center;font-size:12px;font-family:monospace}
+.ov2835 .c{padding:4px 8px;border:1px solid var(--border);border-radius:5px;background:var(--surface2)}
+.ov2835 .split{border-color:var(--primary);color:var(--primary);font-weight:600;animation:ov2835-split 9s infinite}
+.ov2835 .s1{animation:ov2835-s1 9s infinite}
+.ov2835 .s2{animation:ov2835-s2 9s infinite}
+.ov2835 .s3{animation:ov2835-s3 9s infinite}
+@keyframes ov2835-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2835-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2835-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2835-split{0%,30%{opacity:.4}40%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2835 *{animation:none!important}.ov2835 .s2,.ov2835 .s3{display:none}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2835" role="img" aria-label="Form a target sum with power-of-two operations">
+    <div className="ov2835" role="img" aria-label="Building the target bit by bit from the lowest bit, splitting a larger power of two when a bit is missing">
       <style>{css}</style>
-      <div className="r"><span className="c ">bit 0</span></div>
-      <div className="r"><span className="c hot">split the smallest larger power</span></div>
-      <div className="lbl">build the target from the lowest bit upward</div>
+      <div className="stack">
+        <div className="s1">Work from the lowest bit of the target</div>
+        <div className="s2">If a bit is missing, split the smallest larger power of two that is available</div>
+        <div className="s3">Count the splits and operations needed to build the sum</div>
+      </div>
+      <div className="row"><span className="c">bit 0 missing</span><span>→ split</span><span className="c split">4 → 2 + 2</span></div>
+      <div className="goal">Goal: the fewest operations for a subsequence summing to the target, or -1</div>
     </div>
   )
 }

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -31,7 +32,7 @@ const definition = {
 }
 
 export default function NumberOfAtoms() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => <>
     <RecordStateTable label="Count levels (top of stack is the last row)" columns={['level', 'atoms']}
       rows={step.levels.map((atoms, level) => ({ level, atoms }))} activeRow={step.levels.length - 1} />
     <output aria-label="Current step">{`Position ${step.position}: ${step.message}`}</output>

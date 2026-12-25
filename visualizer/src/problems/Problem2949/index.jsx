@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
@@ -71,7 +72,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function CountBeautifulSubstrings() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Two prefixes bound a beautiful substring when they have the same vowel-minus-consonant balance, so its vowels equal its consonants.</p>
     <p>The product of equal counts is their square, so the vowel count only needs to be a multiple of the smallest m whose square is divisible by k. r is the prefix being read; l marks earlier prefixes with the same key.</p>
   </>} />

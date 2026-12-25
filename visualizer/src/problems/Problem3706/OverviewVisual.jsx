@@ -1,48 +1,36 @@
-// Overview visual for Problem 3706: a looping picture of the task, with invented labels only.
-const T = ["x","y","y","x"]
-const INPUT = "words in a row"
-const GOAL = "Largest distance between unequal words"
+// Overview visual for Problem 3706: one sweep over the words; each position pairs with its earliest unequal partner.
+const GOAL = 'Pair each position with the earliest later position whose word differs'
+
+const WORDS = ['x', 'x', 'y', 'x', 'y']
 
 export default function OverviewVisual() {
   return (
     <div className="ov3706" role="img" aria-label={GOAL}>
       <style>{`
-.ov3706{display:grid;gap:10px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13px}
-.ov3706 .in{justify-self:start;font-family:monospace;color:var(--text-dim);border:1px dashed var(--border);border-radius:6px;padding:2px 8px}
-.ov3706 .stage{display:flex;justify-content:center;min-height:60px;align-items:center}
+.ov3706{display:grid;gap:8px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13px}
+.ov3706 svg{width:100%;max-width:440px;height:auto;justify-self:center}
+.ov3706 .cell{fill:var(--surface);stroke:var(--border)}
+.ov3706 .pair{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:60;stroke-dashoffset:60;animation:ov3706-pair 7s ease-in-out infinite}
+@keyframes ov3706-pair{0%,10%{stroke-dashoffset:60}40%,100%{stroke-dashoffset:0}}
+.ov3706 .txt{font:600 13px monospace;fill:var(--text);text-anchor:middle;dominant-baseline:middle}
+.ov3706 .lbl{font:12px sans-serif;fill:var(--text-dim);text-anchor:middle}
+.ov3706 .cap{text-align:center;color:var(--text-dim);min-height:1.4em}
 .ov3706 .goal{color:var(--primary);font-weight:600;text-align:center}
-.ov3706 .chip{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:30px;padding:0 6px;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-family:monospace;font-size:12px;box-sizing:border-box}
-.ov3706 .row{position:relative;display:flex}
-.ov3706 .row .chip{flex:1;border-radius:0}
-.ov3706 .hl{position:absolute;top:-3px;bottom:-3px;width:25.00%;border:2px solid var(--primary);border-radius:6px;animation:ov3706-sweep 3.40s linear infinite}
-@keyframes ov3706-sweep{from{left:0%}to{left:75.00%}}
-.ov3706 .col{display:flex;flex-direction:column-reverse;gap:6px;align-items:center}
-.ov3706 .col .chip{min-width:80px}
-.ov3706 .grid{display:grid;gap:6px;justify-content:center}
-.ov3706 .tree{display:flex;flex-direction:column;gap:6px;align-items:center}
-.ov3706 .lvl{display:flex;gap:10px;justify-content:center}
-.ov3706 .arr{color:var(--text-dim)}
-.ov3706 .dot{position:absolute;left:0;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--primary);animation:ov3706-dot 3.40s linear infinite}
-.ov3706 .row{position:relative}
-@keyframes ov3706-dot{from{left:0%}to{left:95%}}
-.ov3706 .col2{display:flex;flex-direction:column;gap:8px;align-items:center}
-.ov3706 .mid{color:var(--text-dim);font-size:12px}
-.ov3706 .piece{display:inline-block;padding:4px 8px;border-radius:6px;background:color-mix(in srgb,var(--primary) 18%,transparent);border:1px solid var(--primary);font-family:monospace;font-size:12px;animation:ov3706-split 3.40s ease-in-out infinite}
-@keyframes ov3706-split{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes ov3706-push{0%{opacity:0;transform:translateY(-10px)}12%,70%{opacity:1;transform:none}85%,100%{opacity:.15;transform:none}}
-.ov3706 .bar{display:flex;align-items:center;gap:8px;width:100%}
-.ov3706 .bl{min-width:44px;font-family:monospace;font-size:12px;color:var(--text-dim)}
-.ov3706 .bfill{display:block;height:10px;border-radius:5px;background:var(--primary)}
-@keyframes ov3706-grow{0%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}
-.ov3706 .bfill{transform-origin:left}
-.ov3706 .zig{display:flex;align-items:flex-end;gap:8px;height:90px}
-.ov3706 .zcol{display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%}
-.ov3706 .zbar{display:block;width:18px;background:var(--primary);border-radius:4px;animation:ov3706-zig 3.40s ease-in-out infinite;transform-origin:bottom}
-@keyframes ov3706-zig{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
-@media (prefers-reduced-motion: reduce){.ov3706 *{animation:none!important}}
+@media (prefers-reduced-motion: reduce){.ov3706 *{animation:none!important}.ov3706 .pair{stroke-dashoffset:0}}
 `}</style>
-      <div className="in">{INPUT}</div>
-      <div className="stage"><div className="row">{T.map((t, i) => <span key={i} className="chip">{t}</span>)}<span className="hl" /></div></div>
+      <svg viewBox="0 0 440 150" aria-hidden="true">
+        <text className="lbl" x="220" y="14">Position 0 pairs with the first later position that differs</text>
+        {WORDS.map((w, i) => (
+          <g key={i}>
+            <rect className="cell" x={40 + i * 80} y="60" width="54" height="34" rx="6" />
+            <text className="txt" x={67 + i * 80} y="77">{w}</text>
+          </g>
+        ))}
+        <path className="pair" d="M67,58 Q147,20 227,58" />
+        <text className="lbl" x="220" y="120">x at 0 pairs with y at 2; the sweep records that partner</text>
+        <text className="lbl" x="220" y="142">One pass gives every position its partner</text>
+      </svg>
+      <div className="cap">A single sweep records the earliest unequal partner for each position.</div>
       <div className="goal">{GOAL}</div>
     </div>
   )

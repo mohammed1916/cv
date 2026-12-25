@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -49,7 +50,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function PushesToType() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>A letter typed on the first press of its key costs one push per occurrence, so the most frequent letters belong in first positions.</p>
     <p>Eight keys each have a first position, so ranks 0 to 7 cost one press, ranks 8 to 15 cost two, and so on.</p>
   </>} />

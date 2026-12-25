@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -27,7 +28,7 @@ const definition = {
 }
 
 export default function TilingFewestSquares() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => <>
     <MatrixGrid matrix={step.grid} label="Tiling (numbers are square ids, 0 is empty)" cellWidth={40} cellHeight={40} />
     <output aria-label="Count">{`Squares placed: ${step.placed}; best so far: ${step.best}`}</output>
   </>} renderReasoning={() => <>

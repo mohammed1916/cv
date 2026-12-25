@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -49,7 +50,7 @@ const edgeCases = {
 }
 
 export default function SpecialTriplets() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>In a special triplet the middle value x pairs with two copies of 2x, one on each side.</p>
     <p>Sweeping left to right, the right side loses the current value and the left side gains it, so each product is ready in constant time.</p>
   </>} />

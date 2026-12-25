@@ -1,11 +1,44 @@
+const CSS = `
+.ov3888{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3888 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3888-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3888-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3888-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3888-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3888-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3888-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3888-s{opacity:0;animation:ov3888-w 16s infinite}
+.ov3888-c0{animation-delay:0s}
+.ov3888-c1{animation-delay:4s}
+.ov3888-c2{animation-delay:8s}
+.ov3888-c3{animation-delay:12s}
+@keyframes ov3888-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3888 *{animation:none!important}.ov3888-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
+  const g = [[1, 2, 2], [1, 1, 2], [0, 1, 1]]
   return (
-    <figure className="ov-3888" aria-label={"Overview of problem 3888: Raise all cells to one target with few squares"}>
-      <style>{".ov-3888{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3888 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3888 .ov3888-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3888 .ov3888-hl{fill:var(--primary);opacity:.25}\n.ov-3888 .ov3888-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3888 .ov3888-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3888 .ov3888-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3888 .ov3888-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3888 .ov3888-bar{fill:var(--primary);opacity:.8}\n.ov-3888 .ov3888-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3888 .ov3888-edge,.ov-3888 .ov3888-axis,.ov-3888 .ov3888-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3888 .ov3888-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3888 .ov3888-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3888 .ov3888-n0,.ov-3888 .ov3888-n1,.ov-3888 .ov3888-n2,.ov-3888 .ov3888-n3,.ov-3888 .ov3888-n4,.ov-3888 .ov3888-n5,.ov-3888 .ov3888-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3888 *{animation:none!important}}\n@keyframes ov3888-lit0{0%{opacity:.15}0%{opacity:.15}4%{opacity:1}100%{opacity:1}}.ov3888-l0{animation:ov3888-lit0 9.6s linear infinite}@keyframes ov3888-lit1{0%{opacity:.15}12.5%{opacity:.15}16.5%{opacity:1}100%{opacity:1}}.ov3888-l1{animation:ov3888-lit1 9.6s linear infinite}@keyframes ov3888-lit2{0%{opacity:.15}25%{opacity:.15}29%{opacity:1}100%{opacity:1}}.ov3888-l2{animation:ov3888-lit2 9.6s linear infinite}@keyframes ov3888-lit3{0%{opacity:.15}37.5%{opacity:.15}41.5%{opacity:1}100%{opacity:1}}.ov3888-l3{animation:ov3888-lit3 9.6s linear infinite}@keyframes ov3888-lit4{0%{opacity:.15}50%{opacity:.15}54%{opacity:1}100%{opacity:1}}.ov3888-l4{animation:ov3888-lit4 9.6s linear infinite}@keyframes ov3888-lit5{0%{opacity:.15}62.5%{opacity:.15}66.5%{opacity:1}100%{opacity:1}}.ov3888-l5{animation:ov3888-lit5 9.6s linear infinite}@keyframes ov3888-lit6{0%{opacity:.15}75%{opacity:.15}79%{opacity:1}100%{opacity:1}}.ov3888-l6{animation:ov3888-lit6 9.6s linear infinite}@keyframes ov3888-lit7{0%{opacity:.15}87.5%{opacity:.15}91.5%{opacity:1}100%{opacity:1}}.ov3888-l7{animation:ov3888-lit7 9.6s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <rect x="81" y="15" width="38" height="38" rx="3" className="ov3888-cell"/><rect x="121" y="15" width="38" height="38" rx="3" className="ov3888-cell"/><rect x="161" y="15" width="38" height="38" rx="3" className="ov3888-cell"/><rect x="201" y="15" width="38" height="38" rx="3" className="ov3888-cell"/><rect x="81" y="55" width="38" height="38" rx="3" className="ov3888-cell"/><rect x="121" y="55" width="38" height="38" rx="3" className="ov3888-cell"/><rect x="161" y="55" width="38" height="38" rx="3" className="ov3888-cell"/><rect x="201" y="55" width="38" height="38" rx="3" className="ov3888-cell"/><rect x="81" y="95" width="38" height="38" rx="3" className="ov3888-cell"/><rect x="121" y="95" width="38" height="38" rx="3" className="ov3888-cell"/><rect x="161" y="95" width="38" height="38" rx="3" className="ov3888-cell"/><rect x="201" y="95" width="38" height="38" rx="3" className="ov3888-cell"/><rect x="81" y="135" width="38" height="38" rx="3" className="ov3888-cell"/><rect x="121" y="135" width="38" height="38" rx="3" className="ov3888-cell"/><rect x="161" y="135" width="38" height="38" rx="3" className="ov3888-cell"/><rect x="201" y="135" width="38" height="38" rx="3" className="ov3888-cell"/><rect x="84" y="18" width="32" height="32" rx="3" className="ov3888-hl ov3888-l0"/><rect x="124" y="18" width="32" height="32" rx="3" className="ov3888-hl ov3888-l1"/><rect x="84" y="58" width="32" height="32" rx="3" className="ov3888-hl ov3888-l2"/><rect x="124" y="58" width="32" height="32" rx="3" className="ov3888-hl ov3888-l3"/><rect x="164" y="98" width="32" height="32" rx="3" className="ov3888-hl ov3888-l4"/><rect x="204" y="98" width="32" height="32" rx="3" className="ov3888-hl ov3888-l5"/><rect x="164" y="138" width="32" height="32" rx="3" className="ov3888-hl ov3888-l6"/><rect x="204" y="138" width="32" height="32" rx="3" className="ov3888-hl ov3888-l7"/><text x="160" y="140" className="ov3888-cap">{"stamp k by k squares"}</text>
+    <figure className="ov3888" aria-label="A grid where a 2 by 2 square is stacked on the first cell that still needs an increment">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        {g.map((row, r) => row.map((v, c) => (
+          <g key={r + '-' + c}>
+            <rect className="ov3888-b" x={60 + c * 52} y={14 + r * 40} width={44} height={34} rx={5} />
+            <text className="ov3888-t" x={82 + c * 52} y={31 + r * 40}>{v}</text>
+          </g>
+        )))}
+        <rect className="ov3888-hi ov3888-s ov3888-c1" x={56} y={10} width={100} height={42} rx={6} />
+        <rect className="ov3888-hi ov3888-s ov3888-c2" x={160} y={90} width={100} height={42} rx={6} />
+        <text className="ov3888-d ov3888-s ov3888-c1" x={210} y={62}>+1 to a 2 by 2 square</text>
+        <text className="ov3888-d ov3888-s ov3888-c2" x={210} y={140}>next forced square</text>
+        <text className="ov3888-cap ov3888-s ov3888-c0" x={160} y={170}>Pick a target above the largest value</text>
+        <text className="ov3888-cap ov3888-s ov3888-c1" x={160} y={170}>Top-left cell still needs an increment: stack a square</text>
+        <text className="ov3888-cap ov3888-s ov3888-c2" x={160} y={170}>Place each forced square at the first cell still short</text>
+        <text className="ov3888-cap ov3888-s ov3888-c3 ov3888-e" x={160} y={170}>Goal: the fewest square operations to equalize the grid</text>
       </svg>
-      <figcaption>{"Raise all cells to one target with few squares"}</figcaption>
+      <figcaption>Raise every cell to a common target by stacking k by k square increments, placing each forced square at the first cell that still needs it.</figcaption>
     </figure>
   )
 }

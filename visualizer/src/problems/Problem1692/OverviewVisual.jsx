@@ -1,42 +1,78 @@
 const css = `
 .ov1692-root { display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--text); }
-.ov1692-root svg { width: 100%; max-width: 400px; height: auto; overflow: visible; }
-.ov1692-c { fill: var(--surface2); stroke: var(--border); stroke-width: 1.2; }
-.ov1692-h { fill: var(--primary); fill-opacity: .25; stroke: var(--primary); stroke-width: 1.6; }
-.ov1692-d { opacity: .35; }
+.ov1692-root svg { width: 100%; max-width: 440px; height: auto; overflow: visible; }
+.ov1692-st { opacity: 0; animation: ov1692-fade 12s linear infinite; }
+.ov1692-st1 { animation-delay: 3s; }
+.ov1692-st2 { animation-delay: 6s; }
+.ov1692-st3 { animation-delay: 9s; }
+@keyframes ov1692-fade { 0% { opacity: 1; } 24% { opacity: 1; } 25% { opacity: 0; } 100% { opacity: 0; } }
+.ov1692-cell { fill: var(--surface2); stroke: var(--border); stroke-width: 1; }
+.ov1692-hit { fill: var(--primary); fill-opacity: .35; stroke: var(--primary); stroke-width: 1.8; }
+.ov1692-tx { fill: var(--text); font: 700 14px system-ui, sans-serif; text-anchor: middle; dominant-baseline: middle; }
 .ov1692-lb { fill: var(--text-dim); font: 600 12px system-ui, sans-serif; text-anchor: middle; dominant-baseline: middle; }
-.ov1692-lbl { fill: var(--text-dim); font: 600 12px system-ui, sans-serif; text-anchor: end; dominant-baseline: middle; }
-.ov1692-tx { fill: var(--text); font: 600 13px system-ui, sans-serif; text-anchor: middle; dominant-baseline: middle; }
-.ov1692-ln { stroke: var(--border); stroke-width: 1.5; }
-.ov1692-cap { margin: 0; font-size: .9rem; color: var(--text-dim); text-align: center; }
-.ov1692-cap b { color: var(--text); }
-@media (prefers-reduced-motion: reduce) { .ov1692-root * { animation: none !important; } }
-
+.ov1692-cap { fill: var(--text-dim); font: 500 12px system-ui, sans-serif; text-anchor: middle; }
+.ov1692-goal { margin: 0; font-size: .9rem; color: var(--text-dim); text-align: center; }
+.ov1692-goal b { color: var(--text); }
+@media (prefers-reduced-motion: reduce) {
+  .ov1692-st { animation: none; opacity: 0; }
+  .ov1692-st3 { opacity: 1; }
+}
 `
+
+// Table S(n, k): ways to split n candies into k non-empty bags. Each new candy joins one of k bags, or opens a new bag.
+// Cell (n, k) = k * S(n-1, k) + S(n-1, k-1). The target is n = 4, k = 2.
+const table = [
+  [1, null],
+  [1, 1],
+  [1, 3],
+  [1, 7],
+]
+const rows = [1, 2, 3, 4]
+const Grid = ({ upto, hit = null }) => (
+  <g>
+    <text className="ov1692-lb" x={44} y={28}>k = 1</text>
+    <text className="ov1692-lb" x={120} y={28}>k = 2</text>
+    {rows.map((n, r) => (
+      <g key={n}>
+        <text className="ov1692-lb" x={14} y={52 + r * 34}>{`n=${n}`}</text>
+        {[0, 1].map(c => {
+          const shown = r < upto && table[r][c] !== null
+          const isHit = hit && hit[0] === r && hit[1] === c
+          return (
+            <g key={c}>
+              <rect className={isHit ? 'ov1692-hit' : 'ov1692-cell'} x={36 + c * 76} y={36 + r * 34} width={64} height={28} rx={6} />
+              {shown && <text className="ov1692-tx" x={68 + c * 76} y={50 + r * 34}>{table[r][c]}</text>}
+            </g>
+          )
+        })}
+      </g>
+    ))}
+  </g>
+)
 
 export default function OverviewVisual() {
   return (
-    <div className="ov1692-root" role="img" aria-label={"Split n identical candies into k non-empty bags."}>
+    <div className="ov1692-root" role="img" aria-label="Fill a table where each candy either joins one of k bags or starts a new bag.">
       <style>{css}</style>
-      <svg viewBox="0 0 360 174" aria-hidden="true">
-        <text className={"ov1692-lbl"} x={135.0} y={33.0}>{"bag 1"}</text>
-        <rect className={"ov1692-h"} x={143.0} y={14.0} width={38} height={38} rx={6} />
-        <text className={"ov1692-tx"} x={162.0} y={33.0} fontSize={13}>{"o"}</text>
-        <rect className={"ov1692-c"} x={187.0} y={14.0} width={38} height={38} rx={6} />
-        <text className={"ov1692-tx"} x={206.0} y={33.0} fontSize={13}>{"o"}</text>
-        <rect className={"ov1692-c"} x={231.0} y={14.0} width={38} height={38} rx={6} />
-        <text className={"ov1692-tx"} x={250.0} y={33.0} fontSize={13}>{"o"}</text>
-        <text className={"ov1692-lbl"} x={135.0} y={83.0}>{"bag 2"}</text>
-        <rect className={"ov1692-c"} x={143.0} y={64.0} width={38} height={38} rx={6} />
-        <text className={"ov1692-tx"} x={162.0} y={83.0} fontSize={13}>{"o"}</text>
-        <rect className={"ov1692-c"} x={187.0} y={64.0} width={38} height={38} rx={6} />
-        <text className={"ov1692-tx"} x={206.0} y={83.0} fontSize={13}>{"o"}</text>
-        <text className={"ov1692-lbl"} x={135.0} y={133.0}>{"bag 3"}</text>
-        <rect className={"ov1692-c"} x={143.0} y={114.0} width={38} height={38} rx={6} />
-        <text className={"ov1692-tx"} x={162.0} y={133.0} fontSize={13}>{"o"}</text>
+      <svg viewBox="0 0 260 200" aria-hidden="true">
+        <g className="ov1692-st ov1692-st0">
+          <Grid upto={1} hit={[0, 0]} />
+          <text className="ov1692-cap" x={130} y={186}>n = 1 candy, one bag: 1 way.</text>
+        </g>
+        <g className="ov1692-st ov1692-st1">
+          <Grid upto={2} hit={[1, 1]} />
+          <text className="ov1692-cap" x={130} y={186}>n = 2: two candies in two bags: 1 way.</text>
+        </g>
+        <g className="ov1692-st ov1692-st2">
+          <Grid upto={3} hit={[2, 1]} />
+          <text className="ov1692-cap" x={130} y={186}>n = 3, k = 2: 2 x 1 + 1 = 3 ways.</text>
+        </g>
+        <g className="ov1692-st ov1692-st3">
+          <Grid upto={4} hit={[3, 1]} />
+          <text className="ov1692-cap" x={130} y={186}>n = 4, k = 2: 2 x 3 + 1 = 7. Goal: answer 7.</text>
+        </g>
       </svg>
-      <p className="ov1692-cap"><b>Goal:</b> {"Split n identical candies into k non-empty bags."}</p>
-      <p className="ov1692-cap"><b>Step:</b> {"Each candy joins a bag or opens a new one."}</p>
+      <p className="ov1692-goal"><b>Goal:</b> count ways to split n distinct candies into k non-empty unlabeled bags, modulo 1000000007.</p>
     </div>
   )
 }

@@ -1,11 +1,40 @@
+const CSS = `
+.ov3949{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3949 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3949-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3949-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3949-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3949-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3949-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3949-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3949-s{opacity:0;animation:ov3949-w 16s infinite}
+.ov3949-c0{animation-delay:0s}
+.ov3949-c1{animation-delay:4s}
+.ov3949-c2{animation-delay:8s}
+.ov3949-c3{animation-delay:12s}
+@keyframes ov3949-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3949 *{animation:none!important}.ov3949-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
   return (
-    <figure className="ov-3949" aria-label={"Overview of problem 3949: Max total with spacing constraint on a tree"}>
-      <style>{".ov-3949{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3949 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3949 .ov3949-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3949 .ov3949-hl{fill:var(--primary);opacity:.25}\n.ov-3949 .ov3949-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3949 .ov3949-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3949 .ov3949-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3949 .ov3949-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3949 .ov3949-bar{fill:var(--primary);opacity:.8}\n.ov-3949 .ov3949-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3949 .ov3949-edge,.ov-3949 .ov3949-axis,.ov-3949 .ov3949-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3949 .ov3949-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3949 .ov3949-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3949 .ov3949-n0,.ov-3949 .ov3949-n1,.ov-3949 .ov3949-n2,.ov-3949 .ov3949-n3,.ov-3949 .ov3949-n4,.ov-3949 .ov3949-n5,.ov-3949 .ov3949-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3949 *{animation:none!important}}\n@keyframes ov3949-nd0{0%{opacity:.35}0%{opacity:.35}5%{opacity:1}100%{opacity:1}}.ov3949-n0{animation:ov3949-nd0 8.5s linear infinite}@keyframes ov3949-nd1{0%{opacity:.35}14.29%{opacity:.35}19.29%{opacity:1}100%{opacity:1}}.ov3949-n1{animation:ov3949-nd1 8.5s linear infinite}@keyframes ov3949-nd2{0%{opacity:.35}28.57%{opacity:.35}33.57%{opacity:1}100%{opacity:1}}.ov3949-n2{animation:ov3949-nd2 8.5s linear infinite}@keyframes ov3949-nd3{0%{opacity:.35}42.86%{opacity:.35}47.86%{opacity:1}100%{opacity:1}}.ov3949-n3{animation:ov3949-nd3 8.5s linear infinite}@keyframes ov3949-nd4{0%{opacity:.35}57.14%{opacity:.35}62.14%{opacity:1}100%{opacity:1}}.ov3949-n4{animation:ov3949-nd4 8.5s linear infinite}@keyframes ov3949-nd5{0%{opacity:.35}71.43%{opacity:.35}76.43%{opacity:1}100%{opacity:1}}.ov3949-n5{animation:ov3949-nd5 8.5s linear infinite}@keyframes ov3949-nd6{0%{opacity:.35}85.71%{opacity:.35}90.71%{opacity:1}100%{opacity:1}}.ov3949-n6{animation:ov3949-nd6 8.5s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <line x1="160" y1="24" x2="90" y2="64" className="ov3949-edge"/><line x1="160" y1="24" x2="230" y2="64" className="ov3949-edge"/><line x1="90" y1="64" x2="55" y2="108" className="ov3949-edge"/><line x1="90" y1="64" x2="125" y2="108" className="ov3949-edge"/><line x1="230" y1="64" x2="195" y2="108" className="ov3949-edge"/><line x1="230" y1="64" x2="265" y2="108" className="ov3949-edge"/><circle cx="160" cy="24" r="15" className="ov3949-cell ov3949-n0"/><text x="160" y="28" className="ov3949-t">{"0"}</text><circle cx="90" cy="64" r="15" className="ov3949-cell ov3949-n1"/><text x="90" y="68" className="ov3949-t">{"1"}</text><circle cx="230" cy="64" r="15" className="ov3949-cell ov3949-n2"/><text x="230" y="68" className="ov3949-t">{"2"}</text><circle cx="55" cy="108" r="15" className="ov3949-cell ov3949-n3"/><text x="55" y="112" className="ov3949-t">{"3"}</text><circle cx="125" cy="108" r="15" className="ov3949-cell ov3949-n4"/><text x="125" y="112" className="ov3949-t">{"4"}</text><circle cx="195" cy="108" r="15" className="ov3949-cell ov3949-n5"/><text x="195" y="112" className="ov3949-t">{"5"}</text><circle cx="265" cy="108" r="15" className="ov3949-cell ov3949-n6"/><text x="265" y="112" className="ov3949-t">{"6"}</text><text x="160" y="140" className="ov3949-cap">{"inverted nodes k apart"}</text>
+    <figure className="ov3949" aria-label="A rooted tree where inverting a node flips the sign of its whole subtree, with inverted nodes at least k edges apart">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        <path className="ov3949-ln" d="M160 26 L90 74 M160 26 L230 74 M90 74 L60 120 M90 74 L120 120" />
+        <circle className="ov3949-b" cx={160} cy={26} r={15} /><text className="ov3949-t" x={160} y={26}>0</text>
+        <circle className="ov3949-b" cx={90} cy={74} r={15} /><text className="ov3949-t" x={90} y={74}>1</text>
+        <circle className="ov3949-b" cx={230} cy={74} r={15} /><text className="ov3949-t" x={230} y={74}>2</text>
+        <circle className="ov3949-b" cx={60} cy={120} r={15} /><text className="ov3949-t" x={60} y={120}>3</text>
+        <circle className="ov3949-b" cx={120} cy={120} r={15} /><text className="ov3949-t" x={120} y={120}>4</text>
+        <rect className="ov3949-hi ov3949-s ov3949-c1" x={36} y={96} width={110} height={50} rx={10} />
+        <text className="ov3949-d ov3949-s ov3949-c1" x={160} y={166}>invert node 1: its subtree flips sign</text>
+        <text className="ov3949-d ov3949-s ov3949-c2" x={250} y={120}>k apart rule</text>
+        <text className="ov3949-cap ov3949-s ov3949-c0" x={160} y={178}>Tree rooted at node 0</text>
+        <text className="ov3949-cap ov3949-s ov3949-c3 ov3949-e" x={160} y={150}>Goal: choose inverted nodes to maximise the total</text>
       </svg>
-      <figcaption>{"Max total with spacing constraint on a tree"}</figcaption>
+      <figcaption>In a tree rooted at node 0, inverting a node multiplies every value in its subtree by -1, and any two inverted nodes must be at least k edges apart.</figcaption>
     </figure>
   )
 }

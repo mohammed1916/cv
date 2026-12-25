@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import OverviewVisual from './OverviewVisual';
 
 const definition = {
   number: '1926',
@@ -56,6 +57,7 @@ const edgeCases = {
 
 export default function Problem1926Visualizer() {
   return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />}
     definition={definition}
     edgeCases={edgeCases}
     renderVisual={renderVisual}

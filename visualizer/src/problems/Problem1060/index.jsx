@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MissingLineView from './MissingLineView'
 import { buildTrace, parseInput, code, python } from './algorithm.js'
@@ -36,7 +37,7 @@ const definition = {
 
 export default function MissingElementInSortedArray() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={({ run, step }) => <MissingLineView run={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.message} Each index has a missing count that never decreases, so a binary search finds the last element with fewer than k missing values.</p>}

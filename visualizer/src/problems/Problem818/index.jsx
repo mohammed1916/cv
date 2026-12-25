@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -21,7 +22,7 @@ const definition = {
   examples: [{ label: 'Target 3', input: '3' }, { label: 'Target 6', input: '6' }, { label: 'Target 100', input: '100' }, { label: 'Smallest target', input: '1' }, { label: 'Power of two', input: '16' }, { label: 'Largest target', input: '2000' }, { label: 'Long run: target 1999', input: '1999' }],
 }
 export default function RaceCar() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="dp: fewest instructions to reach each position" length={run.input + 1} active={step.t}
       valueAt={i => i < step.filled ? run.dp[i] : '?'} roleAt={i => i < step.filled ? 'solved' : ''} />
     <output aria-label="Current candidate">Position {step.t}: best so far {step.best}{step.cand !== undefined ? ` (candidate ${step.cand})` : ''}</output>

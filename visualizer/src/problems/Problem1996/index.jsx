@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual';
 
 const definition = {
   number: '1996',
@@ -52,6 +53,7 @@ const edgeCases = {
 }
 
 export default function WeakCharacters() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases}
+  return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases}
     renderVisual={renderVisual} renderReasoning={() => <p>Sorting by attack descending puts every stronger character before the ones it could be beaten by. A character is weak when its defense is below the best defense seen among strictly stronger attacks.</p>} />
 }

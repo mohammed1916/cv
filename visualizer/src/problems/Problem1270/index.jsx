@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
 
@@ -68,7 +69,7 @@ function ReportTree({ employees, reached }) {
 const BOSS_ID = 1
 
 export default function AllPeopleReportToTheGivenManager() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <StageStrip phases={phases} current={step.phase} />
     <ReportTree employees={run.input.employees} reached={step.rows.map(r => r.employee_id)} />
     <RowTable label={`Working rows (${step.phase})`} columns={step.columns} rows={step.rows} />

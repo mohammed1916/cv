@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases, sql } from './algorithm'
@@ -59,5 +60,5 @@ const edgeCases = {
 }
 
 export default function FindZombieSessions() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>{reasoning.map(text => <p key={text}>{text}</p>)}</>} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>{reasoning.map(text => <p key={text}>{text}</p>)}</>} />
 }

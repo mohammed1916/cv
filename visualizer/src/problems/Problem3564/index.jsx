@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -80,7 +81,7 @@ const edgeCases = {
 }
 
 export default function SeasonalSalesAnalysis() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Each sale becomes revenue (quantity times price) and a season named from its month. Totals are kept per season and category.</p>
     <p>Within a season the highest total wins. When totals tie, the alphabetically earlier category is chosen, which is the same order the SQL uses.</p>
   </>} />

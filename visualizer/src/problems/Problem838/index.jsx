@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -29,7 +30,7 @@ const definition = {
   ],
 }
 export default function PushDominoes() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Dominoes" length={run.input.length} active={step.index} valueAt={i => run.input[i]} roleAt={i => run.input[i] === '.' ? '' : run.input[i]} />
     <IndexedSequence label="Net force" length={run.input.length} active={step.index} valueAt={i => step.force[i]} roleAt={i => step.force[i] > 0 ? 'right' : step.force[i] < 0 ? 'left' : ''} />
     <output aria-label="Result">{step.phase === 'done' ? `Result: ${run.result}` : `Running force f = ${step.f}`}</output>

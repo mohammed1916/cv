@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual';
 
 const definition = {
   number: '1983',
@@ -46,7 +47,8 @@ const edgeCases = {
 }
 
 export default function WidestPairOfIndices() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases}
+  return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases}
     renderVisual={renderVisual}
     renderReasoning={() => <p>A segment has equal sums exactly when the running difference of nums1 and nums2 returns to the same value at its two boundaries. The first time each balance appears gives the longest segment ending later.</p>} />
 }

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -31,7 +32,7 @@ const definition = {
 }
 
 export default function BaseballGame() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => <>
     <StackLane title="Score record" items={step.stack.map(String)} dropped={step.dropped.map(String)}
       note={step.op ? `operation ${step.op}` : 'start'} />
     <output aria-label="Running total">{`Total so far: ${step.stack.reduce((a, b) => a + b, 0)}`}</output>

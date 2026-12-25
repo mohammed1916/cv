@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import BridgeView from './BridgeView'
 import { template } from './templates'
 import edgeCaseData from './edgeCaseData.json'
@@ -52,7 +53,7 @@ const edgeCases = usableCases.length ? {
 
 export default function MinimizeConnectedGroups() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       template={template}
       edgeCases={edgeCases}
       definition={definition}

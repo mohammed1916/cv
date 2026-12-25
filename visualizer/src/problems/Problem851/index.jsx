@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
@@ -34,7 +35,7 @@ const definition = {
 }
 
 export default function LoudAndRich() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const prev = run.frames[run.frames.indexOf(step) - 1]
     const resolved = step.ans.map((a, i) => (a === -1 ? -1 : i)).filter(i => i >= 0)
     return <>

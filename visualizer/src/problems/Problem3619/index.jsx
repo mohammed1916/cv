@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
@@ -52,7 +53,7 @@ const edgeCases = {
 }
 
 export default function CountIslandsDivisibleByK() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Each island is one flood fill over its non-zero cells, so every cell is added to exactly one island total.</p>
     <p>Only the total is compared with k, so the cell positions matter only for finding which cells belong together.</p>
   </>} />

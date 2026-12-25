@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import OperationLog from '../../components/shared/OperationLog'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function TweetCounts() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => <>
     <OperationLog title="Operations" ops={run.log} current={step.op ?? -1} />
     <output aria-label="Buckets">{step.bucket ? `Bucket ${step.bucket[0]} to ${step.bucket[1]}; counts so far ${JSON.stringify(step.counts)}` : `Counts: ${JSON.stringify(step.counts)}`}</output>
   </>} renderReasoning={() => <>

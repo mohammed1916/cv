@@ -1,11 +1,45 @@
+const CSS = `
+.ov3944{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3944 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3944-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3944-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3944-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3944-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3944-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3944-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3944-s{opacity:0;animation:ov3944-w 16s infinite}
+.ov3944-c0{animation-delay:0s}
+.ov3944-c1{animation-delay:4s}
+.ov3944-c2{animation-delay:8s}
+.ov3944-c3{animation-delay:12s}
+@keyframes ov3944-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3944 *{animation:none!important}.ov3944-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
   return (
-    <figure className="ov-3944" aria-label={"Overview of problem 3944: Fewest changes so the two residues differ"}>
-      <style>{".ov-3944{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3944 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3944 .ov3944-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3944 .ov3944-hl{fill:var(--primary);opacity:.25}\n.ov-3944 .ov3944-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3944 .ov3944-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3944 .ov3944-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3944 .ov3944-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3944 .ov3944-bar{fill:var(--primary);opacity:.8}\n.ov-3944 .ov3944-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3944 .ov3944-edge,.ov-3944 .ov3944-axis,.ov-3944 .ov3944-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3944 .ov3944-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3944 .ov3944-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3944 .ov3944-n0,.ov-3944 .ov3944-n1,.ov-3944 .ov3944-n2,.ov-3944 .ov3944-n3,.ov-3944 .ov3944-n4,.ov-3944 .ov3944-n5,.ov-3944 .ov3944-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3944 *{animation:none!important}}\n@keyframes ov3944-walk{0%{transform:translateX(0px)}25%{transform:translateX(44px)}50%{transform:translateX(88px)}75%{transform:translateX(132px)}100%{transform:translateX(0)}}.ov3944-hl{animation:ov3944-walk 5.4s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <g><rect x="74" y="30" width="40" height="30" rx="5" className="ov3944-cell"/><text x="94" y="50" className="ov3944-t">{"5"}</text><rect x="118" y="30" width="40" height="30" rx="5" className="ov3944-cell"/><text x="138" y="50" className="ov3944-t">{"7"}</text><rect x="162" y="30" width="40" height="30" rx="5" className="ov3944-cell"/><text x="182" y="50" className="ov3944-t">{"2"}</text><rect x="206" y="30" width="40" height="30" rx="5" className="ov3944-cell"/><text x="226" y="50" className="ov3944-t">{"8"}</text></g><rect x="70" y="26" width="48" height="38" rx="7" className="ov3944-hl ov3944-ring"/><text x="160" y="140" className="ov3944-cap">{"even and odd slots differ mod k"}</text>
+    <figure className="ov3944" aria-label="Costs for each residue on the even and odd positions, then the cheapest two different residues together">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        <text className="ov3944-d" x={80} y={20}>even</text>
+        <text className="ov3944-d" x={240} y={20}>odd</text>
+        {[0, 1, 2].map((r) => (
+          <g key={r}>
+            <rect className="ov3944-b" x={40} y={30 + r * 34} width={80} height={26} rx={6} />
+            <text className="ov3944-t" x={80} y={43 + r * 34}>{'r' + r + ' cost ' + [1, 3, 2][r]}</text>
+            <rect className="ov3944-b" x={200} y={30 + r * 34} width={80} height={26} rx={6} />
+            <text className="ov3944-t" x={240} y={43 + r * 34}>{'r' + r + ' cost ' + [2, 0, 4][r]}</text>
+          </g>
+        ))}
+        <path className="ov3944-hi ov3944-s ov3944-c2" d="M120 43 L 200 77" fill="none" strokeWidth={2.5} />
+        <text className="ov3944-d ov3944-s ov3944-c2" x={160} y={118}>r0 even with r1 odd: 1 + 0 = 1</text>
+        <text className="ov3944-cap ov3944-s ov3944-c0" x={160} y={160}>Price each residue for the even positions</text>
+        <text className="ov3944-cap ov3944-s ov3944-c1" x={160} y={160}>Price each residue for the odd positions</text>
+        <text className="ov3944-cap ov3944-s ov3944-c2" x={160} y={160}>Choose two different residues with lowest cost</text>
+        <text className="ov3944-cap ov3944-s ov3944-c3 ov3944-e" x={160} y={160}>Goal: the cheapest valid pair</text>
       </svg>
-      <figcaption>{"Fewest changes so the two residues differ"}</figcaption>
+      <figcaption>Price each residue for the even and odd positions, then choose two different residues that together cost the least.</figcaption>
     </figure>
   )
 }

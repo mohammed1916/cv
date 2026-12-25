@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { meta } from './meta'
@@ -49,5 +50,5 @@ const edgeCases = {
 }
 
 export default function KnowledgeDerivedSqlVisual() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <p>The CASE expression tests the triangle inequality first, because a set of lengths that cannot close a triangle is labelled Not A Triangle whatever its equal sides. Only then are equal sides counted.</p>} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <p>The CASE expression tests the triangle inequality first, because a set of lengths that cannot close a triangle is labelled Not A Triangle whatever its equal sides. Only then are equal sides counted.</p>} />
 }

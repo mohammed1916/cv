@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -50,7 +51,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function DistributeCandiesII() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>All nonnegative triples summing to n number C(n + 2, 2). Subtract those where one child takes more than the limit, then add back the pairs that overflow together.</p>
     <p>Each overfull child is counted by shifting n down by limit + 1, which keeps the count free of large loops.</p>
   </>} />

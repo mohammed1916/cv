@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
@@ -43,7 +44,7 @@ const edgeCases = {
 }
 
 export default function EarliestSecondMarkIndicesOne() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>An index can be marked at a second only when its value is already zero, so its decrements must all come before its last appearance.</p>
     <p>Each second holds one action. Seconds that are a last appearance are reserved for marking, and the rest are free for decrements, which a deadline count checks.</p>
   </>} />

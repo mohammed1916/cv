@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { code, python, phases, parseInput, buildTrace } from './algorithm'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
@@ -33,7 +34,7 @@ const STATE_LABEL = { pending: 'waiting', taken: 'kept', skipped: 'skipped' }
 
 export default function OptimizeWaterDistributionVisualizer() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={({ run, step }) => {
         const snap = step.snapshot

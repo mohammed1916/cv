@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import JoinGridView from './JoinGridView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -28,7 +29,7 @@ const definition = {
 
 export default function BeforeAndAfterPuzzle() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={({ run, step }) => <JoinGridView run={run} step={step} />}
       renderReasoning={({ run, step }) => (

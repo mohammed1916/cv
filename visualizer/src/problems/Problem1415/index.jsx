@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, phases, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '1415',
@@ -71,7 +72,7 @@ const edgeCases = {
 }
 
 export default function HappyStringRank() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={({ step }) => <>
     <p><strong>Blocks in order:</strong> strings with the same prefix are contiguous, so the first letter chosen is the block that contains rank k.</p>
     <p><strong>Shrink the offset:</strong> inside the chosen block the rank is reduced by the earlier blocks, and the same test repeats for the next position.</p>
     <p>{step.message}</p>

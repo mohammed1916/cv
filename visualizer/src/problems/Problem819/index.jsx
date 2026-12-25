@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -28,7 +29,7 @@ const definition = {
   ],
 }
 export default function MostCommonWord() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Words in the paragraph" length={run.words.length} active={step.index} valueAt={i => run.words[i]}
       roleAt={i => run.input.banned.includes(run.words[i]) ? 'banned' : ''} />
     <IndexedSequence label="Counts so far" length={step.counts.length} valueAt={i => `${step.counts[i][0]}: ${step.counts[i][1]}`}

@@ -1,32 +1,42 @@
 export default function OverviewVisual() {
+  const nodes = [[30, 60], [110, 60], [190, 60], [270, 60], [350, 60]];
+  const layer = [0, 4, 1, 3];
   return (
-    <div className="ov310" role="img" aria-label={"Minimum height tree roots"}>
+    <div className="ov310" role="img" aria-label="Remove all leaves layer by layer; the last one or two nodes left are the centres of the tree, the minimum-height roots">
       <style>{`
-.ov310 { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px; color: var(--text); font-size: 14px; }
-.ov310-title { font-weight: 600; }
-.ov310-board { display: flex; flex-direction: column; gap: 6px; align-items: center; }
-.ov310-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; }
-.ov310-c { min-width: 34px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface2); font-family: ui-monospace, monospace; text-align: center; animation: ov310-lit 4.0s infinite; }
-.ov310-arr { color: var(--text-dim); }
-.ov310-caps { display: grid; justify-items: center; min-height: 1.5em; color: var(--text-dim); }
-.ov310-cap { grid-area: 1 / 1; opacity: 0; animation: ov310-cap 4.0s infinite; }
-.ov310-goal { color: var(--primary); font-weight: 600; }
-@keyframes ov310-lit { 0% { background: color-mix(in srgb, var(--primary) 40%, transparent); border-color: var(--primary); } 10.0% { background: color-mix(in srgb, var(--primary) 40%, transparent); border-color: var(--primary); } 11.0%, 100% { background: var(--surface2); border-color: var(--border); } }
-@keyframes ov310-cap { 0% { opacity: 1; } 30% { opacity: 1; } 34%, 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .ov310 .ov310-c, .ov310 .ov310-cap { animation: none; } .ov310 .ov310-cap { opacity: 0; } .ov310 .ov310-cap:first-child { opacity: 1; } }
+.ov310 { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px; color: var(--text); font-size: 13px; }
+.ov310 svg { width: 100%; max-width: 520px; height: auto; overflow: visible; }
+.ov310 .tx { fill: var(--text); font: 600 13px ui-monospace, monospace; text-anchor: middle; }
+.ov310 .dm { fill: var(--text-dim); font: 11px system-ui, sans-serif; text-anchor: middle; }
+.ov310 .bx { fill: var(--surface2); stroke: var(--border); stroke-width: 1.5; }
+.ov310 .ln { stroke: var(--text-dim); stroke-width: 1.5; fill: none; }
+.ov310 .hl { fill: color-mix(in srgb, var(--primary) 35%, transparent); stroke: var(--primary); stroke-width: 2; opacity: 0.35; animation: ov310-hl 6s infinite; }
+.ov310 .k0 { animation-delay: 0s; } .ov310 .k1 { animation-delay: 2s; } .ov310 .k2 { animation-delay: 4s; }
+.ov310 .mv { fill: var(--primary); animation: ov310-hl 6s infinite; opacity: 0.35; }
+.ov310-caps { display: grid; justify-items: center; min-height: 1.4em; }
+.ov310-cap { grid-area: 1 / 1; opacity: 0; color: var(--text-dim); text-align: center; animation: ov310-cap 6s infinite; }
+.ov310-cap.k1 { animation-delay: 2s; } .ov310-cap.k2 { animation-delay: 4s; }
+.ov310-goal { color: var(--primary); font-weight: 600; text-align: center; }
+@keyframes ov310-hl { 0% { opacity: 0.35; } 5%, 28% { opacity: 1; } 33%, 100% { opacity: 0.35; } }
+@keyframes ov310-cap { 0% { opacity: 0; } 2%, 28% { opacity: 1; } 33%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ov310 .hl, .ov310 .mv, .ov310-cap { animation: none; }
+  .ov310 .hl, .ov310 .mv { opacity: 1; }
+  .ov310-caps { display: flex; flex-direction: column; }
+  .ov310-cap { grid-area: auto; opacity: 1; }
+}
 `}</style>
-      <div className="ov310-title">{"Minimum height tree roots"}</div>
-      <div className="ov310-board">
-          <div className="ov310-row"><span className="ov310-c" style={{ animationDelay: "-3.50s" }}>{"1"}</span></div>
-          <div className="ov310-row"><span className="ov310-c" style={{ animationDelay: "-3.00s" }}>{"2"}</span><span className="ov310-c" style={{ animationDelay: "-2.50s" }}>{"3"}</span></div>
-          <div className="ov310-row"><span className="ov310-c" style={{ animationDelay: "-2.00s" }}>{"4"}</span><span className="ov310-c" style={{ animationDelay: "-1.50s" }}>{"5"}</span></div>
-      </div>
+      <svg viewBox="0 0 380 150">
+        {[0, 1, 2, 3].map(i => <line key={i} className="ln" x1={nodes[i][0]} y1="60" x2={nodes[i + 1][0]} y2="60" />)}
+        {nodes.map(([x], i) => <circle key={i} className={"bx" + (i === 2 ? " hl k2" : layer.indexOf(i) < 2 ? " hl k0" : " hl k1")} cx={x} cy="60" r="16" />)}
+        <text className="dm" x="190" y="112">path of 5 nodes: centre is node 2</text>
+      </svg>
       <div className="ov310-caps">
-        <span className="ov310-cap" style={{ animationDelay: "-0.00s" }}>{"Trim leaves layer by layer"}</span>
-        <span className="ov310-cap" style={{ animationDelay: "-2.67s" }}>{"Each layer removes outer nodes"}</span>
-        <span className="ov310-cap" style={{ animationDelay: "-1.33s" }}>{"Remaining centres are roots"}</span>
+        <span className="ov310-cap">Leaves 0 and 4 are the first layer removed</span>
+        <span className="ov310-cap k1">Then 1 and 3 become leaves and go next</span>
+        <span className="ov310-cap k2">Node 2 is the last one left: the minimum-height root</span>
       </div>
-      <div className="ov310-goal">{"Goal: Roots with minimum height"}</div>
+      <div className="ov310-goal">Goal: roots of minimum-height trees by peeling leaves in layers</div>
     </div>
   );
 }

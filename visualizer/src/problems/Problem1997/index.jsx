@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual';
 
 const definition = {
   number: '1997',
@@ -51,7 +52,8 @@ const edgeCases = {
 }
 
 export default function FirstDayAllRooms() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases}
+  return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases}
     renderVisual={renderVisual}
     renderReasoning={() => <p>After a room's first visit, the walk must come back down to nextVisit[i] and climb again; that round trip costs the sum of the costs of the rooms in between, plus the two steps taken in room i.</p>} />
 }

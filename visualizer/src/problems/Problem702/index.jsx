@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function SearchUnknownSize() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const shown = Math.max(...step.reads, run.arr.length - 1) + 1
     return <>
       <IndexedSequence label="Reader (indices probed so far)" length={shown} active={step.probe ?? -1}

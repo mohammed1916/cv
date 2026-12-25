@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace"
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecursiveCallTree from '../../components/shared/RecursiveCallTree'
@@ -31,7 +32,7 @@ const definition = {
   ],
 }
 export default function SplitFibonacci() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Digits" length={run.input.length} active={step.j} valueAt={i => run.input[i]} roleAt={i => (step.i >= 0 && step.j >= 0 && i >= step.i && i <= step.j ? 'segment' : '')} />
     <IndexedSequence label="Sequence so far" length={step.res.length} active={step.res.length - 1} valueAt={i => step.res[i]} />
     <RecursiveCallTree label="Search tree" emptyLabel="No segments tried yet."

@@ -1,29 +1,32 @@
 const css = `
-.ov2796{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2796 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2796 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2796 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2796-pulse 2.4s ease-in-out infinite}
-.ov2796 .arrow{color:var(--text-dim)}
-.ov2796 .lbl{color:var(--text-dim);font-size:12px}
-.ov2796 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2796 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2796 .move{animation:ov2796-move 2.6s ease-in-out infinite}
-.ov2796 .drop{animation:ov2796-drop 2.6s ease-in infinite}
-.ov2796 .blink{animation:ov2796-blink 2s steps(2,start) infinite}
-@keyframes ov2796-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2796-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2796-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2796-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2796 *{animation:none!important}}
+.ov2796{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2796 .goal{color:var(--text-dim);font-size:12px}
+.ov2796 .stack{display:grid;justify-items:center}
+.ov2796 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2796 .row{display:flex;gap:4px;align-items:center;font-size:13px;font-family:monospace}
+.ov2796 .c{padding:4px 8px;border:1px solid var(--border);border-radius:5px;background:var(--surface2)}
+.ov2796 .add{color:var(--primary);font-weight:600;animation:ov2796-add 9s steps(3,end) infinite}
+.ov2796 .s1{animation:ov2796-s1 9s infinite}
+.ov2796 .s2{animation:ov2796-s2 9s infinite}
+.ov2796 .s3{animation:ov2796-s3 9s infinite}
+@keyframes ov2796-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2796-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2796-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2796-add{0%,30%{opacity:.3}40%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2796 *{animation:none!important}.ov2796 .s2,.ov2796 .s3{display:none}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2796" role="img" aria-label="Repeat a string">
+    <div className="ov2796" role="img" aria-label="Appending a copy of the same text once per repetition">
       <style>{css}</style>
-      <div className="r"><span className="c move">ab</span><span className="c move">ab</span><span className="c move">ab</span></div>
-      <div className="r"><span className="c hot">"ababab"</span></div>
-      <div className="lbl">append a copy the given number of times</div>
+      <div className="stack">
+        <div className="s1">Start with an empty result</div>
+        <div className="s2">Append one copy of the text for each repetition</div>
+        <div className="s3">Return the combined text</div>
+      </div>
+      <div className="row"><span className="c">ab</span><span className="add">+ ab</span><span className="add">+ ab</span><span>= ababab</span></div>
+      <div className="goal">Goal: the text repeated the requested number of times</div>
     </div>
   )
 }

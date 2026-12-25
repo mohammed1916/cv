@@ -1,5 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '1282',
@@ -22,7 +23,7 @@ const definition = {
 }
 
 export default function GroupThePeople() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => {
     const { person, size, buckets, groups, emitted } = step.snapshot
     return <>
       <div role="img" aria-label="People with required group sizes" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>

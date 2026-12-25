@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -27,7 +28,7 @@ const definition = {
   ],
 }
 export default function ReorganizeString() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Input string" length={run.input.length} valueAt={i => run.input[i]} />
     <IndexedSequence label="Result slots" length={run.input.length} active={step.i} valueAt={i => step.res[i] || '_'} roleAt={i => (step.res[i] ? 'filled' : '')} />
     <output aria-label="Letter counts">Counts (most frequent first): {step.counts.map(([c, k]) => `${c}:${k}`).join('  ')}</output>

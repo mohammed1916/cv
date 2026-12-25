@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import OperationLog from '../../components/shared/OperationLog'
@@ -54,7 +55,7 @@ const edgeCases = {
 }
 
 export default function DesignSpreadsheet() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The sheet keeps only the cells that were set. Reading a cell that is not stored gives zero, so a reset simply removes the entry.</p>
     <p>A formula reads each operand once at the moment of the call and adds them, which is why later changes do not alter earlier results.</p>
   </>} />

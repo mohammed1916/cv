@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
@@ -52,7 +53,7 @@ const edgeCases = {
 }
 
 export default function MinimizeMaximumEdgeWeight() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Each node keeps one outgoing edge, the one that leads toward node 0. That meets any threshold of 1 or more, so the threshold never changes the answer.</p>
     <p>Binary search works because a larger limit keeps every edge a smaller limit kept, so reachability to node 0 can only improve.</p>

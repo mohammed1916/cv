@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { phases, parseInput, buildTrace, code, python } from './algorithm'
 
@@ -50,7 +51,7 @@ const definition = {
 }
 
 export default function LandDistanceWorkspace() {
-  return <GuidedProblemWorkspace
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
     definition={definition}
     renderVisual={({ step }) => <DistanceGrid snapshot={step.snapshot} />}
     renderReasoning={({ step }) => <p>{step.message}</p>}

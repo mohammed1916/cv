@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -61,7 +62,7 @@ const edgeCases = {
 }
 
 export default function EarliestFinishTimeRidesI() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Both rides must be used, and either one can go first. Waiting is allowed, so each ride starts at the later of its own start time and the moment the previous ride ends.</p>
     <p>Trying every land and water pair in both orders covers every plan, and the smallest finish time is the answer.</p>
   </>} />

@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import OverviewVisual from './OverviewVisual';
 
 const definition = {
   number: '1989',
@@ -45,5 +46,6 @@ const edgeCases = {
 }
 
 export default function MaximumNumberCaughtInTag() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <p>Each catcher takes the leftmost runner it can reach. Runners left of the window are out of reach for all later catchers, so the pointer only moves forward.</p>} />
+  return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <p>Each catcher takes the leftmost runner it can reach. Runners left of the window are out of reach for all later catchers, so the pointer only moves forward.</p>} />
 }

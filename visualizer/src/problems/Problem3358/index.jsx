@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, sql, phases } from './algorithm'
 import { meta } from './meta'
@@ -48,7 +49,7 @@ const edgeCases = {
 }
 
 export default function Problem3358() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>In SQL a missing value is not equal to anything, so a comparison with zero or with an equals sign never matches NULL. The test has to be IS NULL.</p>
     <p>A zero rating is a real value and is therefore excluded from this result.</p>
   </>} />

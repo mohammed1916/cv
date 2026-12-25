@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -48,7 +49,7 @@ const edgeCases = {
 }
 
 export default function PutMarblesInBags() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>A bag scores its first and last marble weights, so each cut between neighbours adds a fixed pair sum no matter which other cuts exist.</p>
     <p>The highest score takes the k minus 1 largest cut costs and the lowest takes the smallest, so the answer is their difference.</p>
   </>} />

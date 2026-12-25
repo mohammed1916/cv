@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import OverviewVisual from './OverviewVisual';
 
 const definition = {
   number: '1920',
@@ -50,6 +51,7 @@ const edgeCases = {
 
 export default function Problem1920Visualizer() {
   return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />}
     definition={definition}
     edgeCases={edgeCases}
     renderVisual={renderVisual}

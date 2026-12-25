@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function ConsecutiveSubsequences() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Sorted values" length={run.input.length} active={run.input.indexOf(step.value)} valueAt={i => run.input[i]} />
     <output aria-label="Runs">Run tails: {Object.entries(step.tails).filter(([, c]) => c > 0).map(([end, c]) => `…${end} ×${c}`).join(', ') || 'none'}</output>
   </>} renderReasoning={({ step }) => <>

@@ -1,30 +1,49 @@
 export default function OverviewVisual() {
+  const x = (v) => 20 + v * 40;
+  const y = (h) => 150 - h * 20;
   return (
-    <div className="ov218" role="img" aria-label={"Skyline outline"}>
+    <div className="ov218" role="img" aria-label="Two buildings on a line; the sweep records a key point each time the tallest active height changes">
       <style>{`
-.ov218 { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px; color: var(--text); font-size: 14px; }
-.ov218-title { font-weight: 600; }
-.ov218-board { display: flex; flex-direction: column; gap: 6px; align-items: center; }
-.ov218-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; }
-.ov218-c { min-width: 34px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface2); font-family: ui-monospace, monospace; text-align: center; animation: ov218-lit 4.0s infinite; }
-.ov218-arr { color: var(--text-dim); }
-.ov218-caps { display: grid; justify-items: center; min-height: 1.5em; color: var(--text-dim); }
-.ov218-cap { grid-area: 1 / 1; opacity: 0; animation: ov218-cap 4.0s infinite; }
-.ov218-goal { color: var(--primary); font-weight: 600; }
-@keyframes ov218-lit { 0% { background: color-mix(in srgb, var(--primary) 40%, transparent); border-color: var(--primary); } 10.0% { background: color-mix(in srgb, var(--primary) 40%, transparent); border-color: var(--primary); } 11.0%, 100% { background: var(--surface2); border-color: var(--border); } }
-@keyframes ov218-cap { 0% { opacity: 1; } 30% { opacity: 1; } 34%, 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .ov218 .ov218-c, .ov218 .ov218-cap { animation: none; } .ov218 .ov218-cap { opacity: 0; } .ov218 .ov218-cap:first-child { opacity: 1; } }
+.ov218 { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px; color: var(--text); font-size: 13px; }
+.ov218 svg { width: 100%; max-width: 520px; height: auto; overflow: visible; }
+.ov218 .tx { fill: var(--text); font: 600 13px ui-monospace, monospace; text-anchor: middle; }
+.ov218 .dm { fill: var(--text-dim); font: 11px system-ui, sans-serif; text-anchor: middle; }
+.ov218 .bx { fill: var(--surface2); stroke: var(--border); stroke-width: 1.5; }
+.ov218 .ln { stroke: var(--text-dim); stroke-width: 1.5; fill: none; }
+.ov218 .hl { fill: color-mix(in srgb, var(--primary) 35%, transparent); stroke: var(--primary); stroke-width: 2; opacity: 0.35; animation: ov218-hl 6s infinite; }
+.ov218 .k0 { animation-delay: 0s; } .ov218 .k1 { animation-delay: 2s; } .ov218 .k2 { animation-delay: 4s; }
+.ov218 .mv { fill: var(--primary); animation: ov218-hl 6s infinite; opacity: 0.35; }
+.ov218-caps { display: grid; justify-items: center; min-height: 1.4em; }
+.ov218-cap { grid-area: 1 / 1; opacity: 0; color: var(--text-dim); text-align: center; animation: ov218-cap 6s infinite; }
+.ov218-cap.k1 { animation-delay: 2s; } .ov218-cap.k2 { animation-delay: 4s; }
+.ov218-goal { color: var(--primary); font-weight: 600; text-align: center; }
+@keyframes ov218-hl { 0% { opacity: 0.35; } 5%, 28% { opacity: 1; } 33%, 100% { opacity: 0.35; } }
+@keyframes ov218-cap { 0% { opacity: 0; } 2%, 28% { opacity: 1; } 33%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ov218 .hl, .ov218 .mv, .ov218-cap { animation: none; }
+  .ov218 .hl, .ov218 .mv { opacity: 1; }
+  .ov218-caps { display: flex; flex-direction: column; }
+  .ov218-cap { grid-area: auto; opacity: 1; }
+}
 `}</style>
-      <div className="ov218-title">{"Skyline outline"}</div>
-      <div className="ov218-board">
-          <div className="ov218-row"><span className="ov218-c" style={{ animationDelay: "-3.50s" }}>{"2-9-10"}</span><span className="ov218-c" style={{ animationDelay: "-3.00s" }}>{"3-7-15"}</span><span className="ov218-c" style={{ animationDelay: "-2.50s" }}>{"5-12-12"}</span></div>
-      </div>
+      <svg viewBox="0 0 380 180">
+        <line className="ln" x1="20" y1="150" x2="350" y2="150" />
+        <rect className="hl k0" x={x(1)} y={y(3)} width={x(5) - x(1)} height={3 * 20} />
+        <rect className="hl k1" x={x(3)} y={y(4)} width={x(8) - x(3)} height={4 * 20} />
+        <circle className="mv k0" cx={x(1)} cy={y(3)} r="5" />
+        <circle className="mv k1" cx={x(3)} cy={y(4)} r="5" />
+        <circle className="mv k2" cx={x(8)} cy={y(0)} r="5" />
+        <text className="dm" x={x(1) - 2} y="168">1</text>
+        <text className="dm" x={x(3)} y="168">3</text>
+        <text className="dm" x={x(5)} y="168">5</text>
+        <text className="dm" x={x(8)} y="168">8</text>
+      </svg>
       <div className="ov218-caps">
-        <span className="ov218-cap" style={{ animationDelay: "-0.00s" }}>{"Sweep edges left to right"}</span>
-        <span className="ov218-cap" style={{ animationDelay: "-2.67s" }}>{"Track tallest active height"}</span>
-        <span className="ov218-cap" style={{ animationDelay: "-1.33s" }}>{"Emit height changes"}</span>
+        <span className="ov218-cap">Building A starts at x=1 with height 3, so key point (1, 3)</span>
+        <span className="ov218-cap k1">Building B starts at x=3 and is taller, so key point (3, 4)</span>
+        <span className="ov218-cap k2">B ends at x=8 with nothing active, so key point (8, 0)</span>
       </div>
-      <div className="ov218-goal">{"Goal: Key points of outline"}</div>
+      <div className="ov218-goal">Goal: output the key points where the skyline's height changes</div>
     </div>
   );
 }

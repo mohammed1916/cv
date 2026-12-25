@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -23,7 +24,7 @@ const definition = {
 }
 
 export default function BestSightseeingPair() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const s = step.state
     return <>
       <IndexedSequence label="Values" length={run.input.values.length} valueAt={k => run.input.values[k]} active={s.j} roleAt={k => (k === s.leftIndex ? 'left' : '')} />

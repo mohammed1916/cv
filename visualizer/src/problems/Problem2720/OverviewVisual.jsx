@@ -1,29 +1,33 @@
 const css = `
-.ov2720{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2720 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2720 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2720 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2720-pulse 2.4s ease-in-out infinite}
-.ov2720 .arrow{color:var(--text-dim)}
-.ov2720 .lbl{color:var(--text-dim);font-size:12px}
-.ov2720 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2720 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2720 .move{animation:ov2720-move 2.6s ease-in-out infinite}
-.ov2720 .drop{animation:ov2720-drop 2.6s ease-in infinite}
-.ov2720 .blink{animation:ov2720-blink 2s steps(2,start) infinite}
-@keyframes ov2720-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2720-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2720-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2720-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2720 *{animation:none!important}}
+.ov2720{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2720 .goal{color:var(--text-dim);font-size:12px}
+.ov2720 .stack{display:grid;justify-items:center}
+.ov2720 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2720 .tbl{display:grid;grid-template-columns:70px 110px;gap:3px 10px;font-size:12px}
+.ov2720 .tbl b{color:var(--text-dim);font-weight:500}
+.ov2720 .pct{color:var(--primary);font-weight:600;opacity:0;animation:ov2720-pct 9s infinite}
+.ov2720 .s1{animation:ov2720-s1 9s infinite}
+.ov2720 .s2{animation:ov2720-s2 9s infinite}
+.ov2720 .s3{animation:ov2720-s3 9s infinite}
+@keyframes ov2720-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2720-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2720-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2720-pct{0%,60%{opacity:0}70%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2720 *{animation:none!important}.ov2720 .s2,.ov2720 .s3{display:none}.ov2720 .pct{opacity:1}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2720" role="img" aria-label="Popularity percentage of users">
+    <div className="ov2720" role="img" aria-label="Counting friend links in both directions for each user and dividing by the user count">
       <style>{css}</style>
-      <div className="r"><span className="c ">user 1</span><span className="c ">user 2</span><span className="c ">user 3</span></div>
-      <div className="r"><div className="bar"><i style={{width: '40%'}}></i></div></div>
-      <div className="lbl">each user as a share of the other users</div>
+      <div className="stack">
+        <div className="s1">Each friendship row links two users in both directions</div>
+        <div className="s2">Count how many distinct friends each user has</div>
+        <div className="s3">Divide each count by the number of distinct users, then round</div>
+      </div>
+      <div className="tbl"><b>user</b><b>friends</b><span>A</span><span>2</span><span>B</span><span>1</span></div>
+      <div className="pct">users: 3 → A = 66.67%</div>
+      <div className="goal">Goal: one percentage per user</div>
     </div>
   )
 }

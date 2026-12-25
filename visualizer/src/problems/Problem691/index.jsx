@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function StickersToSpell() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Remaining letters (count to supply)" length={run.letters.length} active={-1}
       valueAt={i => `${run.letters[i]}×${step.remaining[i]}`} roleAt={i => (step.remaining[i] === 0 ? 'written' : '')} />
     <output aria-label="Result">{step.phase === 'done' ? `Result: ${step.result}` : `Stickers used: ${step.used.join(', ') || 'none'}`}</output>

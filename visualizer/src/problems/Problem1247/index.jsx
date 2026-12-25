@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases, examples, complexity, inputLabel } from './algorithm'
@@ -31,7 +32,7 @@ function PairView({ step }) {
 }
 
 export default function MinimumSwapsVisual() {
-  return <GuidedProblemWorkspace definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition}
     renderVisual={({ step }) => <PairView step={step} />}
     renderReasoning={() => <p>A swap across the strings can fix two mismatches that point the same way with one move. Two leftover mismatches pointing in opposite directions need two swaps. An odd total cannot be fixed at all.</p>} />
 }

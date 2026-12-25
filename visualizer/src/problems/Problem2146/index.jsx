@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual';
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -61,6 +62,7 @@ const edgeCases = {
 export default function Problem2146Visualizer() {
   return (
     <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />}
       definition={definition} edgeCases={edgeCases}
       renderVisual={renderVisual}
       renderReasoning={({ step }) => <p>{step.message} A breadth-first search gives each reachable cell its walking distance; the candidates are then ordered by distance, price and position before the first k are kept.</p>}

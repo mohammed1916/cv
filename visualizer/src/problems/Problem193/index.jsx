@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/valid-phone-numbers.js';
@@ -22,7 +23,7 @@ const definition = {
 };
 
 function ValidPhoneNumbersVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <ValidPhoneNumbersScene run={run} step={step} />} />;
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <ValidPhoneNumbersScene run={run} step={step} />} />;
 }
 
 export default ValidPhoneNumbersVisualizer;

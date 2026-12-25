@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { treeFromLevelOrder } from '../../components/shared/treeLayout.js'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -53,7 +54,7 @@ const edgeCases = {
 }
 
 export default function CycleLengthQueries() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Labels follow heap order, so the parent of v is floor(v / 2), and the larger label is always deeper or equal.</p>
     <p>Halving the larger label until both match finds the path length between them without building the tree.</p>
   </>} />

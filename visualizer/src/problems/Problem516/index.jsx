@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/longest-palindromic-subsequence.js';
@@ -23,7 +24,7 @@ const definition = {
 }
 
 function LongestPalindromicSubsequenceVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderReasoning={() => <p>{"Subsequences may skip characters. A single character has length one, and mismatching ends require choosing which end to exclude."}</p>} renderVisual={({ run, step }) => <LongestPalindromicSubsequenceScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderReasoning={() => <p>{"Subsequences may skip characters. A single character has length one, and mismatching ends require choosing which end to exclude."}</p>} renderVisual={({ run, step }) => <LongestPalindromicSubsequenceScene run={run} step={step} />} />
 }
 
 export default LongestPalindromicSubsequenceVisualizer;

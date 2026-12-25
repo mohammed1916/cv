@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -62,7 +63,7 @@ const edgeCases = {
 }
 
 export default function CheckIfDigitsAreEqual() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each round replaces every neighbouring pair with the sum of its digits modulo 10, so the row loses one digit per round.</p>
     <p>When two digits remain, the answer is simply whether they are equal. The visual shows each pair as it is combined.</p>
   </>} />

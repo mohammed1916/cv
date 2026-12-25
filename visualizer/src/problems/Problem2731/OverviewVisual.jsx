@@ -1,29 +1,34 @@
 const css = `
-.ov2731{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2731 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2731 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2731 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2731-pulse 2.4s ease-in-out infinite}
-.ov2731 .arrow{color:var(--text-dim)}
-.ov2731 .lbl{color:var(--text-dim);font-size:12px}
-.ov2731 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2731 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2731 .move{animation:ov2731-move 2.6s ease-in-out infinite}
-.ov2731 .drop{animation:ov2731-drop 2.6s ease-in infinite}
-.ov2731 .blink{animation:ov2731-blink 2s steps(2,start) infinite}
-@keyframes ov2731-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2731-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2731-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2731-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2731 *{animation:none!important}}
+.ov2731{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2731 .goal{color:var(--text-dim);font-size:12px}
+.ov2731 .stack{display:grid;justify-items:center}
+.ov2731 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2731 .line{position:relative;width:260px;height:50px;border-bottom:1px solid var(--border)}
+.ov2731 .r{position:absolute;top:14px;width:10px;height:10px;border-radius:50%;background:var(--primary)}
+.ov2731 .a{left:10%;animation:ov2731-a 9s ease-in-out infinite}
+.ov2731 .b{left:90%;animation:ov2731-b 9s ease-in-out infinite}
+.ov2731 .s1{animation:ov2731-s1 9s infinite}
+.ov2731 .s2{animation:ov2731-s2 9s infinite}
+.ov2731 .s3{animation:ov2731-s3 9s infinite}
+@keyframes ov2731-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2731-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2731-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2731-a{0%{left:10%}50%{left:50%}100%{left:10%}}
+@keyframes ov2731-b{0%{left:90%}50%{left:50%}100%{left:90%}}
+@media (prefers-reduced-motion: reduce){.ov2731 *{animation:none!important}.ov2731 .s2,.ov2731 .s3{display:none}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2731" role="img" aria-label="Robots moving on a line">
+    <div className="ov2731" role="img" aria-label="Two robots moving one step per second and bouncing apart on a collision">
       <style>{css}</style>
-      <div className="r"><span className="c move">R1 ←</span><span className="c move">→ R2</span></div>
-      <div className="r"><span className="c hot">sum of pairwise distances</span></div>
-      <div className="lbl">robots move one step each second in their direction</div>
+      <div className="stack">
+        <div className="s1">Each robot moves one step per second in its own direction</div>
+        <div className="s2">Robots that meet swap direction and keep moving apart</div>
+        <div className="s3">Add up the distances between all pairs after d seconds</div>
+      </div>
+      <div className="line"><span className="r a" /><span className="r b" /></div>
+      <div className="goal">Goal: the sum of pairwise distances after d seconds</div>
     </div>
   )
 }

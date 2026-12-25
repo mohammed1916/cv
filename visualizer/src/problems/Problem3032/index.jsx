@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import DigitWalkView from './DigitWalkView'
@@ -49,7 +50,7 @@ const edgeCases = {
 }
 
 export default function CountNumbersWithUniqueDigitsII() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Counting up to a bound, instead of testing every number, adds whole blocks at once: each smaller digit fixes a prefix, and the free places take any ordering of the unused digits.</p>
   </>} />

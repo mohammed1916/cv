@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, sql, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const phases = [
   { id: 'load', label: 'Points', description: 'Read the points and order them by x, then y.' },
@@ -76,7 +77,7 @@ const edgeCases = {
 }
 
 export default function RectanglesArea() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Sample tables are invented for this walkthrough.</p>
     <p>Two points can be opposite corners only when they differ in both coordinates. Their area is the width times the height, and each pair is listed once with its smaller corner first.</p>
   </>} />

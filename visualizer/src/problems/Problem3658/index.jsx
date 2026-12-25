@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import SumShapesView from './SumShapesView'
@@ -42,7 +43,7 @@ const edgeCases = {
 }
 
 export default function GcdOfOddAndEvenSums() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} template={template} alternatives={alternatives} definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} template={template} alternatives={alternatives} definition={definition}
     renderVisual={renderVisualStep}
     renderReasoning={({ step }) => <>
       <p>{step.message}</p>

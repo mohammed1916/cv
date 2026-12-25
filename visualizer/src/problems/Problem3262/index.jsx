@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import IntervalView from '../../components/shared/IntervalView'
 import { template } from './templates'
 import edgeCaseData from './edgeCaseData.json'
@@ -60,7 +61,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function FindOverlappingShifts() {
-  return <GuidedProblemWorkspace template={template} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} template={template} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Each pair of shifts is checked once, using the shift_id order so a pair is never counted twice.</p>
     <p>Two half-open minute ranges overlap when each starts before the other ends. Shifts that only touch at 5 minutes do not overlap.</p>
   </>} />

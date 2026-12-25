@@ -1,47 +1,36 @@
-// Overview visual for Problem 3717: a looping picture of the task, with invented labels only.
-const T = ["1","4","2","3"]
-const INPUT = "positions"
-const GOAL = "Fewest changes to make it beautiful"
+// Overview visual for Problem 3717: each later element is raised step by step until it is a multiple of its predecessor, at the cheapest total.
+const GOAL = 'Raise each element so it becomes a multiple of the one before, at the lowest total cost'
+
+const VALS = [4, 5, 9]
 
 export default function OverviewVisual() {
   return (
     <div className="ov3717" role="img" aria-label={GOAL}>
       <style>{`
-.ov3717{display:grid;gap:10px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13px}
-.ov3717 .in{justify-self:start;font-family:monospace;color:var(--text-dim);border:1px dashed var(--border);border-radius:6px;padding:2px 8px}
-.ov3717 .stage{display:flex;justify-content:center;min-height:60px;align-items:center}
+.ov3717{display:grid;gap:8px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13px}
+.ov3717 svg{width:100%;max-width:440px;height:auto;justify-self:center}
+.ov3717 .cell{fill:var(--surface);stroke:var(--border)}
+.ov3717 .fix{fill:color-mix(in srgb,var(--primary) 32%,transparent);stroke:var(--primary)}
+.ov3717 .rise{animation:ov3717-rise 8s steps(1,end) infinite}
+@keyframes ov3717-rise{0%{transform:translateY(0)}30%{transform:translateY(-18px)}60%{transform:translateY(-36px)}100%{transform:translateY(0)}}
+.ov3717 .txt{font:600 13px monospace;fill:var(--text);text-anchor:middle;dominant-baseline:middle}
+.ov3717 .lbl{font:12px sans-serif;fill:var(--text-dim);text-anchor:middle}
+.ov3717 .cap{text-align:center;color:var(--text-dim);min-height:1.4em}
 .ov3717 .goal{color:var(--primary);font-weight:600;text-align:center}
-.ov3717 .chip{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:30px;padding:0 6px;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-family:monospace;font-size:12px;box-sizing:border-box}
-@keyframes ov3717-on{0%,100%{background:var(--surface);border-color:var(--border)}20%,50%{background:color-mix(in srgb,var(--primary) 35%,transparent);border-color:var(--primary)}}
-.ov3717 .row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center;position:relative}
-.ov3717 .on{animation:ov3717-on 3.40s ease-in-out infinite}
-.ov3717 .col{display:flex;flex-direction:column-reverse;gap:6px;align-items:center}
-.ov3717 .col .chip{min-width:80px}
-.ov3717 .grid{display:grid;gap:6px;justify-content:center}
-.ov3717 .tree{display:flex;flex-direction:column;gap:6px;align-items:center}
-.ov3717 .lvl{display:flex;gap:10px;justify-content:center}
-.ov3717 .arr{color:var(--text-dim)}
-.ov3717 .dot{position:absolute;left:0;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--primary);animation:ov3717-dot 3.40s linear infinite}
-.ov3717 .row{position:relative}
-@keyframes ov3717-dot{from{left:0%}to{left:95%}}
-.ov3717 .col2{display:flex;flex-direction:column;gap:8px;align-items:center}
-.ov3717 .mid{color:var(--text-dim);font-size:12px}
-.ov3717 .piece{display:inline-block;padding:4px 8px;border-radius:6px;background:color-mix(in srgb,var(--primary) 18%,transparent);border:1px solid var(--primary);font-family:monospace;font-size:12px;animation:ov3717-split 3.40s ease-in-out infinite}
-@keyframes ov3717-split{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes ov3717-push{0%{opacity:0;transform:translateY(-10px)}12%,70%{opacity:1;transform:none}85%,100%{opacity:.15;transform:none}}
-.ov3717 .bar{display:flex;align-items:center;gap:8px;width:100%}
-.ov3717 .bl{min-width:44px;font-family:monospace;font-size:12px;color:var(--text-dim)}
-.ov3717 .bfill{display:block;height:10px;border-radius:5px;background:var(--primary)}
-@keyframes ov3717-grow{0%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}
-.ov3717 .bfill{transform-origin:left}
-.ov3717 .zig{display:flex;align-items:flex-end;gap:8px;height:90px}
-.ov3717 .zcol{display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%}
-.ov3717 .zbar{display:block;width:18px;background:var(--primary);border-radius:4px;animation:ov3717-zig 3.40s ease-in-out infinite;transform-origin:bottom}
-@keyframes ov3717-zig{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
-@media (prefers-reduced-motion: reduce){.ov3717 *{animation:none!important}}
+@media (prefers-reduced-motion: reduce){.ov3717 *{animation:none!important}.ov3717 .rise{transform:none}}
 `}</style>
-      <div className="in">{INPUT}</div>
-      <div className="stage"><div className="row">{T.map((t, i) => <span key={i} className="chip on" style={{animationDelay:(i * 0.45).toFixed(2)+'s'}}>{t}</span>)}</div></div>
+      <svg viewBox="0 0 440 150" aria-hidden="true">
+        <text className="lbl" x="220" y="14">Each value must be a multiple of the previous one; raising costs the gap</text>
+        {VALS.map((v, i) => (
+          <g key={i} className={i > 0 ? 'rise' : undefined}>
+            <rect className={i === 0 ? 'fix' : 'cell'} x={60 + i * 120} y="60" width="70" height="36" rx="6" />
+            <text className="txt" x={95 + i * 120} y="78">{v}</text>
+          </g>
+        ))}
+        <text className="lbl" x="220" y="122">4, then 5 raised to 8 (multiple of 4), then 9 raised to 16 keeps the chain</text>
+        <text className="lbl" x="220" y="142">Cheapest chain is chosen, element by element</text>
+      </svg>
+      <div className="cap">Each element is raised just enough to become a multiple of its predecessor.</div>
       <div className="goal">{GOAL}</div>
     </div>
   )

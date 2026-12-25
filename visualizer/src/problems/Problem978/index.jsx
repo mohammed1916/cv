@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { parseInput, buildTrace, code, python, phases } from './algorithm'
 
@@ -27,7 +28,7 @@ const definition = {
 const SIGN = { 1: 'up', [-1]: 'down', 0: 'flat' }
 
 export default function Problem978() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const arr = run.input.arr
     const inWindow = index => step.l !== null && index >= step.l && index <= step.r
     return <section aria-label="Values with the turbulent window" style={{ display: 'grid', gap: 8 }}>

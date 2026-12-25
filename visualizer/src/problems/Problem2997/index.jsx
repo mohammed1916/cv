@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import BitColumns from './BitColumns'
@@ -57,7 +58,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function XorToK() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Flipping one bit of one element changes the XOR of the whole array in exactly that bit.</p>
     <p>So the fewest flips equal the number of bits where the array XOR differs from k.</p>
   </>} />

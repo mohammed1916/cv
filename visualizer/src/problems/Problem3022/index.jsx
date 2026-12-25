@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -57,7 +58,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function MinimizeOrRemaining() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Merging neighbours replaces a segment with its AND, so the remaining elements are the segment ANDs and the cost is the number of elements merged away.</p>
     <p>Bits are decided from the top. A bit is cleared only when some split keeps every segment AND free of all chosen-cleared bits within k merges.</p>
   </>} />

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import './SmallestStringWithSwaps.css'
 import DisjointSetView from '../../components/shared/DisjointSetView'
@@ -59,7 +60,7 @@ function GroupTable({ letters, parent, result, activeGroup }) {
 }
 
 export default function SmallestStringWithSwapsVisual() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const { letters, result, parent, group } = step.snapshot
     const sizeOf = i => groupsOf(parent).find(g => g.members.includes(i))?.members.length ?? 1
     return <>

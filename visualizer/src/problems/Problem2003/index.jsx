@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual';
 
 const definition = {
   number: '2003',
@@ -56,5 +57,6 @@ const edgeCases = {
 }
 
 export default function SmallestMissingGeneticValue() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <p>Only ancestors of the node with value 1 can have a subtree that misses 1, so only those nodes need their subtree collected and checked.</p>} />
+  return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <p>Only ancestors of the node with value 1 can have a subtree that misses 1, so only those nodes need their subtree collected and checked.</p>} />
 }

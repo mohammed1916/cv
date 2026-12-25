@@ -1,0 +1,35 @@
+export default function OverviewVisual() {
+  return (
+    <figure className="ov704" aria-label="Binary search for target">
+      <style>{`
+        .ov704 { display: grid; gap: 0.6rem; padding: 0.8rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface2); color: var(--text); font-size: 0.85rem; }
+        .ov704 figcaption { font-weight: 600; color: var(--text); }
+        .ov704-row { display: flex; flex-wrap: wrap; gap: 0.35rem; justify-content: center; }
+        .ov704-tok { padding: 0.2rem 0.5rem; border-radius: 6px; border: 1px solid var(--border); animation: ov704-glow 2.4s ease-in-out infinite; }
+        .ov704-flow { display: flex; align-items: center; justify-content: center; gap: 0.5rem; flex-wrap: wrap; }
+        .ov704-step { padding: 0.3rem 0.6rem; border-radius: 999px; background: var(--primary); color: var(--bg, #fff); animation: ov704-pulse 2.4s ease-in-out infinite; }
+        .ov704-goal { padding: 0.3rem 0.6rem; border-radius: 999px; border: 2px solid var(--primary); color: var(--text); }
+        .ov704-arrow { color: var(--text-dim); animation: ov704-nudge 1.2s ease-in-out infinite; }
+        .ov704-stage { display: flex; justify-content: center; }
+        .ov704-svg { width: min(260px, 100%); height: auto; }
+        .ov704-edge { stroke: var(--border); stroke-width: 1.5; }
+        .ov704-node { fill: var(--surface2); stroke: var(--primary); stroke-width: 1.5; animation: ov704-pulse 2.4s ease-in-out infinite; }
+        .ov704-cell { fill: var(--surface2); stroke: var(--border); animation: ov704-fill 2.4s ease-in-out infinite; }
+        .ov704-dot { fill: var(--primary); }
+        @keyframes ov704-glow { 0%, 100% { box-shadow: none; } 50% { box-shadow: 0 0 0 2px var(--primary); } }
+        @keyframes ov704-pulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+        @keyframes ov704-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(3px); } }
+        @keyframes ov704-fill { 0%, 100% { fill: var(--surface2); } 50% { fill: var(--primary); } }
+        @media (prefers-reduced-motion: reduce) { .ov704 * { animation: none !important; } }
+      `}</style>
+      <figcaption>{"Binary search for target"}</figcaption>
+      <div className="ov704-row" aria-label="Input">{["-1", "0", "3", "5", "9", "12"].map((t, i) => (<span key={i} className="ov704-tok" style={{ animationDelay: `${i * 0.4}s` }}>{t}</span>))}</div>
+      
+      <div className="ov704-flow">
+        <span className="ov704-step">{"Halve the range"}</span>
+        <span className="ov704-arrow" aria-hidden="true">→</span>
+        <span className="ov704-goal">{"Index or -1"}</span>
+      </div>
+    </figure>
+  )
+}

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -31,7 +32,7 @@ const definition = {
 }
 
 export default function SubarrayProductLessThanK() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="nums (window from l to r)" length={run.input.nums.length} active={step.r}
       valueAt={i => run.input.nums[i]}
       roleAt={i => (i === step.l && i <= step.r ? 'l' : i === step.r ? 'r' : i > step.l && i < step.r ? 'window' : '')} />

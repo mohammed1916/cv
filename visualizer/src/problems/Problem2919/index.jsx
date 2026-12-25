@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, pythonLineMap } from './algorithm'
@@ -45,7 +46,7 @@ const edgeCases = {
 }
 
 export default function IncrementBeautiful() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Every three consecutive positions must contain one raised value that reaches k.</p>
     <p>Choosing raised positions with gaps of at most two gives a DP over the last raised position.</p>
   </>} />

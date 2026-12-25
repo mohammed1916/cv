@@ -1,11 +1,40 @@
+const CSS = `
+.ov3986{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3986 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3986-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3986-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3986-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3986-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3986-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3986-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3986-s{opacity:0;animation:ov3986-w 16s infinite}
+.ov3986-c0{animation-delay:0s}
+.ov3986-c1{animation-delay:4s}
+.ov3986-c2{animation-delay:8s}
+.ov3986-c3{animation-delay:12s}
+@keyframes ov3986-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3986 *{animation:none!important}.ov3986-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
   return (
-    <figure className="ov-3986" aria-label={"Overview of problem 3986: Seconds between two clock readings"}>
-      <style>{".ov-3986{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3986 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3986 .ov3986-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3986 .ov3986-hl{fill:var(--primary);opacity:.25}\n.ov-3986 .ov3986-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3986 .ov3986-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3986 .ov3986-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3986 .ov3986-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3986 .ov3986-bar{fill:var(--primary);opacity:.8}\n.ov-3986 .ov3986-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3986 .ov3986-edge,.ov-3986 .ov3986-axis,.ov-3986 .ov3986-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3986 .ov3986-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3986 .ov3986-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3986 .ov3986-n0,.ov-3986 .ov3986-n1,.ov-3986 .ov3986-n2,.ov-3986 .ov3986-n3,.ov-3986 .ov3986-n4,.ov-3986 .ov3986-n5,.ov-3986 .ov3986-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3986 *{animation:none!important}}\n@keyframes ov3986-fl0{0%{opacity:.3}0%{opacity:.3}6%{opacity:1}100%{opacity:1}}.ov3986-f0{animation:ov3986-fl0 4.1s linear infinite}@keyframes ov3986-fl1{0%{opacity:.3}33.33%{opacity:.3}39.33%{opacity:1}100%{opacity:1}}.ov3986-f1{animation:ov3986-fl1 4.1s linear infinite}@keyframes ov3986-fl2{0%{opacity:.3}66.67%{opacity:.3}72.67%{opacity:1}100%{opacity:1}}.ov3986-f2{animation:ov3986-fl2 4.1s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <rect x="12" y="48" width="88" height="48" rx="6" className="ov3986-cell ov3986-f0"/><text x="56" y="76" className="ov3986-t">{"Read start clock"}</text><path d="M101 72 h8" className="ov3986-arrow"/><rect x="110" y="48" width="88" height="48" rx="6" className="ov3986-cell ov3986-f1"/><text x="154" y="76" className="ov3986-t">{"Read end clock"}</text><path d="M199 72 h8" className="ov3986-arrow"/><rect x="208" y="48" width="88" height="48" rx="6" className="ov3986-cell ov3986-f2"/><text x="252" y="76" className="ov3986-t">{"Subtract seconds"}</text><text x="160" y="124" className="ov3986-cap">{"step by step"}</text>
+    <figure className="ov3986" aria-label="Two clock readings converted to seconds past midnight, then subtracted">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        <rect className="ov3986-b" x={30} y={28} width={120} height={40} rx={8} />
+        <text className="ov3986-t" x={90} y={48}>01:00:00</text>
+        <rect className="ov3986-b" x={170} y={28} width={120} height={40} rx={8} />
+        <text className="ov3986-t" x={230} y={48}>02:30:15</text>
+        <text className="ov3986-d ov3986-s ov3986-c1" x={90} y={90}>3600 seconds</text>
+        <text className="ov3986-d ov3986-s ov3986-c1" x={230} y={90}>9015 seconds</text>
+        <text className="ov3986-t ov3986-s ov3986-c2" x={160} y={124}>9015 - 3600 = 5415</text>
+        <text className="ov3986-cap ov3986-s ov3986-c0" x={160} y={160}>Convert each reading to seconds past midnight</text>
+        <text className="ov3986-cap ov3986-s ov3986-c1" x={160} y={160}>Hours times 3600, minutes times 60, plus seconds</text>
+        <text className="ov3986-cap ov3986-s ov3986-c2" x={160} y={160}>Subtract the earlier from the later</text>
+        <text className="ov3986-cap ov3986-s ov3986-c3 ov3986-e" x={160} y={178}>Goal: elapsed seconds between the two times</text>
       </svg>
-      <figcaption>{"Seconds between two clock readings"}</figcaption>
+      <figcaption>Turn two HH:MM:SS clock readings into seconds past midnight and subtract. Both readings share a day, so no wrap-around handling is needed.</figcaption>
     </figure>
   )
 }

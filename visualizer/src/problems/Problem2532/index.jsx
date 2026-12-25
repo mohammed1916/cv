@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python, STATE_TEXT } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
@@ -54,7 +55,7 @@ const edgeCases = {
 }
 
 export default function TimeToCrossBridge() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>The bridge serves one worker at a time. When it is free, a worker who already holds a box on the right crosses first; only if none does, a worker from the left crosses, and only while boxes remain unclaimed.</p>
     <p>Among the workers allowed to cross, the least efficient one goes: the largest total of crossing times, with ties going to the higher index.</p>
   </>} />

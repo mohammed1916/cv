@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -60,7 +61,7 @@ const edgeCases = {
 }
 
 export default function RescheduleMeetings() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Removing one meeting merges the free stretches on both sides of it into a single gap.</p>
     <p>The moved meeting fits in any gap at least as long as its duration. Placing it at one end of that gap leaves the rest of the gap free.</p>
   </>} />

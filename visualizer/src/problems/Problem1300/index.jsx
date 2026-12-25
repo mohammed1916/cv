@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '1300',
@@ -24,7 +25,7 @@ const definition = {
 }
 
 export default function ClosestCap() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => {
     const { arr, target, low, high, mid, midSum, lowSum, belowSum } = step.snapshot
     return <>
       <div role="img" aria-label="Array with cap applied" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>

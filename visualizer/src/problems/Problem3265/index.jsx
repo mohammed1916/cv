@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import OverviewVisual from './OverviewVisual'
 import IndexedSequence from "../../components/shared/IndexedSequence";
 import PairGridView from "./PairGridView";
 import { template } from "./templates";
@@ -59,7 +60,7 @@ const edgeCases = usableCases.length ? {
 
 export default function AlmostEqualPairsVisualizer() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       template={template}
       edgeCases={edgeCases}
       definition={definition}

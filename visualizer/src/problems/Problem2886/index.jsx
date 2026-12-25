@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import ConversionView from './ConversionView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -37,7 +38,7 @@ const edgeCases = {
 }
 
 export default function ChangeDataType() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>A float column prints as 64.0 even when the value is whole. Asking pandas for the integer type changes how the column is stored, and only that column is assigned back.</p>
     <p>The conversion cuts off anything after the point instead of rounding, so 79.9 becomes 79. The steps visit one row at a time for clarity, though pandas handles the whole column in a single call.</p>
   </>} />

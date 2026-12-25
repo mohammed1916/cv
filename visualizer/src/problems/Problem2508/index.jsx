@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
 
@@ -44,7 +45,7 @@ const edgeCases = {
 }
 
 export default function AddEdgesEvenDegrees() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Adding an edge changes the parity of exactly two degrees, so only the odd-degree nodes need edges.</p>
     <p>With two odd nodes, either one direct edge or a helper node joined to both works. With four, the only useful choice is which two pairs to join.</p>
   </>} />

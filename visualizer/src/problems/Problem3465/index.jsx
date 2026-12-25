@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
 
@@ -47,7 +48,7 @@ const edgeCases = {
 }
 
 export default function Problem3465() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A description qualifies only when the serial stands alone: the characters just before SN and just after the two letters must not be letters or digits.</p>
     <p>Each product is scanned once, and the kept rows are returned in product_id order.</p>
   </>} />

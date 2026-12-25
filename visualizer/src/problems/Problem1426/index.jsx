@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '1426',
@@ -53,7 +54,7 @@ const edgeCases = {
 }
 
 export default function CountingElements() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Lookup, not search:</strong> a set answers whether a value is present without scanning the array again.</p>
     <p><strong>Occurrences count:</strong> each element is judged on its own, so repeated values add to the total.</p>
   </>} />

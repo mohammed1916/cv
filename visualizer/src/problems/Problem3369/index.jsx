@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import TrackerView from './TrackerView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -35,7 +36,7 @@ const edgeCases = {
 }
 
 export default function DesignAnArrayStatisticsTracker() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>No single structure answers everything. The queue remembers arrival order for removal, the total gives the mean, the sorted list gives the median by position, and the ranking gives the mode.</p>
     <p>Each add or remove touches all four, so they never disagree. Ranking on the pair (highest count, smallest value) makes a tie resolve itself, and an even count naturally lands on the larger middle value at position count // 2.</p>
   </>} />

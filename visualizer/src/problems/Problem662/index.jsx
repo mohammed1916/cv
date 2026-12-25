@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import RecordStateTable from '../../components/shared/RecordStateTable'
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function MaxWidthTree() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const roles = {}
     step.level.forEach((item, index) => {
       roles[item.id] = index === 0 ? 'l' : index === step.level.length - 1 ? 'r' : 'level'

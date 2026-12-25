@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import TreeDiagram from '../../components/shared/TreeDiagram'
 import { buildTrace, parseInput, code, python, pythonLineMap, examples, flattenTree } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 // In-order x positions and depth-based y positions; ids follow preorder.
 function layout(root) {
@@ -39,7 +40,7 @@ const definition = {
 }
 
 export default function LinkedListInBinaryTree() {
-  return <GuidedProblemWorkspace definition={definition}
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />}
     renderVisual={({ run, step }) => {
       const { positions, nodes, edges } = layout(run.input.root)
       return <>

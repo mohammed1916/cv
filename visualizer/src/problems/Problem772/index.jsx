@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -24,7 +25,7 @@ const definition = {
 
 // Tokens as cells: read tokens are shaded, the token at the read position is outlined.
 export default function BasicCalculatorIII() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const tokens = step.tokens || run.input.match(/\d+|[-+*/()]/g) || []
     const pos = step.pos ?? 0
     return <>

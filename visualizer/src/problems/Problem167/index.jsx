@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import PointerRail from './PointerRail'
 import edgeCaseData from './edgeCaseData.json'
@@ -38,7 +39,7 @@ const edgeCases = {
 }
 
 export default function TwoSumIIWorkspace() {
-  return <GuidedProblemWorkspace
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
     definition={definition}
     edgeCases={edgeCases}
     renderVisual={renderVisual}

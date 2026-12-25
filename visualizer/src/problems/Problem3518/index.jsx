@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -52,7 +53,7 @@ const edgeCases = {
 }
 
 export default function SmallestPalindromicRearrangementTwo() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Distinct palindromes correspond to distinct arrangements of the left half, so the k-th palindrome is found by choosing one letter at a time.</p>
     <p>Each letter choice owns a block of palindromes; whole blocks are skipped by subtracting their size from k.</p>
   </>} />

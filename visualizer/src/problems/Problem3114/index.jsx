@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { template } from "./templates";
 import IndexedSequence from "../../components/shared/IndexedSequence";
@@ -55,7 +56,7 @@ const edgeCases = {
 
 export default function LatestTimeReplacingCharacters() {
   return (
-    <GuidedProblemWorkspace edgeCases={edgeCases} template={template}
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} template={template}
       definition={definition}
       renderVisual={renderVisualStep}
       renderReasoning={({ step }) => <p>{step.message}</p>}

@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -44,7 +45,7 @@ const edgeCases = {
 }
 
 export default function LongestCommonSuffixQueries() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Reversing every word turns a common suffix into a common prefix, so a trie over reversed words finds the deepest shared path for a query.</p>
     <p>Each node keeps the shortest word through it, with the earliest index on a tie, so the deepest node gives the answer directly.</p>
   </>} />

@@ -3,6 +3,7 @@ import edgeCaseData from './edgeCaseData.json'
 import SqlStages from './SqlStages'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
+import OverviewVisual from './OverviewVisual';
 
 const inputLabel = 'Object with Subscriptions and Streams tables'
 const complexity = 'O(s + t) time for s subscriptions and t streams using sets. The visualizer caps each table at 12 rows.'
@@ -50,7 +51,8 @@ const edgeCases = {
 }
 
 export default function AccountsDidNotStream() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A subscription counts when its inclusive interval reaches into 2021, meaning it starts by 2021-12-31 and ends on or after 2021-01-01.</p>
     <p>The anti-join keeps an active account only when none of its streams falls in 2021. Several subscriptions for one account are counted once.</p>
   </>} />

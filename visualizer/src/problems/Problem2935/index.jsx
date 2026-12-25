@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -53,7 +54,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function MaxStrongPairXor() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>A pair (x, y) with x at most y is strong when y is at most 2x. Sorted order makes the valid partners of each new value a sliding window.</p>
     <p>A trie of the window answers the best xor partner in B steps, and removing a number from the trie only decrements counts.</p>
   </>} />

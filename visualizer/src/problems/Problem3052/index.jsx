@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { meta } from './meta'
@@ -83,7 +84,7 @@ const edgeCases = {
 }
 
 export default function MaximizeItems() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Teaching rule: each category is one set, and its footprint is the total square footage of its rows.</p>
     <p>Prime sets are packed first, smallest footprint first. Taking the smallest sets gives the most sets and leaves the most space.</p>
     <p>Non-prime sets then use only the space left over, using the same smallest-first order.</p>

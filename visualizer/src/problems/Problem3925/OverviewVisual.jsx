@@ -1,11 +1,49 @@
+const CSS = `
+.ov3925{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3925 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3925-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3925-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3925-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3925-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3925-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3925-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3925-s{opacity:0;animation:ov3925-w 16s infinite}
+.ov3925-c0{animation-delay:0s}
+.ov3925-c1{animation-delay:4s}
+.ov3925-c2{animation-delay:8s}
+.ov3925-c3{animation-delay:12s}
+@keyframes ov3925-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3925 *{animation:none!important}.ov3925-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
+  const a = [1, 2, 3]
+  const r = [3, 2, 1]
   return (
-    <figure className="ov-3925" aria-label={"Overview of problem 3925: Return the array followed by its reverse"}>
-      <style>{".ov-3925{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3925 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3925 .ov3925-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3925 .ov3925-hl{fill:var(--primary);opacity:.25}\n.ov-3925 .ov3925-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3925 .ov3925-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3925 .ov3925-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3925 .ov3925-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3925 .ov3925-bar{fill:var(--primary);opacity:.8}\n.ov-3925 .ov3925-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3925 .ov3925-edge,.ov-3925 .ov3925-axis,.ov-3925 .ov3925-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3925 .ov3925-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3925 .ov3925-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3925 .ov3925-n0,.ov-3925 .ov3925-n1,.ov-3925 .ov3925-n2,.ov-3925 .ov3925-n3,.ov-3925 .ov3925-n4,.ov-3925 .ov3925-n5,.ov-3925 .ov3925-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3925 *{animation:none!important}}\n@keyframes ov3925-walk{0%{transform:translateX(0px)}33.33%{transform:translateX(44px)}66.67%{transform:translateX(88px)}100%{transform:translateX(0)}}.ov3925-hl{animation:ov3925-walk 4.2s linear infinite}@keyframes ov3925-fade{0%,35%{opacity:0}60%,100%{opacity:1}}.ov3925-out{animation:ov3925-fade 4.2s ease-in-out infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <g><rect x="96" y="30" width="40" height="30" rx="5" className="ov3925-cell"/><text x="116" y="50" className="ov3925-t">{"1"}</text><rect x="140" y="30" width="40" height="30" rx="5" className="ov3925-cell"/><text x="160" y="50" className="ov3925-t">{"2"}</text><rect x="184" y="30" width="40" height="30" rx="5" className="ov3925-cell"/><text x="204" y="50" className="ov3925-t">{"3"}</text></g><rect x="92" y="26" width="48" height="38" rx="7" className="ov3925-hl ov3925-ring"/><g className="ov3925-out"><rect x="30" y="84" width="40" height="30" rx="5" className="ov3925-cell ov3925-done"/><text x="50" y="104" className="ov3925-t">{"1"}</text><rect x="74" y="84" width="40" height="30" rx="5" className="ov3925-cell ov3925-done"/><text x="94" y="104" className="ov3925-t">{"2"}</text><rect x="118" y="84" width="40" height="30" rx="5" className="ov3925-cell ov3925-done"/><text x="138" y="104" className="ov3925-t">{"3"}</text><rect x="162" y="84" width="40" height="30" rx="5" className="ov3925-cell ov3925-done"/><text x="182" y="104" className="ov3925-t">{"3"}</text><rect x="206" y="84" width="40" height="30" rx="5" className="ov3925-cell ov3925-done"/><text x="226" y="104" className="ov3925-t">{"2"}</text><rect x="250" y="84" width="40" height="30" rx="5" className="ov3925-cell ov3925-done"/><text x="270" y="104" className="ov3925-t">{"1"}</text></g><text x="160" y="140" className="ov3925-cap">{"append reversed copy"}</text>
+    <figure className="ov3925" aria-label="An array copied in order, then appended again from last element to first">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        {a.map((x, i) => (
+          <g key={'a' + i}>
+            <rect className="ov3925-b" x={22 + i * 46} y={40} width={38} height={34} rx={6} />
+            <text className="ov3925-t" x={41 + i * 46} y={57}>{x}</text>
+          </g>
+        ))}
+        {r.map((x, i) => (
+          <g key={'r' + i} className="ov3925-s ov3925-c1">
+            <rect className="ov3925-hi" x={170 + i * 46} y={40} width={38} height={34} rx={6} />
+            <text className="ov3925-t" x={189 + i * 46} y={57}>{x}</text>
+          </g>
+        ))}
+        <path className="ov3925-ln ov3925-s ov3925-c1" d="M170 90 L 300 90" strokeDasharray="4 3" />
+        <text className="ov3925-d ov3925-s ov3925-c1" x={236} y={104}>read from last element to first</text>
+        <text className="ov3925-cap ov3925-s ov3925-c0" x={160} y={144}>Copy the array in its original order</text>
+        <text className="ov3925-cap ov3925-s ov3925-c1" x={160} y={144}>Append it again, reading backwards</text>
+        <text className="ov3925-cap ov3925-s ov3925-c2" x={160} y={144}>The result has length twice n</text>
+        <text className="ov3925-cap ov3925-s ov3925-c3 ov3925-e" x={160} y={144}>Goal: [1, 2, 3, 3, 2, 1]</text>
       </svg>
-      <figcaption>{"Return the array followed by its reverse"}</figcaption>
+      <figcaption>Copy the array in order, then append it again from last element to first.</figcaption>
     </figure>
   )
 }

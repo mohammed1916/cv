@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import StudentFilterView from './StudentFilterView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -68,7 +69,7 @@ const edgeCases = {
 }
 
 export default function FindTopScoringStudentsII() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The average covers every course a student took, so it must be computed before the join narrows the rows down to their major. A weak grade outside the major can lower the average without breaking any grade rule.</p>
     <p>The left join starts from the courses of the major, not from what the student took. A missing mandatory course then shows up as a row with a NULL grade, and an inner join would hide it.</p>
     <p>Retakes appear as extra rows. Each attempt must meet the grade rule, and a repeated elective still counts as one course.</p>

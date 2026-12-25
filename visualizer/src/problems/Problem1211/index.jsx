@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, sampleText } from './algorithm'
 
@@ -46,7 +47,7 @@ function StageStrip({ phases, current }) {
 }
 
 export default function QueriesQualityAndPercentage() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => <>
     <StageStrip phases={definition.phases} current={step.phase} />
     <CurrentTable table={step.table} />
   </>} renderReasoning={() => <>

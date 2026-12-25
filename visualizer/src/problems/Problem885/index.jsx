@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -33,7 +34,7 @@ const definition = {
 }
 
 export default function SpiralMatrixIII() {
-  return <GuidedProblemWorkspace definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition}
     renderVisual={({ step }) => {
       const [r, c] = step.pos
       const inside = r >= 0 && r < step.grid.length && c >= 0 && c < step.grid[0].length

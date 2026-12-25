@@ -1,5 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '1297',
@@ -22,7 +23,7 @@ const definition = {
 }
 
 export default function MaxOccurrences() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => {
     const { window, end, sub, distinct, maxLetters, minSize, best, counts } = step.snapshot
     const text = run.input.s
     const l = end >= minSize - 1 ? end - minSize + 1 : null

@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm'
 
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases,
@@ -65,6 +66,7 @@ export default function DiagonalTraverse() {
     <GuidedProblemWorkspace
       edgeCases={edgeCases}
       definition={definition}
+      renderOverview={() => <OverviewVisual />}
       renderVisual={({ run, step }) => <GridScene run={run} step={step} />}
       renderReasoning={({ step }) => <>
         <p>{phases.find(p => p.id === step.phase)?.description}</p>

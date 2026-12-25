@@ -1,29 +1,32 @@
 const css = `
-.ov2842{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2842 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2842 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2842 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2842-pulse 2.4s ease-in-out infinite}
-.ov2842 .arrow{color:var(--text-dim)}
-.ov2842 .lbl{color:var(--text-dim);font-size:12px}
-.ov2842 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2842 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2842 .move{animation:ov2842-move 2.6s ease-in-out infinite}
-.ov2842 .drop{animation:ov2842-drop 2.6s ease-in infinite}
-.ov2842 .blink{animation:ov2842-blink 2s steps(2,start) infinite}
-@keyframes ov2842-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2842-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2842-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2842-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2842 *{animation:none!important}}
+.ov2842{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2842 .goal{color:var(--text-dim);font-size:12px}
+.ov2842 .stack{display:grid;justify-items:center}
+.ov2842 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2842 .row{display:flex;gap:6px;align-items:center;font-size:13px;font-family:monospace}
+.ov2842 .c{padding:4px 8px;border:1px solid var(--border);border-radius:5px;background:var(--surface2)}
+.ov2842 .top{border-color:var(--primary);color:var(--primary);font-weight:600;animation:ov2842-top 9s infinite}
+.ov2842 .s1{animation:ov2842-s1 9s infinite}
+.ov2842 .s2{animation:ov2842-s2 9s infinite}
+.ov2842 .s3{animation:ov2842-s3 9s infinite}
+@keyframes ov2842-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2842-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2842-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2842-top{0%,30%{opacity:.4}40%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2842 *{animation:none!important}.ov2842 .s2,.ov2842 .s3{display:none}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2842" role="img" aria-label="K-subsequences with maximum beauty">
+    <div className="ov2842" role="img" aria-label="Choosing the k most frequent letters and counting index picks that reach the maximum beauty">
       <style>{css}</style>
-      <div className="r"><span className="c hot">top k letters</span></div>
-      <div className="r"><span className="c move">count the index picks</span></div>
-      <div className="lbl">choose the most frequent letters, count the picks</div>
+      <div className="stack">
+        <div className="s1">Count how often each letter occurs</div>
+        <div className="s2">The maximum beauty uses the k letters with the largest counts</div>
+        <div className="s3">Count the ways to pick one index from each chosen letter, modulo 1e9+7</div>
+      </div>
+      <div className="row"><span className="c top">a × 3</span><span className="c top">b × 2</span><span className="c">c × 1</span></div>
+      <div className="goal">Goal: the number of k-length subsequences with maximum beauty</div>
     </div>
   )
 }

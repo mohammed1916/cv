@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import SqlStageBoard from './SqlStageBoard'
 import { meta } from './meta'
@@ -60,7 +61,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function LargestDepartmentManagerVisual() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>First count staff per department, then keep every department that ties for the highest count. Ties are kept.</p>
     <p>Only rows whose position is Manager, inside those departments, reach the output.</p>
   </>} />

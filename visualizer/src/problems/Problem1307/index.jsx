@@ -3,6 +3,7 @@ import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/s
 import authoredExamples from '../../config/examples/verbal-arithmetic-puzzle.js';
 import VerbalArithmeticScene from './VerbalArithmeticScene';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
+import OverviewVisual from './OverviewVisual'
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap });
 
@@ -32,7 +33,7 @@ const definition = {
 };
 
 function VerbalArithmeticVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <VerbalArithmeticScene run={run} step={step} />} />;
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => <VerbalArithmeticScene run={run} step={step} />} />;
 }
 
 export default VerbalArithmeticVisualizer;

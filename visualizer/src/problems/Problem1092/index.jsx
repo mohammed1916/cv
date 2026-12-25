@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import DPDependencyView from '../../components/shared/DPDependencyView'
 import { buildTrace, parseInput, code, python, phases, inputLabel, complexity, examples } from './algorithm'
@@ -17,7 +18,7 @@ const definition = {
 }
 
 export default function ShortestCommonSupersequence() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const { str1, str2 } = run.input
     const cell = step.cell
     const [i, j] = cell ?? [0, 0]

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import { phases, parseInput, buildTrace, code, python } from './algorithm'
@@ -23,7 +24,7 @@ const definition = {
 }
 
 export default function MinimumCostTreeFromLeaves() {
-  return <GuidedProblemWorkspace definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition}
     renderVisual={({ run, step }) => {
       const s = step.snapshot
       return <div style={{ display: 'grid', gap: 12 }}>

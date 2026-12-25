@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace"
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from "./edgeCaseData.json"
 import CircularSplitView from "./CircularSplitView";
 import { code, python, parseInput, buildTrace, phases } from "./algorithm.js";
@@ -40,7 +41,7 @@ const edgeCases = {
 
 export default function SplitCircularLinkedList() {
   return (
-    <GuidedProblemWorkspace edgeCases={edgeCases}
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases}
       definition={definition}
       renderVisual={renderVisual}
       renderReasoning={({ step }) => (

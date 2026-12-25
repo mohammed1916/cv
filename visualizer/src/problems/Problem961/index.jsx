@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
@@ -27,7 +28,7 @@ const definition = {
 }
 
 export default function Problem961() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Input array" length={run.input.nums.length} active={step.index}
       valueAt={index => run.input.nums[index]}
       roleAt={index => (index < step.index ? 'read' : index === step.index ? 'current' : '')} />

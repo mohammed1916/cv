@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import TrieStateDiagram from '../../components/shared/TrieStateDiagram'
@@ -51,7 +52,7 @@ function buildPrefixTree(sentences, times) {
 }
 
 export default function DesignAutocomplete() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const { nodes, byId } = buildPrefixTree(run.input.sentences, run.input.times)
     let active = step.phase === 'save' ? '' : step.typed
     while (active && !byId.has(active)) active = active.slice(0, -1)

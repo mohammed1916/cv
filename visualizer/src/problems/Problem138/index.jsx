@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import CopyRandomStory from "./CopyRandomStory";
@@ -33,7 +34,7 @@ const definition = {
 
 export default function CopyListRandomVisualizer() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={({ run, step }) => (
         <CopyRandomStory story={run} step={step} stepIndex={Math.max(0, run.frames.indexOf(step))} />

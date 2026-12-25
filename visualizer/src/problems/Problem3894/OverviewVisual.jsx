@@ -1,11 +1,44 @@
+const CSS = `
+.ov3894{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3894 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3894-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3894-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3894-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3894-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3894-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3894-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3894-s{opacity:0;animation:ov3894-w 16s infinite}
+.ov3894-c0{animation-delay:0s}
+.ov3894-c1{animation-delay:4s}
+.ov3894-c2{animation-delay:8s}
+.ov3894-c3{animation-delay:12s}
+@keyframes ov3894-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3894 *{animation:none!important}.ov3894-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
+  const lamps = [['Red', 'var(--text-dim)'], ['Yellow', 'var(--text-dim)'], ['Green', 'var(--text-dim)']]
   return (
-    <figure className="ov-3894" aria-label={"Overview of problem 3894: Pick the lit colour or flag bad timer"}>
-      <style>{".ov-3894{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3894 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3894 .ov3894-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3894 .ov3894-hl{fill:var(--primary);opacity:.25}\n.ov-3894 .ov3894-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3894 .ov3894-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3894 .ov3894-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3894 .ov3894-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3894 .ov3894-bar{fill:var(--primary);opacity:.8}\n.ov-3894 .ov3894-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3894 .ov3894-edge,.ov-3894 .ov3894-axis,.ov-3894 .ov3894-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3894 .ov3894-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3894 .ov3894-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3894 .ov3894-n0,.ov-3894 .ov3894-n1,.ov-3894 .ov3894-n2,.ov-3894 .ov3894-n3,.ov-3894 .ov3894-n4,.ov-3894 .ov3894-n5,.ov-3894 .ov3894-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3894 *{animation:none!important}}\n@keyframes ov3894-fl0{0%{opacity:.3}0%{opacity:.3}6%{opacity:1}100%{opacity:1}}.ov3894-f0{animation:ov3894-fl0 4.1s linear infinite}@keyframes ov3894-fl1{0%{opacity:.3}33.33%{opacity:.3}39.33%{opacity:1}100%{opacity:1}}.ov3894-f1{animation:ov3894-fl1 4.1s linear infinite}@keyframes ov3894-fl2{0%{opacity:.3}66.67%{opacity:.3}72.67%{opacity:1}100%{opacity:1}}.ov3894-f2{animation:ov3894-fl2 4.1s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <rect x="12" y="48" width="88" height="48" rx="6" className="ov3894-cell ov3894-f0"/><text x="56" y="76" className="ov3894-t">{"Read timer"}</text><path d="M101 72 h8" className="ov3894-arrow"/><rect x="110" y="48" width="88" height="48" rx="6" className="ov3894-cell ov3894-f1"/><text x="154" y="76" className="ov3894-t">{"Map to phase"}</text><path d="M199 72 h8" className="ov3894-arrow"/><rect x="208" y="48" width="88" height="48" rx="6" className="ov3894-cell ov3894-f2"/><text x="252" y="76" className="ov3894-t">{"Show colour"}</text><text x="160" y="124" className="ov3894-cap">{"step by step"}</text>
+    <figure className="ov3894" aria-label="Timer boundaries checked in order, lighting the first matching signal colour">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        {lamps.map(([name], i) => (
+          <g key={name}>
+            <circle className="ov3894-b" cx={80 + i * 80} cy={60} r={24} />
+            <text className="ov3894-t" x={80 + i * 80} y={100}>{name}</text>
+          </g>
+        ))}
+        <circle className="ov3894-hi ov3894-s ov3894-c1" cx={80} cy={60} r={24} />
+        <circle className="ov3894-hi ov3894-s ov3894-c2" cx={160} cy={60} r={24} />
+        <circle className="ov3894-hi ov3894-s ov3894-c3" cx={240} cy={60} r={24} />
+        <text className="ov3894-cap ov3894-s ov3894-c0" x={160} y={134}>Timer 12: check the first boundary rule</text>
+        <text className="ov3894-cap ov3894-s ov3894-c1" x={160} y={134}>Rule true: red lights, later rules skipped</text>
+        <text className="ov3894-cap ov3894-s ov3894-c2" x={160} y={134}>Otherwise test the next colour range</text>
+        <text className="ov3894-cap ov3894-s ov3894-c3 ov3894-e" x={160} y={134}>Goal: the one matching colour, or Invalid</text>
+        <text className="ov3894-d" x={160} y={160}>Boundaries are inclusive; a timer outside all ranges is Invalid</text>
       </svg>
-      <figcaption>{"Pick the lit colour or flag bad timer"}</figcaption>
+      <figcaption>Evaluate exact timer boundaries and illuminate the matching traffic signal, or return Invalid.</figcaption>
     </figure>
   )
 }

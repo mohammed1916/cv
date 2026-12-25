@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import PagedGrid from '../../components/shared/PagedGrid'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -28,7 +29,7 @@ const definition = {
   ],
 }
 export default function BricksFallingWhenHit() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <PagedGrid label="Brick grid" rows={run.input.grid.length} columns={run.input.grid[0].length} cellAt={(r, c) => {
       const v = step.g[r][c], attached = step.attached[r][c], current = step.cell && step.cell[0] === r && step.cell[1] === c
       const label = current ? 'current hit' : v === 1 ? (attached ? 'stable' : 'loose') : v === 0 ? 'removed' : 'empty'

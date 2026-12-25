@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases, examples, complexity, inputLabel } from './algorithm'
@@ -24,7 +25,7 @@ function GcdView({ step }) {
 }
 
 export default function GoodArrayVisual() {
-  return <GuidedProblemWorkspace definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition}
     renderVisual={({ step }) => <GcdView step={step} />}
     renderReasoning={() => <p>Every integer combination of the values is a multiple of their gcd. If the gcd is 1, some combination reaches 1; otherwise none can. The running gcd and its Euclid steps show this.</p>} />
 }

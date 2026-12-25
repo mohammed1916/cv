@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, sql, phases } from './algorithm'
 import { meta } from './meta'
@@ -45,7 +46,7 @@ const edgeCases = {
 }
 
 export default function Problem3415() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A pattern of exactly three digit characters matches anywhere in the text, so the test does not need to know where the digits sit.</p>
     <p>A longer run such as 9876 contains several overlapping three-digit windows, so it qualifies once.</p>
   </>} />

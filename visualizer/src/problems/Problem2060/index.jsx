@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import edgeCaseData from './edgeCaseData.json'
 import EncodingPointerView from './EncodingPointerView'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual';
 
 const definition = {
   phases: [
@@ -45,7 +46,8 @@ const edgeCases = {
 }
 
 export default function CheckOriginalString() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each digit run means that many unknown characters. A positive pending difference is wildcards in s1 that s2 must still cover, and a negative one is the reverse.</p>
     <p>Visited (position, position, difference) states are remembered, so the search never repeats one.</p>
   </>} />

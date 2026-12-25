@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -42,7 +43,7 @@ const edgeCases = {
 }
 
 export default function BuildArrayMaximumComparisons() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The search cost counts how often the running maximum grows. Tracking the largest value and the cost so far is enough to decide the next step.</p>
     <p>Appending a value no larger than the current maximum keeps the cost, which gives the factor j. Appending a larger value raises the cost by one.</p>
   </>} />

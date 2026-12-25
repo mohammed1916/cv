@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function ValidWordAfterSubstitutions() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Word" length={run.input.s.length} valueAt={i => run.input.s[i]} active={step.cursor}
       roleAt={i => (i < step.consumed ? 'read' : '')} />
     <StackLane title="Stack" items={step.stack} dropped={step.removed} note={step.phase === 'pop' ? 'abc removed' : undefined} />

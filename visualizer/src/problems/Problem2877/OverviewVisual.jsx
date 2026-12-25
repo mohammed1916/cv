@@ -1,29 +1,33 @@
 const css = `
-.ov2877{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2877 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2877 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2877 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2877-pulse 2.4s ease-in-out infinite}
-.ov2877 .arrow{color:var(--text-dim)}
-.ov2877 .lbl{color:var(--text-dim);font-size:12px}
-.ov2877 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2877 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2877 .move{animation:ov2877-move 2.6s ease-in-out infinite}
-.ov2877 .drop{animation:ov2877-drop 2.6s ease-in infinite}
-.ov2877 .blink{animation:ov2877-blink 2s steps(2,start) infinite}
-@keyframes ov2877-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2877-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2877-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2877-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2877 *{animation:none!important}}
+.ov2877{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2877 .goal{color:var(--text-dim);font-size:12px}
+.ov2877 .stack{display:grid;justify-items:center}
+.ov2877 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2877 .tbl{display:grid;grid-template-columns:repeat(3,70px);gap:3px;font-size:12px;text-align:center}
+.ov2877 .tbl span{padding:3px 0;border:1px solid var(--border);border-radius:3px;background:var(--surface2)}
+.ov2877 .hd{color:var(--text-dim);font-weight:500}
+.ov2877 .row1{border-color:var(--primary);color:var(--primary);animation:ov2877-row 9s infinite}
+.ov2877 .s1{animation:ov2877-s1 9s infinite}
+.ov2877 .s2{animation:ov2877-s2 9s infinite}
+.ov2877 .s3{animation:ov2877-s3 9s infinite}
+@keyframes ov2877-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2877-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2877-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2877-row{0%,30%{opacity:.4}40%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2877 *{animation:none!important}.ov2877 .s2,.ov2877 .s3{display:none}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2877" role="img" aria-label="Build a table from rows and column names">
+    <div className="ov2877" role="img" aria-label="Building a table from a list of rows, where each row keeps its own position in the list">
       <style>{css}</style>
-      <div className="r"><span className="c ">name</span></div>
-      <div className="r"><span className="c ">row 1</span></div>
-      <div className="lbl">keep row order and the given column names</div>
+      <div className="stack">
+        <div className="s1">The input is a list of rows, each a list of values</div>
+        <div className="s2">Column names are given separately and assigned by position</div>
+        <div className="s3">The result is a table with one row per input row</div>
+      </div>
+      <div className="tbl"><span className="hd">name</span><span className="hd">age</span><span className="hd">city</span><span className="row1">Ana</span><span className="row1">21</span><span className="row1">Oslo</span></div>
+      <div className="goal">Goal: a DataFrame built from the rows and column names</div>
     </div>
   )
 }

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -55,7 +56,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function MaximumElementsInSubset() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>A valid subset arranges as x, x squared, x to the fourth, up to a top value, then back down. Every value below the top must appear at least twice.</p>
     <p>Ones are special because 1 squared is still 1, so any odd count of ones forms a valid subset.</p>
   </>} />

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RoundTableView from './RoundTableView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -25,7 +26,7 @@ const definition = {
 
 export default function Problem1243ArrayTransformation() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={({ run, step }) => <RoundTableView run={run} step={step} />}
       renderReasoning={() => (

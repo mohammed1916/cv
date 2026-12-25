@@ -1,11 +1,42 @@
+const CSS = `
+.ov4029{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov4029 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov4029-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4029-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4029-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov4029-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov4029-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov4029-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov4029-s{opacity:0;animation:ov4029-w 16s infinite}
+.ov4029-c0{animation-delay:0s}
+.ov4029-c1{animation-delay:4s}
+.ov4029-c2{animation-delay:8s}
+.ov4029-c3{animation-delay:12s}
+@keyframes ov4029-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov4029 *{animation:none!important}.ov4029-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
   return (
-    <figure className="ov-4029" aria-label={"Overview of problem 4029: Earliest finish for every subset"}>
-      <style>{".ov-4029{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-4029 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-4029 .ov4029-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-4029 .ov4029-hl{fill:var(--primary);opacity:.25}\n.ov-4029 .ov4029-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-4029 .ov4029-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-4029 .ov4029-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-4029 .ov4029-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-4029 .ov4029-bar{fill:var(--primary);opacity:.8}\n.ov-4029 .ov4029-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-4029 .ov4029-edge,.ov-4029 .ov4029-axis,.ov-4029 .ov4029-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-4029 .ov4029-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-4029 .ov4029-cursor{stroke:var(--primary);stroke-width:2}\n.ov-4029 .ov4029-n0,.ov-4029 .ov4029-n1,.ov-4029 .ov4029-n2,.ov-4029 .ov4029-n3,.ov-4029 .ov4029-n4,.ov-4029 .ov4029-n5,.ov-4029 .ov4029-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-4029 *{animation:none!important}}\n@keyframes ov4029-fl0{0%{opacity:.3}0%{opacity:.3}6%{opacity:1}100%{opacity:1}}.ov4029-f0{animation:ov4029-fl0 4.1s linear infinite}@keyframes ov4029-fl1{0%{opacity:.3}33.33%{opacity:.3}39.33%{opacity:1}100%{opacity:1}}.ov4029-f1{animation:ov4029-fl1 4.1s linear infinite}@keyframes ov4029-fl2{0%{opacity:.3}66.67%{opacity:.3}72.67%{opacity:1}100%{opacity:1}}.ov4029-f2{animation:ov4029-fl2 4.1s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <rect x="12" y="48" width="88" height="48" rx="6" className="ov4029-cell ov4029-f0"/><text x="56" y="76" className="ov4029-t">{"Pick subset"}</text><path d="M101 72 h8" className="ov4029-arrow"/><rect x="110" y="48" width="88" height="48" rx="6" className="ov4029-cell ov4029-f1"/><text x="154" y="76" className="ov4029-t">{"Simulate elevator"}</text><path d="M199 72 h8" className="ov4029-arrow"/><rect x="208" y="48" width="88" height="48" rx="6" className="ov4029-cell ov4029-f2"/><text x="252" y="76" className="ov4029-t">{"Earliest finish"}</text><text x="160" y="124" className="ov4029-cap">{"step by step"}</text>
+    <figure className="ov4029" aria-label="Subsets of requests with their earliest finish times and last request served, extended one request at a time">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        <rect className="ov4029-b" x={24} y={24} width={70} height={34} rx={7} />
+        <text className="ov4029-d" x={59} y={44}>{'{}'}</text>
+        <rect className="ov4029-b" x={120} y={24} width={70} height={34} rx={7} />
+        <text className="ov4029-d" x={155} y={44}>{'{1}'}</text>
+        <rect className="ov4029-b" x={216} y={24} width={70} height={34} rx={7} />
+        <text className="ov4029-d" x={251} y={44}>{'{2}'}</text>
+        <rect className="ov4029-hi ov4029-s ov4029-c1" x={120} y={24} width={70} height={34} rx={7} />
+        <rect className="ov4029-hi ov4029-s ov4029-c2" x={120} y={86} width={166} height={34} rx={7} />
+        <text className="ov4029-d ov4029-s ov4029-c2" x={203} y={108}>{'{1, 2}: earliest finish for this subset'}</text>
+        <text className="ov4029-cap ov4029-s ov4029-c0" x={160} y={150}>Start with the empty set</text>
+        <text className="ov4029-cap ov4029-s ov4029-c1" x={160} y={150}>Extend by serving one more request</text>
+        <text className="ov4029-cap ov4029-s ov4029-c2" x={160} y={150}>Keep the earliest finish for each subset and last stop</text>
+        <text className="ov4029-cap ov4029-s ov4029-c3 ov4029-e" x={160} y={172}>Goal: earliest finish when all requests are served</text>
       </svg>
-      <figcaption>{"Earliest finish for every subset"}</figcaption>
+      <figcaption>Track the earliest finish time for every subset of requests and every last request served, extending one request at a time.</figcaption>
     </figure>
   )
 }

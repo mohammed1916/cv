@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -25,7 +26,7 @@ const definition = {
 }
 
 export default function JewelsAndStones() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label={`Stones (jewel types: ${run.input.jewels || 'none'})`} length={run.input.stones.length} active={step.index}
       valueAt={i => run.input.stones[i]}
       roleAt={i => (i < step.index ? (run.input.jewels.includes(run.input.stones[i]) ? 'jewel' : 'stone') : '')} />

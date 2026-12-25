@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import HeapView from '../../components/shared/HeapView'
 import OperationLog from '../../components/shared/OperationLog'
@@ -44,7 +45,7 @@ const edgeCases = {
 }
 
 export default function Matrix3DLayerTracking() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Only one number per layer matters: how many 1s it holds. A count array answers updates at once, but scanning it on every query repeats work when queries are frequent.</p>
     <p>A heap keeps the leader on top, yet it cannot edit an entry deep inside it. So every change just pushes a new entry, and old ones are recognised later because their count no longer matches the true count. Each layer's newest entry is always correct, so the heap never runs out, and seeding every layer at 0 makes the empty grid answer n minus 1 with no special case.</p>
   </>} />

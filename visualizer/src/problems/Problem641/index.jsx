@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function CircularDeque() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label={`Ring of ${step.k} slots (head at ${step.head})`} length={step.k} active={step.size ? step.head : -1}
       valueAt={i => (step.slots[i] === null ? '·' : step.slots[i])}
       roleAt={i => (step.size && i === step.head ? 'front' : step.size && i === (step.head + step.size - 1) % step.k ? 'rear' : '')} />

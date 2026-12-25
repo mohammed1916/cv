@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual';
 
 const LETTERS = Array.from({ length: 26 }, (_, i) => String.fromCharCode(97 + i))
 
@@ -52,6 +53,7 @@ const edgeCases = {
 
 export default function Problem1974Visualizer() {
   return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />}
     definition={definition} edgeCases={edgeCases}
     renderVisual={renderVisual}
     renderReasoning={({ step }) => <p>{step.message}</p>}

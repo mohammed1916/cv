@@ -1,43 +1,69 @@
 const css = `
 .ov1719-root { display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--text); }
-.ov1719-root svg { width: 100%; max-width: 400px; height: auto; overflow: visible; }
-.ov1719-c { fill: var(--surface2); stroke: var(--border); stroke-width: 1.2; }
-.ov1719-h { fill: var(--primary); fill-opacity: .25; stroke: var(--primary); stroke-width: 1.6; }
-.ov1719-d { opacity: .35; }
-.ov1719-lb { fill: var(--text-dim); font: 600 12px system-ui, sans-serif; text-anchor: middle; dominant-baseline: middle; }
-.ov1719-lbl { fill: var(--text-dim); font: 600 12px system-ui, sans-serif; text-anchor: end; dominant-baseline: middle; }
-.ov1719-tx { fill: var(--text); font: 600 13px system-ui, sans-serif; text-anchor: middle; dominant-baseline: middle; }
-.ov1719-ln { stroke: var(--border); stroke-width: 1.5; }
-.ov1719-cap { margin: 0; font-size: .9rem; color: var(--text-dim); text-align: center; }
-.ov1719-cap b { color: var(--text); }
-@media (prefers-reduced-motion: reduce) { .ov1719-root * { animation: none !important; } }
-@keyframes ov1719-p0 { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
-@keyframes ov1719-p1 { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
-@keyframes ov1719-p3 { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+.ov1719-root svg { width: 100%; max-width: 440px; height: auto; overflow: visible; }
+.ov1719-st { opacity: 0; animation: ov1719-fade 12s linear infinite; }
+.ov1719-st1 { animation-delay: 3s; }
+.ov1719-st2 { animation-delay: 6s; }
+.ov1719-st3 { animation-delay: 9s; }
+@keyframes ov1719-fade { 0% { opacity: 1; } 24% { opacity: 1; } 25% { opacity: 0; } 100% { opacity: 0; } }
+.ov1719-edge { stroke: var(--border); stroke-width: 2; }
+.ov1719-hot { stroke: var(--primary); stroke-width: 2.6; }
+.ov1719-node { fill: var(--surface2); stroke: var(--border); stroke-width: 1.2; }
+.ov1719-uni { fill: var(--primary); fill-opacity: .4; stroke: var(--primary); stroke-width: 1.8; }
+.ov1719-chain { fill: none; stroke: var(--primary); stroke-width: 2; stroke-dasharray: 5 3; }
+.ov1719-tx { fill: var(--text); font: 700 14px system-ui, sans-serif; text-anchor: middle; dominant-baseline: middle; }
+.ov1719-lb { fill: var(--text-dim); font: 600 11px system-ui, sans-serif; text-anchor: middle; }
+.ov1719-cap { fill: var(--text-dim); font: 500 12px system-ui, sans-serif; text-anchor: middle; }
+.ov1719-big { fill: var(--text); font: 700 20px system-ui, sans-serif; text-anchor: middle; }
+.ov1719-goal { margin: 0; font-size: .9rem; color: var(--text-dim); text-align: center; }
+.ov1719-goal b { color: var(--text); }
+@media (prefers-reduced-motion: reduce) {
+  .ov1719-st { animation: none; opacity: 0; }
+  .ov1719-st3 { opacity: 1; }
+}
 `
+
+// Invented pairs: 1-2, 1-3, 2-3. Every node is related to every other node in this group.
+const P = { 1: [70, 40], 2: [160, 110], 3: [250, 40] }
+const E = [[1, 2], [1, 3], [2, 3]]
+const Graph = ({ uni = [], hot = false, chain = false }) => (
+  <g>
+    {E.map(([a, b]) => (
+      <line key={`${a}${b}`} className={hot ? 'ov1719-hot' : 'ov1719-edge'} x1={P[a][0]} y1={P[a][1]} x2={P[b][0]} y2={P[b][1]} />
+    ))}
+    {chain && <path className="ov1719-chain" d="M70 40 L160 110 L250 40" fill="none" />}
+    {Object.keys(P).map(k => (
+      <g key={k}>
+        <circle className={uni.includes(Number(k)) ? 'ov1719-uni' : 'ov1719-node'} cx={P[k][0]} cy={P[k][1]} r={16} />
+        <text className="ov1719-tx" x={P[k][0]} y={P[k][1]}>{k}</text>
+      </g>
+    ))}
+  </g>
+)
 
 export default function OverviewVisual() {
   return (
-    <div className="ov1719-root" role="img" aria-label={"Count rooted trees matching the parent pairs."}>
+    <div className="ov1719-root" role="img" aria-label="Find the nodes related to every other node in the group, stack them into a chain, and count the ways the chain can be ordered.">
       <style>{css}</style>
-      <svg viewBox="0 0 360 180" aria-hidden="true">
-        <line className={"ov1719-ln"} x1={180} y1={28} x2={100} y2={90} />
-        <line className={"ov1719-ln"} x1={180} y1={28} x2={260} y2={90} />
-        <line className={"ov1719-ln"} x1={100} y1={90} x2={60} y2={150} />
-        <line className={"ov1719-ln"} x1={100} y1={90} x2={140} y2={150} />
-        <circle className={"ov1719-h"} cx={180} cy={28} r={16} style={{ animation: "ov1719-p0 3s ease-in-out 0.0s infinite" }} />
-        <text className={"ov1719-tx"} x={180} y={28}>{"1"}</text>
-        <circle className={"ov1719-h"} cx={100} cy={90} r={16} style={{ animation: "ov1719-p1 3s ease-in-out 0.6s infinite" }} />
-        <text className={"ov1719-tx"} x={100} y={90}>{"2"}</text>
-        <circle className={"ov1719-c"} cx={260} cy={90} r={16} />
-        <text className={"ov1719-tx"} x={260} y={90}>{"3"}</text>
-        <circle className={"ov1719-h"} cx={60} cy={150} r={16} style={{ animation: "ov1719-p3 3s ease-in-out 1.2s infinite" }} />
-        <text className={"ov1719-tx"} x={60} y={150}>{"4"}</text>
-        <circle className={"ov1719-c"} cx={140} cy={150} r={16} />
-        <text className={"ov1719-tx"} x={140} y={150}>{"5"}</text>
+      <svg viewBox="0 0 320 160" aria-hidden="true">
+        <g className="ov1719-st ov1719-st0">
+          <Graph />
+          <text className="ov1719-cap" x={160} y={150}>Pairs 1-2, 1-3, 2-3 form a triangle.</text>
+        </g>
+        <g className="ov1719-st ov1719-st1">
+          <Graph hot uni={[1, 2, 3]} />
+          <text className="ov1719-cap" x={160} y={150}>Each node is related to the other two: all are universal.</text>
+        </g>
+        <g className="ov1719-st ov1719-st2">
+          <Graph uni={[1, 2, 3]} chain />
+          <text className="ov1719-cap" x={160} y={150}>Two or more universal nodes: the order can swap, so ways = 2.</text>
+        </g>
+        <g className="ov1719-st ov1719-st3">
+          <text className="ov1719-big" x={160} y={96}>ways = 2</text>
+          <text className="ov1719-cap" x={160} y={124}>Goal: number of valid orderings of the pairs, modulo a prime.</text>
+        </g>
       </svg>
-      <p className="ov1719-cap"><b>Goal:</b> {"Count rooted trees matching the parent pairs."}</p>
-      <p className="ov1719-cap"><b>Step:</b> {"Peel nodes that must sit at the top of each group."}</p>
+      <p className="ov1719-goal"><b>Goal:</b> count the ways to arrange the pairs so every group has a single chain of universal nodes.</p>
     </div>
   )
 }

@@ -1,48 +1,37 @@
-// Overview visual for Problem 3738: a looping picture of the task, with invented labels only.
-const T = ["3","1","4","4","2"]
-const INPUT = "integers"
-const GOAL = "Longest non-decreasing after one change"
+// Overview visual for Problem 3738: measure the non-decreasing run ending at each position and the one starting after it, then join them across a break.
+const GOAL = 'Join the non-decreasing run ending at each position with the run starting after it'
+
+const VALS = [1, 3, 2, 4, 6]
 
 export default function OverviewVisual() {
   return (
     <div className="ov3738" role="img" aria-label={GOAL}>
       <style>{`
-.ov3738{display:grid;gap:10px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13px}
-.ov3738 .in{justify-self:start;font-family:monospace;color:var(--text-dim);border:1px dashed var(--border);border-radius:6px;padding:2px 8px}
-.ov3738 .stage{display:flex;justify-content:center;min-height:60px;align-items:center}
+.ov3738{display:grid;gap:8px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13px}
+.ov3738 svg{width:100%;max-width:440px;height:auto;justify-self:center}
+.ov3738 .cell{fill:var(--surface);stroke:var(--border)}
+.ov3738 .left{fill:color-mix(in srgb,var(--primary) 30%,transparent);stroke:var(--primary)}
+.ov3738 .right{fill:color-mix(in srgb,var(--primary) 15%,transparent);stroke:var(--primary);stroke-dasharray:3 2}
+.ov3738 .break{stroke:var(--text-dim);stroke-dasharray:4 3}
+.ov3738 .txt{font:600 13px monospace;fill:var(--text);text-anchor:middle;dominant-baseline:middle}
+.ov3738 .lbl{font:12px sans-serif;fill:var(--text-dim);text-anchor:middle}
+.ov3738 .cap{text-align:center;color:var(--text-dim);min-height:1.4em}
 .ov3738 .goal{color:var(--primary);font-weight:600;text-align:center}
-.ov3738 .chip{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:30px;padding:0 6px;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-family:monospace;font-size:12px;box-sizing:border-box}
-.ov3738 .row{position:relative;display:flex}
-.ov3738 .row .chip{flex:1;border-radius:0}
-.ov3738 .hl{position:absolute;top:-3px;bottom:-3px;width:20.00%;border:2px solid var(--primary);border-radius:6px;animation:ov3738-sweep 3.85s linear infinite}
-@keyframes ov3738-sweep{from{left:0%}to{left:80.00%}}
-.ov3738 .col{display:flex;flex-direction:column-reverse;gap:6px;align-items:center}
-.ov3738 .col .chip{min-width:80px}
-.ov3738 .grid{display:grid;gap:6px;justify-content:center}
-.ov3738 .tree{display:flex;flex-direction:column;gap:6px;align-items:center}
-.ov3738 .lvl{display:flex;gap:10px;justify-content:center}
-.ov3738 .arr{color:var(--text-dim)}
-.ov3738 .dot{position:absolute;left:0;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--primary);animation:ov3738-dot 3.85s linear infinite}
-.ov3738 .row{position:relative}
-@keyframes ov3738-dot{from{left:0%}to{left:95%}}
-.ov3738 .col2{display:flex;flex-direction:column;gap:8px;align-items:center}
-.ov3738 .mid{color:var(--text-dim);font-size:12px}
-.ov3738 .piece{display:inline-block;padding:4px 8px;border-radius:6px;background:color-mix(in srgb,var(--primary) 18%,transparent);border:1px solid var(--primary);font-family:monospace;font-size:12px;animation:ov3738-split 3.85s ease-in-out infinite}
-@keyframes ov3738-split{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes ov3738-push{0%{opacity:0;transform:translateY(-10px)}12%,70%{opacity:1;transform:none}85%,100%{opacity:.15;transform:none}}
-.ov3738 .bar{display:flex;align-items:center;gap:8px;width:100%}
-.ov3738 .bl{min-width:44px;font-family:monospace;font-size:12px;color:var(--text-dim)}
-.ov3738 .bfill{display:block;height:10px;border-radius:5px;background:var(--primary)}
-@keyframes ov3738-grow{0%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}
-.ov3738 .bfill{transform-origin:left}
-.ov3738 .zig{display:flex;align-items:flex-end;gap:8px;height:90px}
-.ov3738 .zcol{display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%}
-.ov3738 .zbar{display:block;width:18px;background:var(--primary);border-radius:4px;animation:ov3738-zig 3.85s ease-in-out infinite;transform-origin:bottom}
-@keyframes ov3738-zig{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
 @media (prefers-reduced-motion: reduce){.ov3738 *{animation:none!important}}
 `}</style>
-      <div className="in">{INPUT}</div>
-      <div className="stage"><div className="row">{T.map((t, i) => <span key={i} className="chip">{t}</span>)}<span className="hl" /></div></div>
+      <svg viewBox="0 0 440 150" aria-hidden="true">
+        <text className="lbl" x="220" y="14">The break at 3 to 2 splits two non-decreasing runs</text>
+        {VALS.map((v, i) => (
+          <g key={i}>
+            <rect className={i <= 1 ? 'left' : 'right'} x={40 + i * 80} y="36" width="56" height="34" rx="6" />
+            <text className="txt" x={68 + i * 80} y="53">{v}</text>
+          </g>
+        ))}
+        <line className="break" x1="184" y1="30" x2="184" y2="76" />
+        <text className="lbl" x="220" y="104">Left run 1, 3 (length 2); right run 2, 4, 6 (length 3)</text>
+        <text className="lbl" x="220" y="128">Join across the break: change one value to span both runs</text>
+      </svg>
+      <div className="cap">Measure runs from both sides of each break and take the longest join.</div>
       <div className="goal">{GOAL}</div>
     </div>
   )

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -61,7 +62,7 @@ const edgeCases = {
 }
 
 export default function FindClosestPerson() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Both people walk toward person 3 at the same speed, so the one with the shorter distance arrives first. Equal distances mean they arrive together.</p>
     <p>Only the two absolute differences matter, so the answer takes constant time.</p>
   </>} />

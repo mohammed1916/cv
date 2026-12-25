@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual';
 
 const definition = {
   number: '1981',
@@ -56,5 +57,6 @@ const edgeCases = {
 }
 
 export default function MinimizeTheDifference() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <p>Each row contributes one value, so the set of reachable totals is built row by row. The answer is the closest reachable total to the target.</p>} />
+  return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <p>Each row contributes one value, so the set of reachable totals is built row by row. The answer is the closest reachable total to the target.</p>} />
 }

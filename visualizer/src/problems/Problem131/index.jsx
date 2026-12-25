@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import PointerRail from "../../components/shared/PointerRail";
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
@@ -37,7 +38,7 @@ const definition = {
 
 export default function PalindromePartitioningVisualizer() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={({ run, step }) => (
         <>

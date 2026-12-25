@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import HeapView from '../../components/shared/HeapView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function CourseScheduleIII() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => <>
     {step.heapState && <HeapView {...step.heapState} />}
     <p>Finish time {step.time}</p>
     <output aria-label="Courses kept">Courses kept: {step.taken.length}{step.result !== undefined ? ` · final ${step.result}` : ''}</output>

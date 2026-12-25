@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import IntervalView from '../../components/shared/IntervalView'
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function FallingSquares() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const intervals = step.placed.map(s => ({
       start: s.left, end: s.right, group: 'street', label: `h${s.height}`,
       role: step.index !== null && s.index === step.index ? 'current' : 'kept',

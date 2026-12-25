@@ -1,5 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '1295',
@@ -23,7 +24,7 @@ const definition = {
 }
 
 export default function EvenDigitCount() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => {
     const { index, value, digits, verdict, count, digitCounts } = step.snapshot
     return <>
       <div role="img" aria-label="Numbers and their digit counts" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>

@@ -1,48 +1,38 @@
-// Overview visual for Problem 3695: a looping picture of the task, with invented labels only.
-const T = ["1","2","3","4"]
-const INPUT = "values and swaps"
-const GOAL = "Maximize alternating sum with swaps"
+// Overview visual for Problem 3695: values in one swap group can be rearranged freely, so the largest values go to the even positions.
+const GOAL = 'Rearrange each swap group so the largest values land on even positions'
+
+const VALS = [1, 9, 4, 7]
 
 export default function OverviewVisual() {
+  const sorted = [...VALS].sort((a, b) => b - a)
   return (
     <div className="ov3695" role="img" aria-label={GOAL}>
       <style>{`
-.ov3695{display:grid;gap:10px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13px}
-.ov3695 .in{justify-self:start;font-family:monospace;color:var(--text-dim);border:1px dashed var(--border);border-radius:6px;padding:2px 8px}
-.ov3695 .stage{display:flex;justify-content:center;min-height:60px;align-items:center}
+.ov3695{display:grid;gap:8px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13px}
+.ov3695 svg{width:100%;max-width:440px;height:auto;justify-self:center}
+.ov3695 .cell{fill:var(--surface);stroke:var(--border)}
+.ov3695 .even{fill:color-mix(in srgb,var(--primary) 32%,transparent);stroke:var(--primary)}
+.ov3695 .mv{animation:ov3695-mv 7s ease-in-out infinite}
+@keyframes ov3695-mv{0%,20%{transform:translateX(0)}45%,100%{transform:translateX(0)}}
+.ov3695 .txt{font:600 13px monospace;fill:var(--text);text-anchor:middle;dominant-baseline:middle}
+.ov3695 .lbl{font:12px sans-serif;fill:var(--text-dim);text-anchor:middle}
+.ov3695 .cap{text-align:center;color:var(--text-dim);min-height:1.4em}
 .ov3695 .goal{color:var(--primary);font-weight:600;text-align:center}
-.ov3695 .chip{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:30px;padding:0 6px;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-family:monospace;font-size:12px;box-sizing:border-box}
-.ov3695 .row{position:relative;display:flex}
-.ov3695 .row .chip{flex:1;border-radius:0}
-.ov3695 .hl{position:absolute;top:-3px;bottom:-3px;width:25.00%;border:2px solid var(--primary);border-radius:6px;animation:ov3695-sweep 3.40s linear infinite}
-@keyframes ov3695-sweep{from{left:0%}to{left:75.00%}}
-.ov3695 .col{display:flex;flex-direction:column-reverse;gap:6px;align-items:center}
-.ov3695 .col .chip{min-width:80px}
-.ov3695 .grid{display:grid;gap:6px;justify-content:center}
-.ov3695 .tree{display:flex;flex-direction:column;gap:6px;align-items:center}
-.ov3695 .lvl{display:flex;gap:10px;justify-content:center}
-.ov3695 .arr{color:var(--text-dim)}
-.ov3695 .dot{position:absolute;left:0;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--primary);animation:ov3695-dot 3.40s linear infinite}
-.ov3695 .row{position:relative}
-@keyframes ov3695-dot{from{left:0%}to{left:95%}}
-.ov3695 .col2{display:flex;flex-direction:column;gap:8px;align-items:center}
-.ov3695 .mid{color:var(--text-dim);font-size:12px}
-.ov3695 .piece{display:inline-block;padding:4px 8px;border-radius:6px;background:color-mix(in srgb,var(--primary) 18%,transparent);border:1px solid var(--primary);font-family:monospace;font-size:12px;animation:ov3695-split 3.40s ease-in-out infinite}
-@keyframes ov3695-split{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes ov3695-push{0%{opacity:0;transform:translateY(-10px)}12%,70%{opacity:1;transform:none}85%,100%{opacity:.15;transform:none}}
-.ov3695 .bar{display:flex;align-items:center;gap:8px;width:100%}
-.ov3695 .bl{min-width:44px;font-family:monospace;font-size:12px;color:var(--text-dim)}
-.ov3695 .bfill{display:block;height:10px;border-radius:5px;background:var(--primary)}
-@keyframes ov3695-grow{0%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}
-.ov3695 .bfill{transform-origin:left}
-.ov3695 .zig{display:flex;align-items:flex-end;gap:8px;height:90px}
-.ov3695 .zcol{display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%}
-.ov3695 .zbar{display:block;width:18px;background:var(--primary);border-radius:4px;animation:ov3695-zig 3.40s ease-in-out infinite;transform-origin:bottom}
-@keyframes ov3695-zig{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
 @media (prefers-reduced-motion: reduce){.ov3695 *{animation:none!important}}
 `}</style>
-      <div className="in">{INPUT}</div>
-      <div className="stage"><div className="row">{T.map((t, i) => <span key={i} className="chip">{t}</span>)}<span className="hl" /></div></div>
+      <svg viewBox="0 0 440 150" aria-hidden="true">
+        <text className="lbl" x="220" y="14">Positions 0 to 3: even positions take the largest values</text>
+        {[0, 1, 2, 3].map(i => (
+          <g key={i} className="mv">
+            <text className="lbl" x={80 + i * 80} y="48">{i % 2 === 0 ? 'even' : 'odd'}</text>
+            <rect className={i % 2 === 0 ? 'even' : 'cell'} x={52 + i * 80} y="56" width="56" height="34" rx="6" />
+            <text className="txt" x={80 + i * 80} y="73">{sorted[i]}</text>
+          </g>
+        ))}
+        <text className="lbl" x="220" y="124">Original order was {VALS.join(', ')}; only swaps within a group are allowed</text>
+        <text className="lbl" x="220" y="142">Sum the even-index values after rearranging</text>
+      </svg>
+      <div className="cap">Within each swap group, the largest remaining values fill the even positions first.</div>
       <div className="goal">{GOAL}</div>
     </div>
   )

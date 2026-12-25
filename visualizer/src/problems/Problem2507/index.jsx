@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import ChainFactorView from './ChainFactorView'
 import edgeCaseData from './edgeCaseData.json'
@@ -39,7 +40,7 @@ const edgeCases = {
 }
 
 export default function SmallestAfterReplacing() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Replacing a number with the sum of its prime factors never increases it, and a fixed point is reached quickly.</p>
     <p>Each step is a trial-division factorization, so the loop only needs to track the current value and stop when it stops changing.</p>
   </>} />

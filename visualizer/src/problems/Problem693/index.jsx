@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function AlternatingBits() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => <>
     <IndexedSequence label={`Bits of ${step.bits} (most significant first)`} length={step.bits.length} active={step.i ?? -1}
       valueAt={i => step.bits[i]}
       roleAt={i => (step.i !== null && i === step.i ? 'r' : step.i !== null && i === step.i - 1 ? 'l' : '')} />

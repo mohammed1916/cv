@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -50,7 +51,7 @@ const edgeCases = {
 }
 
 export default function MaximizeActiveSectionWithTradeII() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A trade converts one block of ones that has zeros on both sides into zeros, and then fills the longest zero run with ones.</p>
     <p>The augmented ones at both ends stop blocks at the boundary from counting as surrounded, and they never add to the count.</p>
     <p>This teaching model is knowledge-derived and not verified against the official judge.</p>

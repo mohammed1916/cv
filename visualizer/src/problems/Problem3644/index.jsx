@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -43,7 +44,7 @@ const edgeCases = {
 }
 
 export default function MaximumKToSortAPermutation() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>A trade is allowed only when the bitwise AND of its pair is exactly k, so the answer is the largest k whose allowed trades can reach the sorted order.</p>
     <p>The visualization enumerates reachable arrangements by breadth-first search, which is exact but only practical for a few values.</p>
     <p>This teaching model is knowledge-derived and not verified against the official judge.</p>

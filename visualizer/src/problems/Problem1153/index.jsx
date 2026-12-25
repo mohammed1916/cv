@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import LetterMapView from './LetterMapView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -29,7 +30,7 @@ const definition = {
 
 export default function StringTransformsIntoAnotherString() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={({ run, step }) => <LetterMapView run={run} step={step} />}
       renderReasoning={({ run, step }) => (

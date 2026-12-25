@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -78,7 +79,7 @@ const edgeCases = {
 }
 
 export default function AnalyzeSubscriptionConversion() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A user converts only when a paid row falls after that user's first trial row. Users who never trial, or who pay only before trialling, drop out here.</p>
     <p>Averages are taken per user and per activity type, then rounded to two decimals.</p>
   </>} />

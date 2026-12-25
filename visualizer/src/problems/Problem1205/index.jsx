@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, sql, python, phases, sample } from './algorithm'
 
@@ -38,7 +39,7 @@ function StageStrip({ phases, current }) {
 }
 
 export default function MonthlyTransactionsII() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => <>
     <StageStrip phases={phases} current={step.phase} />
     <h3>Month and country groups</h3>
     <RowTable rows={step.rows} />

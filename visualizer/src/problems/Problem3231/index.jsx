@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json';
 import PileDealView from "./PileDealView";
 import AnswerRangeBar from "../../components/shared/AnswerRangeBar";
@@ -44,7 +45,7 @@ const edgeCases = {
 
 export default function MinimumIncreasingSubsequenceRemoval() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition} edgeCases={edgeCases}
       renderVisual={renderVisualStep}
       renderReasoning={({ run, step }) => (

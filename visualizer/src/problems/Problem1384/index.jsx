@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
 import { meta } from './meta'
+import OverviewVisual from './OverviewVisual'
 
 const inputLabel = 'Products and sales periods (JSON)'
 const complexity = 'Time grows with the number of calendar days covered by the periods.'
@@ -30,7 +31,7 @@ function TableView({ view }) {
 }
 
 export default function AlgorithmPage() {
-  return <GuidedProblemWorkspace definition={definition}
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />}
     renderVisual={({ step }) => <TableView view={step.view} />}
     renderReasoning={() => reasoning.map(text => <p key={text}>{text}</p>)} />
 }

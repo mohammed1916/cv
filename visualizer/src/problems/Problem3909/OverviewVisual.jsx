@@ -1,11 +1,44 @@
+const CSS = `
+.ov3909{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3909 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3909-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3909-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3909-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3909-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3909-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3909-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3909-s{opacity:0;animation:ov3909-w 16s infinite}
+.ov3909-c0{animation-delay:0s}
+.ov3909-c1{animation-delay:4s}
+.ov3909-c2{animation-delay:8s}
+.ov3909-c3{animation-delay:12s}
+@keyframes ov3909-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3909 *{animation:none!important}.ov3909-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
+  const h = [1, 3, 6, 4, 2]
   return (
-    <figure className="ov-3909" aria-label={"Overview of problem 3909: Compare inclusive sums left and right of peak"}>
-      <style>{".ov-3909{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3909 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3909 .ov3909-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3909 .ov3909-hl{fill:var(--primary);opacity:.25}\n.ov-3909 .ov3909-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3909 .ov3909-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3909 .ov3909-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3909 .ov3909-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3909 .ov3909-bar{fill:var(--primary);opacity:.8}\n.ov-3909 .ov3909-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3909 .ov3909-edge,.ov-3909 .ov3909-axis,.ov-3909 .ov3909-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3909 .ov3909-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3909 .ov3909-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3909 .ov3909-n0,.ov-3909 .ov3909-n1,.ov-3909 .ov3909-n2,.ov-3909 .ov3909-n3,.ov-3909 .ov3909-n4,.ov-3909 .ov3909-n5,.ov-3909 .ov3909-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3909 *{animation:none!important}}\n@keyframes ov3909-walk{0%{transform:translateX(0px)}20%{transform:translateX(44px)}40%{transform:translateX(88px)}60%{transform:translateX(132px)}80%{transform:translateX(176px)}100%{transform:translateX(0)}}.ov3909-hl{animation:ov3909-walk 6.6s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <g><rect x="52" y="30" width="40" height="30" rx="5" className="ov3909-cell"/><text x="72" y="50" className="ov3909-t">{"1"}</text><rect x="96" y="30" width="40" height="30" rx="5" className="ov3909-cell"/><text x="116" y="50" className="ov3909-t">{"4"}</text><rect x="140" y="30" width="40" height="30" rx="5" className="ov3909-cell"/><text x="160" y="50" className="ov3909-t">{"7"}</text><rect x="184" y="30" width="40" height="30" rx="5" className="ov3909-cell"/><text x="204" y="50" className="ov3909-t">{"5"}</text><rect x="228" y="30" width="40" height="30" rx="5" className="ov3909-cell"/><text x="248" y="50" className="ov3909-t">{"2"}</text></g><rect x="48" y="26" width="48" height="38" rx="7" className="ov3909-hl ov3909-ring"/><text x="160" y="140" className="ov3909-cap">{"compare the two sides of the peak"}</text>
+    <figure className="ov3909" aria-label="A bitonic mountain of bars whose two side sums both include the shared peak">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        {h.map((v, i) => (
+          <g key={i}>
+            <rect className="ov3909-b" x={40 + i * 54} y={130 - v * 14} width={42} height={v * 14} />
+            <text className="ov3909-d" x={61 + i * 54} y={144}>{v}</text>
+          </g>
+        ))}
+        <rect className="ov3909-hi ov3909-s ov3909-c1" x={148} y={130 - 6 * 14} width={42} height={6 * 14} />
+        <rect className="ov3909-hi ov3909-s ov3909-c2" x={40} y={130 - 14} width={108} height={14} />
+        <text className="ov3909-t ov3909-s ov3909-c2" x={160} y={60}>left sum 1+3+6 = 10</text>
+        <text className="ov3909-t ov3909-s ov3909-c3" x={160} y={76}>right sum 6+4+2 = 12</text>
+        <text className="ov3909-cap ov3909-s ov3909-c0" x={160} y={168}>Find the shared peak of the mountain</text>
+        <text className="ov3909-cap ov3909-s ov3909-c1" x={160} y={168}>Peak 6 is counted in both sides</text>
+        <text className="ov3909-cap ov3909-s ov3909-c2" x={160} y={168}>Sum the ascending side</text>
+        <text className="ov3909-cap ov3909-s ov3909-c3 ov3909-e" x={160} y={168}>Goal: compare the two side sums</text>
       </svg>
-      <figcaption>{"Compare inclusive sums left and right of peak"}</figcaption>
+      <figcaption>Locate the shared peak, accumulate both inclusive sides, and compare their sums.</figcaption>
     </figure>
   )
 }

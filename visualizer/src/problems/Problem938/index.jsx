@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import authoredExamples0 from '../../config/examples/tree--938.js';
 
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
@@ -32,5 +33,5 @@ const renderReasoning = () => <>
 </>;
 
 export default function Problem938Visualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} />;
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} />;
 }

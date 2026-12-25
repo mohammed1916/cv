@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { template } from './templates'
@@ -50,7 +51,7 @@ const edgeCases = {
 }
 
 export default function LargestSquareInTwoRectangles() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} template={template} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} template={template} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A square that fits inside two rectangles must fit inside their overlap, which is itself a box.</p>
     <p>The largest square in a box is the square of its shorter side, so only the pair's overlap sizes matter.</p>
   </>} />

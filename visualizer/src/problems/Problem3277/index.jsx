@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { template } from './templates'
 import edgeCaseData from './edgeCaseData.json'
@@ -51,7 +52,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function MaximumXorScoreSubarrayQueries() {
-  return <GuidedProblemWorkspace template={template} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} template={template} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Repeatedly XOR-ing neighbours leaves one value per window. That value equals the XOR of the two windows one element shorter at each end, so each window needs only one step.</p>
     <p>A second table keeps the largest score found inside each window, so every query is a single lookup.</p>
   </>} />

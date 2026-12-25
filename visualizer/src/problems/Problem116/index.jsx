@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import withProblemStory from '../../components/shared/withProblemStory';
 import storyGuide from './storyGuide.json';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
@@ -25,7 +26,7 @@ const definition = {
 }
 
 function NextPointersVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps}
     renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => <NextPointersTreeScene run={run} step={step} />} />
 }
 

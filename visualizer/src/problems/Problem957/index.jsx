@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import HashMapView from '../../components/shared/HashMapView'
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function PrisonCells() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => <>
     <IndexedSequence label="Cells (1 = occupied)" length={8} valueAt={i => step.cells[i]} roleAt={i => step.cells[i] ? 'match' : ''} />
     <HashMapView maps={[{ name: 'seen', isSet: false, keyLabel: 'state', valueLabel: 'first day', entries: (step.seen ?? []).map(([k, d]) => [k, d]) }]} />
     <output aria-label="Day">Day {step.day}; target day {step.n}{step.cycle ? `; cycle length ${step.cycle}` : ''}</output>

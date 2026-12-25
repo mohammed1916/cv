@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import HashMapView from '../../components/shared/HashMapView'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -51,7 +52,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function CommonElementCounts() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Each array is turned into a set, so “is this value in the other array?” is a single lookup.</p>
     <p>The two answers count entries, not distinct values, so a repeated entry counts every time it appears.</p>
   </>} />

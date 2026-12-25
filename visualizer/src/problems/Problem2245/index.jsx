@@ -1,5 +1,6 @@
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual';
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -57,6 +58,7 @@ const edgeCases = {
 
 export default function CorneredPath() {
   return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+      renderOverview={() => <OverviewVisual />}
     renderVisual={renderVisual} renderReasoning={() => <>
     <p>Trailing zeros of a product equal the smaller of its total factor 2 count and total factor 5 count. Both counts only grow as a path gets longer.</p>
     <p>So for each corner, the best path reaches the edge of the grid in each direction it uses. Try the corner with no arm, a left or right arm, combined with no arm, an up or down arm.</p>

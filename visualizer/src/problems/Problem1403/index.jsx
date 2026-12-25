@@ -1,5 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '1403',
@@ -25,7 +26,7 @@ const definition = {
 const tile = { minWidth: 52, padding: 12, boxSizing: 'border-box', textAlign: 'center', fontFamily: 'monospace', border: '1px solid var(--border)', borderRadius: 8, color: 'var(--text)' }
 
 export default function MinimumSubsequence() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ step }) => {
     const { sorted, index, taken, chosen, rest } = step.snapshot
     return <>
       <div role="img" aria-label="Values from largest to smallest" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>

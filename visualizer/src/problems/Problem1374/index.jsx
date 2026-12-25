@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases, parse: parseInput, build: buildTrace, code, python,
@@ -23,7 +24,7 @@ const definition = {
 }
 
 export default function OddCountString() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => <>
     <IndexedSequence label={`Output (target length ${run.input.n})`} length={step.snapshot.out.length}
       valueAt={i => step.snapshot.out[i]} active={step.snapshot.out.length - 1} roleAt={i => (step.snapshot.out[i] === 'b' ? 'single' : '')} />
     <RecordStateTable label="Letters so far" columns={['letter', 'count', 'parity']}

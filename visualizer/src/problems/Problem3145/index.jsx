@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
@@ -65,7 +66,7 @@ const edgeCases = {
 }
 
 export default function ProductsOfBigArray() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each element of the big array is a power of two, so a range product is 2 raised to the sum of the exponents in that range.</p>
     <p>Consecutive powerful arrays appear in blocks of known size, so the exponent sum up to any index comes from a closed formula plus one partial block.</p>
   </>} />

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -31,7 +32,7 @@ const definition = {
 }
 
 export default function SortAnArray() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => <>
     <IndexedSequence label="nums (current range highlighted)" length={step.nums.length} active={step.k ?? -1} valueAt={i => step.nums[i]}
       roleAt={i => step.phase === 'done' ? 'sorted' : i >= step.lo && i < step.hi ? 'range' : ''} />
     {step.left && <IndexedSequence label="Left half (copy)" length={step.left.length} active={step.i < step.left.length ? step.i : -1} valueAt={i => step.left[i]} roleAt={i => i < step.i ? 'used' : ''} />}

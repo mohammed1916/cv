@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import BikeMaskView from './BikeMaskView'
 import { buildTrace, parseInput, code, python } from './algorithm.js'
@@ -37,7 +38,7 @@ const definition = {
 
 export default function CampusBikesII() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={({ run, step }) => <BikeMaskView run={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.message} Each bike set remembers the cheapest way to seat the first workers on exactly those bikes, so every global choice is compared rather than just the nearest pair.</p>}

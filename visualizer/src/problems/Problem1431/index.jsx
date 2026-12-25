@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '1431',
@@ -65,7 +66,7 @@ const edgeCases = {
 }
 
 export default function KidsWithGreatestCandies() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>One target:</strong> every child is compared against the same number, the greatest count, so the largest value is found once.</p>
     <p><strong>Extra is added first:</strong> the test is count plus extra compared with the largest count, not the largest count plus extra.</p>
   </>} />

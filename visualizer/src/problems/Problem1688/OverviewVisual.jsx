@@ -1,40 +1,64 @@
 const css = `
 .ov1688-root { display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--text); }
-.ov1688-root svg { width: 100%; max-width: 400px; height: auto; overflow: visible; }
-.ov1688-c { fill: var(--surface2); stroke: var(--border); stroke-width: 1.2; }
-.ov1688-h { fill: var(--primary); fill-opacity: .25; stroke: var(--primary); stroke-width: 1.6; }
-.ov1688-d { opacity: .35; }
-.ov1688-lb { fill: var(--text-dim); font: 600 12px system-ui, sans-serif; text-anchor: middle; dominant-baseline: middle; }
-.ov1688-lbl { fill: var(--text-dim); font: 600 12px system-ui, sans-serif; text-anchor: end; dominant-baseline: middle; }
-.ov1688-tx { fill: var(--text); font: 600 13px system-ui, sans-serif; text-anchor: middle; dominant-baseline: middle; }
-.ov1688-ln { stroke: var(--border); stroke-width: 1.5; }
-.ov1688-cap { margin: 0; font-size: .9rem; color: var(--text-dim); text-align: center; }
-.ov1688-cap b { color: var(--text); }
-@media (prefers-reduced-motion: reduce) { .ov1688-root * { animation: none !important; } }
-@keyframes ov1688-f0 { 0%, 0.0% { opacity: .4; } 1.0%, 32.3% { opacity: 1; } 34.3%, 100% { opacity: .4; } }
-@keyframes ov1688-f1 { 0%, 32.3% { opacity: .4; } 34.3%, 65.7% { opacity: 1; } 67.7%, 100% { opacity: .4; } }
-@keyframes ov1688-f2 { 0%, 65.7% { opacity: .4; } 67.7%, 99.0% { opacity: 1; } 100.0%, 100% { opacity: .4; } }
+.ov1688-root svg { width: 100%; max-width: 460px; height: auto; overflow: visible; }
+.ov1688-st { opacity: 0; animation: ov1688-fade 12s linear infinite; }
+.ov1688-st1 { animation-delay: 3s; }
+.ov1688-st2 { animation-delay: 6s; }
+.ov1688-st3 { animation-delay: 9s; }
+@keyframes ov1688-fade { 0% { opacity: 1; } 24% { opacity: 1; } 25% { opacity: 0; } 100% { opacity: 0; } }
+.ov1688-team { fill: var(--surface2); stroke: var(--border); stroke-width: 1.2; }
+.ov1688-win { fill: var(--primary); fill-opacity: .35; stroke: var(--primary); stroke-width: 1.6; }
+.ov1688-out { fill: none; stroke: var(--border); stroke-dasharray: 4 3; }
+.ov1688-match { fill: none; stroke: var(--primary); stroke-width: 1.6; }
+.ov1688-tx { fill: var(--text); font: 700 12px system-ui, sans-serif; text-anchor: middle; dominant-baseline: middle; }
+.ov1688-lb { fill: var(--text-dim); font: 600 11px system-ui, sans-serif; text-anchor: middle; }
+.ov1688-cap { fill: var(--text-dim); font: 500 12px system-ui, sans-serif; text-anchor: middle; }
+.ov1688-count { fill: var(--text); font: 700 22px system-ui, sans-serif; text-anchor: middle; }
+.ov1688-goal { margin: 0; font-size: .9rem; color: var(--text-dim); text-align: center; }
+.ov1688-goal b { color: var(--text); }
+@media (prefers-reduced-motion: reduce) {
+  .ov1688-st { animation: none; opacity: 0; }
+  .ov1688-st3 { opacity: 1; }
+}
 `
+
+// n = 5 teams. Every match removes exactly one team, so the answer is n - 1 = 4.
+const Teams = ({ n, cls = () => 'ov1688-team' }) => Array.from({ length: n }, (_, i) => (
+  <g key={i}>
+    <circle className={cls(i)} cx={40 + i * 56} cy={44} r={18} />
+    <text className="ov1688-tx" x={40 + i * 56} y={44}>{`T${i + 1}`}</text>
+  </g>
+))
 
 export default function OverviewVisual() {
   return (
-    <div className="ov1688-root" role="img" aria-label={"Count matches until one winner remains."}>
+    <div className="ov1688-root" role="img" aria-label="Pair teams in each round; every match eliminates one team, and odd teams get a bye. Count the matches until one team remains.">
       <style>{css}</style>
-      <svg viewBox="0 0 360 120" aria-hidden="true">
-        <rect className={"ov1688-h"} x={17.0} y={40} width={99.3} height={60} rx={8} style={{ animation: "ov1688-f0 4.2s linear infinite" }} />
-        <text className={"ov1688-tx"} x={66.7} y={63.0} fontSize={11}>{"8 teams ->"}</text>
-        <text className={"ov1688-tx"} x={66.7} y={77.0} fontSize={11}>{"4 matches"}</text>
-        <line className={"ov1688-ln"} x1={118.3} y1={70.0} x2={128.3} y2={70.0} />
-        <rect className={"ov1688-h"} x={130.3} y={40} width={99.3} height={60} rx={8} style={{ animation: "ov1688-f1 4.2s linear infinite" }} />
-        <text className={"ov1688-tx"} x={180.0} y={63.0} fontSize={11}>{"4 ->"}</text>
-        <text className={"ov1688-tx"} x={180.0} y={77.0} fontSize={11}>{"2 matches"}</text>
-        <line className={"ov1688-ln"} x1={231.7} y1={70.0} x2={241.7} y2={70.0} />
-        <rect className={"ov1688-h"} x={243.7} y={40} width={99.3} height={60} rx={8} style={{ animation: "ov1688-f2 4.2s linear infinite" }} />
-        <text className={"ov1688-tx"} x={293.3} y={63.0} fontSize={11}>{"2 ->"}</text>
-        <text className={"ov1688-tx"} x={293.3} y={77.0} fontSize={11}>{"1 match"}</text>
+      <svg viewBox="0 0 320 180" aria-hidden="true">
+        <g className="ov1688-st ov1688-st0">
+          <Teams n={5} />
+          <text className="ov1688-count" x={160} y={100}>matches: 0</text>
+          <text className="ov1688-cap" x={160} y={136}>5 teams enter. Each match knocks out one team.</text>
+        </g>
+        <g className="ov1688-st ov1688-st1">
+          <Teams n={5} cls={i => (i === 4 ? 'ov1688-win' : 'ov1688-team')} />
+          <path className="ov1688-match" d="M22 44 Q 64 10 106 44 M134 44 Q 176 10 218 44" />
+          <text className="ov1688-count" x={160} y={100}>matches: 2</text>
+          <text className="ov1688-cap" x={160} y={136}>Round 1: 2 matches. T5 gets a bye and advances. 3 teams left.</text>
+        </g>
+        <g className="ov1688-st ov1688-st2">
+          <Teams n={3} cls={i => (i === 2 ? 'ov1688-win' : 'ov1688-team')} />
+          <path className="ov1688-match" d="M22 44 Q 64 10 106 44" />
+          <text className="ov1688-count" x={160} y={100}>matches: 3</text>
+          <text className="ov1688-cap" x={160} y={136}>Round 2: 1 match, then 2 teams remain.</text>
+        </g>
+        <g className="ov1688-st ov1688-st3">
+          <Teams n={1} cls={() => 'ov1688-win'} />
+          <text className="ov1688-count" x={160} y={100}>matches: 4</text>
+          <text className="ov1688-cap" x={160} y={136}>Final: one team remains. Goal reached: 4 matches.</text>
+        </g>
       </svg>
-      <p className="ov1688-cap"><b>Goal:</b> {"Count matches until one winner remains."}</p>
-      <p className="ov1688-cap"><b>Step:</b> {"Each match removes exactly one team."}</p>
+      <p className="ov1688-goal"><b>Goal:</b> count the matches needed to leave one winner among n teams.</p>
     </div>
   )
 }

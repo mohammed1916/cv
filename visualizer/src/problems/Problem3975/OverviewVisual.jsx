@@ -1,11 +1,40 @@
+const CSS = `
+.ov3975{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3975 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3975-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3975-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3975-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3975-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3975-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3975-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3975-s{opacity:0;animation:ov3975-w 16s infinite}
+.ov3975-c0{animation-delay:0s}
+.ov3975-c1{animation-delay:4s}
+.ov3975-c2{animation-delay:8s}
+.ov3975-c3{animation-delay:12s}
+@keyframes ov3975-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3975 *{animation:none!important}.ov3975-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
   return (
-    <figure className="ov-3975" aria-label={"Overview of problem 3975: Free gaps left in the window"}>
-      <style>{".ov-3975{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3975 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3975 .ov3975-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3975 .ov3975-hl{fill:var(--primary);opacity:.25}\n.ov-3975 .ov3975-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3975 .ov3975-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3975 .ov3975-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3975 .ov3975-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3975 .ov3975-bar{fill:var(--primary);opacity:.8}\n.ov-3975 .ov3975-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3975 .ov3975-edge,.ov-3975 .ov3975-axis,.ov-3975 .ov3975-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3975 .ov3975-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3975 .ov3975-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3975 .ov3975-n0,.ov-3975 .ov3975-n1,.ov-3975 .ov3975-n2,.ov-3975 .ov3975-n3,.ov-3975 .ov3975-n4,.ov-3975 .ov3975-n5,.ov-3975 .ov3975-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3975 *{animation:none!important}}\n@keyframes ov3975-sweep{0%{transform:translateX(0)}100%{transform:translateX(280px)}}.ov3975-cursor{animation:ov3975-sweep 6s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <line x1="20" y1="120" x2="300" y2="120" className="ov3975-axis"/><rect x="48" y="34" width="56" height="14" rx="6" className="ov3975-cell ov3975-span"/><rect x="76" y="54" width="84" height="14" rx="6" className="ov3975-cell ov3975-span"/><rect x="216" y="74" width="28" height="14" rx="6" className="ov3975-cell ov3975-span"/><line x1="20" y1="24" x2="20" y2="118" className="ov3975-cursor"/><text x="160" y="140" className="ov3975-cap">{"remove busy spans"}</text>
+    <figure className="ov3975" aria-label="Busy intervals merged when they touch, then the free window is cut out of each merged block">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        <rect className="ov3975-b" x={24} y={40} width={44} height={24} rx={5} />
+        <rect className="ov3975-b" x={68} y={40} width={44} height={24} rx={5} />
+        <rect className="ov3975-b" x={170} y={40} width={60} height={24} rx={5} />
+        <rect className="ov3975-hi ov3975-s ov3975-c1" x={24} y={36} width={88} height={32} rx={6} />
+        <text className="ov3975-d ov3975-s ov3975-c1" x={68} y={28}>touching busy blocks merge</text>
+        <rect className="ov3975-hi ov3975-s ov3975-c2" x={112} y={36} width={58} height={32} rx={6} />
+        <text className="ov3975-d ov3975-s ov3975-c2" x={160} y={92}>free gaps are what remains in the window</text>
+        <text className="ov3975-cap ov3975-s ov3975-c0" x={160} y={130}>Busy intervals in the window, possibly touching</text>
+        <text className="ov3975-cap ov3975-s ov3975-c1" x={160} y={130}>Merge touching busy blocks into one</text>
+        <text className="ov3975-cap ov3975-s ov3975-c2" x={160} y={130}>Cut the free window out of each merged block</text>
+        <text className="ov3975-cap ov3975-s ov3975-c3 ov3975-e" x={160} y={160}>Goal: the free intervals left in the window</text>
       </svg>
-      <figcaption>{"Free gaps left in the window"}</figcaption>
+      <figcaption>Merge touching busy intervals, then cut the free window out of each merged block.</figcaption>
     </figure>
   )
 }

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import DisjointSetView from '../../components/shared/DisjointSetView'
@@ -42,7 +43,7 @@ const edgeCases = {
 }
 
 export default function PropertiesGraph() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each row is treated as a set of distinct values, and two rows are connected when their intersection has at least k values.</p>
     <p>Union-find merges connected rows, and the number of remaining roots is the number of components.</p>
   </>} />

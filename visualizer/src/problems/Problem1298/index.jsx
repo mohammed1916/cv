@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import GraphTraversalView from "../../components/shared/GraphTraversalView";
 import { code, python, pythonLineMap, parseInput, buildTrace } from "./algorithm";
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -50,6 +51,7 @@ export default function MaxCandiesWorkspace() {
   return (
     <GuidedProblemWorkspace
       definition={definition}
+      renderOverview={() => <OverviewVisual />}
       renderVisual={({ run, step }) => {
         const { containedBoxes } = run.input;
         const edges = [];

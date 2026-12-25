@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IntervalView from '../../components/shared/IntervalView'
 import { intervalView } from '../../components/shared/intervalModel.js'
@@ -37,7 +38,7 @@ function IntervalViewFor({ step }) {
 }
 
 export default function MyCalendarI() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => <>
     <IntervalViewFor step={step} />
     <table aria-label="Booked intervals">
       <thead><tr><th>Booked</th></tr></thead>

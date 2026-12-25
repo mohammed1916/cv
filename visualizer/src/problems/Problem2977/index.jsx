@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import DistanceMatrixView from '../../components/shared/DistanceMatrixView'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -53,7 +54,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function MinimumCostConvertII() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Rule strings can be longer than one letter, so the letters alone do not form the graph. Each distinct rule string becomes a node.</p>
     <p>The prefix DP asks where a piece of source ends and becomes the matching piece of target, and it charges the shortest-path cost for that piece.</p>
   </>} />

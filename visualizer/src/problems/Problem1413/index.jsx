@@ -2,6 +2,7 @@ import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '1413',
@@ -58,7 +59,7 @@ const edgeCases = {
 }
 
 export default function MinStartValue() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Lowest point:</strong> the start must lift the lowest running total up to exactly 1, so the answer is 1 minus the lowest prefix sum.</p>
     <p><strong>Zero counts:</strong> the empty prefix (0) is included, so the start is never below 1.</p>
   </>} />

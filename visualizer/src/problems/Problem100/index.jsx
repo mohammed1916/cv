@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import {sameTreeTutorial} from './tutorial';
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
@@ -53,7 +54,7 @@ const definition = {
 
 export default function SameTreeWorkspace() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       tutorial={sameTreeTutorial}
       narration="100"

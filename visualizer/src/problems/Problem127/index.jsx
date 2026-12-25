@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import LinkedListLane from '../../components/shared/LinkedListLane'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -23,7 +24,7 @@ const definition = {
 }
 
 export default function WordLadder() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => {
     const { word, depth, pattern, bucket, queue, visited, result } = step.snapshot
     const seen = new Set(visited)
     const chip = (text, style = {}) => <span key={text} style={{ display: 'inline-block', margin: 3, padding: '3px 8px', borderRadius: 999, border: '1px solid var(--border)', fontFamily: 'monospace', ...style }}>{text}</span>

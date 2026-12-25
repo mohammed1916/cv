@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { template } from './templates'
 import FrequencyComparison from '../../components/shared/FrequencyComparison'
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function MinimumDeletionsKSpecial() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} template={template} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} template={template} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>In a k-special word every kept letter count lies in one window of width k, so choose the window&apos;s lowest count as the target.</p>
     <p>Letters below the target must be deleted entirely, and letters above the window are trimmed down to its top.</p>
   </>} />

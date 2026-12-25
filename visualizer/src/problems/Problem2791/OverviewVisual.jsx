@@ -1,29 +1,32 @@
 const css = `
-.ov2791{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2791 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2791 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2791 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2791-pulse 2.4s ease-in-out infinite}
-.ov2791 .arrow{color:var(--text-dim)}
-.ov2791 .lbl{color:var(--text-dim);font-size:12px}
-.ov2791 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2791 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2791 .move{animation:ov2791-move 2.6s ease-in-out infinite}
-.ov2791 .drop{animation:ov2791-drop 2.6s ease-in infinite}
-.ov2791 .blink{animation:ov2791-blink 2s steps(2,start) infinite}
-@keyframes ov2791-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2791-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2791-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2791-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2791 *{animation:none!important}}
+.ov2791{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2791 .goal{color:var(--text-dim);font-size:12px}
+.ov2791 .stack{display:grid;justify-items:center}
+.ov2791 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2791 .row{display:flex;gap:6px;align-items:center;font-size:13px;font-family:monospace}
+.ov2791 .c{padding:4px 8px;border:1px solid var(--border);border-radius:5px;background:var(--surface2)}
+.ov2791 .path{border-color:var(--primary);color:var(--primary);font-weight:600;animation:ov2791-path 9s infinite}
+.ov2791 .s1{animation:ov2791-s1 9s infinite}
+.ov2791 .s2{animation:ov2791-s2 9s infinite}
+.ov2791 .s3{animation:ov2791-s3 9s infinite}
+@keyframes ov2791-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2791-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2791-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2791-path{0%,30%{opacity:.4}40%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2791 *{animation:none!important}.ov2791 .s2,.ov2791 .s3{display:none}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2791" role="img" aria-label="Tree paths that can form a palindrome">
+    <div className="ov2791" role="img" aria-label="Counting tree paths whose letter counts allow at most one odd count">
       <style>{css}</style>
-      <div className="r"><span className="c ">a</span><span className="c hot">b</span><span className="c ">a</span></div>
-      <div className="r"><span className="c move">at most one odd letter count</span></div>
-      <div className="lbl">track letter parity along each path</div>
+      <div className="stack">
+        <div className="s1">Each tree edge carries a letter; a path spells a string</div>
+        <div className="s2">Track each letter's count parity from the root to every node</div>
+        <div className="s3">A path can form a palindrome when at most one letter has an odd count</div>
+      </div>
+      <div className="row"><span className="c path">a — b — a</span><span>counts: a=2, b=1 → palindrome ✓</span></div>
+      <div className="goal">Goal: the number of tree paths that can be rearranged into a palindrome</div>
     </div>
   )
 }

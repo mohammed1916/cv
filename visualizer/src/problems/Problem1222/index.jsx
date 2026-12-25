@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -23,7 +24,7 @@ const definition = {
 }
 
 export default function QueensAttackKing() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const { queens, king } = run.input
     const { cell, direction, found } = step.snapshot
     const isQueen = (r, c) => queens.some(([qr, qc]) => qr === r && qc === c)

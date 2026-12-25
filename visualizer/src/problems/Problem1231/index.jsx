@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import BarCutView from './BarCutView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -25,7 +26,7 @@ const definition = {
 
 export default function Problem1231DivideChocolate() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={({ run, step }) => <BarCutView run={run} step={step} />}
       renderReasoning={() => (

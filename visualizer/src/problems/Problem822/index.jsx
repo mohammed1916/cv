@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -29,7 +30,7 @@ const definition = {
 }
 export default function CardFlippingGame() {
   const inPoison = step => step.phase === 'poison'
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Fronts" length={run.input.fronts.length} active={inPoison(step) ? step.index : -1} valueAt={i => run.input.fronts[i]}
       roleAt={i => run.input.fronts[i] === run.input.backs[i] ? 'same' : ''} />
     <IndexedSequence label="Backs" length={run.input.backs.length} active={inPoison(step) ? step.index : -1} valueAt={i => run.input.backs[i]} />

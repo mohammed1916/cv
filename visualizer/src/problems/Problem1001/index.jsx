@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function GridIllumination() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const { n } = run.input
     const lampKeys = new Set(step.on.map(([r, c]) => `${r},${c}`))
     const offKeys = new Set(step.cells.map(([r, c]) => `${r},${c}`))

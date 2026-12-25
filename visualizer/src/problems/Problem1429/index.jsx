@@ -28,6 +28,7 @@ const definition = {
 }
 
 import FrequencyCountTable from '../../components/shared/FrequencyCountTable'
+import OverviewVisual from './OverviewVisual'
 
 const chip = { minWidth: 40, padding: '4px 8px', textAlign: 'center', fontFamily: 'monospace', border: '1px solid var(--border)', borderRadius: 6, color: 'var(--text)', background: 'var(--surface2)' }
 
@@ -59,7 +60,7 @@ const edgeCases = {
 }
 
 export default function FirstUniqueNumber() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p><strong>Arrival order:</strong> the first unique number is the earliest value whose count is still one, so the list keeps values in the order they first arrived.</p>
     <p><strong>Counts change:</strong> a repeat turns a value into a non-unique one, and the answer moves to the next value that still has a count of one.</p>
   </>} />

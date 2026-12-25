@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import PatternCoverageView from './PatternCoverageView'
@@ -37,7 +38,7 @@ const edgeCases = {
 }
 
 export default function CountCellsInOverlappingSubstrings() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Wrapping makes each reading one long string: the rows joined end to end, and the columns joined end to end. A match that crosses a row or column boundary is then just an ordinary substring.</p>
     <p>KMP finds every occurrence, overlapping ones included, without rereading text: on a mismatch the fail table says how much of the pattern is already known to match.</p>
     <p>Marking each match cell by cell could be slow when matches overlap heavily. A +1 at the start and a -1 after the end, then one running sum, marks all of them in a single sweep.</p>

@@ -1,11 +1,40 @@
+const CSS = `
+.ov3964{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3964 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3964-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3964-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3964-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3964-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3964-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3964-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3964-s{opacity:0;animation:ov3964-w 16s infinite}
+.ov3964-c0{animation-delay:0s}
+.ov3964-c1{animation-delay:4s}
+.ov3964-c2{animation-delay:8s}
+.ov3964-c3{animation-delay:12s}
+@keyframes ov3964-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3964 *{animation:none!important}.ov3964-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
   return (
-    <figure className="ov-3964" aria-label={"Overview of problem 3964: Fewest bulbs to light the whole road"}>
-      <style>{".ov-3964{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3964 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3964 .ov3964-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3964 .ov3964-hl{fill:var(--primary);opacity:.25}\n.ov-3964 .ov3964-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3964 .ov3964-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3964 .ov3964-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3964 .ov3964-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3964 .ov3964-bar{fill:var(--primary);opacity:.8}\n.ov-3964 .ov3964-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3964 .ov3964-edge,.ov-3964 .ov3964-axis,.ov-3964 .ov3964-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3964 .ov3964-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3964 .ov3964-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3964 .ov3964-n0,.ov-3964 .ov3964-n1,.ov-3964 .ov3964-n2,.ov-3964 .ov3964-n3,.ov-3964 .ov3964-n4,.ov-3964 .ov3964-n5,.ov-3964 .ov3964-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3964 *{animation:none!important}}\n@keyframes ov3964-sweep{0%{transform:translateX(0)}100%{transform:translateX(280px)}}.ov3964-cursor{animation:ov3964-sweep 6s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <line x1="20" y1="120" x2="300" y2="120" className="ov3964-axis"/><rect x="20" y="34" width="56" height="14" rx="6" className="ov3964-cell ov3964-span"/><rect x="104" y="54" width="56" height="14" rx="6" className="ov3964-cell ov3964-span"/><rect x="188" y="74" width="84" height="14" rx="6" className="ov3964-cell ov3964-span"/><line x1="20" y1="24" x2="20" y2="118" className="ov3964-cursor"/><text x="160" y="140" className="ov3964-cap">{"each bulb lights its reach"}</text>
+    <figure className="ov3964" aria-label="The leftmost unlit point gets an extra bulb one step to its right, lighting it and the most ground beyond">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        <line className="ov3964-ln" x1={20} y1={80} x2={300} y2={80} strokeWidth={4} />
+        <circle className="ov3964-b" cx={70} cy={60} r={10} />
+        <path className="ov3964-hi ov3964-s ov3964-c1" d="M40 80 L 100 80" strokeWidth={6} fill="none" />
+        <text className="ov3964-d" x={70} y={100}>lit</text>
+        <circle className="ov3964-hi ov3964-s ov3964-c2" cx={130} cy={60} r={10} />
+        <path className="ov3964-hi ov3964-s ov3964-c2" d="M110 80 L 180 80" strokeWidth={6} fill="none" />
+        <text className="ov3964-d ov3964-s ov3964-c2" x={150} y={100}>extra bulb one step right of the gap</text>
+        <text className="ov3964-cap ov3964-s ov3964-c0" x={160} y={146}>Find the leftmost unlit position on the road</text>
+        <text className="ov3964-cap ov3964-s ov3964-c1" x={160} y={146}>Its bulb lights the ground around it</text>
+        <text className="ov3964-cap ov3964-s ov3964-c2" x={160} y={146}>Place the extra bulb one step to its right</text>
+        <text className="ov3964-cap ov3964-s ov3964-c3 ov3964-e" x={160} y={170}>Goal: fewest bulbs that light the whole road</text>
       </svg>
-      <figcaption>{"Fewest bulbs to light the whole road"}</figcaption>
+      <figcaption>Find the leftmost unlit position and place an extra bulb one step to its right, which lights it and the most ground beyond.</figcaption>
     </figure>
   )
 }

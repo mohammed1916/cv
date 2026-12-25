@@ -1,11 +1,38 @@
+const CSS = `
+.ov3988{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3988 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3988-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3988-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3988-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3988-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3988-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3988-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3988-s{opacity:0;animation:ov3988-w 16s infinite}
+.ov3988-c0{animation-delay:0s}
+.ov3988-c1{animation-delay:4s}
+.ov3988-c2{animation-delay:8s}
+.ov3988-c3{animation-delay:12s}
+@keyframes ov3988-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3988 *{animation:none!important}.ov3988-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
   return (
-    <figure className="ov-3988" aria-label={"Overview of problem 3988: Build a grid with exactly k routes"}>
-      <style>{".ov-3988{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3988 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3988 .ov3988-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3988 .ov3988-hl{fill:var(--primary);opacity:.25}\n.ov-3988 .ov3988-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3988 .ov3988-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3988 .ov3988-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3988 .ov3988-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3988 .ov3988-bar{fill:var(--primary);opacity:.8}\n.ov-3988 .ov3988-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3988 .ov3988-edge,.ov-3988 .ov3988-axis,.ov-3988 .ov3988-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3988 .ov3988-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3988 .ov3988-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3988 .ov3988-n0,.ov-3988 .ov3988-n1,.ov-3988 .ov3988-n2,.ov-3988 .ov3988-n3,.ov-3988 .ov3988-n4,.ov-3988 .ov3988-n5,.ov-3988 .ov3988-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3988 *{animation:none!important}}\n@keyframes ov3988-lit0{0%{opacity:.15}0%{opacity:.15}4%{opacity:1}100%{opacity:1}}.ov3988-l0{animation:ov3988-lit0 5.2s linear infinite}@keyframes ov3988-lit1{0%{opacity:.15}25%{opacity:.15}29%{opacity:1}100%{opacity:1}}.ov3988-l1{animation:ov3988-lit1 5.2s linear infinite}@keyframes ov3988-lit2{0%{opacity:.15}50%{opacity:.15}54%{opacity:1}100%{opacity:1}}.ov3988-l2{animation:ov3988-lit2 5.2s linear infinite}@keyframes ov3988-lit3{0%{opacity:.15}75%{opacity:.15}79%{opacity:1}100%{opacity:1}}.ov3988-l3{animation:ov3988-lit3 5.2s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <rect x="101" y="15" width="38" height="38" rx="3" className="ov3988-cell"/><rect x="141" y="15" width="38" height="38" rx="3" className="ov3988-cell"/><rect x="181" y="15" width="38" height="38" rx="3" className="ov3988-cell"/><rect x="101" y="55" width="38" height="38" rx="3" className="ov3988-cell"/><rect x="141" y="55" width="38" height="38" rx="3" className="ov3988-cell"/><rect x="181" y="55" width="38" height="38" rx="3" className="ov3988-cell"/><rect x="101" y="95" width="38" height="38" rx="3" className="ov3988-cell"/><rect x="141" y="95" width="38" height="38" rx="3" className="ov3988-cell"/><rect x="181" y="95" width="38" height="38" rx="3" className="ov3988-cell"/><rect x="104" y="18" width="32" height="32" rx="3" className="ov3988-hl ov3988-l0"/><rect x="144" y="18" width="32" height="32" rx="3" className="ov3988-hl ov3988-l1"/><rect x="144" y="58" width="32" height="32" rx="3" className="ov3988-hl ov3988-l2"/><rect x="184" y="98" width="32" height="32" rx="3" className="ov3988-hl ov3988-l3"/><text x="160" y="140" className="ov3988-cap">{"count right-down routes"}</text>
+    <figure className="ov3988" aria-label="A grid of free and blocked cells arranged so exactly k right-and-down routes reach the bottom-right corner">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        {[0, 1, 2].map((r) => [0, 1, 2].map((c) => (
+          <rect key={r + '-' + c} className={(r + c) % 2 === 0 ? 'ov3988-hi' : 'ov3988-b'} x={90 + c * 46} y={14 + r * 40} width={40} height={34} rx={5} />
+        )))}
+        <path className="ov3988-ln ov3988-s ov3988-c1" d="M110 31 L 156 31 L 156 71 L 202 71" fill="none" strokeWidth={2} />
+        <path className="ov3988-hi ov3988-s ov3988-c2" d="M110 31 L 110 71 L 156 71 L 156 111 L 202 111" fill="none" strokeWidth={2} />
+        <text className="ov3988-d ov3988-s ov3988-c1" x={160} y={162}>one route traced in blue</text>
+        <text className="ov3988-cap ov3988-s ov3988-c0" x={160} y={176}>Choose free and blocked cells for a grid</text>
+        <text className="ov3988-cap ov3988-s ov3988-c2" x={160} y={176}>Count the right-and-down routes it creates</text>
+        <text className="ov3988-cap ov3988-s ov3988-c3 ov3988-e" x={160} y={176}>Goal: exactly k routes, or an empty answer</text>
       </svg>
-      <figcaption>{"Build a grid with exactly k routes"}</figcaption>
+      <figcaption>Build an m by n grid of free and blocked cells with exactly k right-and-down routes from the top-left corner to the bottom-right corner, or return an empty list if no such grid exists.</figcaption>
     </figure>
   )
 }

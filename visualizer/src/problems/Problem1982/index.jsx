@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual';
 
 const definition = {
   number: '1982',
@@ -47,5 +48,6 @@ const edgeCases = {
 }
 
 export default function FindArrayGivenSubsetSums() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <p>Every subset either omits an element or includes it, so the sums are a set S together with S shifted by that element. Peeling pairs from the smallest end (or largest, for a negative guess) recovers the half for the other elements.</p>} />
+  return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <p>Every subset either omits an element or includes it, so the sums are a set S together with S shifted by that element. Peeling pairs from the smallest end (or largest, for a negative guess) recovers the half for the other elements.</p>} />
 }

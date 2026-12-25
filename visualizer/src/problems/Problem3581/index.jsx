@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import LetterParityView from './LetterParityView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -32,7 +33,7 @@ const definition = {
 const renderStateVisual = ({ run, step }) => <LetterParityView run={run} step={step} />
 
 export default function CountOddLettersFromNumber() {
-  return <GuidedProblemWorkspace definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition}
     renderVisual={renderStateVisual}
     renderReasoning={({ step }) => <>
       <p>{step.message}</p>

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import SalaryColumnView from './SalaryColumnView'
@@ -27,7 +28,7 @@ const edgeCases = {
 }
 
 export default function ModifyColumns() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>A column assignment replaces one column and leaves every other column alone, so names and row positions cannot drift.</p>
     <p>Each new value depends only on the old value in the same row. Two employees sharing a name stay separate because rows are matched by position, not by name.</p>
   </>} />

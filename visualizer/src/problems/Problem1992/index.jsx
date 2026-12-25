@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual';
 
 const definition = {
   number: '1992',
@@ -54,6 +55,7 @@ const edgeCases = {
 }
 
 export default function FindAllGroupsOfFarmland() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases}
+  return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases}
     renderVisual={renderVisual} renderReasoning={() => <p>Because groups are rectangles and never touch, the first farmland cell met in row-major order is always a top-left corner. The bottom-right corner is found by walking the top row and left column.</p>} />
 }

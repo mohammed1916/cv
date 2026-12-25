@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import edgeCaseData from './edgeCaseData.json'
 import SqlStages from './SqlStages'
 import { buildTrace, parseInput, code, python, sampleText } from './algorithm'
+import OverviewVisual from './OverviewVisual';
 
 const definition = {
   phases: [
@@ -52,7 +53,8 @@ const edgeCases = {
 }
 
 export default function LeetcodifySimilarFriends() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Count the distinct songs each pair of users shares on each day. A pair qualifies with three or more shared songs on at least one day.</p>
     <p>The output keeps only qualifying pairs that are already friends. Friendships are stored in either order, so each one is first written with the smaller id, which keeps the output free of duplicates.</p>
   </>} />

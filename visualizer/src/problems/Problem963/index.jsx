@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import CoordinatePlane from '../../components/shared/CoordinatePlane'
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function MinimumAreaRectangleII() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Points" length={run.input.length} valueAt={i => run.input[i].join(', ')} />
     <CoordinatePlane title="Corner (active), arms (kept) and closing corner (excluded)" points={[
       ...run.input.map(([x, y]) => ({ x, y, role: '' })),

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import ShortestWayView from './ShortestWayView'
 import { buildTrace, parseInput, code, python } from './algorithm.js'
@@ -37,7 +38,7 @@ const definition = {
 
 export default function ShortestWayToFormString() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={({ run, step }) => <ShortestWayView run={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.message} Each piece walks the source once, taking every letter it can match in order; the number of walks is the answer.</p>}

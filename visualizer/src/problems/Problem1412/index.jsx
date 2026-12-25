@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -73,7 +74,7 @@ const edgeCases = {
 }
 
 export default function QuietStudents() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>An exam's lowest and highest score are found separately for each exam. Two students who share an extreme score are both flagged, because a tie still means the student was the lowest or highest.</p>
     <p>Only students who took at least one exam are candidates, so a student with no rows is left out of the result.</p>
   </>} />

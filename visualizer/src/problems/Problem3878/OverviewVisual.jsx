@@ -1,11 +1,43 @@
+const CSS = `
+.ov3878{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3878 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3878-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3878-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3878-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3878-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3878-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3878-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3878-s{opacity:0;animation:ov3878-w 16s infinite}
+.ov3878-c0{animation-delay:0s}
+.ov3878-c1{animation-delay:4s}
+.ov3878-c2{animation-delay:8s}
+.ov3878-c3{animation-delay:12s}
+@keyframes ov3878-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3878 *{animation:none!important}.ov3878-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
   return (
-    <figure className="ov-3878" aria-label={"Overview of problem 3878: Count windows whose OR is a member"}>
-      <style>{".ov-3878{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3878 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3878 .ov3878-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3878 .ov3878-hl{fill:var(--primary);opacity:.25}\n.ov-3878 .ov3878-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3878 .ov3878-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3878 .ov3878-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3878 .ov3878-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3878 .ov3878-bar{fill:var(--primary);opacity:.8}\n.ov-3878 .ov3878-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3878 .ov3878-edge,.ov-3878 .ov3878-axis,.ov-3878 .ov3878-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3878 .ov3878-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3878 .ov3878-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3878 .ov3878-n0,.ov-3878 .ov3878-n1,.ov-3878 .ov3878-n2,.ov-3878 .ov3878-n3,.ov-3878 .ov3878-n4,.ov-3878 .ov3878-n5,.ov-3878 .ov3878-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3878 *{animation:none!important}}\n@keyframes ov3878-sweep{0%{transform:translateX(0)}100%{transform:translateX(280px)}}.ov3878-cursor{animation:ov3878-sweep 6s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <line x1="20" y1="120" x2="300" y2="120" className="ov3878-axis"/><rect x="20" y="34" width="56" height="14" rx="6" className="ov3878-cell ov3878-span"/><rect x="48" y="54" width="84" height="14" rx="6" className="ov3878-cell ov3878-span"/><rect x="104" y="74" width="56" height="14" rx="6" className="ov3878-cell ov3878-span"/><line x1="20" y1="24" x2="20" y2="118" className="ov3878-cursor"/><text x="160" y="140" className="ov3878-cap">{"OR window test"}</text>
+    <figure className="ov3878" aria-label="Sliding window over 1 3 2 checking whether the OR of each subarray is one of its own values">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 170" role="img" aria-hidden="true">
+        {[1, 3, 2].map((v, i) => (
+          <g key={i}>
+            <rect className="ov3878-b" x={60 + i * 70} y={30} width={56} height={40} rx={7} />
+            <text className="ov3878-t" x={88 + i * 70} y={50}>{v}</text>
+          </g>
+        ))}
+        <rect className="ov3878-hi ov3878-s ov3878-c0" x={52} y={24} width={72} height={52} rx={9} />
+        <rect className="ov3878-hi ov3878-s ov3878-c1" x={52} y={24} width={142} height={52} rx={9} />
+        <rect className="ov3878-hi ov3878-s ov3878-c2" x={52} y={24} width={212} height={52} rx={9} />
+        <text className="ov3878-cap ov3878-s ov3878-c0" x={160} y={100}>[1] has OR 1, which is inside: good</text>
+        <text className="ov3878-cap ov3878-s ov3878-c1" x={160} y={100}>[1, 3] has OR 3, which is inside: good</text>
+        <text className="ov3878-cap ov3878-s ov3878-c2" x={160} y={100}>[1, 3, 2] has OR 3 again: good</text>
+        <text className="ov3878-cap ov3878-s ov3878-c3 ov3878-e" x={160} y={100}>Goal: count subarrays whose OR is one of their own values</text>
+        <text className="ov3878-d" x={160} y={130}>OR = bitwise OR of the window; each window is checked once</text>
       </svg>
-      <figcaption>{"Count windows whose OR is a member"}</figcaption>
+      <figcaption>Count subarrays whose bitwise OR equals one of the values inside that same subarray.</figcaption>
     </figure>
   )
 }

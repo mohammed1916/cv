@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import edgeCaseData from './edgeCaseData.json';
 import authoredExamples0 from '../../config/examples/collection--926.js';
@@ -23,7 +24,7 @@ const edgeCases = {
 
 export default function Visualizer() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
       renderReasoning={() => (
         <>

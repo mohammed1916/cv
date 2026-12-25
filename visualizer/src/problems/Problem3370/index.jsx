@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -39,7 +40,7 @@ const edgeCases = {
 }
 
 export default function SmallestAllSetBits() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A number with every bit set has the form 2^k - 1, so the candidates are 1, 3, 7, 15, and so on.</p>
     <p>The first candidate that is at least n is the answer, because no smaller all-ones number reaches n.</p>
   </>} />

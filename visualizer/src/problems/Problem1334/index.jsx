@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import DistanceMatrixView from '../../components/shared/DistanceMatrixView'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function CityNeighbours() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => <>
     <DistanceMatrixView label="Shortest distance between each pair of cities" matrix={step.matrix} activeCell={step.target ? { row: step.target[0], col: step.target[1] } : null} highlightedCells={step.highlighted} queueLabel="Neighbour counts" queue={step.queue} />
     <output aria-label="Answer">{step.phase === 'done' ? `City: ${run.result}` : 'Working...'}</output>
   </>} renderReasoning={({ step }) => <>

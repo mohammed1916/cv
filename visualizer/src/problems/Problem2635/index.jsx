@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, TRANSFORMS } from './algorithm'
@@ -50,7 +51,7 @@ const edgeCases = {
 }
 
 export default function ApplyTransformOverEachElement() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition}
     renderVisual={renderVisual}
     renderReasoning={({ step }) => <>
       <p>A map builds a new list of the same length. The callback sees each element and its position, and its return value goes into the output at the same index.</p>

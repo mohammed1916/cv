@@ -1,30 +1,41 @@
 export default function OverviewVisual() {
+  const blocks = [["1-digit", "9 numbers × 1 = 9"], ["2-digit", "90 numbers × 2 = 180"]];
   return (
-    <div className="ov400" role="img" aria-label={"Nth digit of sequence"}>
+    <div className="ov400" role="img" aria-label="Skip whole blocks of numbers by digit count: 9 one-digit numbers, then 90 two-digit numbers, until the position falls inside one number">
       <style>{`
-.ov400 { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px; color: var(--text); font-size: 14px; }
-.ov400-title { font-weight: 600; }
-.ov400-board { display: flex; flex-direction: column; gap: 6px; align-items: center; }
-.ov400-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; }
-.ov400-c { min-width: 34px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface2); font-family: ui-monospace, monospace; text-align: center; animation: ov400-lit 6.0s infinite; }
-.ov400-arr { color: var(--text-dim); }
-.ov400-caps { display: grid; justify-items: center; min-height: 1.5em; color: var(--text-dim); }
-.ov400-cap { grid-area: 1 / 1; opacity: 0; animation: ov400-cap 6.0s infinite; }
-.ov400-goal { color: var(--primary); font-weight: 600; }
-@keyframes ov400-lit { 0% { background: color-mix(in srgb, var(--primary) 40%, transparent); border-color: var(--primary); } 6.67% { background: color-mix(in srgb, var(--primary) 40%, transparent); border-color: var(--primary); } 7.67%, 100% { background: var(--surface2); border-color: var(--border); } }
-@keyframes ov400-cap { 0% { opacity: 1; } 30% { opacity: 1; } 34%, 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .ov400 .ov400-c, .ov400 .ov400-cap { animation: none; } .ov400 .ov400-cap { opacity: 0; } .ov400 .ov400-cap:first-child { opacity: 1; } }
+.ov400 { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px; color: var(--text); font-size: 13px; }
+.ov400 svg { width: 100%; max-width: 520px; height: auto; overflow: visible; }
+.ov400 .tx { fill: var(--text); font: 600 13px ui-monospace, monospace; text-anchor: middle; }
+.ov400 .dm { fill: var(--text-dim); font: 11px system-ui, sans-serif; text-anchor: middle; }
+.ov400 .bx { fill: var(--surface2); stroke: var(--border); stroke-width: 1.5; }
+.ov400 .ln { stroke: var(--text-dim); stroke-width: 1.5; fill: none; }
+.ov400 .hl { fill: color-mix(in srgb, var(--primary) 35%, transparent); stroke: var(--primary); stroke-width: 2; opacity: 0.35; animation: ov400-hl 6s infinite; }
+.ov400 .k0 { animation-delay: 0s; } .ov400 .k1 { animation-delay: 2s; } .ov400 .k2 { animation-delay: 4s; }
+.ov400 .mv { fill: var(--primary); animation: ov400-hl 6s infinite; opacity: 0.35; }
+.ov400-caps { display: grid; justify-items: center; min-height: 1.4em; }
+.ov400-cap { grid-area: 1 / 1; opacity: 0; color: var(--text-dim); text-align: center; animation: ov400-cap 6s infinite; }
+.ov400-cap.k1 { animation-delay: 2s; } .ov400-cap.k2 { animation-delay: 4s; }
+.ov400-goal { color: var(--primary); font-weight: 600; text-align: center; }
+@keyframes ov400-hl { 0% { opacity: 0.35; } 5%, 28% { opacity: 1; } 33%, 100% { opacity: 0.35; } }
+@keyframes ov400-cap { 0% { opacity: 0; } 2%, 28% { opacity: 1; } 33%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ov400 .hl, .ov400 .mv, .ov400-cap { animation: none; }
+  .ov400 .hl, .ov400 .mv { opacity: 1; }
+  .ov400-caps { display: flex; flex-direction: column; }
+  .ov400-cap { grid-area: auto; opacity: 1; }
+}
 `}</style>
-      <div className="ov400-title">{"Nth digit of sequence"}</div>
-      <div className="ov400-board">
-          <div className="ov400-row"><span className="ov400-c" style={{ animationDelay: "-5.50s" }}>{"1"}</span><span className="ov400-c" style={{ animationDelay: "-5.00s" }}>{"2"}</span><span className="ov400-c" style={{ animationDelay: "-4.50s" }}>{"3"}</span><span className="ov400-c" style={{ animationDelay: "-4.00s" }}>{"4"}</span><span className="ov400-c" style={{ animationDelay: "-3.50s" }}>{"5"}</span><span className="ov400-c" style={{ animationDelay: "-3.00s" }}>{"6"}</span><span className="ov400-c" style={{ animationDelay: "-2.50s" }}>{"7"}</span><span className="ov400-c" style={{ animationDelay: "-2.00s" }}>{"8"}</span><span className="ov400-c" style={{ animationDelay: "-1.50s" }}>{"9"}</span><span className="ov400-c" style={{ animationDelay: "-1.00s" }}>{"10"}</span></div>
-      </div>
+      <svg viewBox="0 0 380 150">
+        {blocks.map((b, i) => <g key={i}><rect className={"bx hl k" + i} x={20 + i * 180} y="20" width="160" height="60" rx="10" /><text className="tx" x={100 + i * 180} y="46">{b[0]}</text><text className="dm" x={100 + i * 180} y="64">{b[1]}</text></g>)}
+        <text className="dm" x="190" y="112">n = 11: 9 digits used by 1-digit numbers, position 11 is in 10</text>
+        <text className="dm" x="190" y="132">the 2nd digit of 10 is 0</text>
+      </svg>
       <div className="ov400-caps">
-        <span className="ov400-cap" style={{ animationDelay: "-0.00s" }}>{"Count digits by length"}</span>
-        <span className="ov400-cap" style={{ animationDelay: "-4.00s" }}>{"Skip whole blocks"}</span>
-        <span className="ov400-cap" style={{ animationDelay: "-2.00s" }}>{"Pick digit inside number"}</span>
+        <span className="ov400-cap">One-digit numbers use 9 positions; position 11 is past them</span>
+        <span className="ov400-cap k1">Skip into two-digit numbers: position 2 inside the block, which starts at 10</span>
+        <span className="ov400-cap k2">The digit at that position of 10 is 0: the answer is 0</span>
       </div>
-      <div className="ov400-goal">{"Goal: Digit at position n"}</div>
+      <div className="ov400-goal">Goal: digit at position n in the sequence 1 2 3 ... without building the string</div>
     </div>
   );
 }

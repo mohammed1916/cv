@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import IndexedSequence from "../../components/shared/IndexedSequence";
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RecurrenceGrid from "../../components/shared/RecurrenceGrid";
@@ -63,7 +64,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function Problem2963() {
-  return <GuidedProblemWorkspace
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
     definition={definition}
     renderVisual={renderStep} edgeCases={edgeCases}
     renderReasoning={({ step }) => <p>{step.message}</p>} />;

@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function CountInversions() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Building a permutation left to right, a new value can be larger than all but k earlier values, which adds exactly k inversions for k from 0 to i.</p>
     <p>A requirement on a prefix keeps only the counts that match it, so the table after the last position counts the valid permutations.</p>
   </>} />

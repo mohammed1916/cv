@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import MagicalLayersView from './MagicalLayersView'
@@ -36,7 +37,7 @@ const edgeCases = {
 }
 
 export default function FindSumOfArrayProductOfMagicalSequences() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Only how many times each index appears matters to the sum of powers of two, so decide those counts one index at a time, exactly like adding binary numbers from the lowest position up.</p>
     <p>Holding t copies of 2^i plus an incoming carry leaves the low bit of that total at position i and sends the rest up. Each decided position can add at most one set bit, so the state is copies used, carry and set bits.</p>
     <p>The weight merges all sequences that share a state: C(remaining, t) picks which sequence positions hold index i, and nums[i]^t is what they multiply in. After the last index, the carry has nowhere to merge, so its own set bits count too.</p>

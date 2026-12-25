@@ -1,49 +1,35 @@
-import React from 'react'
+// Overview visual for Problem 3758: scan left to right, replace each spelled-out digit word with its digit, and jump past the letters it consumed.
+const GOAL = 'Replace each spelled-out digit word with its digit, scanning left to right'
 
-// Overview visual for Problem 3758: a looping picture of the task, with invented labels only.
-const T = ["one","two","x","three"]
-const INPUT = "spelled-out digits"
-const GOAL = "Replace digit words with digits"
+const TOKENS = [['two', '2'], ['x', 'x'], ['nine', '9']]
 
 export default function OverviewVisual() {
   return (
     <div className="ov3758" role="img" aria-label={GOAL}>
       <style>{`
-.ov3758{display:grid;gap:10px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13px}
-.ov3758 .in{justify-self:start;font-family:monospace;color:var(--text-dim);border:1px dashed var(--border);border-radius:6px;padding:2px 8px}
-.ov3758 .stage{display:flex;justify-content:center;min-height:60px;align-items:center}
+.ov3758{display:grid;gap:8px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13px}
+.ov3758 svg{width:100%;max-width:440px;height:auto;justify-self:center}
+.ov3758 .cell{fill:var(--surface);stroke:var(--border)}
+.ov3758 .word{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);animation:ov3758-word 7s steps(1,end) infinite}
+@keyframes ov3758-word{0%,35%{opacity:1}40%,100%{opacity:.4}}
+.ov3758 .txt{font:600 13px monospace;fill:var(--text);text-anchor:middle;dominant-baseline:middle}
+.ov3758 .lbl{font:12px sans-serif;fill:var(--text-dim);text-anchor:middle}
+.ov3758 .cap{text-align:center;color:var(--text-dim);min-height:1.4em}
 .ov3758 .goal{color:var(--primary);font-weight:600;text-align:center}
-.ov3758 .chip{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:30px;padding:0 6px;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-family:monospace;font-size:12px;box-sizing:border-box}
-@keyframes ov3758-on{0%,100%{background:var(--surface);border-color:var(--border)}20%,50%{background:color-mix(in srgb,var(--primary) 35%,transparent);border-color:var(--primary)}}
-.ov3758 .row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center;position:relative}
-.ov3758 .on{animation:ov3758-on 3.40s ease-in-out infinite}
-.ov3758 .col{display:flex;flex-direction:column-reverse;gap:6px;align-items:center}
-.ov3758 .col .chip{min-width:80px}
-.ov3758 .grid{display:grid;gap:6px;justify-content:center}
-.ov3758 .tree{display:flex;flex-direction:column;gap:6px;align-items:center}
-.ov3758 .lvl{display:flex;gap:10px;justify-content:center}
-.ov3758 .arr{color:var(--text-dim)}
-.ov3758 .dot{position:absolute;left:0;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--primary);animation:ov3758-dot 3.40s linear infinite}
-.ov3758 .row{position:relative}
-@keyframes ov3758-dot{from{left:0%}to{left:95%}}
-.ov3758 .col2{display:flex;flex-direction:column;gap:8px;align-items:center}
-.ov3758 .mid{color:var(--text-dim);font-size:12px}
-.ov3758 .piece{display:inline-block;padding:4px 8px;border-radius:6px;background:color-mix(in srgb,var(--primary) 18%,transparent);border:1px solid var(--primary);font-family:monospace;font-size:12px;animation:ov3758-split 3.40s ease-in-out infinite}
-@keyframes ov3758-split{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes ov3758-push{0%{opacity:0;transform:translateY(-10px)}12%,70%{opacity:1;transform:none}85%,100%{opacity:.15;transform:none}}
-.ov3758 .bar{display:flex;align-items:center;gap:8px;width:100%}
-.ov3758 .bl{min-width:44px;font-family:monospace;font-size:12px;color:var(--text-dim)}
-.ov3758 .bfill{display:block;height:10px;border-radius:5px;background:var(--primary)}
-@keyframes ov3758-grow{0%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}
-.ov3758 .bfill{transform-origin:left}
-.ov3758 .zig{display:flex;align-items:flex-end;gap:8px;height:90px}
-.ov3758 .zcol{display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%}
-.ov3758 .zbar{display:block;width:18px;background:var(--primary);border-radius:4px;animation:ov3758-zig 3.40s ease-in-out infinite;transform-origin:bottom}
-@keyframes ov3758-zig{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
-@media (prefers-reduced-motion: reduce){.ov3758 *{animation:none!important}}
+@media (prefers-reduced-motion: reduce){.ov3758 *{animation:none!important}.ov3758 .word{opacity:1}}
 `}</style>
-      <div className="in">{INPUT}</div>
-      <div className="stage"><div className="row">{T.map((t, i) => <React.Fragment key={i}>{i > 0 && <span className="arr">→</span>}<span className="chip on" style={{animationDelay:(i * 0.5).toFixed(2)+'s'}}>{t}</span></React.Fragment>)}<span className="dot" /></div></div>
+      <svg viewBox="0 0 440 150" aria-hidden="true">
+        <text className="lbl" x="220" y="14">Scan: a digit word becomes its digit and the cursor jumps past it</text>
+        {TOKENS.map(([w, d], i) => (
+          <g key={i}>
+            <rect className={d === 'x' ? 'cell' : 'word'} x={30 + i * 140} y="36" width="120" height="36" rx="6" />
+            <text className="txt" x={90 + i * 140} y="54">{w} to {d}</text>
+          </g>
+        ))}
+        <text className="lbl" x="220" y="104">Output: 2 x 9 becomes "2x9" once each word is read as a whole</text>
+        <text className="lbl" x="220" y="128">The cursor never re-reads letters it already consumed</text>
+      </svg>
+      <div className="cap">Each recognised word is swapped for its digit and the scan resumes after it.</div>
       <div className="goal">{GOAL}</div>
     </div>
   )

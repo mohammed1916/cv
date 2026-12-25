@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python, pythonLineMap, examples } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   question: "Apply a discount to every nth customer's bill in a shop checkout.",
@@ -21,7 +22,7 @@ const definition = {
 }
 
 export default function ApplyDiscountEveryNOrders() {
-  return <GuidedProblemWorkspace definition={definition}
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />}
     renderVisual={({ run, step }) => <>
       <IndexedSequence label="Customers in order" length={run.input.orders.length} active={step.k}
         valueAt={i => (step.bills[i] !== undefined ? step.bills[i] : '...')}

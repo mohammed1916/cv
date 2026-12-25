@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import HashMapView from '../../components/shared/HashMapView'
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function SmallestMissingMex() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Adding or subtracting value keeps a number’s remainder mod value fixed, so the numbers are sorted into remainder groups.</p>
     <p>Building 0, 1, 2, and so on, each target uses one number from its remainder group. The first target whose group is empty is the largest achievable answer.</p>
   </>} />

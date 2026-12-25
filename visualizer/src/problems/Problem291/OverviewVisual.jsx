@@ -1,30 +1,41 @@
 export default function OverviewVisual() {
+  const segs = [["a", "red"], ["b", "blue"], ["a", "red"], ["b", "blue"]];
   return (
-    <div className="ov291" role="img" aria-label={"Pattern fits text"}>
+    <div className="ov291" role="img" aria-label="Backtrack over the pattern: each new letter takes the next piece of the text; if a choice fails later, undo it and try a longer piece">
       <style>{`
-.ov291 { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px; color: var(--text); font-size: 14px; }
-.ov291-title { font-weight: 600; }
-.ov291-board { display: flex; flex-direction: column; gap: 6px; align-items: center; }
-.ov291-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; }
-.ov291-c { min-width: 34px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface2); font-family: ui-monospace, monospace; text-align: center; animation: ov291-lit 4.0s infinite; }
-.ov291-arr { color: var(--text-dim); }
-.ov291-caps { display: grid; justify-items: center; min-height: 1.5em; color: var(--text-dim); }
-.ov291-cap { grid-area: 1 / 1; opacity: 0; animation: ov291-cap 4.0s infinite; }
-.ov291-goal { color: var(--primary); font-weight: 600; }
-@keyframes ov291-lit { 0% { background: color-mix(in srgb, var(--primary) 40%, transparent); border-color: var(--primary); } 10.0% { background: color-mix(in srgb, var(--primary) 40%, transparent); border-color: var(--primary); } 11.0%, 100% { background: var(--surface2); border-color: var(--border); } }
-@keyframes ov291-cap { 0% { opacity: 1; } 30% { opacity: 1; } 34%, 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .ov291 .ov291-c, .ov291 .ov291-cap { animation: none; } .ov291 .ov291-cap { opacity: 0; } .ov291 .ov291-cap:first-child { opacity: 1; } }
+.ov291 { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px; color: var(--text); font-size: 13px; }
+.ov291 svg { width: 100%; max-width: 520px; height: auto; overflow: visible; }
+.ov291 .tx { fill: var(--text); font: 600 13px ui-monospace, monospace; text-anchor: middle; }
+.ov291 .dm { fill: var(--text-dim); font: 11px system-ui, sans-serif; text-anchor: middle; }
+.ov291 .bx { fill: var(--surface2); stroke: var(--border); stroke-width: 1.5; }
+.ov291 .ln { stroke: var(--text-dim); stroke-width: 1.5; fill: none; }
+.ov291 .hl { fill: color-mix(in srgb, var(--primary) 35%, transparent); stroke: var(--primary); stroke-width: 2; opacity: 0.35; animation: ov291-hl 6s infinite; }
+.ov291 .k0 { animation-delay: 0s; } .ov291 .k1 { animation-delay: 2s; } .ov291 .k2 { animation-delay: 4s; }
+.ov291 .mv { fill: var(--primary); animation: ov291-hl 6s infinite; opacity: 0.35; }
+.ov291-caps { display: grid; justify-items: center; min-height: 1.4em; }
+.ov291-cap { grid-area: 1 / 1; opacity: 0; color: var(--text-dim); text-align: center; animation: ov291-cap 6s infinite; }
+.ov291-cap.k1 { animation-delay: 2s; } .ov291-cap.k2 { animation-delay: 4s; }
+.ov291-goal { color: var(--primary); font-weight: 600; text-align: center; }
+@keyframes ov291-hl { 0% { opacity: 0.35; } 5%, 28% { opacity: 1; } 33%, 100% { opacity: 0.35; } }
+@keyframes ov291-cap { 0% { opacity: 0; } 2%, 28% { opacity: 1; } 33%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ov291 .hl, .ov291 .mv, .ov291-cap { animation: none; }
+  .ov291 .hl, .ov291 .mv { opacity: 1; }
+  .ov291-caps { display: flex; flex-direction: column; }
+  .ov291-cap { grid-area: auto; opacity: 1; }
+}
 `}</style>
-      <div className="ov291-title">{"Pattern fits text"}</div>
-      <div className="ov291-board">
-          <div className="ov291-row"><span className="ov291-c" style={{ animationDelay: "-3.50s" }}>{"a"}</span><span className="ov291-c" style={{ animationDelay: "-3.00s" }}>{"b"}</span><span className="ov291-c" style={{ animationDelay: "-2.50s" }}>{"a"}</span></div>
-      </div>
+      <svg viewBox="0 0 380 150">
+        {segs.map((s, i) => <g key={i}><rect className={"bx hl k" + Math.min(i, 2)} x={10 + i * 90} y="20" width="80" height="40" rx="8" /><text className="tx" x={50 + i * 90} y="38">{s[0]}</text><text className="dm" x={50 + i * 90} y="54">{s[1]}</text></g>)}
+        <text className="dm" x="190" y="100">text "redblueredblue" split into red, blue, red, blue</text>
+        <text className="dm" x="190" y="120">a = red and b = blue are both unique and consistent</text>
+      </svg>
       <div className="ov291-caps">
-        <span className="ov291-cap" style={{ animationDelay: "-0.00s" }}>{"Try splitting the text"}</span>
-        <span className="ov291-cap" style={{ animationDelay: "-2.67s" }}>{"Map letters to pieces"}</span>
-        <span className="ov291-cap" style={{ animationDelay: "-1.33s" }}>{"Backtrack on conflicts"}</span>
+        <span className="ov291-cap">Letter a takes the prefix "red"; the search continues with the rest</span>
+        <span className="ov291-cap k1">Letter b takes "blue"; a later a must again be "red", so the choice holds</span>
+        <span className="ov291-cap k2">Each reuse matches its earlier choice: the pattern can be satisfied</span>
       </div>
-      <div className="ov291-goal">{"Goal: Pattern fits text?"}</div>
+      <div className="ov291-goal">Goal: find any split of the string that matches the pattern one-to-one</div>
     </div>
   );
 }

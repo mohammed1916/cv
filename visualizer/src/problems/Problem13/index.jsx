@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import { RomanToIntegerScene } from "./RomanToIntegerVisualizer";
 import { code, python, pythonLineMap, parseInput, buildTrace } from "./algorithm";
@@ -36,7 +37,7 @@ const definition = {
 
 export default function RomanToIntegerVisualizer() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={({ run, step }) => <RomanToIntegerScene s={run.input} step={step} />}
       renderReasoning={({ step }) => <p>{step.explanation ?? step.message}</p>}

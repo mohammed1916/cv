@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import BitCounterView from './BitCounterView'
@@ -37,7 +38,7 @@ const edgeCases = {
 }
 
 export default function OnceTwice() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Treat each bit position as a small counter that runs 0, 1, 2, 0. Values seen three times add a multiple of 3 to every column, so they erase themselves. Only the two special values leave anything behind.</p>
     <p>A column can still mislead. If both special values have a 1 there, the counts are 1 and 2, the total is 3 and the column reads 0. So one pass only reveals where the two values differ, not the values themselves.</p>
     <p>That is enough. Pick one differing bit and split the array by it. Equal values stay together, so each group keeps its triples and exactly one special value. Nothing can cancel inside a group: the once value appears in that group's ones mask and the twice value in its twos mask.</p>

@@ -1,5 +1,6 @@
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual';
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -51,6 +52,7 @@ const edgeCases = {
 
 export default function WizardStrength() {
   return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+      renderOverview={() => <OverviewVisual />}
     <p>Each group's total strength is its weakest member times its sum. Count each group once by giving it to its leftmost weakest wizard.</p>
     <p>For a wizard, the groups where it is that weakest member start between its left boundary and itself, and end between itself and its right boundary. Prefix sums of prefix sums give the sum of all those group sums in constant time.</p>
   </>} />

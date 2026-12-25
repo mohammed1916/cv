@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import LeagueTableView from './LeagueTableView'
 import { template } from './templates'
 import edgeCaseData from './edgeCaseData.json'
@@ -51,7 +52,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function PremierLeagueTableRankingIII() {
-  return <GuidedProblemWorkspace template={template} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} template={template} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Points and goal difference come from one row alone, so they are worked out first. Position depends on the other teams in the season, so it needs a window function.</p>
     <p><code>PARTITION BY season_id</code> restarts the numbering each season. The window's <code>ORDER BY</code> is the tie-break ladder: a lower rung is only read when every rung above it is tied.</p>
     <p>The outer <code>ORDER BY</code> arranges the output and is separate from the window ordering that assigned the positions.</p>

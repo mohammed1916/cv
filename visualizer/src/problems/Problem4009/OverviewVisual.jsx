@@ -1,11 +1,40 @@
+const CSS = `
+.ov4009{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov4009 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov4009-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4009-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4009-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov4009-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov4009-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov4009-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov4009-s{opacity:0;animation:ov4009-w 16s infinite}
+.ov4009-c0{animation-delay:0s}
+.ov4009-c1{animation-delay:4s}
+.ov4009-c2{animation-delay:8s}
+.ov4009-c3{animation-delay:12s}
+@keyframes ov4009-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov4009 *{animation:none!important}.ov4009-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
   return (
-    <figure className="ov-4009" aria-label={"Overview of problem 4009: Minimise the longest wait"}>
-      <style>{".ov-4009{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-4009 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-4009 .ov4009-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-4009 .ov4009-hl{fill:var(--primary);opacity:.25}\n.ov-4009 .ov4009-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-4009 .ov4009-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-4009 .ov4009-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-4009 .ov4009-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-4009 .ov4009-bar{fill:var(--primary);opacity:.8}\n.ov-4009 .ov4009-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-4009 .ov4009-edge,.ov-4009 .ov4009-axis,.ov-4009 .ov4009-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-4009 .ov4009-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-4009 .ov4009-cursor{stroke:var(--primary);stroke-width:2}\n.ov-4009 .ov4009-n0,.ov-4009 .ov4009-n1,.ov-4009 .ov4009-n2,.ov-4009 .ov4009-n3,.ov-4009 .ov4009-n4,.ov-4009 .ov4009-n5,.ov-4009 .ov4009-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-4009 *{animation:none!important}}\n@keyframes ov4009-draw{0%{stroke-dashoffset:1}45%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:.2}}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <line x1="112" y1="36" x2="208" y2="36" pathLength="1" className="ov4009-wire" style={{animation:'ov4009-draw 2.8s 0s ease-in-out infinite'}}/><rect x="30" y="23" width="82" height="26" rx="5" className="ov4009-cell"/><text x="71" y="40" className="ov4009-t">{"car 1"}</text><rect x="208" y="23" width="82" height="26" rx="5" className="ov4009-cell"/><text x="249" y="40" className="ov4009-t">{"pump A"}</text><line x1="112" y1="122" x2="208" y2="122" pathLength="1" className="ov4009-wire" style={{animation:'ov4009-draw 2.8s 0.3s ease-in-out infinite'}}/><rect x="30" y="109" width="82" height="26" rx="5" className="ov4009-cell"/><text x="71" y="126" className="ov4009-t">{"car 2"}</text><rect x="208" y="109" width="82" height="26" rx="5" className="ov4009-cell"/><text x="249" y="126" className="ov4009-t">{"pump B"}</text><text x="160" y="146" className="ov4009-cap">{"take the free dispenser"}</text>
+    <figure className="ov4009" aria-label="Cars take turns choosing one of two dispensers, waiting in a queue; the longest wait is minimised">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        <rect className="ov4009-b" x={24} y={40} width={80} height={44} rx={8} />
+        <text className="ov4009-t" x={64} y={62}>dispenser A</text>
+        <rect className="ov4009-b" x={216} y={40} width={80} height={44} rx={8} />
+        <text className="ov4009-t" x={256} y={62}>dispenser B</text>
+        <rect className="ov4009-s ov4009-c1 ov4009-hi" x={130} y={44} width={60} height={36} rx={18} />
+        <text className="ov4009-d ov4009-s ov4009-c1" x={160} y={34}>car 1 picks A</text>
+        <rect className="ov4009-hi ov4009-s ov4009-c2" x={130} y={92} width={60} height={36} rx={18} />
+        <text className="ov4009-d ov4009-s ov4009-c2" x={160} y={144}>car 2 picks B</text>
+        <text className="ov4009-cap ov4009-s ov4009-c0" x={160} y={172}>Cars take turns choosing a dispenser with fuel</text>
+        <text className="ov4009-cap ov4009-s ov4009-c1" x={160} y={172}>Each car waits for its chosen dispenser</text>
+        <text className="ov4009-cap ov4009-s ov4009-c3 ov4009-e" x={160} y={172}>Goal: serve most cars, then minimise the longest wait</text>
       </svg>
-      <figcaption>{"Minimise the longest wait"}</figcaption>
+      <figcaption>Cars take turns, in order, choosing one of two fuel dispensers with enough fuel; a car then waits for its dispenser, and the next car may choose once it starts. First serve as many cars as possible, then among those plans minimise the longest wait.</figcaption>
     </figure>
   )
 }

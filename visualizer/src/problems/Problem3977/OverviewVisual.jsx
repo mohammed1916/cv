@@ -1,11 +1,40 @@
+const CSS = `
+.ov3977{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3977 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3977-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3977-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3977-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3977-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3977-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3977-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3977-s{opacity:0;animation:ov3977-w 16s infinite}
+.ov3977-c0{animation-delay:0s}
+.ov3977-c1{animation-delay:4s}
+.ov3977-c2{animation-delay:8s}
+.ov3977-c3{animation-delay:12s}
+@keyframes ov3977-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3977 *{animation:none!important}.ov3977-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
   return (
-    <figure className="ov-3977" aria-label={"Overview of problem 3977: Fastest arrival within power limits"}>
-      <style>{".ov-3977{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3977 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3977 .ov3977-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3977 .ov3977-hl{fill:var(--primary);opacity:.25}\n.ov-3977 .ov3977-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3977 .ov3977-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3977 .ov3977-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3977 .ov3977-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3977 .ov3977-bar{fill:var(--primary);opacity:.8}\n.ov-3977 .ov3977-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3977 .ov3977-edge,.ov-3977 .ov3977-axis,.ov-3977 .ov3977-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3977 .ov3977-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3977 .ov3977-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3977 .ov3977-n0,.ov-3977 .ov3977-n1,.ov-3977 .ov3977-n2,.ov-3977 .ov3977-n3,.ov-3977 .ov3977-n4,.ov-3977 .ov3977-n5,.ov-3977 .ov3977-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3977 *{animation:none!important}}\n@keyframes ov3977-fl0{0%{opacity:.3}0%{opacity:.3}6%{opacity:1}100%{opacity:1}}.ov3977-f0{animation:ov3977-fl0 4.1s linear infinite}@keyframes ov3977-fl1{0%{opacity:.3}33.33%{opacity:.3}39.33%{opacity:1}100%{opacity:1}}.ov3977-f1{animation:ov3977-fl1 4.1s linear infinite}@keyframes ov3977-fl2{0%{opacity:.3}66.67%{opacity:.3}72.67%{opacity:1}100%{opacity:1}}.ov3977-f2{animation:ov3977-fl2 4.1s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <rect x="12" y="48" width="88" height="48" rx="6" className="ov3977-cell ov3977-f0"/><text x="56" y="76" className="ov3977-t">{"Take an edge"}</text><path d="M101 72 h8" className="ov3977-arrow"/><rect x="110" y="48" width="88" height="48" rx="6" className="ov3977-cell ov3977-f1"/><text x="154" y="76" className="ov3977-t">{"Drain power"}</text><path d="M199 72 h8" className="ov3977-arrow"/><rect x="208" y="48" width="88" height="48" rx="6" className="ov3977-cell ov3977-f2"/><text x="252" y="76" className="ov3977-t">{"Earliest arrival"}</text><text x="160" y="124" className="ov3977-cap">{"step by step"}</text>
+    <figure className="ov3977" aria-label="Directed travel drains power at each departure, tracking time and remaining power together">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        <circle className="ov3977-b" cx={50} cy={90} r={18} /><text className="ov3977-t" x={50} y={90}>S</text>
+        <circle className="ov3977-b" cx={160} cy={50} r={18} /><text className="ov3977-t" x={160} y={50}>M</text>
+        <circle className="ov3977-b" cx={270} cy={90} r={18} /><text className="ov3977-t" x={270} y={90}>T</text>
+        <path className="ov3977-hi ov3977-s ov3977-c1" d="M68 84 L142 56" fill="none" strokeWidth={3} />
+        <text className="ov3977-d ov3977-s ov3977-c1" x={96} y={58}>leave S: power 10 to 7, time 2</text>
+        <path className="ov3977-hi ov3977-s ov3977-c2" d="M178 56 L252 84" fill="none" strokeWidth={3} />
+        <text className="ov3977-d ov3977-s ov3977-c2" x={226} y={130}>leave M: power 7 to 4, time 5</text>
+        <text className="ov3977-cap ov3977-s ov3977-c0" x={160} y={160}>Start at S with full power</text>
+        <text className="ov3977-cap ov3977-s ov3977-c1" x={160} y={160}>Each departure drains power from where you leave</text>
+        <text className="ov3977-cap ov3977-s ov3977-c2" x={160} y={160}>Keep the fastest arrival with the most power</text>
+        <text className="ov3977-cap ov3977-s ov3977-c3 ov3977-e" x={160} y={178}>Goal: earliest arrival at T with its power left</text>
       </svg>
-      <figcaption>{"Fastest arrival within power limits"}</figcaption>
+      <figcaption>Travel along directed edges. Each departure drains power from the vertex you leave, so track time and remaining power together and report the fastest arrival with the most power left.</figcaption>
     </figure>
   )
 }

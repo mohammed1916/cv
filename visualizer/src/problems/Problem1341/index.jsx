@@ -1,5 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases,
@@ -33,7 +34,7 @@ function RowTable({ label, rows }) {
 }
 
 export default function MovieRating() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ step }) => <>
     <RowTable label="Current rows" rows={step.rows} />
     {step.phase === 'output' && <p>Result rows: {step.rows.map(r => r.results).join(', ') || 'none'}</p>}
   </>} renderReasoning={() => <>

@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '1433',
@@ -59,7 +60,7 @@ const edgeCases = {
 }
 
 export default function CanBreak() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Sort, then compare position by position:</strong> the sorted order pairs the smallest letter of one word with the smallest of the other.</p>
     <p><strong>Either direction:</strong> one word breaks the other when every sorted letter of it is at least the matching letter of the other word.</p>
   </>} />

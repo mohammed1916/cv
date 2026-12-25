@@ -1,29 +1,34 @@
 const css = `
-.ov2742{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2742 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2742 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2742 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2742-pulse 2.4s ease-in-out infinite}
-.ov2742 .arrow{color:var(--text-dim)}
-.ov2742 .lbl{color:var(--text-dim);font-size:12px}
-.ov2742 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2742 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2742 .move{animation:ov2742-move 2.6s ease-in-out infinite}
-.ov2742 .drop{animation:ov2742-drop 2.6s ease-in infinite}
-.ov2742 .blink{animation:ov2742-blink 2s steps(2,start) infinite}
-@keyframes ov2742-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2742-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2742-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2742-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2742 *{animation:none!important}}
+.ov2742{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2742 .goal{color:var(--text-dim);font-size:12px}
+.ov2742 .stack{display:grid;justify-items:center}
+.ov2742 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2742 .walls{display:flex;gap:4px;font-size:12px}
+.ov2742 .w{width:44px;padding:4px 0;text-align:center;border:1px solid var(--border);border-radius:4px;background:var(--surface2)}
+.ov2742 .paid{border-color:var(--primary);color:var(--primary);animation:ov2742-paid 9s infinite}
+.ov2742 .free{border-style:dashed;color:var(--text-dim);animation:ov2742-free 9s infinite}
+.ov2742 .s1{animation:ov2742-s1 9s infinite}
+.ov2742 .s2{animation:ov2742-s2 9s infinite}
+.ov2742 .s3{animation:ov2742-s3 9s infinite}
+@keyframes ov2742-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2742-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2742-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2742-paid{0%,30%{opacity:.4}40%,100%{opacity:1}}
+@keyframes ov2742-free{0%,50%{opacity:1}60%,100%{opacity:.5}}
+@media (prefers-reduced-motion: reduce){.ov2742 *{animation:none!important}.ov2742 .s2,.ov2742 .s3{display:none}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2742" role="img" aria-label="Painting walls with a free helper">
+    <div className="ov2742" role="img" aria-label="Choosing paid walls that cover themselves plus the time-matched free walls">
       <style>{css}</style>
-      <div className="r"><div className="r"><span className="c hot ">W1 $2</span><span className="c hot ">W2 $3</span><span className="c ">W3 $1</span></div></div>
-      <div className="r"><span className="c move">paid wall covers itself + free walls</span></div>
-      <div className="lbl">pick walls so every wall is covered at least once</div>
+      <div className="stack">
+        <div className="s1">Each wall has a paint cost and a painting time</div>
+        <div className="s2">A paid wall also covers that many other walls for free</div>
+        <div className="s3">Choose the cheapest set that covers every wall</div>
+      </div>
+      <div className="walls"><span className="w paid">wall 1 · 3</span><span className="w free">wall 2</span><span className="w free">wall 3</span></div>
+      <div className="goal">Goal: the minimum cost to paint all walls</div>
     </div>
   )
 }

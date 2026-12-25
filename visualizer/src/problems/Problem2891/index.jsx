@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MethodChainView from './MethodChainView'
 import { meta } from './meta'
@@ -28,7 +29,7 @@ const edgeCases = {
 }
 
 export default function MethodChaining() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Each pandas call hands back a new DataFrame, so the next call can attach directly to it and no temporary variable is needed.</p>
     <p>The order of the links matters. Filtering first means the sort touches fewer rows, and the name column can only go last because the sort still needs weight.</p>
   </>} />

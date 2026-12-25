@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -55,7 +56,7 @@ const edgeCases = {
 }
 
 export default function MinimumRectanglesToCoverPoints() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Heights never matter, so each rectangle is just an interval of width w on the x axis.</p>
     <p>Starting from the leftmost uncovered x makes that rectangle reach as far right as possible, which leaves the most room for later points.</p>
   </>} />

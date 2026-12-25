@@ -1,11 +1,43 @@
+const CSS = `
+.ov3999{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3999 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3999-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3999-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3999-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3999-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3999-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3999-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3999-s{opacity:0;animation:ov3999-w 16s infinite}
+.ov3999-c0{animation-delay:0s}
+.ov3999-c1{animation-delay:4s}
+.ov3999-c2{animation-delay:8s}
+.ov3999-c3{animation-delay:12s}
+@keyframes ov3999-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3999 *{animation:none!important}.ov3999-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
+  const words = ['abab', 'baba', 'cd']
   return (
-    <figure className="ov-3999" aria-label={"Overview of problem 3999: Count groups of equivalent words"}>
-      <style>{".ov-3999{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3999 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3999 .ov3999-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3999 .ov3999-hl{fill:var(--primary);opacity:.25}\n.ov-3999 .ov3999-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3999 .ov3999-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3999 .ov3999-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3999 .ov3999-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3999 .ov3999-bar{fill:var(--primary);opacity:.8}\n.ov-3999 .ov3999-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3999 .ov3999-edge,.ov-3999 .ov3999-axis,.ov-3999 .ov3999-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3999 .ov3999-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3999 .ov3999-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3999 .ov3999-n0,.ov-3999 .ov3999-n1,.ov-3999 .ov3999-n2,.ov-3999 .ov3999-n3,.ov-3999 .ov3999-n4,.ov-3999 .ov3999-n5,.ov-3999 .ov3999-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3999 *{animation:none!important}}\n@keyframes ov3999-fl0{0%{opacity:.3}0%{opacity:.3}6%{opacity:1}100%{opacity:1}}.ov3999-f0{animation:ov3999-fl0 4.1s linear infinite}@keyframes ov3999-fl1{0%{opacity:.3}33.33%{opacity:.3}39.33%{opacity:1}100%{opacity:1}}.ov3999-f1{animation:ov3999-fl1 4.1s linear infinite}@keyframes ov3999-fl2{0%{opacity:.3}66.67%{opacity:.3}72.67%{opacity:1}100%{opacity:1}}.ov3999-f2{animation:ov3999-fl2 4.1s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <rect x="12" y="48" width="88" height="48" rx="6" className="ov3999-cell ov3999-f0"/><text x="56" y="76" className="ov3999-t">{"Split even and odd"}</text><path d="M101 72 h8" className="ov3999-arrow"/><rect x="110" y="48" width="88" height="48" rx="6" className="ov3999-cell ov3999-f1"/><text x="154" y="76" className="ov3999-t">{"Rotate parts"}</text><path d="M199 72 h8" className="ov3999-arrow"/><rect x="208" y="48" width="88" height="48" rx="6" className="ov3999-cell ov3999-f2"/><text x="252" y="76" className="ov3999-t">{"Group words"}</text><text x="160" y="124" className="ov3999-cap">{"step by step"}</text>
+    <figure className="ov3999" aria-label="Each word split into even and odd position letters, rotated to a canonical form, and words sharing a form grouped">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        {words.map((w, i) => (
+          <g key={w}>
+            <rect className="ov3999-b" x={24} y={22 + i * 38} width={80} height={28} rx={6} />
+            <text className="ov3999-t" x={64} y={36 + i * 38}>{w}</text>
+            <text className="ov3999-d" x={150} y={36 + i * 38}>{i < 2 ? 'same group' : 'own group'}</text>
+          </g>
+        ))}
+        <rect className="ov3999-hi ov3999-s ov3999-c1" x={130} y={22} width={100} height={66} rx={8} />
+        <text className="ov3999-d ov3999-s ov3999-c2" x={160} y={116}>abab and baba share one canonical pair</text>
+        <text className="ov3999-cap ov3999-s ov3999-c0" x={160} y={150}>Split each word into even and odd letters</text>
+        <text className="ov3999-cap ov3999-s ov3999-c1" x={160} y={150}>Rotate each part to its smallest rotation</text>
+        <text className="ov3999-cap ov3999-s ov3999-c2" x={160} y={150}>Equal canonical pairs form one group</text>
+        <text className="ov3999-cap ov3999-s ov3999-c3 ov3999-e" x={160} y={172}>Goal: number of groups</text>
       </svg>
-      <figcaption>{"Count groups of equivalent words"}</figcaption>
+      <figcaption>Split each word into its even-position and odd-position letters, and rotate each part independently. Each word maps to a canonical pair of smallest rotations, and words sharing a pair form one group.</figcaption>
     </figure>
   )
 }

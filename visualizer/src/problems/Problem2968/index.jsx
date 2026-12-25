@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import FrequencyScoreView from './FrequencyScoreView'
 import { buildTrace, code, parseInput, phases, python } from './algorithm'
@@ -42,7 +43,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function ApplyOperationsToMaximizeFrequencyScore() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>To make a group of values equal, every value should move as little as possible, so the group should be values that sit next to each other once sorted. A gap in the group could always be swapped for a closer value.</p>
     <p>For a fixed block, the median is the cheapest target: moving the target away from it adds more moves on one side than it saves on the other. The gaps drawn on the bars are exactly those moves.</p>
     <p>Dropping the leftmost value never raises the price of a window, so the left end only moves right. Prefix sums turn each gap total into one subtraction instead of a loop.</p>

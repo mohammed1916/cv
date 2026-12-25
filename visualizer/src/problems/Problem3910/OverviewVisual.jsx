@@ -1,11 +1,38 @@
+const CSS = `
+.ov3910{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3910 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3910-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3910-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3910-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3910-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3910-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3910-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3910-s{opacity:0;animation:ov3910-w 16s infinite}
+.ov3910-c0{animation-delay:0s}
+.ov3910-c1{animation-delay:4s}
+.ov3910-c2{animation-delay:8s}
+.ov3910-c3{animation-delay:12s}
+@keyframes ov3910-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3910 *{animation:none!important}.ov3910-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
   return (
-    <figure className="ov-3910" aria-label={"Overview of problem 3910: Count connected node sets with even sum"}>
-      <style>{".ov-3910{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3910 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3910 .ov3910-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3910 .ov3910-hl{fill:var(--primary);opacity:.25}\n.ov-3910 .ov3910-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3910 .ov3910-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3910 .ov3910-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3910 .ov3910-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3910 .ov3910-bar{fill:var(--primary);opacity:.8}\n.ov-3910 .ov3910-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3910 .ov3910-edge,.ov-3910 .ov3910-axis,.ov-3910 .ov3910-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3910 .ov3910-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3910 .ov3910-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3910 .ov3910-n0,.ov-3910 .ov3910-n1,.ov-3910 .ov3910-n2,.ov-3910 .ov3910-n3,.ov-3910 .ov3910-n4,.ov-3910 .ov3910-n5,.ov-3910 .ov3910-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3910 *{animation:none!important}}\n@keyframes ov3910-nd0{0%{opacity:.35}0%{opacity:.35}5%{opacity:1}100%{opacity:1}}.ov3910-n0{animation:ov3910-nd0 8.5s linear infinite}@keyframes ov3910-nd1{0%{opacity:.35}14.29%{opacity:.35}19.29%{opacity:1}100%{opacity:1}}.ov3910-n1{animation:ov3910-nd1 8.5s linear infinite}@keyframes ov3910-nd2{0%{opacity:.35}28.57%{opacity:.35}33.57%{opacity:1}100%{opacity:1}}.ov3910-n2{animation:ov3910-nd2 8.5s linear infinite}@keyframes ov3910-nd3{0%{opacity:.35}42.86%{opacity:.35}47.86%{opacity:1}100%{opacity:1}}.ov3910-n3{animation:ov3910-nd3 8.5s linear infinite}@keyframes ov3910-nd4{0%{opacity:.35}57.14%{opacity:.35}62.14%{opacity:1}100%{opacity:1}}.ov3910-n4{animation:ov3910-nd4 8.5s linear infinite}@keyframes ov3910-nd5{0%{opacity:.35}71.43%{opacity:.35}76.43%{opacity:1}100%{opacity:1}}.ov3910-n5{animation:ov3910-nd5 8.5s linear infinite}@keyframes ov3910-nd6{0%{opacity:.35}85.71%{opacity:.35}90.71%{opacity:1}100%{opacity:1}}.ov3910-n6{animation:ov3910-nd6 8.5s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <line x1="160" y1="24" x2="90" y2="64" className="ov3910-edge"/><line x1="160" y1="24" x2="230" y2="64" className="ov3910-edge"/><line x1="90" y1="64" x2="55" y2="108" className="ov3910-edge"/><line x1="90" y1="64" x2="125" y2="108" className="ov3910-edge"/><line x1="230" y1="64" x2="195" y2="108" className="ov3910-edge"/><line x1="230" y1="64" x2="265" y2="108" className="ov3910-edge"/><circle cx="160" cy="24" r="15" className="ov3910-cell ov3910-n0"/><text x="160" y="28" className="ov3910-t">{"1"}</text><circle cx="90" cy="64" r="15" className="ov3910-cell ov3910-n1"/><text x="90" y="68" className="ov3910-t">{"2"}</text><circle cx="230" cy="64" r="15" className="ov3910-cell ov3910-n2"/><text x="230" y="68" className="ov3910-t">{"3"}</text><circle cx="55" cy="108" r="15" className="ov3910-cell ov3910-n3"/><text x="55" y="112" className="ov3910-t">{"4"}</text><circle cx="125" cy="108" r="15" className="ov3910-cell ov3910-n4"/><text x="125" y="112" className="ov3910-t">{"5"}</text><circle cx="195" cy="108" r="15" className="ov3910-cell ov3910-n5"/><text x="195" y="112" className="ov3910-t">{"6"}</text><circle cx="265" cy="108" r="15" className="ov3910-cell ov3910-n6"/><text x="265" y="112" className="ov3910-t">{"7"}</text><text x="160" y="140" className="ov3910-cap">{"grow connected sets"}</text>
+    <figure className="ov3910" aria-label="Node subsets are tested for an even value sum, then for connectivity through kept edges">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        <path className="ov3910-ln" d="M70 60 L160 40 L250 60 L160 130 Z M70 60 L160 130 M250 60 L160 130" />
+        {[[70, 60], [160, 40], [250, 60], [160, 130]].map(([x, y], i) => (
+          <circle key={i} className="ov3910-b" cx={x} cy={y} r={14} />
+        ))}
+        <g className="ov3910-s ov3910-c1"><circle className="ov3910-hi" cx={70} cy={60} r={14} /><circle className="ov3910-hi" cx={160} cy={40} r={14} /><circle className="ov3910-hi" cx={160} cy={130} r={14} /><path className="ov3910-hi" d="M70 60 L160 40 M70 60 L160 130" fill="none" strokeWidth={2.5} /></g>
+        <text className="ov3910-d ov3910-s ov3910-c2" x={160} y={160}>sum is even: check that the chosen nodes connect</text>
+        <text className="ov3910-d ov3910-s ov3910-c3" x={160} y={160}>odd sum: rejected at once</text>
+        <text className="ov3910-cap ov3910-s ov3910-c0" x={160} y={178}>Pick a subset of nodes; keep only edges between them</text>
+        <text className="ov3910-cap ov3910-s ov3910-c1" x={160} y={178}>Subset chosen; its value sum sets the parity</text>
       </svg>
-      <figcaption>{"Count connected node sets with even sum"}</figcaption>
+      <figcaption>Enumerate induced node subsets, reject odd sums, and traverse retained edges to prove connectivity.</figcaption>
     </figure>
   )
 }

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import edgeCaseData from './edgeCaseData.json'
@@ -55,7 +56,7 @@ const edgeCases = {
 }
 
 export default function ShortestBusRoute() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Edges between the two stops form one arc of the loop. Everything else forms the opposite arc, so the two arcs together make the whole loop.</p>
     <p>Computing the loop total once gives the other arc by subtraction, so only one pass over the forward edges is needed.</p>
     <p>Stop order comes first: the lower stop is the start of the forward arc, so both arcs are read the same way whichever way the trip is given.</p>

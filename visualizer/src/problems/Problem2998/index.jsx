@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import DistanceLayers from './DistanceLayers'
@@ -54,7 +55,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function EqualWithOperations() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Each operation changes the value by one or divides it by 5 or 11, so a breadth-first search explores values in order of how many operations they need.</p>
     <p>The first time y is taken from the queue, its distance is the fewest operations. Values are kept inside a bounded range so the search finishes.</p>
   </>} />

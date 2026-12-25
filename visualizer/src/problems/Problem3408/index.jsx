@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function TaskManager() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Edits and removals leave their old heap entries in place. Each entry records the priority it was pushed with, so an entry is stale once the task's current priority differs or the task is gone.</p>
     <p>Ties on priority go to the higher task id, which the heap order gives directly.</p>
   </>} />

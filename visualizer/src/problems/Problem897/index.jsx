@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import TreeDiagram from '../../components/shared/TreeDiagram';
 import IndexedSequence from '../../components/shared/IndexedSequence';
@@ -46,6 +47,6 @@ const renderReasoning = ({ step }) => <>
 
 export default function Visualizer() {
   return (
-    <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={renderReasoning} />
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={renderReasoning} />
   );
 }

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -52,7 +53,7 @@ const edgeCases = {
 }
 
 export default function MinimumDeletionsAtMostK() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Keeping the most frequent letters removes the fewest characters, so only the top k letter counts matter.</p>
     <p>Every occurrence of a letter that is not kept is deleted, so the answer is the length of the string minus the kept total.</p>
   </>} />

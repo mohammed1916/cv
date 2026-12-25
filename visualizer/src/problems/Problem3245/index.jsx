@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { template } from './templates'
 import edgeCaseData from './edgeCaseData.json'
@@ -50,7 +51,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function AlternatingGroupsIII() {
-  return <GuidedProblemWorkspace template={template} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} template={template} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Two tiles are a good pair when their colours differ. A group of size s is s tiles with s minus 1 good pairs in a row.</p>
     <p>A run of r good pairs holds r minus s plus 2 such groups, and a fully alternating circle counts every start.</p>
   </>} />

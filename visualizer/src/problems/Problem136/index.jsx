@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import SingleNumberStory from "./SingleNumberStory";
@@ -30,7 +31,7 @@ const definition = {
 
 export default function SingleNumberVisualizer() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={({ run, step }) => (
         <SingleNumberStory story={run} step={step} stepIndex={Math.max(0, run.frames.indexOf(step))} />

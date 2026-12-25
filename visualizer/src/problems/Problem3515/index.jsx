@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import SubtreeRangeView from './SubtreeRangeView'
@@ -36,7 +37,7 @@ const edgeCases = {
 }
 
 export default function ShortestPathInAWeightedTree() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A tree has exactly one route from the root to each node, so a distance is simply the total of the edges on that route. No search is needed.</p>
     <p>Changing one edge shifts the distance of every node below it and of nothing else. Numbering nodes in visit order places each subtree in one unbroken run of positions, so that change becomes a range add.</p>
     <p>A Fenwick tree over the differences handles this with two point updates per range, and a distance is a prefix sum. Watch the strip: the first update raises everything from the start of the range, and the second brings the positions past the range back down.</p>

@@ -1,5 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '1343',
@@ -24,7 +25,7 @@ const definition = {
 }
 
 export default function WindowAverages() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ step }) => {
     const { arr, k, start, sum, target, count, ok } = step.snapshot
     const inWindow = i => start !== null && start !== undefined && i >= start && i < start + k
     return <>

@@ -1,11 +1,39 @@
+const CSS = `
+.ov3956{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3956 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3956-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3956-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3956-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3956-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3956-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3956-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3956-s{opacity:0;animation:ov3956-w 16s infinite}
+.ov3956-c0{animation-delay:0s}
+.ov3956-c1{animation-delay:4s}
+.ov3956-c2{animation-delay:8s}
+.ov3956-c3{animation-delay:12s}
+@keyframes ov3956-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3956 *{animation:none!important}.ov3956-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
   return (
-    <figure className="ov-3956" aria-label={"Overview of problem 3956: Max sum of m non-overlapping subarrays"}>
-      <style>{".ov-3956{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3956 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3956 .ov3956-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3956 .ov3956-hl{fill:var(--primary);opacity:.25}\n.ov-3956 .ov3956-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3956 .ov3956-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3956 .ov3956-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3956 .ov3956-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3956 .ov3956-bar{fill:var(--primary);opacity:.8}\n.ov-3956 .ov3956-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3956 .ov3956-edge,.ov-3956 .ov3956-axis,.ov-3956 .ov3956-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3956 .ov3956-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3956 .ov3956-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3956 .ov3956-n0,.ov-3956 .ov3956-n1,.ov-3956 .ov3956-n2,.ov-3956 .ov3956-n3,.ov-3956 .ov3956-n4,.ov-3956 .ov3956-n5,.ov-3956 .ov3956-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3956 *{animation:none!important}}\n@keyframes ov3956-grow{0%{transform:scaleY(.15)}45%,75%{transform:scaleY(1)}100%{transform:scaleY(.15)}}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <rect x="46" y="67.6" width="48" height="50.4" rx="4" className="ov3956-bar" style={{transformOrigin:'70px 118px',animation:'ov3956-grow 5.4s 0s ease-in-out infinite'}}/><text x="70" y="132" className="ov3956-t">{"s1"}</text><rect x="106" y="34" width="48" height="84" rx="4" className="ov3956-bar" style={{transformOrigin:'130px 118px',animation:'ov3956-grow 5.4s 0.25s ease-in-out infinite'}}/><text x="130" y="132" className="ov3956-t">{"s2"}</text><rect x="166" y="84.4" width="48" height="33.6" rx="4" className="ov3956-bar" style={{transformOrigin:'190px 118px',animation:'ov3956-grow 5.4s 0.5s ease-in-out infinite'}}/><text x="190" y="132" className="ov3956-t">{"s3"}</text><rect x="226" y="50.8" width="48" height="67.2" rx="4" className="ov3956-bar" style={{transformOrigin:'250px 118px',animation:'ov3956-grow 5.4s 0.75s ease-in-out infinite'}}/><text x="250" y="132" className="ov3956-t">{"s4"}</text><text x="160" y="16" className="ov3956-cap">{"pick non-overlapping blocks"}</text>
+    <figure className="ov3956" aria-label="A table of best totals by prefix and number of chosen subarrays, filled by adding one subarray at a time">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        {[0, 1, 2, 3].map((r) => [0, 1, 2].map((c) => (
+          <rect key={r + '-' + c} className="ov3956-b" x={60 + c * 60} y={20 + r * 26} width={54} height={22} rx={4} />
+        )))}
+        <rect className="ov3956-hi ov3956-s ov3956-c1" x={60 + 1 * 60} y={20 + 2 * 26} width={54} height={22} rx={4} />
+        <rect className="ov3956-hi ov3956-s ov3956-c2" x={60 + 2 * 60} y={20 + 3 * 26} width={54} height={22} rx={4} />
+        <text className="ov3956-d ov3956-s ov3956-c1" x={160} y={140}>entry = best sum for this prefix and count</text>
+        <text className="ov3956-cap ov3956-s ov3956-c0" x={160} y={168}>Fill the table prefix by prefix</text>
+        <text className="ov3956-cap ov3956-s ov3956-c1" x={160} y={168}>Extend by one subarray of allowed length</text>
+        <text className="ov3956-cap ov3956-s ov3956-c2" x={160} y={168}>Read the bottom-right entry for the answer</text>
+        <text className="ov3956-cap ov3956-s ov3956-c3 ov3956-e" x={160} y={168}>Goal: maximum total for M subarrays</text>
       </svg>
-      <figcaption>{"Max sum of m non-overlapping subarrays"}</figcaption>
+      <figcaption>Fill a table of best totals for each prefix and number of chosen subarrays, extending by one subarray of allowed length at a time.</figcaption>
     </figure>
   )
 }

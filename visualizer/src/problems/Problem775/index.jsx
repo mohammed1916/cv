@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -23,7 +24,7 @@ const definition = {
   ],
 }
 export default function GlobalAndLocalInversions() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="nums" length={run.input.length} active={step.index} valueAt={i => run.input[i]} roleAt={i => (step.offenders.includes(i) ? 'violation' : '')} />
     <IndexedSequence label="Distance |nums[i] - i|" length={run.input.length} active={step.index} valueAt={i => (i <= step.index ? Math.abs(run.input[i] - i) : '?')} />
     <output aria-label="Verdict">{step.phase === 'done' ? `Ideal permutation: ${run.result}` : 'Scanning...'}</output>

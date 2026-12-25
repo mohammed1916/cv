@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import MatrixGrid from '../../components/shared/MatrixGrid'
@@ -43,7 +44,7 @@ const edgeCases = {
 }
 
 export default function ModifyMatrix() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each column is scanned once to find its largest value that is not -1. Those maxima are then written into the -1 cells of that column.</p>
     <p>The column maximum is taken before any replacement, so replaced values never influence another column's maximum.</p>
   </>} />

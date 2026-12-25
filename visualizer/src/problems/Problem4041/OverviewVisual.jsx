@@ -1,11 +1,43 @@
+const CSS = `
+.ov4041{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov4041 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov4041-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4041-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4041-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov4041-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov4041-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov4041-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov4041-s{opacity:0;animation:ov4041-w 16s infinite}
+.ov4041-c0{animation-delay:0s}
+.ov4041-c1{animation-delay:4s}
+.ov4041-c2{animation-delay:8s}
+.ov4041-c3{animation-delay:12s}
+@keyframes ov4041-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov4041 *{animation:none!important}.ov4041-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
   return (
-    <figure className="ov-4041" aria-label={"Overview of problem 4041: Cheapest way to reach a target sum"}>
-      <style>{".ov-4041{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-4041 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-4041 .ov4041-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-4041 .ov4041-hl{fill:var(--primary);opacity:.25}\n.ov-4041 .ov4041-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-4041 .ov4041-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-4041 .ov4041-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-4041 .ov4041-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-4041 .ov4041-bar{fill:var(--primary);opacity:.8}\n.ov-4041 .ov4041-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-4041 .ov4041-edge,.ov-4041 .ov4041-axis,.ov-4041 .ov4041-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-4041 .ov4041-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-4041 .ov4041-cursor{stroke:var(--primary);stroke-width:2}\n.ov-4041 .ov4041-n0,.ov-4041 .ov4041-n1,.ov-4041 .ov4041-n2,.ov-4041 .ov4041-n3,.ov-4041 .ov4041-n4,.ov-4041 .ov4041-n5,.ov-4041 .ov4041-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-4041 *{animation:none!important}}\n@keyframes ov4041-grow{0%{transform:scaleY(.15)}45%,75%{transform:scaleY(1)}100%{transform:scaleY(.15)}}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <rect x="76" y="84.4" width="48" height="33.6" rx="4" className="ov4041-bar" style={{transformOrigin:'100px 118px',animation:'ov4041-grow 4.300000000000001s 0s ease-in-out infinite'}}/><text x="100" y="132" className="ov4041-t">{"e1"}</text><rect x="136" y="34" width="48" height="84" rx="4" className="ov4041-bar" style={{transformOrigin:'160px 118px',animation:'ov4041-grow 4.300000000000001s 0.25s ease-in-out infinite'}}/><text x="160" y="132" className="ov4041-t">{"e2"}</text><rect x="196" y="50.8" width="48" height="67.2" rx="4" className="ov4041-bar" style={{transformOrigin:'220px 118px',animation:'ov4041-grow 4.300000000000001s 0.5s ease-in-out infinite'}}/><text x="220" y="132" className="ov4041-t">{"e3"}</text><text x="160" y="16" className="ov4041-cap">{"double or halve each element"}</text>
+    <figure className="ov4041" aria-label="Elements considered one at a time, a subset-sum table keeping the cheapest way to reach each sum">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        {[0, 1, 2, 3].map((i) => (
+          <g key={i}>
+            <rect className="ov4041-b" x={24 + i * 70} y={30} width={56} height={30} rx={6} />
+            <text className="ov4041-t" x={52 + i * 70} y={46}>{'element ' + (i + 1)}</text>
+          </g>
+        ))}
+        <rect className="ov4041-hi ov4041-s ov4041-c1" x={24} y={26} width={56} height={38} rx={7} />
+        <rect className="ov4041-hi ov4041-s ov4041-c2" x={94} y={26} width={56} height={38} rx={7} />
+        <text className="ov4041-d ov4041-s ov4041-c1" x={60} y={86}>one table entry per sum</text>
+        <text className="ov4041-d ov4041-s ov4041-c2" x={160} y={104}>each element adds its double and half options</text>
+        <text className="ov4041-cap ov4041-s ov4041-c0" x={160} y={150}>Start with the empty sum at cost 0</text>
+        <text className="ov4041-cap ov4041-s ov4041-c1" x={160} y={150}>Add one element at a time</text>
+        <text className="ov4041-cap ov4041-s ov4041-c2" x={160} y={150}>Keep the cheapest cost per reachable sum</text>
+        <text className="ov4041-cap ov4041-s ov4041-c3 ov4041-e" x={160} y={172}>Goal: cheapest cost to reach the target sum</text>
       </svg>
-      <figcaption>{"Cheapest way to reach a target sum"}</figcaption>
+      <figcaption>Each element may be doubled or halved at a cost; a subset-sum table keeps the cheapest way to reach every sum, element by element.</figcaption>
     </figure>
   )
 }

@@ -1,29 +1,32 @@
 const css = `
-.ov2857{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2857 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2857 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2857 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2857-pulse 2.4s ease-in-out infinite}
-.ov2857 .arrow{color:var(--text-dim)}
-.ov2857 .lbl{color:var(--text-dim);font-size:12px}
-.ov2857 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2857 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2857 .move{animation:ov2857-move 2.6s ease-in-out infinite}
-.ov2857 .drop{animation:ov2857-drop 2.6s ease-in infinite}
-.ov2857 .blink{animation:ov2857-blink 2s steps(2,start) infinite}
-@keyframes ov2857-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2857-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2857-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2857-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2857 *{animation:none!important}}
+.ov2857{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2857 .goal{color:var(--text-dim);font-size:12px}
+.ov2857 .stack{display:grid;justify-items:center}
+.ov2857 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2857 .row{display:flex;gap:8px;align-items:center;font-size:12px;font-family:monospace}
+.ov2857 .pt{padding:4px 8px;border:1px solid var(--border);border-radius:5px;background:var(--surface2)}
+.ov2857 .need{border-color:var(--primary);color:var(--primary);font-weight:600;animation:ov2857-need 9s infinite}
+.ov2857 .s1{animation:ov2857-s1 9s infinite}
+.ov2857 .s2{animation:ov2857-s2 9s infinite}
+.ov2857 .s3{animation:ov2857-s3 9s infinite}
+@keyframes ov2857-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2857-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2857-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2857-need{0%,30%{opacity:.4}40%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2857 *{animation:none!important}.ov2857 .s2,.ov2857 .s3{display:none}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2857" role="img" aria-label="Pairs of points with XOR distance k">
+    <div className="ov2857" role="img" aria-label="Looking up earlier points that differ by the right amount in both coordinates, using XOR as the partner key">
       <style>{css}</style>
-      <div className="r"><span className="c hot">(x, y)</span><span className="c move">XOR</span><span className="c ">k</span></div>
-      <div className="r"><span className="c hot">hash lookup for each split</span></div>
-      <div className="lbl">XOR is its own inverse, so use a hash table</div>
+      <div className="stack">
+        <div className="s1">For each point, its partner is the earlier point that XORs to the needed key</div>
+        <div className="s2">Try every split of k between the two coordinates</div>
+        <div className="s3">Count matches in a hash map as you go</div>
+      </div>
+      <div className="row"><span className="pt">(3, 5)</span><span className="need">partner key → (6, 3)</span></div>
+      <div className="goal">Goal: the number of pairs of points whose distance equals k</div>
     </div>
   )
 }

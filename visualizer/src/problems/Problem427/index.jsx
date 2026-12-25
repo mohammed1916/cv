@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import authoredExamples0 from '../../config/examples/collection--427.js';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { renderSequenceVisual } from '../families/sequenceStories/SequenceStory';
@@ -22,6 +23,6 @@ const edgeCases = {
 }
 
 export default function Problem427Visualizer() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
     renderReasoning={({ step }) => <><p>{step.message}</p><p>{"A prefix-sum check tells whether a square region is uniform. Uniform regions become leaves, and mixed regions split into four quadrants."}</p></>} />
 }

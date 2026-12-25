@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import LeftmostOneView from './LeftmostOneView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -44,7 +45,7 @@ const edgeCases = {
 }
 
 export default function LeftmostColumnWithOne() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step?.message}</p>
     <p>Each row is sorted, so a zero at the cursor rules out the whole row from that column leftward. A one only pulls the cursor further left.</p>
   </>} />

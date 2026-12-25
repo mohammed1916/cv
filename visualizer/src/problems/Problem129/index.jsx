@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import SumNumbersStory from "./SumNumbersStory";
@@ -32,7 +33,7 @@ const definition = {
 
 export default function SumRootToLeafNumbersVisualizer() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={({ run, step }) => (
         <SumNumbersStory story={run} step={step} stepIndex={Math.max(0, run.frames.indexOf(step))} />

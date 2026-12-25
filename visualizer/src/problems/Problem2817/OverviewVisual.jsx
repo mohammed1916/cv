@@ -1,29 +1,33 @@
 const css = `
-.ov2817{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2817 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2817 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2817 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2817-pulse 2.4s ease-in-out infinite}
-.ov2817 .arrow{color:var(--text-dim)}
-.ov2817 .lbl{color:var(--text-dim);font-size:12px}
-.ov2817 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2817 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2817 .move{animation:ov2817-move 2.6s ease-in-out infinite}
-.ov2817 .drop{animation:ov2817-drop 2.6s ease-in infinite}
-.ov2817 .blink{animation:ov2817-blink 2s steps(2,start) infinite}
-@keyframes ov2817-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2817-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2817-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2817-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2817 *{animation:none!important}}
+.ov2817{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2817 .goal{color:var(--text-dim);font-size:12px}
+.ov2817 .stack{display:grid;justify-items:center}
+.ov2817 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2817 .row{display:flex;gap:6px;align-items:center;font-size:12px}
+.ov2817 .c{width:30px;padding:4px 0;text-align:center;border:1px solid var(--border);border-radius:4px;background:var(--surface2)}
+.ov2817 .far{opacity:.35}
+.ov2817 .near{border-color:var(--primary);color:var(--primary);font-weight:600;animation:ov2817-near 9s infinite}
+.ov2817 .s1{animation:ov2817-s1 9s infinite}
+.ov2817 .s2{animation:ov2817-s2 9s infinite}
+.ov2817 .s3{animation:ov2817-s3 9s infinite}
+@keyframes ov2817-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2817-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2817-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2817-near{0%,30%{opacity:.4}40%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2817 *{animation:none!important}.ov2817 .s2,.ov2817 .s3{display:none}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2817" role="img" aria-label="Minimum difference with distance constraint">
+    <div className="ov2817" role="img" aria-label="Sweeping right with a sorted set of values at least x positions behind, checking the nearest neighbours">
       <style>{css}</style>
-      <div className="r"><div className="r"><span className="c hot ">4</span><span className="c ">9</span><span className="c ">2</span><span className="c hot ">7</span></div></div>
-      <div className="r"><span className="c move">sorted set of far-left values</span></div>
-      <div className="lbl">neighbours in the sorted window give the answer</div>
+      <div className="stack">
+        <div className="s1">Sweep right; values at least x positions behind join a sorted set</div>
+        <div className="s2">For each new value, check the nearest neighbours in the set</div>
+        <div className="s3">Keep the smallest absolute difference found</div>
+      </div>
+      <div className="row"><span className="c far">a</span><span className="c far">b</span><span className="c near">c</span><span>|…| small</span></div>
+      <div className="goal">Goal: the minimum |a[i] − a[j]| with |i − j| ≥ x</div>
     </div>
   )
 }

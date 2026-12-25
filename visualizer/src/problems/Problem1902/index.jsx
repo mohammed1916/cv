@@ -3,6 +3,7 @@ import edgeCaseData from './edgeCaseData.json'
 import Tree1902View from './Tree1902View'
 import './Tree1902View.css'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual';
 
 const definition = {
   phases: [
@@ -47,7 +48,8 @@ const edgeCases = {
 
 export default function DepthOfBstVisualizer() {
   return (
-    <GuidedProblemWorkspace edgeCases={edgeCases}
+    <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} edgeCases={edgeCases}
       definition={definition}
       renderVisual={renderVisualStep}
       renderReasoning={({ step }) => <p>{step.message}</p>}

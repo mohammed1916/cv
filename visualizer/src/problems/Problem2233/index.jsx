@@ -1,5 +1,6 @@
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual';
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -49,6 +50,7 @@ const edgeCases = {
 
 export default function MaximumProductAfterIncrements() {
   return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+      renderOverview={() => <OverviewVisual />}
     <p>The product is largest when the values are as close together as possible, so every increment goes to the current smallest value.</p>
     <p>A sorted array plays the role of a min-heap here: the smallest value sits at the front, and a raised value sifts right until the order is restored.</p>
   </>} />

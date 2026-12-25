@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -61,7 +62,7 @@ const edgeCases = {
 }
 
 export default function TopologicalProfit() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A node placed at position p earns score times p, so the order matters. Positions are assigned left to right.</p>
     <p>A set of placed nodes fixes the next position, so the best profit for each set can be built from smaller sets with one node added.</p>
   </>} />

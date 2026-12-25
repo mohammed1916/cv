@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { template } from './templates'
 import { meta } from './meta'
@@ -51,7 +52,7 @@ const edgeCases = {
 }
 
 export default function TrendingHashtagsIiSqlVisual() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} template={template} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} template={template} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A tweet that repeats a hashtag still counts that tag only once, so each tweet is first reduced to its distinct tags.</p>
     <p>The date filter then runs on the tag rows, and the counts are ranked by use and name before the top three are kept.</p>
   </>} />

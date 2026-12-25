@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -25,7 +26,7 @@ const definition = {
   ],
 }
 export default function SwapAdjacentLR() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="start" length={run.input.start.length} active={step.i} valueAt={i => run.input.start[i]} />
     <IndexedSequence label="end" length={run.input.end.length} active={step.j} valueAt={i => run.input.end[i]} />
     <output aria-label="Pointers">i = {step.i}, j = {step.j}{step.phase === 'done' ? ` | can transform: ${run.result}` : ''}</output>

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IntervalView from '../../components/shared/IntervalView'
 import { intervalView } from '../../components/shared/intervalModel.js'
@@ -38,7 +39,7 @@ function IntervalViewFor({ run, step }) {
 }
 
 export default function MyCalendarIII() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IntervalViewFor run={run} step={step} />
     {step.seg && <SegtreeView {...step.seg} />}
     <table aria-label="Markers">

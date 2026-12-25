@@ -1,5 +1,6 @@
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual';
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -53,6 +54,7 @@ const edgeCases = {
 
 export default function StreetBrightness() {
   return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+      renderOverview={() => <OverviewVisual />}
     <p>Each lamp adds light to one continuous stretch. Instead of adding to every position, mark the start of the stretch with +1 and the cell after its end with -1.</p>
     <p>A running sum over the marks gives each position's brightness in one pass, and that brightness is compared with its requirement.</p>
   </>} />

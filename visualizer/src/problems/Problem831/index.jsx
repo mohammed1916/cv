@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -30,7 +31,7 @@ const definition = {
   ],
 }
 export default function MaskingPersonalInformation() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Original" length={run.input.length} valueAt={i => run.input[i]} roleAt={i => run.input[i] === '@' ? 'at sign' : ''} />
     {step.partial && <IndexedSequence label="Working string" length={step.partial.length} valueAt={i => step.partial[i]} roleAt={i => step.partial[i] === '*' ? 'hidden' : ''} />}
     <output aria-label="Masked output">{step.phase === 'done' ? `Result: ${run.result}` : 'Result pending'}</output>

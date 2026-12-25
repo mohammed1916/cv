@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -48,7 +49,7 @@ const edgeCases = {
 }
 
 export default function CalculateProductFinalPrice() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>A left join keeps every product. When a category has no discount row, COALESCE treats its discount as 0.</p>
     <p>Multiplying by (100 minus the discount) and dividing by 100 gives the exact final price.</p>
   </>} />

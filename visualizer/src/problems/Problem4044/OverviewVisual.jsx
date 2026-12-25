@@ -1,11 +1,44 @@
+const CSS = `
+.ov4044{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov4044 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov4044-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4044-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4044-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov4044-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov4044-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov4044-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov4044-s{opacity:0;animation:ov4044-w 16s infinite}
+.ov4044-c0{animation-delay:0s}
+.ov4044-c1{animation-delay:4s}
+.ov4044-c2{animation-delay:8s}
+.ov4044-c3{animation-delay:12s}
+@keyframes ov4044-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov4044 *{animation:none!important}.ov4044-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
+  const v = [1, 0, 1, 1, 0]
   return (
-    <figure className="ov-4044" aria-label={"Overview of problem 4044: Count shifts with a heavier half window"}>
-      <style>{".ov-4044{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-4044 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-4044 .ov4044-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-4044 .ov4044-hl{fill:var(--primary);opacity:.25}\n.ov-4044 .ov4044-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-4044 .ov4044-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-4044 .ov4044-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-4044 .ov4044-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-4044 .ov4044-bar{fill:var(--primary);opacity:.8}\n.ov-4044 .ov4044-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-4044 .ov4044-edge,.ov-4044 .ov4044-axis,.ov-4044 .ov4044-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-4044 .ov4044-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-4044 .ov4044-cursor{stroke:var(--primary);stroke-width:2}\n.ov-4044 .ov4044-n0,.ov-4044 .ov4044-n1,.ov-4044 .ov4044-n2,.ov-4044 .ov4044-n3,.ov-4044 .ov4044-n4,.ov-4044 .ov4044-n5,.ov-4044 .ov4044-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-4044 *{animation:none!important}}\n@keyframes ov4044-walk{0%{transform:translateX(0px)}16.67%{transform:translateX(44px)}33.33%{transform:translateX(88px)}50%{transform:translateX(132px)}66.67%{transform:translateX(176px)}83.33%{transform:translateX(220px)}100%{transform:translateX(0)}}.ov4044-hl{animation:ov4044-walk 7.8s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <g><rect x="30" y="30" width="40" height="30" rx="5" className="ov4044-cell"/><text x="50" y="50" className="ov4044-t">{"3"}</text><rect x="74" y="30" width="40" height="30" rx="5" className="ov4044-cell"/><text x="94" y="50" className="ov4044-t">{"1"}</text><rect x="118" y="30" width="40" height="30" rx="5" className="ov4044-cell"/><text x="138" y="50" className="ov4044-t">{"4"}</text><rect x="162" y="30" width="40" height="30" rx="5" className="ov4044-cell"/><text x="182" y="50" className="ov4044-t">{"1"}</text><rect x="206" y="30" width="40" height="30" rx="5" className="ov4044-cell"/><text x="226" y="50" className="ov4044-t">{"5"}</text><rect x="250" y="30" width="40" height="30" rx="5" className="ov4044-cell"/><text x="270" y="50" className="ov4044-t">{"9"}</text></g><rect x="26" y="26" width="48" height="38" rx="7" className="ov4044-hl ov4044-ring"/><text x="160" y="140" className="ov4044-cap">{"half-length window compare"}</text>
+    <figure className="ov4044" aria-label="A half-length window slid around the ring, counting shifts where the window holds more ones than the rest">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        {v.map((x, i) => {
+          const a = (i / v.length) * Math.PI * 2 - Math.PI / 2
+          return (
+            <g key={i}>
+              <circle className={x ? 'ov4044-hi' : 'ov4044-b'} cx={160 + Math.cos(a) * 60} cy={90 + Math.sin(a) * 60} r={14} />
+              <text className="ov4044-t" x={160 + Math.cos(a) * 60} y={90 + Math.sin(a) * 60}>{x}</text>
+            </g>
+          )
+        })}
+        <path className="ov4044-hi ov4044-s ov4044-c1" d="M160 26 A 60 60 0 0 1 217 109" fill="none" strokeWidth={3} />
+        <text className="ov4044-d ov4044-s ov4044-c1" x={160} y={150}>window of half length: 3 ones versus 2</text>
+        <text className="ov4044-d ov4044-s ov4044-c2" x={160} y={166}>this shift is good: the window holds more</text>
+        <text className="ov4044-cap ov4044-s ov4044-c0" x={160} y={178}>Slide a half-length window around the ring</text>
+        <text className="ov4044-cap ov4044-s ov4044-c3 ov4044-e" x={160} y={178}>Goal: number of good shifts</text>
       </svg>
-      <figcaption>{"Count shifts with a heavier half window"}</figcaption>
+      <figcaption>Slide a half-length window around the ring; each shift is good when the window holds more than the rest.</figcaption>
     </figure>
   )
 }

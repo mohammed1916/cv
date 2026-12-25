@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -27,7 +28,7 @@ const definition = {
 }
 
 export default function SumOfSquares() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Squares 0² … top²" length={run.frames[0].right + 1} active={-1}
       valueAt={i => i * i}
       roleAt={i => (i === step.left && i === step.right ? 'l = r' : i === step.left ? 'l' : i === step.right ? 'r' : '')} />

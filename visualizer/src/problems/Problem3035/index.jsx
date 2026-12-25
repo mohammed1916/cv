@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import LetterBudget from './LetterBudget'
@@ -44,7 +45,7 @@ const edgeCases = {
 }
 
 export default function MaximumPalindromes() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Swaps can move any letter to any position in any word, so only the multiset of letters matters. A palindrome of length L needs floor(L / 2) pairs, and the total letters must cover the chosen words.</p>
     <p>Taking the shortest words first is best, so the answer is the longest prefix of sorted lengths that fits both budgets.</p>
   </>} />

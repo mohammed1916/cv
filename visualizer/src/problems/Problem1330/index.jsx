@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, pythonLineMap, examples } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   question: "Reverse one subarray to maximize the total of adjacent absolute differences.",
@@ -21,7 +22,7 @@ const definition = {
 }
 
 export default function ReverseSubarrayToMaximizeArrayValue() {
-  return <GuidedProblemWorkspace definition={definition}
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />}
     renderVisual={({ run, step }) => <>
       <IndexedSequence label="nums" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={step.i}
         roleAt={i => (step.i >= 0 && (i === step.i || i === step.i + 1) ? 'pair' : '')} />

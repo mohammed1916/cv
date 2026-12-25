@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json';
 import ParityTallyView from "./ParityTallyView";
 import { code, python, parseInput, buildTrace, phases } from "./algorithm.js";
@@ -40,7 +41,7 @@ const edgeCases = {
 
 export default function CountTripletsEvenXorII() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition} edgeCases={edgeCases}
       renderVisual={renderVisualStep}
       renderReasoning={({ run, step }) => (

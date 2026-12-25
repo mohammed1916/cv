@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases } from './algorithm'
 
@@ -22,7 +23,7 @@ const definition = {
 }
 
 function CellsByDistance() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => {
     const s = step.snapshot
     const rank = new Map(s.order.map(([r, c], i) => [`${r},${c}`, i + 1]))
     const cur = s.current ? `${s.current[0]},${s.current[1]}` : null

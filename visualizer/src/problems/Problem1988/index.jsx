@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual';
 
 const definition = {
   number: '1988',
@@ -54,5 +55,6 @@ const edgeCases = {
 }
 
 export default function FindCutoffScoreForEachSchool() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <p>A cutoff is usable when the number of students who scored at least that score fits the school's capacity. The smallest such score is the answer; the LEFT JOIN keeps schools with no fitting score so they can report -1.</p>} />
+  return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <p>A cutoff is usable when the number of students who scored at least that score fits the school's capacity. The smallest such score is the answer; the LEFT JOIN keeps schools with no fitting score so they can report -1.</p>} />
 }

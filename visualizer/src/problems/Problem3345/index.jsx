@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -39,7 +40,7 @@ const edgeCases = {
 }
 
 export default function SmallestDivisibleDigitProductI() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Counting up from n finds the smallest valid number directly, since every number is tested in order.</p>
     <p>A digit product of 0 is divisible by every t, so a number containing a zero digit always qualifies.</p>
   </>} />

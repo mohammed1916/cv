@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import CloneGraphStory from "./CloneGraphStory";
@@ -40,7 +41,7 @@ const definition = {
 
 export default function CloneGraphVisualizer() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={({ run, step }) => (
         <CloneGraphStory story={run} step={step} stepIndex={Math.max(0, run.frames.indexOf(step))} />

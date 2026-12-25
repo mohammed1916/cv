@@ -1,30 +1,40 @@
 export default function OverviewVisual() {
+  const nums = [1, 7, 4, 9, 2, 5];
   return (
-    <div className="ov376" role="img" aria-label={"Longest zigzag subsequence"}>
+    <div className="ov376" role="img" aria-label="Count runs that alternate up and down; a new value extends the wiggle when its direction flips from the previous one">
       <style>{`
-.ov376 { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px; color: var(--text); font-size: 14px; }
-.ov376-title { font-weight: 600; }
-.ov376-board { display: flex; flex-direction: column; gap: 6px; align-items: center; }
-.ov376-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; }
-.ov376-c { min-width: 34px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface2); font-family: ui-monospace, monospace; text-align: center; animation: ov376-lit 4.0s infinite; }
-.ov376-arr { color: var(--text-dim); }
-.ov376-caps { display: grid; justify-items: center; min-height: 1.5em; color: var(--text-dim); }
-.ov376-cap { grid-area: 1 / 1; opacity: 0; animation: ov376-cap 4.0s infinite; }
-.ov376-goal { color: var(--primary); font-weight: 600; }
-@keyframes ov376-lit { 0% { background: color-mix(in srgb, var(--primary) 40%, transparent); border-color: var(--primary); } 10.0% { background: color-mix(in srgb, var(--primary) 40%, transparent); border-color: var(--primary); } 11.0%, 100% { background: var(--surface2); border-color: var(--border); } }
-@keyframes ov376-cap { 0% { opacity: 1; } 30% { opacity: 1; } 34%, 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .ov376 .ov376-c, .ov376 .ov376-cap { animation: none; } .ov376 .ov376-cap { opacity: 0; } .ov376 .ov376-cap:first-child { opacity: 1; } }
+.ov376 { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px; color: var(--text); font-size: 13px; }
+.ov376 svg { width: 100%; max-width: 520px; height: auto; overflow: visible; }
+.ov376 .tx { fill: var(--text); font: 600 13px ui-monospace, monospace; text-anchor: middle; }
+.ov376 .dm { fill: var(--text-dim); font: 11px system-ui, sans-serif; text-anchor: middle; }
+.ov376 .bx { fill: var(--surface2); stroke: var(--border); stroke-width: 1.5; }
+.ov376 .ln { stroke: var(--text-dim); stroke-width: 1.5; fill: none; }
+.ov376 .hl { fill: color-mix(in srgb, var(--primary) 35%, transparent); stroke: var(--primary); stroke-width: 2; opacity: 0.35; animation: ov376-hl 6s infinite; }
+.ov376 .k0 { animation-delay: 0s; } .ov376 .k1 { animation-delay: 2s; } .ov376 .k2 { animation-delay: 4s; }
+.ov376 .mv { fill: var(--primary); animation: ov376-hl 6s infinite; opacity: 0.35; }
+.ov376-caps { display: grid; justify-items: center; min-height: 1.4em; }
+.ov376-cap { grid-area: 1 / 1; opacity: 0; color: var(--text-dim); text-align: center; animation: ov376-cap 6s infinite; }
+.ov376-cap.k1 { animation-delay: 2s; } .ov376-cap.k2 { animation-delay: 4s; }
+.ov376-goal { color: var(--primary); font-weight: 600; text-align: center; }
+@keyframes ov376-hl { 0% { opacity: 0.35; } 5%, 28% { opacity: 1; } 33%, 100% { opacity: 0.35; } }
+@keyframes ov376-cap { 0% { opacity: 0; } 2%, 28% { opacity: 1; } 33%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ov376 .hl, .ov376 .mv, .ov376-cap { animation: none; }
+  .ov376 .hl, .ov376 .mv { opacity: 1; }
+  .ov376-caps { display: flex; flex-direction: column; }
+  .ov376-cap { grid-area: auto; opacity: 1; }
+}
 `}</style>
-      <div className="ov376-title">{"Longest zigzag subsequence"}</div>
-      <div className="ov376-board">
-          <div className="ov376-row"><span className="ov376-c" style={{ animationDelay: "-3.50s" }}>{"1"}</span><span className="ov376-c" style={{ animationDelay: "-3.00s" }}>{"7"}</span><span className="ov376-c" style={{ animationDelay: "-2.50s" }}>{"4"}</span><span className="ov376-c" style={{ animationDelay: "-2.00s" }}>{"9"}</span><span className="ov376-c" style={{ animationDelay: "-1.50s" }}>{"2"}</span><span className="ov376-c" style={{ animationDelay: "-1.00s" }}>{"5"}</span></div>
-      </div>
+      <svg viewBox="0 0 380 150">
+        {nums.map((v, i) => <g key={i}><rect className={"bx hl k" + Math.min(2, Math.floor(i / 2))} x={10 + i * 60} y="16" width="46" height="34" rx="6" /><text className="tx" x={33 + i * 60} y="39">{v}</text>{i > 0 ? <text className="dm" x={33 + i * 60} y="66">{nums[i] > nums[i - 1] ? "▲" : "▼"}</text> : null}</g>)}
+        <text className="dm" x="190" y="110">up, down, up, down, up: every step alternates</text>
+      </svg>
       <div className="ov376-caps">
-        <span className="ov376-cap" style={{ animationDelay: "-0.00s" }}>{"Track up and down runs"}</span>
-        <span className="ov376-cap" style={{ animationDelay: "-2.67s" }}>{"Count sign flips"}</span>
-        <span className="ov376-cap" style={{ animationDelay: "-1.33s" }}>{"Keep longest alternating"}</span>
+        <span className="ov376-cap">1 → 7 is up, the first wiggle</span>
+        <span className="ov376-cap k1">7 → 4 is down, the direction flips, so it counts</span>
+        <span className="ov376-cap k2">Every step alternates; the full sequence is a wiggle of length 6</span>
       </div>
-      <div className="ov376-goal">{"Goal: Longest alternating subsequence"}</div>
+      <div className="ov376-goal">Goal: longest subsequence whose differences alternate in sign</div>
     </div>
   );
 }

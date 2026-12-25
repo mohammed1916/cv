@@ -1,11 +1,44 @@
+const CSS = `
+.ov3893{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3893 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3893-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3893-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3893-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3893-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3893-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3893-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3893-s{opacity:0;animation:ov3893-w 16s infinite}
+.ov3893-c0{animation-delay:0s}
+.ov3893-c1{animation-delay:4s}
+.ov3893-c2{animation-delay:8s}
+.ov3893-c3{animation-delay:12s}
+@keyframes ov3893-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3893 *{animation:none!important}.ov3893-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
+  const iv = [[0, 4], [2, 6], [5, 9], [8, 11]]
+  const x = (t) => 20 + t * 26
   return (
-    <figure className="ov-3893" aria-label={"Overview of problem 3893: Largest team all touching a centre interval"}>
-      <style>{".ov-3893{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3893 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3893 .ov3893-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3893 .ov3893-hl{fill:var(--primary);opacity:.25}\n.ov-3893 .ov3893-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3893 .ov3893-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3893 .ov3893-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3893 .ov3893-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3893 .ov3893-bar{fill:var(--primary);opacity:.8}\n.ov-3893 .ov3893-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3893 .ov3893-edge,.ov-3893 .ov3893-axis,.ov-3893 .ov3893-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3893 .ov3893-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3893 .ov3893-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3893 .ov3893-n0,.ov-3893 .ov3893-n1,.ov-3893 .ov3893-n2,.ov-3893 .ov3893-n3,.ov-3893 .ov3893-n4,.ov-3893 .ov3893-n5,.ov-3893 .ov3893-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3893 *{animation:none!important}}\n@keyframes ov3893-sweep{0%{transform:translateX(0)}100%{transform:translateX(280px)}}.ov3893-cursor{animation:ov3893-sweep 6s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <line x1="20" y1="120" x2="300" y2="120" className="ov3893-axis"/><rect x="20" y="34" width="112" height="14" rx="6" className="ov3893-cell ov3893-span"/><rect x="76" y="54" width="112" height="14" rx="6" className="ov3893-cell ov3893-span"/><rect x="160" y="74" width="112" height="14" rx="6" className="ov3893-cell ov3893-span"/><rect x="216" y="94" width="84" height="14" rx="6" className="ov3893-cell ov3893-span"/><line x1="20" y1="24" x2="20" y2="118" className="ov3893-cursor"/><text x="160" y="140" className="ov3893-cap">{"overlap the centre"}</text>
+    <figure className="ov3893" aria-label="Closed intervals on a time line; a chosen centre interval gathers every interval it touches">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        {iv.map(([a, b], i) => (
+          <g key={i}>
+            <line className="ov3893-ln" x1={x(a)} y1={40 + i * 24} x2={x(b)} y2={40 + i * 24} strokeWidth={6} />
+            <text className="ov3893-d" x={x(a)} y={30 + i * 24}>{'[' + a + ',' + b + ']'}</text>
+          </g>
+        ))}
+        <line className="ov3893-hi ov3893-s ov3893-c0" x1={x(2)} y1={64} x2={x(6)} y2={64} strokeWidth={6} />
+        <g className="ov3893-s ov3893-c1"><line className="ov3893-hi" x1={x(0)} y1={40} x2={x(4)} y2={40} strokeWidth={6} /><line className="ov3893-hi" x1={x(5)} y1={88} x2={x(9)} y2={88} strokeWidth={6} /></g>
+        <text className="ov3893-cap ov3893-s ov3893-c0" x={160} y={150}>Centre [2,6] is the candidate team member</text>
+        <text className="ov3893-cap ov3893-s ov3893-c1" x={160} y={150}>Intervals that touch the centre join the team</text>
+        <text className="ov3893-cap ov3893-s ov3893-c2" x={160} y={150}>Try every interval as the centre, keep the best count</text>
+        <text className="ov3893-cap ov3893-s ov3893-c3 ov3893-e" x={160} y={150}>Goal: the largest team around one centre</text>
+        <text className="ov3893-d" x={160} y={170}>Intervals are closed, so a shared endpoint counts as overlap</text>
       </svg>
-      <figcaption>{"Largest team all touching a centre interval"}</figcaption>
+      <figcaption>Pick a centre interval and count every interval that touches it, since each member then overlaps the centre.</figcaption>
     </figure>
   )
 }

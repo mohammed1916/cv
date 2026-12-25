@@ -1,11 +1,42 @@
+const CSS = `
+.ov3961{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3961 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3961-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3961-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3961-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3961-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3961-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3961-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3961-s{opacity:0;animation:ov3961-w 16s infinite}
+.ov3961-c0{animation-delay:0s}
+.ov3961-c1{animation-delay:4s}
+.ov3961-c2{animation-delay:8s}
+.ov3961-c3{animation-delay:12s}
+@keyframes ov3961-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3961 *{animation:none!important}.ov3961-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
+  const dev = [[3, 'rating 3'], [5, 'rating 5'], [2, 'rating 2']]
   return (
-    <figure className="ov-3961" aria-label={"Overview of problem 3961: Maximise total device rating"}>
-      <style>{".ov-3961{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3961 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3961 .ov3961-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3961 .ov3961-hl{fill:var(--primary);opacity:.25}\n.ov-3961 .ov3961-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3961 .ov3961-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3961 .ov3961-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3961 .ov3961-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3961 .ov3961-bar{fill:var(--primary);opacity:.8}\n.ov-3961 .ov3961-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3961 .ov3961-edge,.ov-3961 .ov3961-axis,.ov-3961 .ov3961-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3961 .ov3961-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3961 .ov3961-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3961 .ov3961-n0,.ov-3961 .ov3961-n1,.ov-3961 .ov3961-n2,.ov-3961 .ov3961-n3,.ov-3961 .ov3961-n4,.ov-3961 .ov3961-n5,.ov-3961 .ov3961-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3961 *{animation:none!important}}\n@keyframes ov3961-grow{0%{transform:scaleY(.15)}45%,75%{transform:scaleY(1)}100%{transform:scaleY(.15)}}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <rect x="76" y="55" width="48" height="63" rx="4" className="ov3961-bar" style={{transformOrigin:'100px 118px',animation:'ov3961-grow 4.300000000000001s 0s ease-in-out infinite'}}/><text x="100" y="132" className="ov3961-t">{"D1"}</text><rect x="136" y="97" width="48" height="21" rx="4" className="ov3961-bar" style={{transformOrigin:'160px 118px',animation:'ov3961-grow 4.300000000000001s 0.25s ease-in-out infinite'}}/><text x="160" y="132" className="ov3961-t">{"D2"}</text><rect x="196" y="34" width="48" height="84" rx="4" className="ov3961-bar" style={{transformOrigin:'220px 118px',animation:'ov3961-grow 4.300000000000001s 0.5s ease-in-out infinite'}}/><text x="220" y="132" className="ov3961-t">{"D3"}</text><text x="160" y="16" className="ov3961-cap">{"pass one unit"}</text>
+    <figure className="ov3961" aria-label="Devices rated by their smallest capacity, with one unit handed between devices to raise the total rating">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        {dev.map(([h, lab], i) => (
+          <g key={i}>
+            <rect className="ov3961-b" x={40 + i * 90} y={130 - h * 16} width={56} height={h * 16} />
+            <text className="ov3961-d" x={68 + i * 90} y={146}>{lab}</text>
+          </g>
+        ))}
+        <path className="ov3961-hi ov3961-s ov3961-c1" d="M96 70 Q 130 40 158 70" fill="none" strokeWidth={2.5} />
+        <text className="ov3961-d ov3961-s ov3961-c1" x={130} y={34}>hand one unit to a device</text>
+        <text className="ov3961-cap ov3961-s ov3961-c0" x={160} y={172}>Each device is rated by its smallest capacity</text>
+        <text className="ov3961-cap ov3961-s ov3961-c1" x={160} y={172}>Move one unit so a rating can rise</text>
+        <text className="ov3961-cap ov3961-s ov3961-c2" x={160} y={172}>Each pair of devices trades at most once</text>
+        <text className="ov3961-cap ov3961-s ov3961-c3 ov3961-e" x={160} y={172}>Goal: the largest sum of ratings</text>
       </svg>
-      <figcaption>{"Maximise total device rating"}</figcaption>
+      <figcaption>Each device holds the same number of units and is rated by its smallest capacity, or 0 when empty. Each device may hand one unit to another device at most once; return the largest possible sum of ratings.</figcaption>
     </figure>
   )
 }

@@ -1,29 +1,33 @@
 const css = `
-.ov2730{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2730 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2730 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2730 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2730-pulse 2.4s ease-in-out infinite}
-.ov2730 .arrow{color:var(--text-dim)}
-.ov2730 .lbl{color:var(--text-dim);font-size:12px}
-.ov2730 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2730 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2730 .move{animation:ov2730-move 2.6s ease-in-out infinite}
-.ov2730 .drop{animation:ov2730-drop 2.6s ease-in infinite}
-.ov2730 .blink{animation:ov2730-blink 2s steps(2,start) infinite}
-@keyframes ov2730-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2730-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2730-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2730-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2730 *{animation:none!important}}
+.ov2730{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2730 .goal{color:var(--text-dim);font-size:12px}
+.ov2730 .stack{display:grid;justify-items:center}
+.ov2730 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2730 .str{display:flex;gap:4px;font-family:monospace;font-size:15px}
+.ov2730 .c{width:22px;height:26px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:4px;background:var(--surface2)}
+.ov2730 .win{position:absolute;top:0;height:30px;border:2px solid var(--primary);border-radius:4px;animation:ov2730-win 9s ease-in-out infinite}
+.ov2730 .box{position:relative;height:30px}
+.ov2730 .s1{animation:ov2730-s1 9s infinite}
+.ov2730 .s2{animation:ov2730-s2 9s infinite}
+.ov2730 .s3{animation:ov2730-s3 9s infinite}
+@keyframes ov2730-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2730-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2730-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2730-win{0%,100%{left:0;width:72px}50%{left:90px;width:126px}}
+@media (prefers-reduced-motion: reduce){.ov2730 *{animation:none!important}.ov2730 .s2,.ov2730 .s3{display:none}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2730" role="img" aria-label="Longest semi-repetitive substring">
+    <div className="ov2730" role="img" aria-label="A window of at most one equal adjacent pair that slides right and shrinks from the left">
       <style>{css}</style>
-      <div className="r"><div className="r"><span className="c ">5</span><span className="c hot ">2</span><span className="c hot ">2</span><span className="c ">2</span><span className="c ">7</span></div></div>
-      <div className="r"><div className="r"><span className="c move">5</span><span className="c hot move">2</span><span className="c hot move">2</span></div></div>
-      <div className="lbl">at most one adjacent equal pair in the window</div>
+      <div className="stack">
+        <div className="s1">Grow a window to the right while it holds at most one equal adjacent pair</div>
+        <div className="s2">When a second equal pair appears, move the left edge past the older pair</div>
+        <div className="s3">The longest window seen is the answer</div>
+      </div>
+      <div className="box"><div className="str"><span className="c">5</span><span className="c">2</span><span className="c">2</span><span className="c">2</span><span className="c">7</span></div><span className="win" /></div>
+      <div className="goal">Goal: the longest substring with at most one adjacent equal pair</div>
     </div>
   )
 }

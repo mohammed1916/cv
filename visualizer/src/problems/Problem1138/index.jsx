@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import MatrixGrid from '../../components/shared/MatrixGrid'
@@ -33,7 +34,7 @@ const definition = {
 }
 
 export default function AlphabetBoardPath() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Target letters" length={run.input.target.length} valueAt={k => run.input.target[k]} active={step.typed.length - 1} roleAt={k => (k === step.typed.length ? 'next' : '')} />
     <MatrixGrid label="Letter board" matrix={board} activeCell={{ row: step.row, col: step.col }} showFlatIndices={false} />
     <output aria-label="Typed so far">{`Typed: ${step.typed || '(nothing yet)'}`}</output>

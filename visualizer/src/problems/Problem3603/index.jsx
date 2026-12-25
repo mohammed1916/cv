@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import AlternatingPathView from './AlternatingPathView'
@@ -27,7 +28,7 @@ const edgeCases = {
 }
 
 export default function MinimumCostPathWithAlternatingDirectionsII() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Because moves and waits strictly alternate, the timing never offers a choice: only the route does. Every cell on a route charges one entry and, unless it is the first or last cell, one wait.</p>
     <p>Moves only go right or down, so a cell can be entered from just two neighbours, both finished earlier in row order. Its cheapest total is the cheaper neighbour's total plus that neighbour's wait plus its own entry.</p>
   </>} />

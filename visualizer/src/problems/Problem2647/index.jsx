@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import TriangleView from './TriangleView'
 import { buildTrace, code, parseInput, phases, python } from './algorithm'
@@ -36,7 +37,7 @@ const edgeCases = {
 }
 
 export default function ColorTheTriangleRed() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>The spreading rule never lets a cell with fewer than two neighbours fill in, so the apex and both bottom corners must be seeded. Upward cells on the bottom row have only two neighbours, which makes them expensive to reach and cheap to seed.</p>
     <p>Reading upward from the bottom row, the seeding repeats every four rows. A row of upward seeds fills its own row. A lone seed in the next row then spreads sideways, because every upward cell there already touches a red cell below. The next two rows work the same way, with the left-corner seed releasing the last gap.</p>
     <p>The sweeps then run the rule for real, so you can watch white cells reach a count of 2 and flip. The rule is a pattern, not a formula derived step by step: the test suite checks minimality by trying every smaller starting set for small sizes.</p>

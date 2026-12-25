@@ -1,31 +1,43 @@
 export default function OverviewVisual() {
+  const secret = ["1", "8", "0", "7"];
+  const guess = ["7", "8", "1", "0"];
   return (
-    <div className="ov299" role="img" aria-label={"Bulls and cows hint"}>
+    <div className="ov299" role="img" aria-label="Count exact matches first (bulls); the leftover secret digits can pay for the guess digits in the wrong place, and each payment is a cow">
       <style>{`
-.ov299 { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px; color: var(--text); font-size: 14px; }
-.ov299-title { font-weight: 600; }
-.ov299-board { display: flex; flex-direction: column; gap: 6px; align-items: center; }
-.ov299-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; }
-.ov299-c { min-width: 34px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface2); font-family: ui-monospace, monospace; text-align: center; animation: ov299-lit 5.0s infinite; }
-.ov299-arr { color: var(--text-dim); }
-.ov299-caps { display: grid; justify-items: center; min-height: 1.5em; color: var(--text-dim); }
-.ov299-cap { grid-area: 1 / 1; opacity: 0; animation: ov299-cap 5.0s infinite; }
-.ov299-goal { color: var(--primary); font-weight: 600; }
-@keyframes ov299-lit { 0% { background: color-mix(in srgb, var(--primary) 40%, transparent); border-color: var(--primary); } 8.0% { background: color-mix(in srgb, var(--primary) 40%, transparent); border-color: var(--primary); } 9.0%, 100% { background: var(--surface2); border-color: var(--border); } }
-@keyframes ov299-cap { 0% { opacity: 1; } 30% { opacity: 1; } 34%, 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .ov299 .ov299-c, .ov299 .ov299-cap { animation: none; } .ov299 .ov299-cap { opacity: 0; } .ov299 .ov299-cap:first-child { opacity: 1; } }
+.ov299 { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px; color: var(--text); font-size: 13px; }
+.ov299 svg { width: 100%; max-width: 520px; height: auto; overflow: visible; }
+.ov299 .tx { fill: var(--text); font: 600 13px ui-monospace, monospace; text-anchor: middle; }
+.ov299 .dm { fill: var(--text-dim); font: 11px system-ui, sans-serif; text-anchor: middle; }
+.ov299 .bx { fill: var(--surface2); stroke: var(--border); stroke-width: 1.5; }
+.ov299 .ln { stroke: var(--text-dim); stroke-width: 1.5; fill: none; }
+.ov299 .hl { fill: color-mix(in srgb, var(--primary) 35%, transparent); stroke: var(--primary); stroke-width: 2; opacity: 0.35; animation: ov299-hl 6s infinite; }
+.ov299 .k0 { animation-delay: 0s; } .ov299 .k1 { animation-delay: 2s; } .ov299 .k2 { animation-delay: 4s; }
+.ov299 .mv { fill: var(--primary); animation: ov299-hl 6s infinite; opacity: 0.35; }
+.ov299-caps { display: grid; justify-items: center; min-height: 1.4em; }
+.ov299-cap { grid-area: 1 / 1; opacity: 0; color: var(--text-dim); text-align: center; animation: ov299-cap 6s infinite; }
+.ov299-cap.k1 { animation-delay: 2s; } .ov299-cap.k2 { animation-delay: 4s; }
+.ov299-goal { color: var(--primary); font-weight: 600; text-align: center; }
+@keyframes ov299-hl { 0% { opacity: 0.35; } 5%, 28% { opacity: 1; } 33%, 100% { opacity: 0.35; } }
+@keyframes ov299-cap { 0% { opacity: 0; } 2%, 28% { opacity: 1; } 33%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ov299 .hl, .ov299 .mv, .ov299-cap { animation: none; }
+  .ov299 .hl, .ov299 .mv { opacity: 1; }
+  .ov299-caps { display: flex; flex-direction: column; }
+  .ov299-cap { grid-area: auto; opacity: 1; }
+}
 `}</style>
-      <div className="ov299-title">{"Bulls and cows hint"}</div>
-      <div className="ov299-board">
-          <div className="ov299-row"><span className="ov299-c" style={{ animationDelay: "-4.50s" }}>{"1"}</span><span className="ov299-c" style={{ animationDelay: "-4.00s" }}>{"8"}</span><span className="ov299-c" style={{ animationDelay: "-3.50s" }}>{"0"}</span><span className="ov299-c" style={{ animationDelay: "-3.00s" }}>{"7"}</span></div>
-          <div className="ov299-row"><span className="ov299-c" style={{ animationDelay: "-2.50s" }}>{"1"}</span><span className="ov299-c" style={{ animationDelay: "-2.00s" }}>{"3"}</span><span className="ov299-c" style={{ animationDelay: "-1.50s" }}>{"0"}</span><span className="ov299-c" style={{ animationDelay: "-1.00s" }}>{"7"}</span></div>
-      </div>
+      <svg viewBox="0 0 380 160">
+        {secret.map((d, i) => <g key={"s" + i}><rect className={"bx" + (d === guess[i] ? " hl k0" : "")} x={20 + i * 56} y="12" width="44" height="34" rx="6" /><text className="tx" x={42 + i * 56} y="35">{d}</text></g>)}
+        {guess.map((d, i) => <g key={"g" + i}><rect className={"bx" + (d !== secret[i] ? " hl k1" : "")} x={20 + i * 56} y="66" width="44" height="34" rx="6" /><text className="tx" x={42 + i * 56} y="89">{d}</text></g>)}
+        <rect className="hl k2" x="20" y="116" width="200" height="28" rx="8" />
+        <text className="tx" x="120" y="135">bulls 1, cows 3</text>
+      </svg>
       <div className="ov299-caps">
-        <span className="ov299-cap" style={{ animationDelay: "-0.00s" }}>{"Count exact matches as bulls"}</span>
-        <span className="ov299-cap" style={{ animationDelay: "-3.33s" }}>{"Count other shared digits"}</span>
-        <span className="ov299-cap" style={{ animationDelay: "-1.67s" }}>{"Format as xAyB"}</span>
+        <span className="ov299-cap">Position 1 matches (8 = 8): one bull; the other digits are not in place</span>
+        <span className="ov299-cap k1">Leftover secret 1, 0, 7 and guess 7, 1, 0 pair up as wrong-place matches</span>
+        <span className="ov299-cap k2">Result: 1 bull and 3 cows, as one string "1A3B"</span>
       </div>
-      <div className="ov299-goal">{"Goal: Hint string"}</div>
+      <div className="ov299-goal">Goal: count bulls (right digit, right place) and cows (right digit, wrong place)</div>
     </div>
   );
 }

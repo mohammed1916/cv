@@ -1,11 +1,42 @@
+const CSS = `
+.ov3941{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3941 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3941-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3941-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3941-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3941-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3941-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3941-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3941-s{opacity:0;animation:ov3941-w 16s infinite}
+.ov3941-c0{animation-delay:0s}
+.ov3941-c1{animation-delay:4s}
+.ov3941-c2{animation-delay:8s}
+.ov3941-c3{animation-delay:12s}
+@keyframes ov3941-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3941 *{animation:none!important}.ov3941-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
+  const chars = [['a', 1], ['B', 2], ['7', 3], ['!', 5], ['a', 0]]
   return (
-    <figure className="ov-3941" aria-label={"Overview of problem 3941: Score a password by character classes"}>
-      <style>{".ov-3941{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3941 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3941 .ov3941-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3941 .ov3941-hl{fill:var(--primary);opacity:.25}\n.ov-3941 .ov3941-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3941 .ov3941-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3941 .ov3941-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3941 .ov3941-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3941 .ov3941-bar{fill:var(--primary);opacity:.8}\n.ov-3941 .ov3941-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3941 .ov3941-edge,.ov-3941 .ov3941-axis,.ov-3941 .ov3941-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3941 .ov3941-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3941 .ov3941-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3941 .ov3941-n0,.ov-3941 .ov3941-n1,.ov-3941 .ov3941-n2,.ov-3941 .ov3941-n3,.ov-3941 .ov3941-n4,.ov-3941 .ov3941-n5,.ov-3941 .ov3941-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3941 *{animation:none!important}}\n@keyframes ov3941-walk{0%{transform:translateX(0px)}25%{transform:translateX(44px)}50%{transform:translateX(88px)}75%{transform:translateX(132px)}100%{transform:translateX(0)}}.ov3941-hl{animation:ov3941-walk 5.4s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <g><rect x="74" y="30" width="40" height="30" rx="5" className="ov3941-cell"/><text x="94" y="50" className="ov3941-t">{"a"}</text><rect x="118" y="30" width="40" height="30" rx="5" className="ov3941-cell"/><text x="138" y="50" className="ov3941-t">{"B"}</text><rect x="162" y="30" width="40" height="30" rx="5" className="ov3941-cell"/><text x="182" y="50" className="ov3941-t">{"3"}</text><rect x="206" y="30" width="40" height="30" rx="5" className="ov3941-cell"/><text x="226" y="50" className="ov3941-t">{"$"}</text></g><rect x="70" y="26" width="48" height="38" rx="7" className="ov3941-hl ov3941-ring"/><text x="160" y="140" className="ov3941-cap">{"add class weights"}</text>
+    <figure className="ov3941" aria-label="Each distinct character scores once by its class: lowercase 1, uppercase 2, digit 3, listed symbol 5">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        {chars.map(([ch, pts], i) => (
+          <g key={i}>
+            <rect className={i === 4 ? 'ov3941-b' : 'ov3941-hi'} x={24 + i * 58} y={36} width={46} height={36} rx={6} />
+            <text className="ov3941-t" x={47 + i * 58} y={54}>{ch}</text>
+            <text className="ov3941-d" x={47 + i * 58} y={86}>{i === 4 ? 'repeat: 0' : '+' + pts}</text>
+          </g>
+        ))}
+        <text className="ov3941-t ov3941-s ov3941-c2" x={160} y={116}>total 1 + 2 + 3 + 5 = 11</text>
+        <text className="ov3941-cap ov3941-s ov3941-c0" x={160} y={150}>Classify each distinct character</text>
+        <text className="ov3941-cap ov3941-s ov3941-c1" x={160} y={150}>Repeats of a character add nothing</text>
+        <text className="ov3941-cap ov3941-s ov3941-c2" x={160} y={150}>Add the class points of each distinct character</text>
+        <text className="ov3941-cap ov3941-s ov3941-c3 ov3941-e" x={160} y={150}>Goal: the total password strength score</text>
       </svg>
-      <figcaption>{"Score a password by character classes"}</figcaption>
+      <figcaption>Each distinct character scores once by its class: lowercase 1, uppercase 2, digit 3, and a listed symbol 5. Repeats add nothing.</figcaption>
     </figure>
   )
 }

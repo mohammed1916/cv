@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -49,7 +50,7 @@ const edgeCases = {
 }
 
 export default function RescheduleMeetings() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Meetings keep their order and their durations. Moving a run of consecutive meetings lets the free time on both sides of the run join into one block.</p>
     <p>The best run is the one whose merged gaps add up to the most, and a run may contain at most k meetings.</p>
   </>} />

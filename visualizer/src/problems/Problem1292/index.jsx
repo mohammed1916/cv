@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import PrefixLookupView from './PrefixLookupView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '1292',
@@ -24,7 +25,7 @@ const definition = {
 }
 
 export default function SquareThreshold() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => {
     const { cell, side, sum, fits, best, threshold, prefix } = step.snapshot
     return <>
       <PrefixLookupView prefix={prefix} cell={cell} side={side} />

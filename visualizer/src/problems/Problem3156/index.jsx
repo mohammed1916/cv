@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import IntervalView from '../../components/shared/IntervalView'
 import { meta } from './meta'
@@ -53,7 +54,7 @@ const edgeCases = {
 }
 
 export default function EmployeeTaskDuration() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Overlapping tasks are merged into blocks, so shared time is counted once. Each block contributes its end minus its start, and the total is rounded down to whole hours.</p>
     <p>For the concurrency count, starts and ends are sorted by time with ends first at equal times, so a task that ends when another begins is not counted twice.</p>
   </>} />

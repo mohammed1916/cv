@@ -1,5 +1,6 @@
 import authoredExamples0 from '../../config/examples/collection--2100.js';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
+import OverviewVisual from './OverviewVisual';
 import { renderSequenceVisual } from '../families/sequenceStories/SequenceStory';
 import { definitions } from '../families/collectionStories/definitionGroups/pathAndRankingBatch.js';
 
@@ -9,6 +10,7 @@ const definition = { ...definitions[2100], examples: authoredExamples0 };
 export default function Visualizer() {
   return (
     <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={({ step }) => renderSequenceVisual(step, definition)}
       renderReasoning={() => (

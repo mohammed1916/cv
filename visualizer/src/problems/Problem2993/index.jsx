@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
@@ -56,7 +57,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function FridayPurchasesVisual() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Filter to November 2023 first, then keep only Fridays. A December 1 purchase is a Friday but falls outside the month, so it is skipped.</p>
     <p>Week of month is the day number divided by seven, rounded up: days 1 to 7 are week 1, days 8 to 14 are week 2, and so on.</p>
   </>} />

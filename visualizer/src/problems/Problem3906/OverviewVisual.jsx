@@ -1,11 +1,43 @@
+const CSS = `
+.ov3906{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3906 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3906-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3906-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3906-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3906-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3906-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3906-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3906-s{opacity:0;animation:ov3906-w 16s infinite}
+.ov3906-c0{animation-delay:0s}
+.ov3906-c1{animation-delay:4s}
+.ov3906-c2{animation-delay:8s}
+.ov3906-c3{animation-delay:12s}
+@keyframes ov3906-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3906 *{animation:none!important}.ov3906-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
+  const g = [['1', '4', '2', '9'], ['7', '3', '5', '6'], ['8', '0', '2', '4'], ['9', '6', '1', '3']]
   return (
-    <figure className="ov-3906" aria-label={"Overview of problem 3906: Count numbers whose route digits never drop"}>
-      <style>{".ov-3906{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3906 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3906 .ov3906-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3906 .ov3906-hl{fill:var(--primary);opacity:.25}\n.ov-3906 .ov3906-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3906 .ov3906-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3906 .ov3906-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3906 .ov3906-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3906 .ov3906-bar{fill:var(--primary);opacity:.8}\n.ov-3906 .ov3906-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3906 .ov3906-edge,.ov-3906 .ov3906-axis,.ov-3906 .ov3906-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3906 .ov3906-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3906 .ov3906-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3906 .ov3906-n0,.ov-3906 .ov3906-n1,.ov-3906 .ov3906-n2,.ov-3906 .ov3906-n3,.ov-3906 .ov3906-n4,.ov-3906 .ov3906-n5,.ov-3906 .ov3906-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3906 *{animation:none!important}}\n@keyframes ov3906-lit0{0%{opacity:.15}0%{opacity:.15}4%{opacity:1}100%{opacity:1}}.ov3906-l0{animation:ov3906-lit0 8.5s linear infinite}@keyframes ov3906-lit1{0%{opacity:.15}14.29%{opacity:.15}18.29%{opacity:1}100%{opacity:1}}.ov3906-l1{animation:ov3906-lit1 8.5s linear infinite}@keyframes ov3906-lit2{0%{opacity:.15}28.57%{opacity:.15}32.57%{opacity:1}100%{opacity:1}}.ov3906-l2{animation:ov3906-lit2 8.5s linear infinite}@keyframes ov3906-lit3{0%{opacity:.15}42.86%{opacity:.15}46.86%{opacity:1}100%{opacity:1}}.ov3906-l3{animation:ov3906-lit3 8.5s linear infinite}@keyframes ov3906-lit4{0%{opacity:.15}57.14%{opacity:.15}61.14%{opacity:1}100%{opacity:1}}.ov3906-l4{animation:ov3906-lit4 8.5s linear infinite}@keyframes ov3906-lit5{0%{opacity:.15}71.43%{opacity:.15}75.43%{opacity:1}100%{opacity:1}}.ov3906-l5{animation:ov3906-lit5 8.5s linear infinite}@keyframes ov3906-lit6{0%{opacity:.15}85.71%{opacity:.15}89.71%{opacity:1}100%{opacity:1}}.ov3906-l6{animation:ov3906-lit6 8.5s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <rect x="81" y="15" width="38" height="38" rx="3" className="ov3906-cell"/><rect x="121" y="15" width="38" height="38" rx="3" className="ov3906-cell"/><rect x="161" y="15" width="38" height="38" rx="3" className="ov3906-cell"/><rect x="201" y="15" width="38" height="38" rx="3" className="ov3906-cell"/><rect x="81" y="55" width="38" height="38" rx="3" className="ov3906-cell"/><rect x="121" y="55" width="38" height="38" rx="3" className="ov3906-cell"/><rect x="161" y="55" width="38" height="38" rx="3" className="ov3906-cell"/><rect x="201" y="55" width="38" height="38" rx="3" className="ov3906-cell"/><rect x="81" y="95" width="38" height="38" rx="3" className="ov3906-cell"/><rect x="121" y="95" width="38" height="38" rx="3" className="ov3906-cell"/><rect x="161" y="95" width="38" height="38" rx="3" className="ov3906-cell"/><rect x="201" y="95" width="38" height="38" rx="3" className="ov3906-cell"/><rect x="81" y="135" width="38" height="38" rx="3" className="ov3906-cell"/><rect x="121" y="135" width="38" height="38" rx="3" className="ov3906-cell"/><rect x="161" y="135" width="38" height="38" rx="3" className="ov3906-cell"/><rect x="201" y="135" width="38" height="38" rx="3" className="ov3906-cell"/><rect x="84" y="18" width="32" height="32" rx="3" className="ov3906-hl ov3906-l0"/><rect x="84" y="58" width="32" height="32" rx="3" className="ov3906-hl ov3906-l1"/><rect x="124" y="58" width="32" height="32" rx="3" className="ov3906-hl ov3906-l2"/><rect x="124" y="98" width="32" height="32" rx="3" className="ov3906-hl ov3906-l3"/><rect x="164" y="98" width="32" height="32" rx="3" className="ov3906-hl ov3906-l4"/><rect x="164" y="138" width="32" height="32" rx="3" className="ov3906-hl ov3906-l5"/><rect x="204" y="138" width="32" height="32" rx="3" className="ov3906-hl ov3906-l6"/><text x="160" y="140" className="ov3906-cap">{"walk digits along route"}</text>
+    <figure className="ov3906" aria-label="A four by four digit grid with a fixed route read in order, checking whether the digits never decrease">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 190" role="img" aria-hidden="true">
+        {g.map((row, r) => row.map((v, c) => (
+          <g key={r + '-' + c}>
+            <rect className="ov3906-b" x={56 + c * 42} y={10 + r * 36} width={36} height={30} rx={5} />
+            <text className="ov3906-t" x={74 + c * 42} y={25 + r * 36}>{v}</text>
+          </g>
+        )))}
+        <path className="ov3906-hi ov3906-s ov3906-c0" d="M74 25 L116 25 L116 61" fill="none" strokeWidth={2.5} />
+        <path className="ov3906-hi ov3906-s ov3906-c1" d="M116 61 L158 61 L158 97" fill="none" strokeWidth={2.5} />
+        <path className="ov3906-hi ov3906-s ov3906-c2" d="M158 97 L200 97 L200 133" fill="none" strokeWidth={2.5} />
+        <text className="ov3906-cap ov3906-s ov3906-c0" x={160} y={172}>Route reads digits 1, 4, 3 ... in a fixed order</text>
+        <text className="ov3906-cap ov3906-s ov3906-c1" x={160} y={172}>A route digit smaller than the one before breaks it</text>
+        <text className="ov3906-cap ov3906-s ov3906-c2" x={160} y={172}>Count numbers where every route digit is non-decreasing</text>
+        <text className="ov3906-cap ov3906-s ov3906-c3 ov3906-e" x={160} y={172}>Goal: count the valid numbers in the range</text>
       </svg>
-      <figcaption>{"Count numbers whose route digits never drop"}</figcaption>
+      <figcaption>Place a 16-digit number on a 4 by 4 grid and read the digits along a fixed route; count the numbers in a range whose route digits never decrease.</figcaption>
     </figure>
   )
 }

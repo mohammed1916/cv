@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import MinimumDepthStory, { MinimumDepthComparison } from "./MinimumDepthStory";
 import { code, python, pythonLineMap, parseInput, buildTrace } from "./algorithm";
@@ -40,7 +41,7 @@ const definition = {
 
 export default function MinimumDepthOfBinaryTreeWorkspace() {
   return (
-    <GuidedProblemWorkspace storyguide={storyGuide} getLearningSteps={getLearningSteps}
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} storyguide={storyGuide} getLearningSteps={getLearningSteps}
     renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
       definition={definition}
       renderVisual={({ run, step }) => <MinimumDepthStory run={run} stepIndex={step.index} />}

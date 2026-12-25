@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/course-schedule-ii.js';
@@ -36,6 +37,6 @@ const edgeCases = {
 }
 
 export default function Problem210Visualizer() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual}
     renderReasoning={() => <p><strong>Kahn's method:</strong> count unfinished prerequisites, take ready courses from a queue, and release their dependents. If fewer courses are taken than exist, a cycle blocks the rest.</p>} />
 }

@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases, ringCells } from './algorithm'
+import OverviewVisual from './OverviewVisual';
 
 const LAYER_COLOURS = ['var(--primary)', 'var(--success)', 'var(--text-muted)']
 
@@ -63,6 +64,7 @@ const edgeCases = {
 
 export default function Problem1914Visualizer() {
   return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />}
     definition={definition}
     edgeCases={edgeCases}
     renderVisual={renderVisual}

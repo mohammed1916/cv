@@ -1,40 +1,58 @@
 const css = `
 .ov1735-root { display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--text); }
-.ov1735-root svg { width: 100%; max-width: 400px; height: auto; overflow: visible; }
-.ov1735-c { fill: var(--surface2); stroke: var(--border); stroke-width: 1.2; }
-.ov1735-h { fill: var(--primary); fill-opacity: .25; stroke: var(--primary); stroke-width: 1.6; }
-.ov1735-d { opacity: .35; }
-.ov1735-lb { fill: var(--text-dim); font: 600 12px system-ui, sans-serif; text-anchor: middle; dominant-baseline: middle; }
-.ov1735-lbl { fill: var(--text-dim); font: 600 12px system-ui, sans-serif; text-anchor: end; dominant-baseline: middle; }
-.ov1735-tx { fill: var(--text); font: 600 13px system-ui, sans-serif; text-anchor: middle; dominant-baseline: middle; }
-.ov1735-ln { stroke: var(--border); stroke-width: 1.5; }
-.ov1735-cap { margin: 0; font-size: .9rem; color: var(--text-dim); text-align: center; }
-.ov1735-cap b { color: var(--text); }
-@media (prefers-reduced-motion: reduce) { .ov1735-root * { animation: none !important; } }
-@keyframes ov1735-f0 { 0%, 0.0% { opacity: .4; } 1.0%, 32.3% { opacity: 1; } 34.3%, 100% { opacity: .4; } }
-@keyframes ov1735-f1 { 0%, 32.3% { opacity: .4; } 34.3%, 65.7% { opacity: 1; } 67.7%, 100% { opacity: .4; } }
-@keyframes ov1735-f2 { 0%, 65.7% { opacity: .4; } 67.7%, 99.0% { opacity: 1; } 100.0%, 100% { opacity: .4; } }
+.ov1735-root svg { width: 100%; max-width: 440px; height: auto; overflow: visible; }
+.ov1735-st { opacity: 0; animation: ov1735-fade 12s linear infinite; }
+.ov1735-st1 { animation-delay: 3s; }
+.ov1735-st2 { animation-delay: 6s; }
+.ov1735-st3 { animation-delay: 9s; }
+@keyframes ov1735-fade { 0% { opacity: 1; } 24% { opacity: 1; } 25% { opacity: 0; } 100% { opacity: 0; } }
+.ov1735-slot { fill: var(--surface2); stroke: var(--border); stroke-width: 1.2; }
+.ov1735-two { fill: var(--primary); fill-opacity: .35; stroke: var(--primary); stroke-width: 1.4; }
+.ov1735-three { fill: var(--primary); fill-opacity: .6; stroke: var(--primary); stroke-width: 1.6; }
+.ov1735-tx { fill: var(--text); font: 700 13px system-ui, sans-serif; text-anchor: middle; dominant-baseline: middle; }
+.ov1735-lb { fill: var(--text-dim); font: 600 11px system-ui, sans-serif; text-anchor: middle; }
+.ov1735-cap { fill: var(--text-dim); font: 500 12px system-ui, sans-serif; text-anchor: middle; }
+.ov1735-big { fill: var(--text); font: 700 20px system-ui, sans-serif; text-anchor: middle; }
+.ov1735-goal { margin: 0; font-size: .9rem; color: var(--text-dim); text-align: center; }
+.ov1735-goal b { color: var(--text); }
+@media (prefers-reduced-motion: reduce) {
+  .ov1735-st { animation: none; opacity: 0; }
+  .ov1735-st3 { opacity: 1; }
+}
 `
+
+// Query n = 3 slots, k = 12 = 2^2 x 3. Each prime's exponent is spread over the 3 slots.
+// Ways for 2^2: C(2 + 2, 2) = 6. Ways for 3^1: C(1 + 2, 2) = 3. Total 6 x 3 = 18.
+const Slots = ({ cls = () => 'ov1735-slot' }) => [0, 1, 2].map(i => (
+  <g key={i}>
+    <rect className={cls(i)} x={60 + i * 70} y={30} width={56} height={40} rx={7} />
+    <text className="ov1735-lb" x={88 + i * 70} y={86}>{`slot ${i + 1}`}</text>
+  </g>
+))
 
 export default function OverviewVisual() {
   return (
-    <div className="ov1735-root" role="img" aria-label={"Count arrays of length n with a given product."}>
+    <div className="ov1735-root" role="img" aria-label="Factor k into prime powers; each prime's exponent can be split over n slots in C(e + n - 1, n - 1) ways, and the answer multiplies these counts.">
       <style>{css}</style>
-      <svg viewBox="0 0 360 120" aria-hidden="true">
-        <rect className={"ov1735-h"} x={17.0} y={40} width={99.3} height={60} rx={8} style={{ animation: "ov1735-f0 4.2s linear infinite" }} />
-        <text className={"ov1735-tx"} x={66.7} y={63.0} fontSize={11}>{"factor the"}</text>
-        <text className={"ov1735-tx"} x={66.7} y={77.0} fontSize={11}>{"target: 2^3"}</text>
-        <line className={"ov1735-ln"} x1={118.3} y1={70.0} x2={128.3} y2={70.0} />
-        <rect className={"ov1735-h"} x={130.3} y={40} width={99.3} height={60} rx={8} style={{ animation: "ov1735-f1 4.2s linear infinite" }} />
-        <text className={"ov1735-tx"} x={180.0} y={63.0} fontSize={11}>{"spread exponent over"}</text>
-        <text className={"ov1735-tx"} x={180.0} y={77.0} fontSize={11}>{"n slots"}</text>
-        <line className={"ov1735-ln"} x1={231.7} y1={70.0} x2={241.7} y2={70.0} />
-        <rect className={"ov1735-h"} x={243.7} y={40} width={99.3} height={60} rx={8} style={{ animation: "ov1735-f2 4.2s linear infinite" }} />
-        <text className={"ov1735-tx"} x={293.3} y={63.0} fontSize={11}>{"multiply the"}</text>
-        <text className={"ov1735-tx"} x={293.3} y={77.0} fontSize={11}>{"counts"}</text>
+      <svg viewBox="0 0 320 130" aria-hidden="true">
+        <g className="ov1735-st ov1735-st0">
+          <Slots />
+          <text className="ov1735-cap" x={160} y={112}>n = 3 slots. k = 12 = 2^2 x 3^1.</text>
+        </g>
+        <g className="ov1735-st ov1735-st1">
+          <Slots cls={() => 'ov1735-two'} />
+          <text className="ov1735-cap" x={160} y={112}>Spread the two 2s over 3 slots: C(4, 2) = 6 ways.</text>
+        </g>
+        <g className="ov1735-st ov1735-st2">
+          <Slots cls={() => 'ov1735-three'} />
+          <text className="ov1735-cap" x={160} y={112}>Spread the single 3 over 3 slots: C(3, 2) = 3 ways.</text>
+        </g>
+        <g className="ov1735-st ov1735-st3">
+          <text className="ov1735-big" x={160} y={62}>6 x 3 = 18</text>
+          <text className="ov1735-cap" x={160} y={112}>Goal: count arrays of n factors whose product is k.</text>
+        </g>
       </svg>
-      <p className="ov1735-cap"><b>Goal:</b> {"Count arrays of length n with a given product."}</p>
-      <p className="ov1735-cap"><b>Step:</b> {"Each prime power spreads over the slots independently."}</p>
+      <p className="ov1735-goal"><b>Goal:</b> for each query, count arrays of n positive integers whose product is k, modulo 1000000007.</p>
     </div>
   )
 }

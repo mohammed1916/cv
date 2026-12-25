@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
@@ -31,7 +32,7 @@ const definition = {
 }
 
 export default function MinimumWindowSubsequence() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="s1 (best window marked)" length={run.input.s1.length} active={step.i}
       valueAt={i => run.input.s1[i]}
       roleAt={i => (step.best && i === step.best[0] ? 'l' : step.best && i === step.best[1] ? 'r' : step.best && i > step.best[0] && i < step.best[1] ? 'window' : i === step.i ? 'now' : '')} />

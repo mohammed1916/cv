@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/game-play-analysis-i.js';
@@ -22,7 +23,7 @@ const definition = {
 }
 
 function GamePlayAnalysisIVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderReasoning={() => <p>{"Choose the earliest event date independently for each player, regardless of device or number of later sessions."}</p>} renderVisual={({ run, step }) => <GamePlayAnalysisIScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderReasoning={() => <p>{"Choose the earliest event date independently for each player, regardless of device or number of later sessions."}</p>} renderVisual={({ run, step }) => <GamePlayAnalysisIScene run={run} step={step} />} />
 }
 
 export default GamePlayAnalysisIVisualizer;

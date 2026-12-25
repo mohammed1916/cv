@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/factorial-trailing-zeroes.js';
@@ -21,7 +22,7 @@ const definition = {
 }
 
 function FactorialTrailingZeroesVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <FactorialTrailingZeroesScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <FactorialTrailingZeroesScene run={run} step={step} />} />
 }
 
 export default FactorialTrailingZeroesVisualizer;

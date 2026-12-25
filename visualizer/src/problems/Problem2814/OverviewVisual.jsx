@@ -1,29 +1,35 @@
 const css = `
-.ov2814{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2814 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2814 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2814 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2814-pulse 2.4s ease-in-out infinite}
-.ov2814 .arrow{color:var(--text-dim)}
-.ov2814 .lbl{color:var(--text-dim);font-size:12px}
-.ov2814 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2814 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2814 .move{animation:ov2814-move 2.6s ease-in-out infinite}
-.ov2814 .drop{animation:ov2814-drop 2.6s ease-in infinite}
-.ov2814 .blink{animation:ov2814-blink 2s steps(2,start) infinite}
-@keyframes ov2814-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2814-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2814-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2814-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2814 *{animation:none!important}}
+.ov2814{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2814 .goal{color:var(--text-dim);font-size:12px}
+.ov2814 .stack{display:grid;justify-items:center}
+.ov2814 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2814 .grid{display:grid;grid-template-columns:repeat(4,30px);gap:3px;font-size:11px}
+.ov2814 .g{height:30px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:3px;background:var(--surface2)}
+.ov2814 .wet{background:#7dd3fc33;border-color:#38bdf8}
+.ov2814 .me{outline:2px solid var(--primary);outline-offset:-2px;animation:ov2814-me 9s infinite}
+.ov2814 .s1{animation:ov2814-s1 9s infinite}
+.ov2814 .s2{animation:ov2814-s2 9s infinite}
+.ov2814 .s3{animation:ov2814-s3 9s infinite}
+@keyframes ov2814-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2814-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2814-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2814-me{0%,30%{opacity:.3}40%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2814 *{animation:none!important}.ov2814 .s2,.ov2814 .s3{display:none}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2814" role="img" aria-label="Reach the destination before the flood">
+    <div className="ov2814" role="img" aria-label="Flooding the grid to find each cell's wet minute, then walking the route while every step beats the water">
       <style>{css}</style>
-      <div className="r"><span className="c ">water t=1</span><span className="c move">water t=2</span></div>
-      <div className="r"><span className="c hot">step only when ahead of water</span></div>
-      <div className="lbl">BFS flood times, then a race against the water</div>
+      <div className="stack">
+        <div className="s1">One BFS from the water gives each cell the minute it floods</div>
+        <div className="s2">The traveller may enter a cell only before it floods</div>
+        <div className="s3">A second BFS searches the route under that rule</div>
+      </div>
+      <div className="grid">
+        {Array.from({length: 16}, (_, i) => <span key={i} className={`g ${i < 3 ? 'wet' : ''} ${i === 5 ? 'me' : ''}`}>{i < 3 ? 'W' : '·'}</span>)}
+      </div>
+      <div className="goal">Goal: the earliest minute to leave the start, or -1 if no safe route exists</div>
     </div>
   )
 }

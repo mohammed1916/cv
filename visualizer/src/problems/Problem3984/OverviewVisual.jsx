@@ -1,11 +1,43 @@
+const CSS = `
+.ov3984{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3984 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3984-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3984-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3984-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3984-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3984-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3984-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3984-s{opacity:0;animation:ov3984-w 16s infinite}
+.ov3984-c0{animation-delay:0s}
+.ov3984-c1{animation-delay:4s}
+.ov3984-c2{animation-delay:8s}
+.ov3984-c3{animation-delay:12s}
+@keyframes ov3984-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3984 *{animation:none!important}.ov3984-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
+  const v = [3, 4, 6, 1, 9]
   return (
-    <figure className="ov-3984" aria-label={"Overview of problem 3984: Max result over divisor slices"}>
-      <style>{".ov-3984{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3984 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3984 .ov3984-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3984 .ov3984-hl{fill:var(--primary);opacity:.25}\n.ov-3984 .ov3984-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3984 .ov3984-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3984 .ov3984-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3984 .ov3984-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3984 .ov3984-bar{fill:var(--primary);opacity:.8}\n.ov-3984 .ov3984-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3984 .ov3984-edge,.ov-3984 .ov3984-axis,.ov-3984 .ov3984-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3984 .ov3984-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3984 .ov3984-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3984 .ov3984-n0,.ov-3984 .ov3984-n1,.ov-3984 .ov3984-n2,.ov-3984 .ov3984-n3,.ov-3984 .ov3984-n4,.ov-3984 .ov3984-n5,.ov-3984 .ov3984-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3984 *{animation:none!important}}\n@keyframes ov3984-grow{0%{transform:scaleY(.15)}45%,75%{transform:scaleY(1)}100%{transform:scaleY(.15)}}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <rect x="76" y="50.8" width="48" height="67.2" rx="4" className="ov3984-bar" style={{transformOrigin:'100px 118px',animation:'ov3984-grow 4.300000000000001s 0s ease-in-out infinite'}}/><text x="100" y="132" className="ov3984-t">{"d1"}</text><rect x="136" y="84.4" width="48" height="33.6" rx="4" className="ov3984-bar" style={{transformOrigin:'160px 118px',animation:'ov3984-grow 4.300000000000001s 0.25s ease-in-out infinite'}}/><text x="160" y="132" className="ov3984-t">{"d2"}</text><rect x="196" y="34" width="48" height="84" rx="4" className="ov3984-bar" style={{transformOrigin:'220px 118px',animation:'ov3984-grow 4.300000000000001s 0.5s ease-in-out infinite'}}/><text x="220" y="132" className="ov3984-t">{"d3"}</text><text x="160" y="16" className="ov3984-cap">{"slice by divisor"}</text>
+    <figure className="ov3984" aria-label="For a divisor k, multiples of k in a slice earn their value and everything else costs it; the best slice is kept">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        {v.map((x, i) => (
+          <g key={i}>
+            <rect className={x % 3 === 0 ? 'ov3984-hi' : 'ov3984-b'} x={24 + i * 56} y={40} width={44} height={36} rx={6} />
+            <text className="ov3984-t" x={46 + i * 56} y={58}>{x}</text>
+          </g>
+        ))}
+        <rect className="ov3984-hi ov3984-s ov3984-c1" x={20} y={36} width={112} height={44} rx={8} fill="none" />
+        <text className="ov3984-d ov3984-s ov3984-c1" x={76} y={98}>k = 3: 3 and 6 earn, 4 costs</text>
+        <text className="ov3984-d ov3984-s ov3984-c2" x={160} y={122}>slice score is earn minus cost, best kept</text>
+        <text className="ov3984-cap ov3984-s ov3984-c0" x={160} y={154}>Pick a divisor k</text>
+        <text className="ov3984-cap ov3984-s ov3984-c1" x={160} y={154}>Multiples of k earn their value, others cost it</text>
+        <text className="ov3984-cap ov3984-s ov3984-c2" x={160} y={154}>Compare the best contiguous slice for each k</text>
+        <text className="ov3984-cap ov3984-s ov3984-c3 ov3984-e" x={160} y={174}>Goal: the best slice score over all divisors</text>
       </svg>
-      <figcaption>{"Max result over divisor slices"}</figcaption>
+      <figcaption>Pick a divisor k and a contiguous slice: multiples of k earn their value, everything else costs it, and the best slice for each k is compared.</figcaption>
     </figure>
   )
 }

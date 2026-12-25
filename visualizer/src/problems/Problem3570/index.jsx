@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -79,7 +80,7 @@ const edgeCases = {
 }
 
 export default function FindBooksWithNoAvailableCopies() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>A record with no return date is a copy still on loan. Count those per book, then compare the count with the number of copies the library owns.</p>
     <p>The test is reached-or-exceeded, so a book whose last copy is out is listed.</p>
   </>} />

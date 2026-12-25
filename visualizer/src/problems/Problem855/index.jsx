@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import OperationLog from '../../components/shared/OperationLog'
@@ -32,7 +33,7 @@ const definition = {
 }
 
 export default function ExamRoom() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const n = run.input.n
     const occ = new Set(step.students ?? [])
     const logOps = run.input.ops.map((op, k) => ({ name: op[0], args: op.slice(1), returned: k < (step.returned ?? []).length ? step.returned[k] : undefined }))

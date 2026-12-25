@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function PrintBinaryTree() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => <>
     <MatrixGrid label={`Layout: ${step.rows} × ${step.cols}`} matrix={step.matrix}
       activeCell={step.cell} highlightedCells={step.cell ? [step.cell] : []} showFlatIndices={false} />
     <output aria-label="Layout size">{`Rows ${step.rows}, columns ${step.cols}`}</output>

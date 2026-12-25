@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import { getExamplesOr } from "../../config/examplesRegistry";
 import WordBreak2Story from "./WordBreak2Story";
@@ -36,7 +37,7 @@ const definition = {
 
 export default function WordBreakIIVisualizer() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={({ run, step }) => <WordBreak2Story story={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.explanation ?? step.message}</p>}

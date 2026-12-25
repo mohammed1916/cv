@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 
 import React from "react";
 import edgeCaseData from "./edgeCaseData.json";
@@ -157,7 +158,7 @@ const edgeCases = {
 
 export default function Problem2911() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       edgeCases={edgeCases}
       tutorial={semiPalindromeTutorial}

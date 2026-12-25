@@ -1,29 +1,34 @@
 const css = `
-.ov2837{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2837 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2837 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2837 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2837-pulse 2.4s ease-in-out infinite}
-.ov2837 .arrow{color:var(--text-dim)}
-.ov2837 .lbl{color:var(--text-dim);font-size:12px}
-.ov2837 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2837 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2837 .move{animation:ov2837-move 2.6s ease-in-out infinite}
-.ov2837 .drop{animation:ov2837-drop 2.6s ease-in infinite}
-.ov2837 .blink{animation:ov2837-blink 2s steps(2,start) infinite}
-@keyframes ov2837-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2837-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2837-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2837-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2837 *{animation:none!important}}
+.ov2837{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2837 .goal{color:var(--text-dim);font-size:12px}
+.ov2837 .stack{display:grid;justify-items:center}
+.ov2837 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2837 .tbl{display:grid;grid-template-columns:70px 110px;gap:3px 10px;font-size:12px}
+.ov2837 .tbl b{color:var(--text-dim);font-weight:500}
+.ov2837 .none{color:var(--text-dim);font-style:italic}
+.ov2837 .sum{color:var(--primary);font-weight:600;opacity:0;animation:ov2837-sum 9s infinite}
+.ov2837 .s1{animation:ov2837-s1 9s infinite}
+.ov2837 .s2{animation:ov2837-s2 9s infinite}
+.ov2837 .s3{animation:ov2837-s3 9s infinite}
+@keyframes ov2837-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2837-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2837-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2837-sum{0%,60%{opacity:0}70%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2837 *{animation:none!important}.ov2837 .s2,.ov2837 .s3{display:none}.ov2837 .sum{opacity:1}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2837" role="img" aria-label="Total traveled distance with left joins">
+    <div className="ov2837" role="img" aria-label="Left-joining rides onto users so riders and non-riders both appear, then summing distances">
       <style>{css}</style>
-      <div className="r"><span className="c ">user 1</span><span className="c hot">ride 5 km</span></div>
-      <div className="r"><span className="c ">user 2</span><span className="c move">no rides → 0</span></div>
-      <div className="lbl">keep users with no rides, sum distances per user</div>
+      <div className="stack">
+        <div className="s1">Start from the users table so everyone appears</div>
+        <div className="s2">Join each user's rides; a user with no rides gets an empty match</div>
+        <div className="s3">Sum the distance per user, treating empty as zero</div>
+      </div>
+      <div className="tbl"><b>user</b><b>total distance</b><span>u1</span><span>12</span><span>u2</span><span className="none">0 (no rides)</span></div>
+      <div className="sum">2 users listed, one with no rides</div>
+      <div className="goal">Goal: total distance travelled for each user, including those with none</div>
     </div>
   )
 }

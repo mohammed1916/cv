@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
@@ -23,7 +24,7 @@ const definition = {
 }
 
 export default function PartitionLabels() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="String" length={run.input.length} active={step.i} valueAt={i => run.input[i]}
       roleAt={i => step.cuts.includes(i) ? 'cut' : i >= step.start && i <= step.end && step.i >= 0 ? 'window' : ''} />
     <StackLane title="Last index of each letter" items={step.last.map(([c, i]) => `${c}:${i}`)} />

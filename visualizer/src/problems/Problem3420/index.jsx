@@ -1,6 +1,7 @@
 
 import { useMemo, useState } from 'react';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json';
 import CountNonDecreasingVisual from './CountNonDecreasingVisual';
 import {
@@ -229,7 +230,7 @@ export default function CountNonDecreasingSubarrays() {
         </button>
       </div>
 
-      <GuidedProblemWorkspace
+      <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
         key={approach}
         definition={definition}
         edgeCases={edgeCases}

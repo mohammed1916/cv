@@ -1,29 +1,35 @@
 const css = `
-.ov2768{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2768 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2768 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2768 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2768-pulse 2.4s ease-in-out infinite}
-.ov2768 .arrow{color:var(--text-dim)}
-.ov2768 .lbl{color:var(--text-dim);font-size:12px}
-.ov2768 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2768 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2768 .move{animation:ov2768-move 2.6s ease-in-out infinite}
-.ov2768 .drop{animation:ov2768-drop 2.6s ease-in infinite}
-.ov2768 .blink{animation:ov2768-blink 2s steps(2,start) infinite}
-@keyframes ov2768-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2768-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2768-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2768-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2768 *{animation:none!important}}
+.ov2768{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2768 .goal{color:var(--text-dim);font-size:12px}
+.ov2768 .stack{display:grid;justify-items:center}
+.ov2768 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2768 .grid{display:grid;grid-template-columns:repeat(3,28px);gap:2px}
+.ov2768 .g{height:28px;border:1px solid var(--border);border-radius:2px;background:var(--surface2)}
+.ov2768 .k{background:var(--text-dim)}
+.ov2768 .blk{outline:2px solid var(--primary);outline-offset:-2px;animation:ov2768-blk 9s infinite}
+.ov2768 .s1{animation:ov2768-s1 9s infinite}
+.ov2768 .s2{animation:ov2768-s2 9s infinite}
+.ov2768 .s3{animation:ov2768-s3 9s infinite}
+@keyframes ov2768-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2768-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2768-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2768-blk{0%,30%{opacity:.3}40%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2768 *{animation:none!important}.ov2768 .s2,.ov2768 .s3{display:none}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2768" role="img" aria-label="Count black cells in each 2 by 2 block">
+    <div className="ov2768" role="img" aria-label="Sliding a 2 by 2 block over a grid and counting blocks by their number of black cells">
       <style>{css}</style>
-      <div className="r"><div className="r"><span className="c hot ">■</span><span className="c ">□</span><span className="c hot ">■</span></div></div>
-      <div className="r"><div className="r"><span className="c hot move">■</span><span className="c move">■</span><span className="c move">□</span></div></div>
-      <div className="lbl">tally each 2x2 window by its black-cell count</div>
+      <div className="stack">
+        <div className="s1">Slide a 2 by 2 block over every position of the grid</div>
+        <div className="s2">Count the black cells inside each block</div>
+        <div className="s3">Tally how many blocks have 0, 1, 2, 3 and 4 black cells</div>
+      </div>
+      <div className="grid">
+        {[1,0,0,1,1,0,0,0,1].map((v, i) => <span key={i} className={`g ${v ? 'k' : ''} ${[0,1,3,4].includes(i) ? 'blk' : ''}`} />)}
+      </div>
+      <div className="goal">Goal: the number of 2 by 2 blocks with each black-cell count</div>
     </div>
   )
 }

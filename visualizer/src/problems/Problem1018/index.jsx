@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases, examples, complexity, inputLabel } from './algorithm'
@@ -18,7 +19,7 @@ const cell = { border: '1px solid var(--border)', padding: '4px 8px', fontFamily
 
 // One column per bit: the bit read, the remainder of the prefix mod 5, and whether the prefix is divisible by 5.
 export default function PrefixRemainderVisual() {
-  return <GuidedProblemWorkspace definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition}
     renderVisual={({ run, step }) => {
       const current = run.frames.indexOf(step)
       const done = run.frames.slice(0, current + 1).filter(f => f.phase === 'update').map(f => f.snapshot)

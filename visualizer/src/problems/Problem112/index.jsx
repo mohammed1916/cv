@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import authoredExamples from "../../config/examples/path-sum.js";
 import PathSumStory from "./PathSumStory";
@@ -32,7 +33,7 @@ const definition = {
 
 export default function PathSumWorkspace() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={({ run, step }) => <PathSumStory run={run} stepIndex={step.index} />}
       renderReasoning={({ step }) => <p>{step.explanation ?? step.message}</p>}

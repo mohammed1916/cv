@@ -1,11 +1,42 @@
+const CSS = `
+.ov4048{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov4048 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov4048-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4048-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4048-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov4048-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov4048-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov4048-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov4048-s{opacity:0;animation:ov4048-w 16s infinite}
+.ov4048-c0{animation-delay:0s}
+.ov4048-c1{animation-delay:4s}
+.ov4048-c2{animation-delay:8s}
+.ov4048-c3{animation-delay:12s}
+@keyframes ov4048-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov4048 *{animation:none!important}.ov4048-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
+  const v = [5, 2, 5, 5, 1]
   return (
-    <figure className="ov-4048" aria-label={"Overview of problem 4048: Count values with equally spaced hits"}>
-      <style>{".ov-4048{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-4048 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-4048 .ov4048-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-4048 .ov4048-hl{fill:var(--primary);opacity:.25}\n.ov-4048 .ov4048-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-4048 .ov4048-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-4048 .ov4048-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-4048 .ov4048-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-4048 .ov4048-bar{fill:var(--primary);opacity:.8}\n.ov-4048 .ov4048-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-4048 .ov4048-edge,.ov-4048 .ov4048-axis,.ov-4048 .ov4048-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-4048 .ov4048-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-4048 .ov4048-cursor{stroke:var(--primary);stroke-width:2}\n.ov-4048 .ov4048-n0,.ov-4048 .ov4048-n1,.ov-4048 .ov4048-n2,.ov-4048 .ov4048-n3,.ov-4048 .ov4048-n4,.ov-4048 .ov4048-n5,.ov-4048 .ov4048-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-4048 *{animation:none!important}}\n@keyframes ov4048-walk{0%{transform:translateX(0px)}16.67%{transform:translateX(44px)}33.33%{transform:translateX(88px)}50%{transform:translateX(132px)}66.67%{transform:translateX(176px)}83.33%{transform:translateX(220px)}100%{transform:translateX(0)}}.ov4048-hl{animation:ov4048-walk 7.8s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <g><rect x="30" y="30" width="40" height="30" rx="5" className="ov4048-cell"/><text x="50" y="50" className="ov4048-t">{"1"}</text><rect x="74" y="30" width="40" height="30" rx="5" className="ov4048-cell"/><text x="94" y="50" className="ov4048-t">{"2"}</text><rect x="118" y="30" width="40" height="30" rx="5" className="ov4048-cell"/><text x="138" y="50" className="ov4048-t">{"1"}</text><rect x="162" y="30" width="40" height="30" rx="5" className="ov4048-cell"/><text x="182" y="50" className="ov4048-t">{"3"}</text><rect x="206" y="30" width="40" height="30" rx="5" className="ov4048-cell"/><text x="226" y="50" className="ov4048-t">{"1"}</text><rect x="250" y="30" width="40" height="30" rx="5" className="ov4048-cell"/><text x="270" y="50" className="ov4048-t">{"4"}</text></g><rect x="26" y="26" width="48" height="38" rx="7" className="ov4048-hl ov4048-ring"/><text x="160" y="140" className="ov4048-cap">{"three equal gaps"}</text>
+    <figure className="ov4048" aria-label="Each value's indices gathered; a value with exactly three hits counts when its two gaps match">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        {v.map((x, i) => (
+          <g key={i}>
+            <rect className={x === 5 ? 'ov4048-hi' : 'ov4048-b'} x={22 + i * 56} y={40} width={44} height={34} rx={6} />
+            <text className="ov4048-t" x={44 + i * 56} y={57}>{x}</text>
+            <text className="ov4048-d" x={44 + i * 56} y={90}>{'i ' + i}</text>
+          </g>
+        ))}
+        <text className="ov4048-d ov4048-s ov4048-c1" x={160} y={116}>value 5 at indices 0, 2, 3: gaps 2 and 1</text>
+        <text className="ov4048-d ov4048-s ov4048-c2" x={160} y={132}>gaps differ: value 5 does not count</text>
+        <text className="ov4048-cap ov4048-s ov4048-c0" x={160} y={160}>Gather the indices of each value</text>
+        <text className="ov4048-cap ov4048-s ov4048-c1" x={160} y={160}>Exactly three hits: check the two gaps</text>
+        <text className="ov4048-cap ov4048-s ov4048-c3 ov4048-e" x={160} y={176}>Goal: count values whose gaps match</text>
       </svg>
-      <figcaption>{"Count values with equally spaced hits"}</figcaption>
+      <figcaption>Gather each value's indices; a value with exactly three hits counts when its two gaps match.</figcaption>
     </figure>
   )
 }

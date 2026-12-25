@@ -1,29 +1,32 @@
 const css = `
-.ov2827{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2827 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2827 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2827 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2827-pulse 2.4s ease-in-out infinite}
-.ov2827 .arrow{color:var(--text-dim)}
-.ov2827 .lbl{color:var(--text-dim);font-size:12px}
-.ov2827 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2827 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2827 .move{animation:ov2827-move 2.6s ease-in-out infinite}
-.ov2827 .drop{animation:ov2827-drop 2.6s ease-in infinite}
-.ov2827 .blink{animation:ov2827-blink 2s steps(2,start) infinite}
-@keyframes ov2827-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2827-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2827-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2827-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2827 *{animation:none!important}}
+.ov2827{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2827 .goal{color:var(--text-dim);font-size:12px}
+.ov2827 .stack{display:grid;justify-items:center}
+.ov2827 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2827 .row{display:flex;gap:6px;align-items:center;font-size:13px;font-family:monospace}
+.ov2827 .c{padding:4px 8px;border:1px solid var(--border);border-radius:5px;background:var(--surface2)}
+.ov2827 .diff{color:var(--primary);font-weight:600;animation:ov2827-diff 9s infinite}
+.ov2827 .s1{animation:ov2827-s1 9s infinite}
+.ov2827 .s2{animation:ov2827-s2 9s infinite}
+.ov2827 .s3{animation:ov2827-s3 9s infinite}
+@keyframes ov2827-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2827-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2827-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2827-diff{0%,30%{opacity:.4}40%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2827 *{animation:none!important}.ov2827 .s2,.ov2827 .s3{display:none}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2827" role="img" aria-label="Beautiful integers in a range">
+    <div className="ov2827" role="img" aria-label="Digit DP counting beautiful integers by even-minus-odd digit difference and remainder modulo k">
       <style>{css}</style>
-      <div className="r"><span className="c ">even digits</span></div>
-      <div className="r"><span className="c move">divisible by k</span></div>
-      <div className="lbl">digit DP counts balanced and divisible numbers</div>
+      <div className="stack">
+        <div className="s1">Walk the digits of a bound from the left</div>
+        <div className="s2">Track the even-minus-odd difference and the remainder mod k</div>
+        <div className="s3">Beautiful means difference 0 and remainder 0 at the end</div>
+      </div>
+      <div className="row"><span className="c">2</span><span className="c">5</span><span className="c">+1 odd → diff −1</span><span className="diff">state (diff, rem)</span></div>
+      <div className="goal">Goal: how many beautiful integers lie in [low, high]</div>
     </div>
   )
 }

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { template } from './templates'
@@ -51,7 +52,7 @@ const edgeCases = {
 }
 
 export default function ConnectableServers() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} template={template} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} template={template} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A pair of servers connects through the chosen server only when their paths leave it through different neighbors. Each branch is counted separately and multiplied against the branches before it.</p>
     <p>A server counts in a branch only when the weight of its path from the chosen server is divisible by the signal speed.</p>
   </>} />

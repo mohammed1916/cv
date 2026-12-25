@@ -1,29 +1,32 @@
 const css = `
-.ov2883{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2883 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2883 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2883 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2883-pulse 2.4s ease-in-out infinite}
-.ov2883 .arrow{color:var(--text-dim)}
-.ov2883 .lbl{color:var(--text-dim);font-size:12px}
-.ov2883 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2883 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2883 .move{animation:ov2883-move 2.6s ease-in-out infinite}
-.ov2883 .drop{animation:ov2883-drop 2.6s ease-in infinite}
-.ov2883 .blink{animation:ov2883-blink 2s steps(2,start) infinite}
-@keyframes ov2883-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2883-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2883-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2883-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2883 *{animation:none!important}}
+.ov2883{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2883 .goal{color:var(--text-dim);font-size:12px}
+.ov2883 .stack{display:grid;justify-items:center}
+.ov2883 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2883 .tbl{display:flex;flex-direction:column;gap:3px;font-size:12px}
+.ov2883 .r{display:flex;gap:8px;padding:3px 8px;border:1px solid var(--border);border-radius:4px;background:var(--surface2)}
+.ov2883 .gone{text-decoration:line-through;color:var(--text-dim);animation:ov2883-gone 9s infinite}
+.ov2883 .s1{animation:ov2883-s1 9s infinite}
+.ov2883 .s2{animation:ov2883-s2 9s infinite}
+.ov2883 .s3{animation:ov2883-s3 9s infinite}
+@keyframes ov2883-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2883-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2883-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2883-gone{0%,30%{opacity:1}40%,100%{opacity:.35}}
+@media (prefers-reduced-motion: reduce){.ov2883 *{animation:none!important}.ov2883 .s2,.ov2883 .s3{display:none}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2883" role="img" aria-label="Drop rows with a missing name">
+    <div className="ov2883" role="img" aria-label="Dropping rows whose name is missing and keeping the rest in order">
       <style>{css}</style>
-      <div className="r"><span className="c hot">1 Ana</span></div>
-      <div className="r"><span className="c move">remove the row with no name</span></div>
-      <div className="lbl">missing values mean the row is removed</div>
+      <div className="stack">
+        <div className="s1">Check the name of each row</div>
+        <div className="s2">A row with a missing name is removed</div>
+        <div className="s3">The other rows stay in their original order</div>
+      </div>
+      <div className="tbl"><span className="r"><span>1</span><span>Mia</span></span><span className="r gone"><span>2</span><span>null</span></span><span className="r"><span>3</span><span>Ken</span></span></div>
+      <div className="goal">Goal: the table without rows that have a missing name</div>
     </div>
   )
 }

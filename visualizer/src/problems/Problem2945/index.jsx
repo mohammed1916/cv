@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -50,7 +51,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function NonDecreasingPieces() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Merging neighbours is the same as cutting the array into contiguous pieces and replacing each piece by its sum.</p>
     <p>The last piece must not have a smaller sum than the piece before it, so the table remembers where the last piece starts.</p>
   </>} />

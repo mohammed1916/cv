@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
@@ -47,7 +48,7 @@ const edgeCases = {
 }
 
 export default function ApplyOperationsTwoStrings() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>A pair flip costs x and fixes any two mismatches. An adjacent flip costs 1 and moves a mismatch one step, so a chain of adjacent flips between two mismatches costs their distance.</p>
     <p>Each adjacent edge is used either zero or one time net, so the table records whether an open chain crosses into the next position.</p>
   </>} />

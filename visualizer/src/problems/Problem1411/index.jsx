@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '1411',
@@ -70,7 +71,7 @@ const edgeCases = {
 }
 
 export default function AlgorithmPage() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Two row categories.</strong> A row either repeats its first color in the third column (ABA) or uses three different colors (ABC). The category is enough to count what can follow it.</p>
     <p><strong>Transitions.</strong> Each category has a fixed number of compatible next rows in each category, so the whole count is a two-number recurrence.</p>
   </>} />

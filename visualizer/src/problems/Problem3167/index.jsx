@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json';
 import CompressionLedgerView from "./CompressionLedgerView";
 import { code, python, parseInput, buildTrace } from "./algorithm.js";
@@ -46,7 +47,7 @@ const edgeCases = {
 
 export default function BetterCompressionVisualizer() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition} edgeCases={edgeCases}
       renderVisual={renderVisualStep}
       renderReasoning={({ run }) => (

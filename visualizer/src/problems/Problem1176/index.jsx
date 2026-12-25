@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases, examples, complexity, inputLabel } from './algorithm'
@@ -16,7 +17,7 @@ const definition = {
 const VERDICT = { above: 'above the upper limit: +1', below: 'below the lower limit: -1', inside: 'inside the limits: no change' }
 
 export default function DietPlanPerformance() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const { values, window, start, total, score, sums, low, high, verdict } = step.snapshot
     const pointers = start === null ? {} : { l: start, r: start + window - 1 }
     const marks = {}

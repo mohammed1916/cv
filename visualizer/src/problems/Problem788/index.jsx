@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -26,7 +27,7 @@ const definition = {
   ],
 }
 export default function RotatedDigits() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Numbers 1..n (status after check)" length={run.input} indexOffset={1} active={step.x ? step.x - 1 : -1} valueAt={i => i + 1} roleAt={i => i + 1 <= step.x ? run.status[i] : ''} />
     <IndexedSequence label="Digits of current number" length={Math.max(step.digits.length, 1)} valueAt={i => step.digits[i] ?? ' '} roleAt={i => '347'.includes(step.digits[i]) ? 'invalid' : '2569'.includes(step.digits[i] ?? 'x') ? 'changes' : ''} />
     <output aria-label="Good count">Good numbers so far: {step.count}</output>

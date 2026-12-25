@@ -1,28 +1,33 @@
 const css = `
-.ov2718{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2718 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2718 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2718 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2718-pulse 2.4s ease-in-out infinite}
-.ov2718 .arrow{color:var(--text-dim)}
-.ov2718 .lbl{color:var(--text-dim);font-size:12px}
-.ov2718 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2718 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2718 .move{animation:ov2718-move 2.6s ease-in-out infinite}
-.ov2718 .drop{animation:ov2718-drop 2.6s ease-in infinite}
-.ov2718 .blink{animation:ov2718-blink 2s steps(2,start) infinite}
-@keyframes ov2718-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2718-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2718-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2718-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2718 *{animation:none!important}}
+.ov2718{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2718 .goal{color:var(--text-dim);font-size:12px}
+.ov2718 .stack{display:grid;justify-items:center}
+.ov2718 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2718 .q{display:flex;gap:8px;font-size:12px}
+.ov2718 .c{padding:4px 8px;border:1px solid var(--border);border-radius:5px;background:var(--surface2)}
+.ov2718 .seen{border-color:var(--primary);color:var(--primary);animation:ov2718-seen 9s infinite}
+.ov2718 .dead{opacity:.35;text-decoration:line-through}
+.ov2718 .s1{animation:ov2718-s1 9s infinite}
+.ov2718 .s2{animation:ov2718-s2 9s infinite}
+.ov2718 .s3{animation:ov2718-s3 9s infinite}
+@keyframes ov2718-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2718-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2718-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2718-seen{0%,30%{opacity:.4}40%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2718 *{animation:none!important}.ov2718 .s2,.ov2718 .s3{display:none}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2718" role="img" aria-label="Sum of a matrix after row-zeroing queries">
+    <div className="ov2718" role="img" aria-label="Processing queries from last to first so only the newest write to each row or column counts">
       <style>{css}</style>
-      <div className="r"><div className="r"><span className="c hot ">5</span><span className="c ">3</span><span className="c ">2</span></div><span className="arrow">→</span><div className="r"><span className="c hot blink">0</span><span className="c blink">3</span><span className="c blink">2</span></div></div>
-      <div className="lbl">each query zeroes a row once; add what is left</div>
+      <div className="stack">
+        <div className="s1">Read the queries from the last one backwards</div>
+        <div className="s2">A row or column already seen by a later query is skipped</div>
+        <div className="s3">Each unseen row or column adds its remaining cells to the sum</div>
+      </div>
+      <div className="q"><span className="c dead">row 1 · set 4</span><span className="c seen">row 2 · set 7</span><span className="c dead">col 0 · set 3</span></div>
+      <div className="goal">Goal: the final matrix sum after all queries</div>
     </div>
   )
 }

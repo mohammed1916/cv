@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
@@ -47,7 +48,7 @@ const edgeCases = {
 }
 
 export default function ParkingFeesAndDuration() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each stay gives its minutes. Summing minutes per car and per lot gives the time spent in each place.</p>
     <p>The hourly rate is total fee times 60 divided by total minutes, rounded to two decimals. The lot with the most minutes wins, and a tie goes to the smaller lot id.</p>
   </>} />

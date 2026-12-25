@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { parseInput, buildTrace, code, python } from './algorithm'
 
@@ -43,7 +44,7 @@ const edgeCases = {
 }
 
 export default function GenerateFibonacciSequence() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>A generator keeps its local variables between calls. Two values are enough to produce the next term, so the state never grows.</p>
     <p>Each yield pauses the function; the next request resumes right after it.</p>
   </>} />

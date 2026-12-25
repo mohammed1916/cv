@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual';
 
 const definition = {
   number: '2001',
@@ -47,7 +48,8 @@ const edgeCases = {
 }
 
 export default function NumberOfInterchangeableRectangles() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <p>Two rectangles are interchangeable when their width-to-height ratios match. Reducing each pair by its gcd gives a key that is equal exactly when the ratios are equal.</p>} />
+  return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <p>Two rectangles are interchangeable when their width-to-height ratios match. Reducing each pair by its gcd gives a key that is equal exactly when the ratios are equal.</p>} />
 }
 
 function gcdOf(a, b) { return b === 0 ? a : gcdOf(b, a % b) }

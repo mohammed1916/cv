@@ -1,30 +1,45 @@
 export default function OverviewVisual() {
+  const lo = [2, 1];
+  const hi = [3];
   return (
-    <div className="ov295" role="img" aria-label={"Running median"}>
+    <div className="ov295" role="img" aria-label="Keep the lower half in a max-heap and the upper half in a min-heap; the two tops are the middle values, and the sizes differ by at most one">
       <style>{`
-.ov295 { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px; color: var(--text); font-size: 14px; }
-.ov295-title { font-weight: 600; }
-.ov295-board { display: flex; flex-direction: column; gap: 6px; align-items: center; }
-.ov295-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; }
-.ov295-c { min-width: 34px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface2); font-family: ui-monospace, monospace; text-align: center; animation: ov295-lit 4.0s infinite; }
-.ov295-arr { color: var(--text-dim); }
-.ov295-caps { display: grid; justify-items: center; min-height: 1.5em; color: var(--text-dim); }
-.ov295-cap { grid-area: 1 / 1; opacity: 0; animation: ov295-cap 4.0s infinite; }
-.ov295-goal { color: var(--primary); font-weight: 600; }
-@keyframes ov295-lit { 0% { background: color-mix(in srgb, var(--primary) 40%, transparent); border-color: var(--primary); } 10.0% { background: color-mix(in srgb, var(--primary) 40%, transparent); border-color: var(--primary); } 11.0%, 100% { background: var(--surface2); border-color: var(--border); } }
-@keyframes ov295-cap { 0% { opacity: 1; } 30% { opacity: 1; } 34%, 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .ov295 .ov295-c, .ov295 .ov295-cap { animation: none; } .ov295 .ov295-cap { opacity: 0; } .ov295 .ov295-cap:first-child { opacity: 1; } }
+.ov295 { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px; color: var(--text); font-size: 13px; }
+.ov295 svg { width: 100%; max-width: 520px; height: auto; overflow: visible; }
+.ov295 .tx { fill: var(--text); font: 600 13px ui-monospace, monospace; text-anchor: middle; }
+.ov295 .dm { fill: var(--text-dim); font: 11px system-ui, sans-serif; text-anchor: middle; }
+.ov295 .bx { fill: var(--surface2); stroke: var(--border); stroke-width: 1.5; }
+.ov295 .ln { stroke: var(--text-dim); stroke-width: 1.5; fill: none; }
+.ov295 .hl { fill: color-mix(in srgb, var(--primary) 35%, transparent); stroke: var(--primary); stroke-width: 2; opacity: 0.35; animation: ov295-hl 6s infinite; }
+.ov295 .k0 { animation-delay: 0s; } .ov295 .k1 { animation-delay: 2s; } .ov295 .k2 { animation-delay: 4s; }
+.ov295 .mv { fill: var(--primary); animation: ov295-hl 6s infinite; opacity: 0.35; }
+.ov295-caps { display: grid; justify-items: center; min-height: 1.4em; }
+.ov295-cap { grid-area: 1 / 1; opacity: 0; color: var(--text-dim); text-align: center; animation: ov295-cap 6s infinite; }
+.ov295-cap.k1 { animation-delay: 2s; } .ov295-cap.k2 { animation-delay: 4s; }
+.ov295-goal { color: var(--primary); font-weight: 600; text-align: center; }
+@keyframes ov295-hl { 0% { opacity: 0.35; } 5%, 28% { opacity: 1; } 33%, 100% { opacity: 0.35; } }
+@keyframes ov295-cap { 0% { opacity: 0; } 2%, 28% { opacity: 1; } 33%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ov295 .hl, .ov295 .mv, .ov295-cap { animation: none; }
+  .ov295 .hl, .ov295 .mv { opacity: 1; }
+  .ov295-caps { display: flex; flex-direction: column; }
+  .ov295-cap { grid-area: auto; opacity: 1; }
+}
 `}</style>
-      <div className="ov295-title">{"Running median"}</div>
-      <div className="ov295-board">
-          <div className="ov295-row"><span className="ov295-c" style={{ animationDelay: "-3.50s" }}>{"5"}</span><span className="ov295-c" style={{ animationDelay: "-3.00s" }}>{"2"}</span><span className="ov295-c" style={{ animationDelay: "-2.50s" }}>{"8"}</span><span className="ov295-c" style={{ animationDelay: "-2.00s" }}>{"1"}</span><span className="ov295-c" style={{ animationDelay: "-1.50s" }}>{"7"}</span></div>
-      </div>
+      <svg viewBox="0 0 380 150">
+        <text className="dm" x="60" y="18">lower half (max-heap)</text>
+        <text className="dm" x="270" y="18">upper half (min-heap)</text>
+        {lo.map((v, i) => <g key={"l" + i}><rect className={"bx" + (i === 0 ? " hl k0" : "")} x={30 + i * 60} y="32" width="48" height="34" rx="6" /><text className="tx" x={54 + i * 60} y="55">{v}</text></g>)}
+        {hi.map((v, i) => <g key={"h" + i}><rect className="bx hl k1" x={240 + i * 60} y="32" width="48" height="34" rx="6" /><text className="tx" x={264 + i * 60} y="55">{v}</text></g>)}
+        <text className="tx" x="190" y="110">median = (2 + 3) / 2 = 2.5 after 1, 2, 3</text>
+        <rect className="hl k2" x="110" y="122" width="160" height="26" rx="8" />
+      </svg>
       <div className="ov295-caps">
-        <span className="ov295-cap" style={{ animationDelay: "-0.00s" }}>{"Keep low max-heap"}</span>
-        <span className="ov295-cap" style={{ animationDelay: "-2.67s" }}>{"Keep high min-heap"}</span>
-        <span className="ov295-cap" style={{ animationDelay: "-1.33s" }}>{"Median from heap tops"}</span>
+        <span className="ov295-cap">Insert 1, then 2: lower half holds 1, upper half 2</span>
+        <span className="ov295-cap k1">Insert 3: it goes to the upper half, and the tops are 2 and 3</span>
+        <span className="ov295-cap k2">The median is the top of the larger heap, or the mean of the two tops</span>
       </div>
-      <div className="ov295-goal">{"Goal: Running median"}</div>
+      <div className="ov295-goal">Goal: running median in O(log n) per insert</div>
     </div>
   );
 }

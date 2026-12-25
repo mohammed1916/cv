@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python, phases, examples } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   question: "Find the matrix values that are the smallest in their row and the largest in their column.",
@@ -15,7 +16,7 @@ const definition = {
 }
 
 export default function LuckyNumbersVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => {
     const s = step.snapshot
     const row = s.row === undefined ? [] : Array.from({ length: run.input.matrix[0].length }, (_, c) => ({ row: s.row, col: c }))
     const col = s.col === undefined ? [] : Array.from({ length: run.input.matrix.length }, (_, r) => ({ row: r, col: s.col }))

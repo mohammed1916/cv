@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -31,7 +32,7 @@ const definition = {
 }
 
 export default function SmallestRangeII() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Sorted nums (left of split: +k, right: -k)" length={run.sorted.length} active={step.split} valueAt={i => run.sorted[i]}
       roleAt={i => step.split < 0 ? '' : i <= step.split ? 'plus' : 'minus'} />
     <output aria-label="Range">{step.range === undefined ? '' : `This split: ${step.low} to ${step.high} (range ${step.range}). `}Best range: {step.ans}</output>

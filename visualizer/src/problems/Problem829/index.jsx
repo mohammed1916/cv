@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
@@ -21,7 +22,7 @@ const definition = {
   examples: [{ label: 'n = 5', input: '5' }, { label: 'n = 9', input: '9' }, { label: 'n = 15', input: '15' }, { label: 'Smallest n', input: '1' }, { label: 'Power of two', input: '8' }, { label: 'Largest allowed n', input: '10000000' }, { label: 'Long run: n = 9999991', input: '9999991' }],
 }
 export default function ConsecutiveNumbersSum() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const shown = run.hits.filter(h => h.k <= step.k)
     return <>
       <output aria-label="Current length">{step.k ? `Trying k = ${step.k}: (${run.input} - ${step.k * (step.k - 1) / 2}) / ${step.k}${step.rest !== undefined ? ` = ${step.rest / step.k}` : ''}` : 'No k tried yet'}</output>

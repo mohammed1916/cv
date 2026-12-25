@@ -3,6 +3,7 @@ import edgeCaseData from './edgeCaseData.json'
 import SqlStages from './SqlStages'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
+import OverviewVisual from './OverviewVisual';
 
 const inputLabel = 'Object with a Calls table (caller_id, recipient_id, call_time)'
 const complexity = 'O(c log c) time for c call legs, from sorting by user and time. The visualizer caps Calls at 12 rows.'
@@ -50,7 +51,8 @@ const edgeCases = {
 }
 
 export default function FirstLastCallSameDay() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each call is copied so both people see it. Within one person and one day, ordering by time gives the first and last counterpart.</p>
     <p>The walkthrough data has no two calls at the same timestamp, so the order is fully determined. A user with one call that day has the same first and last counterpart.</p>
   </>} />

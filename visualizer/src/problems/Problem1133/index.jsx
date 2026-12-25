@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -23,7 +24,7 @@ const definition = {
 }
 
 export default function LargestUniqueNumber() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => {
     const s = step.snapshot
     const rows = Object.entries(s.counts).map(([value, count]) => ({ value: Number(value), count })).sort((a, b) => b.value - a.value)
     const activeRow = rows.findIndex(row => row.value === s.current)

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import RecursiveCallTree from "../../components/shared/RecursiveCallTree";
 import authoredExamples from "../../config/examples/nqueensii.js";
@@ -32,7 +33,7 @@ const definition = {
 
 export default function NQueensIIWorkspace() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={({ run, step }) => (
         <>

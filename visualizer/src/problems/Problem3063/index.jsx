@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import edgeCaseData from './edgeCaseData.json'
 import { template } from "./templates";
@@ -46,7 +47,7 @@ const edgeCases = {
 
 export default function Problem3063Visualizer() {
   return (
-    <GuidedProblemWorkspace edgeCases={edgeCases} template={template}
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} template={template}
       definition={definition}
       renderVisual={renderVisualStep}
       renderReasoning={({ step }) => <p>{step.message}</p>}

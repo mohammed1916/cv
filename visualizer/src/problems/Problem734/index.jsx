@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function SentenceSimilarity() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="First sentence" length={run.s1.length} active={step.index ?? -1} valueAt={i => run.s1[i]}
       roleAt={i => (step.index !== null && i < step.index ? 'read' : '')} />
     <IndexedSequence label="Second sentence" length={run.s2.length} active={step.index ?? -1} valueAt={i => run.s2[i]}

@@ -3,6 +3,7 @@ import edgeCaseData from './edgeCaseData.json'
 import HiringBudgetView from './HiringBudgetView'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases, examples, complexity, inputLabel } from './algorithm'
+import OverviewVisual from './OverviewVisual';
 
 const definition = {
   number: meta.number,
@@ -26,7 +27,8 @@ const edgeCases = {
 }
 
 export default function SeniorsAndJuniorsToJoinTheCompanyII() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Seniors spend first, so the junior budget is whatever they leave behind. The two levels are therefore settled in that fixed order.</p>
     <p>Within a level salaries only rise, so the first one that does not fit rules out everyone after it. In SQL, that same stop is a running total per level compared with the budget.</p>
   </>} />

@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual';
 
 const definition = {
   number: '2002',
@@ -56,5 +57,6 @@ const edgeCases = {
 }
 
 export default function MaximumProductOfPalindromes() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <p>Every position goes to one of the two palindromes or to neither. For each side, the longest palindrome is found by filling an interval table from the inside out, where l and r are the ends of each interval.</p>} />
+  return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <p>Every position goes to one of the two palindromes or to neither. For each side, the longest palindrome is found by filling an interval table from the inside out, where l and r are the ends of each interval.</p>} />
 }

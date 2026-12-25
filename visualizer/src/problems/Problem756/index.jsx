@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
@@ -31,7 +32,7 @@ const definition = {
 }
 
 export default function PyramidTransitionMatrix() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => {
     const base = step.rows[step.rows.length - 1] || ''
     return <>
       <IndexedSequence label="Row being covered" length={base.length} active={step.i} valueAt={i => base[i]} roleAt={i => i === step.i + 1 ? 'right' : ''} />

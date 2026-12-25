@@ -1,30 +1,44 @@
 export default function OverviewVisual() {
+  const vals = [0, 1, 2, 4, 5, 7];
   return (
-    <div className="ov228" role="img" aria-label={"Summary ranges"}>
+    <div className="ov228" role="img" aria-label="Sorted values are grouped into runs of consecutive numbers; each run is written as start to end or a single value">
       <style>{`
-.ov228 { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px; color: var(--text); font-size: 14px; }
-.ov228-title { font-weight: 600; }
-.ov228-board { display: flex; flex-direction: column; gap: 6px; align-items: center; }
-.ov228-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; }
-.ov228-c { min-width: 34px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface2); font-family: ui-monospace, monospace; text-align: center; animation: ov228-lit 4.0s infinite; }
-.ov228-arr { color: var(--text-dim); }
-.ov228-caps { display: grid; justify-items: center; min-height: 1.5em; color: var(--text-dim); }
-.ov228-cap { grid-area: 1 / 1; opacity: 0; animation: ov228-cap 4.0s infinite; }
-.ov228-goal { color: var(--primary); font-weight: 600; }
-@keyframes ov228-lit { 0% { background: color-mix(in srgb, var(--primary) 40%, transparent); border-color: var(--primary); } 10.0% { background: color-mix(in srgb, var(--primary) 40%, transparent); border-color: var(--primary); } 11.0%, 100% { background: var(--surface2); border-color: var(--border); } }
-@keyframes ov228-cap { 0% { opacity: 1; } 30% { opacity: 1; } 34%, 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .ov228 .ov228-c, .ov228 .ov228-cap { animation: none; } .ov228 .ov228-cap { opacity: 0; } .ov228 .ov228-cap:first-child { opacity: 1; } }
+.ov228 { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px; color: var(--text); font-size: 13px; }
+.ov228 svg { width: 100%; max-width: 520px; height: auto; overflow: visible; }
+.ov228 .tx { fill: var(--text); font: 600 13px ui-monospace, monospace; text-anchor: middle; }
+.ov228 .dm { fill: var(--text-dim); font: 11px system-ui, sans-serif; text-anchor: middle; }
+.ov228 .bx { fill: var(--surface2); stroke: var(--border); stroke-width: 1.5; }
+.ov228 .ln { stroke: var(--text-dim); stroke-width: 1.5; fill: none; }
+.ov228 .hl { fill: color-mix(in srgb, var(--primary) 35%, transparent); stroke: var(--primary); stroke-width: 2; opacity: 0.35; animation: ov228-hl 6s infinite; }
+.ov228 .k0 { animation-delay: 0s; } .ov228 .k1 { animation-delay: 2s; } .ov228 .k2 { animation-delay: 4s; }
+.ov228 .mv { fill: var(--primary); animation: ov228-hl 6s infinite; opacity: 0.35; }
+.ov228-caps { display: grid; justify-items: center; min-height: 1.4em; }
+.ov228-cap { grid-area: 1 / 1; opacity: 0; color: var(--text-dim); text-align: center; animation: ov228-cap 6s infinite; }
+.ov228-cap.k1 { animation-delay: 2s; } .ov228-cap.k2 { animation-delay: 4s; }
+.ov228-goal { color: var(--primary); font-weight: 600; text-align: center; }
+@keyframes ov228-hl { 0% { opacity: 0.35; } 5%, 28% { opacity: 1; } 33%, 100% { opacity: 0.35; } }
+@keyframes ov228-cap { 0% { opacity: 0; } 2%, 28% { opacity: 1; } 33%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ov228 .hl, .ov228 .mv, .ov228-cap { animation: none; }
+  .ov228 .hl, .ov228 .mv { opacity: 1; }
+  .ov228-caps { display: flex; flex-direction: column; }
+  .ov228-cap { grid-area: auto; opacity: 1; }
+}
 `}</style>
-      <div className="ov228-title">{"Summary ranges"}</div>
-      <div className="ov228-board">
-          <div className="ov228-row"><span className="ov228-c" style={{ animationDelay: "-3.50s" }}>{"0"}</span><span className="ov228-c" style={{ animationDelay: "-3.00s" }}>{"1"}</span><span className="ov228-c" style={{ animationDelay: "-2.50s" }}>{"2"}</span><span className="ov228-c" style={{ animationDelay: "-2.00s" }}>{"4"}</span><span className="ov228-c" style={{ animationDelay: "-1.50s" }}>{"5"}</span><span className="ov228-c" style={{ animationDelay: "-1.00s" }}>{"7"}</span></div>
-      </div>
+      <svg viewBox="0 0 380 140">
+        <line className="ln" x1="20" y1="60" x2="360" y2="60" />
+        {vals.map((v, i) => <g key={i}><circle className="bx" cx={24 + v * 46} cy="60" r="12" /><text className="tx" x={24 + v * 46} y="65">{v}</text></g>)}
+        <rect className="hl k0" x="2" y="40" width="108" height="40" rx="18" />
+        <rect className="hl k1" x="190" y="40" width="98" height="40" rx="18" />
+        <rect className="hl k2" x="316" y="40" width="40" height="40" rx="18" />
+        <text className="dm" x="190" y="110">runs: 0-2 | 4-5 | 7</text>
+      </svg>
       <div className="ov228-caps">
-        <span className="ov228-cap" style={{ animationDelay: "-0.00s" }}>{"Start a run at first value"}</span>
-        <span className="ov228-cap" style={{ animationDelay: "-2.67s" }}>{"Extend while consecutive"}</span>
-        <span className="ov228-cap" style={{ animationDelay: "-1.33s" }}>{"Close run and start next"}</span>
+        <span className="ov228-cap">0, 1, 2 are consecutive: the first run is 0→2</span>
+        <span className="ov228-cap k1">4 and 5 form the next run: 4→5 (3 is missing, so a new run starts)</span>
+        <span className="ov228-cap k2">7 stands alone: output "7"</span>
       </div>
-      <div className="ov228-goal">{"Goal: Smallest covering ranges"}</div>
+      <div className="ov228-goal">Goal: report the ranges that cover the list with no gaps inside them</div>
     </div>
   );
 }

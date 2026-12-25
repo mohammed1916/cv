@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { parseInput, buildTrace, code, python } from './algorithm'
 import RaceView from './RaceView'
@@ -40,7 +41,7 @@ const edgeCases = {
 }
 
 export default function PromiseTimeLimit() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>The wrapper races two settlements. Whichever happens first decides the promise, and the other is ignored.</p>
     <p>Comparing the delay with the limit decides the winner, because both start at the same moment.</p>
   </>} />

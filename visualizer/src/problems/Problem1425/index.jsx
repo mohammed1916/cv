@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '1425',
@@ -70,7 +71,7 @@ const edgeCases = {
 }
 
 export default function ConstrainedSubsequenceSum() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p><strong>Chain idea:</strong> the best sum ending at index i is nums[i] plus the best valid earlier sum, and an earlier sum that is negative is simply skipped.</p>
     <p><strong>Monotonic window:</strong> the front of the window holds the largest best sum still within reach, so each step needs only one read from the front.</p>
   </>} />

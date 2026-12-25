@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import PowerGridView from './PowerGridView'
@@ -37,7 +38,7 @@ const edgeCases = {
 }
 
 export default function PowerGridMaintenance() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>A shutdown never removes a cable, so grid membership is fixed once the cables are read. Union-find works it out once, and queries never have to rebuild it.</p>
     <p>Stations only ever go offline, never back on. An offline station at the front of a sorted list can therefore be skipped permanently, so a one-way pointer always leads to the smallest running station.</p>
     <p>The pointer moves only when a check needs it. A shutdown just flips one flag, so the pointer may rest on an offline station until the next lookup, and all its moves together are bounded by the length of the list.</p>

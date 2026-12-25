@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -31,7 +32,7 @@ const definition = {
 }
 
 export default function MonotoneIncreasingDigits() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => <>
     <IndexedSequence label="Digits of the working number" length={step.digits.length} active={step.index}
       valueAt={i => step.digits[i]}
       roleAt={i => (step.phase === 'descent' || step.phase === 'lower' ? (i === step.index ? 'pivot' : '') : step.phase === 'nine' || step.phase === 'done' ? (i > step.index && step.phase === 'nine' ? 'nine' : '') : '')} />

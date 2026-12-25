@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import BitPlaceView from './BitPlaceView'
@@ -49,7 +50,7 @@ const edgeCases = {
 }
 
 export default function ConvertDateToBinary() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>The three fields are independent, so each one is converted on its own, dropping leading zeros.</p>
     <p>Joining the parts with dashes gives the required format.</p>
   </>} />

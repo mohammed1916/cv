@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import Problem1896Scene from './Problem1896Scene'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import OverviewVisual from './OverviewVisual';
 
 const definition = {
   phases,
@@ -22,7 +23,8 @@ const definition = {
 }
 
 export default function Problem1896Visualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <Problem1896Scene run={run} step={step} />} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <Problem1896Scene run={run} step={step} />} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     {step.why && <p>{step.why}</p>}
   </>} />

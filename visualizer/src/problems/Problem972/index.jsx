@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -51,7 +52,7 @@ function Parts({ label, text }) {
 }
 
 export default function EqualRationalNumbers() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <Parts label="s" text={run.input.s} />
     <Parts label="t" text={run.input.t} />
     <output aria-label="Fraction" style={{ display: 'block', color: 'var(--text)', marginTop: 8 }}>

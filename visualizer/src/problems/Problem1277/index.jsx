@@ -1,5 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '1277',
@@ -23,7 +24,7 @@ const definition = {
 }
 
 export default function SquareSubmatrices() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => {
     const { dp, i, j, total, value, up, left, diag } = step.snapshot
     return <>
       <table aria-label="Dynamic programming table" style={{ borderCollapse: 'collapse', fontFamily: 'monospace' }}>

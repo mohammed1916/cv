@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace"
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from "./edgeCaseData.json"
 import DeepEqualTreeView from "./DeepEqualTreeView";
 import { code, python, parseInput, buildTrace, pythonLineMap, phases } from "./algorithm.js";
@@ -43,7 +44,7 @@ const edgeCases = {
 
 export default function Problem2628Visualizer() {
   return (
-    <GuidedProblemWorkspace edgeCases={edgeCases}
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases}
       definition={definition}
       renderVisual={renderVisual}
       renderReasoning={({ run, step }) => (

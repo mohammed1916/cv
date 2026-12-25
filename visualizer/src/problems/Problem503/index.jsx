@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/next-greater-element-ii.js';
@@ -22,7 +23,7 @@ const definition = {
 }
 
 function NextGreaterElementIIVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderReasoning={() => <p>{"A circular second pass may resolve pending indices but must not append duplicate answer positions."}</p>} renderVisual={({ run, step }) => <NextGreaterElementIIScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderReasoning={() => <p>{"A circular second pass may resolve pending indices but must not append duplicate answer positions."}</p>} renderVisual={({ run, step }) => <NextGreaterElementIIScene run={run} step={step} />} />
 }
 
 export default NextGreaterElementIIVisualizer;

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -27,7 +28,7 @@ const cell = { border: '1px solid var(--border)', padding: '3px 7px', textAlign:
 
 // Letter-by-word matrix: one row per word processed so far, then the running minimum.
 export default function CommonCharacters() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const words = run.input
     const letters = [...new Set(words.join(''))].sort()
     const processed = step.snapshot.index ?? (step.phase === 'done' ? words.length - 1 : -1)

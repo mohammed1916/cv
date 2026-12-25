@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { parseInput, buildTrace, code, python, phases } from './algorithm'
 
@@ -36,7 +37,7 @@ const definition = {
 const DIRECTION_LABEL = { down: 'down', up: 'up', right: 'right', left: 'left' }
 
 export default function Problem999() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const board = run.input.board
     const [rr, rc] = run.rook
     const rayKeys = new Set(step.ray.map(([r, c]) => `${r},${c}`))

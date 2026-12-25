@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/non-overlapping-intervals.js';
@@ -21,7 +22,7 @@ const definition = {
 }
 
 function NonOverlappingIntervalsVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <IntervalTimelineScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <IntervalTimelineScene run={run} step={step} />} />
 }
 
 export default NonOverlappingIntervalsVisualizer;

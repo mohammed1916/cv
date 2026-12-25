@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import authoredExamples0 from '../../config/examples/collection--1186.js';
 
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
@@ -19,7 +20,7 @@ const definition = {
 };
 
 function MaxSubarrayWithOneDeletion() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const s = step.snapshot;
     return <>
       <IndexedSequence label="Input values" length={run.input.arr.length} active={s.index ?? -1}

@@ -1,11 +1,40 @@
+const CSS = `
+.ov4034{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov4034 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov4034-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4034-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4034-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov4034-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov4034-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov4034-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov4034-s{opacity:0;animation:ov4034-w 16s infinite}
+.ov4034-c0{animation-delay:0s}
+.ov4034-c1{animation-delay:4s}
+.ov4034-c2{animation-delay:8s}
+.ov4034-c3{animation-delay:12s}
+@keyframes ov4034-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov4034 *{animation:none!important}.ov4034-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
   return (
-    <figure className="ov-4034" aria-label={"Overview of problem 4034: Fewest bishop moves to a target"}>
-      <style>{".ov-4034{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-4034 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-4034 .ov4034-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-4034 .ov4034-hl{fill:var(--primary);opacity:.25}\n.ov-4034 .ov4034-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-4034 .ov4034-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-4034 .ov4034-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-4034 .ov4034-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-4034 .ov4034-bar{fill:var(--primary);opacity:.8}\n.ov-4034 .ov4034-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-4034 .ov4034-edge,.ov-4034 .ov4034-axis,.ov-4034 .ov4034-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-4034 .ov4034-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-4034 .ov4034-cursor{stroke:var(--primary);stroke-width:2}\n.ov-4034 .ov4034-n0,.ov-4034 .ov4034-n1,.ov-4034 .ov4034-n2,.ov-4034 .ov4034-n3,.ov-4034 .ov4034-n4,.ov-4034 .ov4034-n5,.ov-4034 .ov4034-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-4034 *{animation:none!important}}\n@keyframes ov4034-lit0{0%{opacity:.15}0%{opacity:.15}4%{opacity:1}100%{opacity:1}}.ov4034-l0{animation:ov4034-lit0 5.2s linear infinite}@keyframes ov4034-lit1{0%{opacity:.15}25%{opacity:.15}29%{opacity:1}100%{opacity:1}}.ov4034-l1{animation:ov4034-lit1 5.2s linear infinite}@keyframes ov4034-lit2{0%{opacity:.15}50%{opacity:.15}54%{opacity:1}100%{opacity:1}}.ov4034-l2{animation:ov4034-lit2 5.2s linear infinite}@keyframes ov4034-lit3{0%{opacity:.15}75%{opacity:.15}79%{opacity:1}100%{opacity:1}}.ov4034-l3{animation:ov4034-lit3 5.2s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <rect x="81" y="15" width="38" height="38" rx="3" className="ov4034-cell"/><rect x="121" y="15" width="38" height="38" rx="3" className="ov4034-cell"/><rect x="161" y="15" width="38" height="38" rx="3" className="ov4034-cell"/><rect x="201" y="15" width="38" height="38" rx="3" className="ov4034-cell"/><rect x="81" y="55" width="38" height="38" rx="3" className="ov4034-cell"/><rect x="121" y="55" width="38" height="38" rx="3" className="ov4034-cell"/><rect x="161" y="55" width="38" height="38" rx="3" className="ov4034-cell"/><rect x="201" y="55" width="38" height="38" rx="3" className="ov4034-cell"/><rect x="81" y="95" width="38" height="38" rx="3" className="ov4034-cell"/><rect x="121" y="95" width="38" height="38" rx="3" className="ov4034-cell"/><rect x="161" y="95" width="38" height="38" rx="3" className="ov4034-cell"/><rect x="201" y="95" width="38" height="38" rx="3" className="ov4034-cell"/><rect x="81" y="135" width="38" height="38" rx="3" className="ov4034-cell"/><rect x="121" y="135" width="38" height="38" rx="3" className="ov4034-cell"/><rect x="161" y="135" width="38" height="38" rx="3" className="ov4034-cell"/><rect x="201" y="135" width="38" height="38" rx="3" className="ov4034-cell"/><rect x="84" y="18" width="32" height="32" rx="3" className="ov4034-hl ov4034-l0"/><rect x="124" y="58" width="32" height="32" rx="3" className="ov4034-hl ov4034-l1"/><rect x="164" y="98" width="32" height="32" rx="3" className="ov4034-hl ov4034-l2"/><rect x="204" y="138" width="32" height="32" rx="3" className="ov4034-hl ov4034-l3"/><text x="160" y="140" className="ov4034-cap">{"diagonal slides"}</text>
+    <figure className="ov4034" aria-label="A bishop spreading diagonal slides outward from the source, with the first wave touching the target giving the fewest moves">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        {[0, 1, 2, 3].map((r) => [0, 1, 2, 3, 4].map((c) => (
+          <rect key={r + '-' + c} className="ov4034-b" x={40 + c * 46} y={14 + r * 38} width={40} height={32} rx={4} />
+        )))}
+        <circle className="ov4034-hi" cx={63} cy={33} r={10} />
+        <circle className="ov4034-hi ov4034-s ov4034-c1" cx={155} cy={71} r={10} />
+        <circle className="ov4034-hi ov4034-s ov4034-c2" cx={247} cy={109} r={10} />
+        <text className="ov4034-d ov4034-s ov4034-c1" x={160} y={96}>first diagonal slide reaches the second square</text>
+        <text className="ov4034-cap ov4034-s ov4034-c0" x={160} y={160}>Spread outward from the source one slide at a time</text>
+        <text className="ov4034-cap ov4034-s ov4034-c1" x={160} y={160}>Each wave reaches new diagonal squares</text>
+        <text className="ov4034-cap ov4034-s ov4034-c2" x={160} y={160}>The first wave touching the target gives the count</text>
+        <text className="ov4034-cap ov4034-s ov4034-c3 ov4034-e" x={160} y={176}>Goal: fewest bishop moves to the target</text>
       </svg>
-      <figcaption>{"Fewest bishop moves to a target"}</figcaption>
+      <figcaption>Spread outward from the source one diagonal slide at a time; the first wave to touch the target gives the fewest moves.</figcaption>
     </figure>
   )
 }

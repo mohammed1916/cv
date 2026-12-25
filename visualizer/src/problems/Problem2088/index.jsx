@@ -3,6 +3,7 @@ import authoredExamples0 from '../../config/examples/collection--2088.js';
 
 import { definitions } from '../families/collectionStories/definitionGroups/palindromeAndMeetingBatch.js';
 import { renderPyramidVisual } from './PyramidVisual';
+import OverviewVisual from './OverviewVisual';
 
 const definition = { ...definitions[2088], examples: authoredExamples0 };
 
@@ -24,5 +25,6 @@ function renderReasoning() {
 }
 
 export default function Visualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderPyramidVisual} renderReasoning={renderReasoning} />;
+  return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderPyramidVisual} renderReasoning={renderReasoning} />;
 }

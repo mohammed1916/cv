@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, sql, phases } from './algorithm'
 import { meta } from './meta'
@@ -46,7 +47,7 @@ const edgeCases = {
 }
 
 export default function Problem3374() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A word starts at the beginning of the text or right after a separator. Matching that position with a pattern and uppercasing only the letter there handles every word in one rule.</p>
     <p>Digits never start a capitalized word in this rule, so x2-plans becomes X2-Plans: the x is the first letter, and plans follows the hyphen.</p>
   </>} />

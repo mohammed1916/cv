@@ -1,30 +1,40 @@
 export default function OverviewVisual() {
+  const bytes = [["197", "110xxxxx lead, 2 bytes"], ["130", "10xxxxxx continuation"], ["1", "0xxxxxxx one byte"]];
   return (
-    <div className="ov393" role="img" aria-label={"UTF-8 validation"}>
+    <div className="ov393" role="img" aria-label="Read each byte: a lead byte says how many continuation bytes follow, and every continuation byte must start with 10 in its top two bits">
       <style>{`
-.ov393 { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px; color: var(--text); font-size: 14px; }
-.ov393-title { font-weight: 600; }
-.ov393-board { display: flex; flex-direction: column; gap: 6px; align-items: center; }
-.ov393-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; }
-.ov393-c { min-width: 34px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface2); font-family: ui-monospace, monospace; text-align: center; animation: ov393-lit 4.0s infinite; }
-.ov393-arr { color: var(--text-dim); }
-.ov393-caps { display: grid; justify-items: center; min-height: 1.5em; color: var(--text-dim); }
-.ov393-cap { grid-area: 1 / 1; opacity: 0; animation: ov393-cap 4.0s infinite; }
-.ov393-goal { color: var(--primary); font-weight: 600; }
-@keyframes ov393-lit { 0% { background: color-mix(in srgb, var(--primary) 40%, transparent); border-color: var(--primary); } 10.0% { background: color-mix(in srgb, var(--primary) 40%, transparent); border-color: var(--primary); } 11.0%, 100% { background: var(--surface2); border-color: var(--border); } }
-@keyframes ov393-cap { 0% { opacity: 1; } 30% { opacity: 1; } 34%, 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .ov393 .ov393-c, .ov393 .ov393-cap { animation: none; } .ov393 .ov393-cap { opacity: 0; } .ov393 .ov393-cap:first-child { opacity: 1; } }
+.ov393 { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px; color: var(--text); font-size: 13px; }
+.ov393 svg { width: 100%; max-width: 520px; height: auto; overflow: visible; }
+.ov393 .tx { fill: var(--text); font: 600 13px ui-monospace, monospace; text-anchor: middle; }
+.ov393 .dm { fill: var(--text-dim); font: 11px system-ui, sans-serif; text-anchor: middle; }
+.ov393 .bx { fill: var(--surface2); stroke: var(--border); stroke-width: 1.5; }
+.ov393 .ln { stroke: var(--text-dim); stroke-width: 1.5; fill: none; }
+.ov393 .hl { fill: color-mix(in srgb, var(--primary) 35%, transparent); stroke: var(--primary); stroke-width: 2; opacity: 0.35; animation: ov393-hl 6s infinite; }
+.ov393 .k0 { animation-delay: 0s; } .ov393 .k1 { animation-delay: 2s; } .ov393 .k2 { animation-delay: 4s; }
+.ov393 .mv { fill: var(--primary); animation: ov393-hl 6s infinite; opacity: 0.35; }
+.ov393-caps { display: grid; justify-items: center; min-height: 1.4em; }
+.ov393-cap { grid-area: 1 / 1; opacity: 0; color: var(--text-dim); text-align: center; animation: ov393-cap 6s infinite; }
+.ov393-cap.k1 { animation-delay: 2s; } .ov393-cap.k2 { animation-delay: 4s; }
+.ov393-goal { color: var(--primary); font-weight: 600; text-align: center; }
+@keyframes ov393-hl { 0% { opacity: 0.35; } 5%, 28% { opacity: 1; } 33%, 100% { opacity: 0.35; } }
+@keyframes ov393-cap { 0% { opacity: 0; } 2%, 28% { opacity: 1; } 33%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ov393 .hl, .ov393 .mv, .ov393-cap { animation: none; }
+  .ov393 .hl, .ov393 .mv { opacity: 1; }
+  .ov393-caps { display: flex; flex-direction: column; }
+  .ov393-cap { grid-area: auto; opacity: 1; }
+}
 `}</style>
-      <div className="ov393-title">{"UTF-8 validation"}</div>
-      <div className="ov393-board">
-          <div className="ov393-row"><span className="ov393-c" style={{ animationDelay: "-3.50s" }}>{"197"}</span><span className="ov393-c" style={{ animationDelay: "-3.00s" }}>{"130"}</span><span className="ov393-c" style={{ animationDelay: "-2.50s" }}>{"1"}</span></div>
-      </div>
+      <svg viewBox="0 0 380 150">
+        {bytes.map((b, i) => <g key={i}><rect className={"bx hl k" + i} x={10 + i * 124} y="20" width="116" height="60" rx="8" /><text className="tx" x={68 + i * 124} y="46">{b[0]}</text><text className="dm" x={68 + i * 124} y="66">{b[1]}</text></g>)}
+        <text className="dm" x="190" y="110">a 2-byte character followed by a 1-byte character: valid</text>
+      </svg>
       <div className="ov393-caps">
-        <span className="ov393-cap" style={{ animationDelay: "-0.00s" }}>{"Read leading byte count"}</span>
-        <span className="ov393-cap" style={{ animationDelay: "-2.67s" }}>{"Check continuation bytes"}</span>
-        <span className="ov393-cap" style={{ animationDelay: "-1.33s" }}>{"All bytes valid?"}</span>
+        <span className="ov393-cap">197 begins a 2-byte character (110 prefix), so one continuation byte must follow</span>
+        <span className="ov393-cap k1">130 has the 10 prefix, so it is a valid continuation</span>
+        <span className="ov393-cap k2">1 is a single-byte character with no continuation needed: the whole data is valid</span>
       </div>
-      <div className="ov393-goal">{"Goal: Valid UTF-8?"}</div>
+      <div className="ov393-goal">Goal: check UTF-8 byte sequences from their bit prefixes</div>
     </div>
   );
 }

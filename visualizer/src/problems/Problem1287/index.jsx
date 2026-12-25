@@ -1,5 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '1287',
@@ -22,7 +23,7 @@ const definition = {
 }
 
 export default function QuarterValue() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => {
     const { start, end, found, n } = step.snapshot
     return <>
       <div role="img" aria-label="Sorted array with the current run" style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>

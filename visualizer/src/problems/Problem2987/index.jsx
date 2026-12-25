@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import SqlStageBoard from './SqlStageBoard'
 import { meta } from './meta'
@@ -60,7 +61,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function ExpensiveCitiesVisual() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>The overall figure is a row-weighted average: every listing counts once, so a city with many listings pulls it harder.</p>
     <p>Comparing each city average with that single number is the HAVING filter. A city equal to the overall average is not included.</p>
   </>} />

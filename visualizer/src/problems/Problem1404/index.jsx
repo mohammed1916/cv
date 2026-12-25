@@ -1,5 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '1404',
@@ -25,7 +26,7 @@ const definition = {
 const cell = { minWidth: 40, padding: 12, textAlign: 'center', fontFamily: 'monospace', border: '1px solid var(--border)', borderRadius: 8, color: 'var(--text)' }
 
 export default function ReduceBinaryToOne() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => {
     const { bits, index, value, carry, steps } = step.snapshot
     return <>
       <div role="img" aria-label="Binary digits, least significant on the right" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>

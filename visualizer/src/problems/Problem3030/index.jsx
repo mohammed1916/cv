@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RegionAverageView from './RegionAverageView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -53,7 +54,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function FindTheGridOfRegionAverage() {
-  return <GuidedProblemWorkspace definition={definition}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition}
     renderVisual={renderStep} edgeCases={edgeCases}
     renderReasoning={({ step }) => <>
       <p>{step.message}</p>

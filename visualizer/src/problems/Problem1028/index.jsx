@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { treeFromLevelOrder } from '../../components/shared/treeLayout'
@@ -31,7 +32,7 @@ const definition = {
 }
 
 export default function RecoverPreorder() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => {
     const roles = step.current === null ? {} : { [step.current]: 'active' }
     return <>
       <BinaryTreeLane title="Rebuilt tree" root={treeFromLevelOrder(step.shape)} roles={roles} />

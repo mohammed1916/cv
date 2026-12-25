@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import { meta } from "./meta";
 import { code, python, pythonLineMap, phases, inputLabel, complexity, examples, parseInput, buildTrace } from "./algorithm";
@@ -49,7 +50,7 @@ function Lanes({ levels, path, target }) {
 
 export default function DesignSkiplistWorkspace() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={({ step }) => {
         const snap = step.snapshot;

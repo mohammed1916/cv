@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -30,7 +31,7 @@ const definition = {
 
 const cellFor = (step, turn) => step.turn === turn && step.cell ? { row: step.cell[0], column: step.cell[1] } : null
 export default function CatAndMouse() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => {
     const n = step.mouseTurn.length
     const labels = Array.from({ length: n }, (_, i) => i)
     const related = turn => (step.colored ?? []).filter(c => c[0] === turn).map(c => ({ row: c[1], column: c[2] }))

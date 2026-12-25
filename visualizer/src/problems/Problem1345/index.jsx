@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function JumpGameIV() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Array" length={run.input.arr.length} valueAt={i => run.input.arr[i]} active={step.current ?? -1}
       roleAt={i => (step.frontier.includes(i) ? 'frontier' : step.visited.includes(i) ? 'visited' : '')} />
     <output aria-label="Jumps">{`Jumps so far: ${step.jumps ?? 'not yet'}`}</output>

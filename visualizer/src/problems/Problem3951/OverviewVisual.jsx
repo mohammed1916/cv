@@ -1,11 +1,41 @@
+const CSS = `
+.ov3951{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3951 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3951-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3951-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3951-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3951-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3951-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3951-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3951-s{opacity:0;animation:ov3951-w 16s infinite}
+.ov3951-c0{animation-delay:0s}
+.ov3951-c1{animation-delay:4s}
+.ov3951-c2{animation-delay:8s}
+.ov3951-c3{animation-delay:12s}
+@keyframes ov3951-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3951 *{animation:none!important}.ov3951-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
   return (
-    <figure className="ov-3951" aria-label={"Overview of problem 3951: Min energy to cover every requested time"}>
-      <style>{".ov-3951{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3951 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3951 .ov3951-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3951 .ov3951-hl{fill:var(--primary);opacity:.25}\n.ov-3951 .ov3951-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3951 .ov3951-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3951 .ov3951-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3951 .ov3951-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3951 .ov3951-bar{fill:var(--primary);opacity:.8}\n.ov-3951 .ov3951-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3951 .ov3951-edge,.ov-3951 .ov3951-axis,.ov-3951 .ov3951-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3951 .ov3951-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3951 .ov3951-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3951 .ov3951-n0,.ov-3951 .ov3951-n1,.ov-3951 .ov3951-n2,.ov-3951 .ov3951-n3,.ov-3951 .ov3951-n4,.ov-3951 .ov3951-n5,.ov-3951 .ov3951-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3951 *{animation:none!important}}\n@keyframes ov3951-walk{0%{transform:translateX(0px)}16.67%{transform:translateX(44px)}33.33%{transform:translateX(88px)}50%{transform:translateX(132px)}66.67%{transform:translateX(176px)}83.33%{transform:translateX(220px)}100%{transform:translateX(0)}}.ov3951-hl{animation:ov3951-walk 7.8s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <g><rect x="30" y="30" width="40" height="30" rx="5" className="ov3951-cell"/><text x="50" y="50" className="ov3951-t">{"0"}</text><rect x="74" y="30" width="40" height="30" rx="5" className="ov3951-cell"/><text x="94" y="50" className="ov3951-t">{"1"}</text><rect x="118" y="30" width="40" height="30" rx="5" className="ov3951-cell"/><text x="138" y="50" className="ov3951-t">{"0"}</text><rect x="162" y="30" width="40" height="30" rx="5" className="ov3951-cell"/><text x="182" y="50" className="ov3951-t">{"0"}</text><rect x="206" y="30" width="40" height="30" rx="5" className="ov3951-cell"/><text x="226" y="50" className="ov3951-t">{"1"}</text><rect x="250" y="30" width="40" height="30" rx="5" className="ov3951-cell"/><text x="270" y="50" className="ov3951-t">{"0"}</text></g><rect x="26" y="26" width="48" height="38" rx="7" className="ov3951-hl ov3951-ring"/><text x="160" y="140" className="ov3951-cap">{"lit bulb covers neighbours"}</text>
+    <figure className="ov3951" aria-label="Requested time intervals merged so each covered time unit is charged once with its needed bulb count">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        <line className="ov3951-ln" x1={20} y1={96} x2={300} y2={96} />
+        <rect className="ov3951-b" x={40} y={60} width={80} height={24} rx={6} />
+        <rect className="ov3951-b" x={100} y={60} width={80} height={24} rx={6} />
+        <rect className="ov3951-b" x={190} y={60} width={70} height={24} rx={6} />
+        <rect className="ov3951-hi ov3951-s ov3951-c1" x={40} y={60} width={140} height={24} rx={6} />
+        <text className="ov3951-d ov3951-s ov3951-c1" x={110} y={50}>touching intervals merge into one block</text>
+        <rect className="ov3951-hi ov3951-s ov3951-c2" x={190} y={60} width={70} height={24} rx={6} />
+        <text className="ov3951-d ov3951-s ov3951-c2" x={225} y={112}>charge each merged time once</text>
+        <text className="ov3951-cap ov3951-s ov3951-c0" x={160} y={150}>Requested intervals may overlap or touch</text>
+        <text className="ov3951-cap ov3951-s ov3951-c1" x={160} y={150}>Merge them into blocks of covered time</text>
+        <text className="ov3951-cap ov3951-s ov3951-c2" x={160} y={150}>Charge each distinct covered time once</text>
+        <text className="ov3951-cap ov3951-s ov3951-c3 ov3951-e" x={160} y={172}>Goal: the minimum energy for all requests</text>
       </svg>
-      <figcaption>{"Min energy to cover every requested time"}</figcaption>
+      <figcaption>Each active bulb lights itself and its neighbours. Every covered time unit needs enough active bulbs, so merge the requested intervals and charge that cost once per distinct time.</figcaption>
     </figure>
   )
 }

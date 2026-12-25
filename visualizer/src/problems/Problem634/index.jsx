@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -26,7 +27,7 @@ const definition = {
 }
 
 export default function Derangement() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <DPTable title="D(k) table" values={[step.row]} activeCell={step.phase === 'start' ? null : { row: 0, column: step.index }}
       relatedCells={step.phase === 'fill' ? [{ row: 0, column: step.index - 1 }, { row: 0, column: step.index - 2 }] : []}
       columnLabels={step.row.map((_, k) => k)} />

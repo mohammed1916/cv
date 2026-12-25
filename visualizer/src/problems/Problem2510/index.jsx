@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import OverviewVisual from './OverviewVisual'
 import BalanceGridView from "./BalanceGridView";
 import { buildTrace, code, parseInput, phases, python } from "./algorithm.js";
 import edgeCaseData from './edgeCaseData.json'
@@ -40,7 +41,7 @@ const edgeCases = {
 
 export default function EqualZerosOnesPath() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition}
       renderVisual={renderVisualStep} edgeCases={edgeCases}
       renderReasoning={({ run, step }) => (

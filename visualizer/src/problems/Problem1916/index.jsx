@@ -3,6 +3,7 @@ import RootedTreeDiagram from '../../components/shared/RootedTreeDiagram'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import storyguide from './storyguide.json'
 import LearningScenes, { getLearningSteps } from './LearningScenes'
+import OverviewVisual from './OverviewVisual';
 
 const definition = {
   number: '1916',
@@ -30,6 +31,7 @@ const definition = {
 
 export default function Problem1916Visualizer() {
   return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />}
     definition={definition}
     storyguide={storyguide}
     getLearningSteps={getLearningSteps}

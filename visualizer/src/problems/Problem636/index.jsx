@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function ExclusiveTime() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <StackLane title="Call stack" items={step.stack.map(id => `f${id}`)} note={step.stack.length ? 'top is running' : 'idle'} />
     <IndexedSequence label="Exclusive time per function" length={run.input.n} active={step.current ?? -1} valueAt={i => step.result[i]}
       roleAt={i => (i === step.current ? 'current' : '')} />

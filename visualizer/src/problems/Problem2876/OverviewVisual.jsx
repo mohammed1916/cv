@@ -1,29 +1,32 @@
 const css = `
-.ov2876{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2876 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2876 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2876 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2876-pulse 2.4s ease-in-out infinite}
-.ov2876 .arrow{color:var(--text-dim)}
-.ov2876 .lbl{color:var(--text-dim);font-size:12px}
-.ov2876 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2876 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2876 .move{animation:ov2876-move 2.6s ease-in-out infinite}
-.ov2876 .drop{animation:ov2876-drop 2.6s ease-in infinite}
-.ov2876 .blink{animation:ov2876-blink 2s steps(2,start) infinite}
-@keyframes ov2876-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2876-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2876-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2876-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2876 *{animation:none!important}}
+.ov2876{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2876 .goal{color:var(--text-dim);font-size:12px}
+.ov2876 .stack{display:grid;justify-items:center}
+.ov2876 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2876 .row{display:flex;gap:6px;align-items:center;font-size:13px}
+.ov2876 .n{width:30px;height:30px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:50%;background:var(--surface2)}
+.ov2876 .cyc{border-color:var(--primary);color:var(--primary);font-weight:600;animation:ov2876-cyc 9s infinite}
+.ov2876 .s1{animation:ov2876-s1 9s infinite}
+.ov2876 .s2{animation:ov2876-s2 9s infinite}
+.ov2876 .s3{animation:ov2876-s3 9s infinite}
+@keyframes ov2876-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2876-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2876-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2876-cyc{0%,30%{opacity:.4}40%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2876 *{animation:none!important}.ov2876 .s2,.ov2876 .s3{display:none}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2876" role="img" aria-label="Visited nodes in a functional graph">
+    <div className="ov2876" role="img" aria-label="Following each node's single outgoing edge and reusing answers on cycles and tails">
       <style>{css}</style>
-      <div className="r"><span className="c ">A</span><span className="arrow">→</span><span className="c ">B</span><span className="arrow">→</span><span className="c ">C</span></div>
-      <div className="r"><span className="c move">C → A cycle</span><span className="c hot">count visits</span></div>
-      <div className="lbl">each node has one outgoing edge, so walks loop</div>
+      <div className="stack">
+        <div className="s1">Each node has exactly one outgoing edge</div>
+        <div className="s2">A walk either ends in a cycle or reaches an already answered node</div>
+        <div className="s3">Cycle members share the cycle length; tail nodes add one per step</div>
+      </div>
+      <div className="row"><span className="n cyc">1</span><span>→</span><span className="n">2</span><span>→</span><span className="n cyc">0</span><span>→</span><span className="n cyc">1</span></div>
+      <div className="goal">Goal: the number of distinct nodes visited from each start</div>
     </div>
   )
 }

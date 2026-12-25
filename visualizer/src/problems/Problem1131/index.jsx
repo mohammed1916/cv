@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -22,7 +23,7 @@ const definition = {
 }
 
 export default function MaxAbsValueExpression() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => {
     const { values, scanned, low, high, s1, s2, best } = step.snapshot
     const top = Math.max(1, ...values.map(v => Math.abs(v)))
     return <>

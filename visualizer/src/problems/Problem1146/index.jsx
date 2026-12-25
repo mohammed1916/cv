@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import OperationLog from '../../components/shared/OperationLog'
@@ -31,7 +32,7 @@ const definition = {
 }
 
 export default function SnapshotArray() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Current array" length={run.input.length} valueAt={i => step.current[i]} />
     <OperationLog title="Operations" ops={run.log} current={step.op ?? -1} />
   </>} renderReasoning={() => <>

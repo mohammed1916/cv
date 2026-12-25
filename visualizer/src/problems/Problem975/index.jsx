@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function OddEvenJump() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Values" length={run.input.length} active={step.index ?? -1} valueAt={i => run.input[i]}
       roleAt={i => (step.canOdd[i] ? 'read' : '')} />
     <IndexedSequence label="Starts that can finish with an odd jump" length={run.input.length} active={step.index ?? -1}

@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { meta } from './meta'
@@ -55,7 +56,7 @@ const edgeCases = {
 }
 
 export default function ConsecutiveAvailableSeats() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Free seats that touch each other share one block. Subtracting the row number from the seat id gives the same value for every seat in a block.</p>
     <p>Grouping by that value gives each block's length. The query keeps the longest block or blocks and reports the first seat, last seat and length of each one.</p>
   </>} />

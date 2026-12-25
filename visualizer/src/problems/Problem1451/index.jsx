@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 // Authored for this site: sentences chosen for the visual, not copied from any statement.
 const longRun = Array.from({ length: 50 }, (_, i) => 'q'.repeat(((i * 7) % 50) + 1)).join(' ')
@@ -59,7 +60,7 @@ const edgeCases = {
 export default function RearrangeWordsInASentence() {
   return (
     <GuidedProblemWorkspace
-      definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={renderReasoning}
+      definition={definition} renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={renderReasoning}
     />
   );
 }

@@ -1,11 +1,43 @@
+const CSS = `
+.ov3983{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3983 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3983-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3983-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3983-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3983-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3983-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3983-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3983-s{opacity:0;animation:ov3983-w 16s infinite}
+.ov3983-c0{animation-delay:0s}
+.ov3983-c1{animation-delay:4s}
+.ov3983-c2{animation-delay:8s}
+.ov3983-c3{animation-delay:12s}
+@keyframes ov3983-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3983 *{animation:none!important}.ov3983-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
+  const s = ['a', 'b', 'x', 'c']
   return (
-    <figure className="ov-3983" aria-label={"Overview of problem 3983: Is t a subsequence after one change"}>
-      <style>{".ov-3983{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3983 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3983 .ov3983-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3983 .ov3983-hl{fill:var(--primary);opacity:.25}\n.ov-3983 .ov3983-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3983 .ov3983-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3983 .ov3983-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3983 .ov3983-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3983 .ov3983-bar{fill:var(--primary);opacity:.8}\n.ov-3983 .ov3983-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3983 .ov3983-edge,.ov-3983 .ov3983-axis,.ov-3983 .ov3983-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3983 .ov3983-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3983 .ov3983-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3983 .ov3983-n0,.ov-3983 .ov3983-n1,.ov-3983 .ov3983-n2,.ov-3983 .ov3983-n3,.ov-3983 .ov3983-n4,.ov-3983 .ov3983-n5,.ov-3983 .ov3983-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3983 *{animation:none!important}}\n@keyframes ov3983-walk{0%{transform:translateX(0px)}33.33%{transform:translateX(44px)}66.67%{transform:translateX(88px)}100%{transform:translateX(0)}}.ov3983-hl{animation:ov3983-walk 4.2s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <g><rect x="96" y="30" width="40" height="30" rx="5" className="ov3983-cell"/><text x="116" y="50" className="ov3983-t">{"a"}</text><rect x="140" y="30" width="40" height="30" rx="5" className="ov3983-cell"/><text x="160" y="50" className="ov3983-t">{"b"}</text><rect x="184" y="30" width="40" height="30" rx="5" className="ov3983-cell"/><text x="204" y="50" className="ov3983-t">{"c"}</text></g><rect x="92" y="26" width="48" height="38" rx="7" className="ov3983-hl ov3983-ring"/><text x="160" y="140" className="ov3983-cap">{"one replacement allowed"}</text>
+    <figure className="ov3983" aria-label="Greedy prefix and suffix matches find one position where a replacement letter fits between them">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        {s.map((ch, i) => (
+          <g key={i}>
+            <rect className={i === 2 ? 'ov3983-hi' : 'ov3983-b'} x={40 + i * 56} y={40} width={44} height={36} rx={6} />
+            <text className="ov3983-t" x={62 + i * 56} y={58}>{ch}</text>
+          </g>
+        ))}
+        <path className="ov3983-ln ov3983-s ov3983-c1" d="M62 84 L 62 96 L 174 96 L 174 84" fill="none" />
+        <text className="ov3983-d ov3983-s ov3983-c1" x={118} y={112}>prefix a, b matched greedily</text>
+        <text className="ov3983-d ov3983-s ov3983-c2" x={180} y={130}>suffix c matched from the end; replace x</text>
+        <text className="ov3983-cap ov3983-s ov3983-c0" x={160} y={160}>Match a prefix from the left</text>
+        <text className="ov3983-cap ov3983-s ov3983-c1" x={160} y={160}>Match a suffix from the right</text>
+        <text className="ov3983-cap ov3983-s ov3983-c2" x={160} y={160}>One replacement fits between them</text>
+        <text className="ov3983-cap ov3983-s ov3983-c3 ov3983-e" x={160} y={178}>Goal: is the target a subsequence after one change</text>
       </svg>
-      <figcaption>{"Is t a subsequence after one change"}</figcaption>
+      <figcaption>Match prefixes and suffixes greedily, then look for one position where a replacement letter fits between them.</figcaption>
     </figure>
   )
 }

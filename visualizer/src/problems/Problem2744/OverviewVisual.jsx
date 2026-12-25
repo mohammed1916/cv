@@ -1,29 +1,35 @@
 const css = `
-.ov2744{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2744 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2744 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2744 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2744-pulse 2.4s ease-in-out infinite}
-.ov2744 .arrow{color:var(--text-dim)}
-.ov2744 .lbl{color:var(--text-dim);font-size:12px}
-.ov2744 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2744 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2744 .move{animation:ov2744-move 2.6s ease-in-out infinite}
-.ov2744 .drop{animation:ov2744-drop 2.6s ease-in infinite}
-.ov2744 .blink{animation:ov2744-blink 2s steps(2,start) infinite}
-@keyframes ov2744-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2744-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2744-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2744-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2744 *{animation:none!important}}
+.ov2744{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2744 .goal{color:var(--text-dim);font-size:12px}
+.ov2744 .stack{display:grid;justify-items:center}
+.ov2744 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2744 .row{display:flex;gap:8px;align-items:center;font-size:13px}
+.ov2744 .w{padding:4px 8px;border:1px solid var(--border);border-radius:5px;background:var(--surface2);font-family:monospace}
+.ov2744 .pair{border-color:var(--primary);color:var(--primary);font-weight:600;animation:ov2744-pair 9s infinite}
+.ov2744 .cnt{color:var(--primary);font-weight:600;opacity:0;animation:ov2744-cnt 9s infinite}
+.ov2744 .s1{animation:ov2744-s1 9s infinite}
+.ov2744 .s2{animation:ov2744-s2 9s infinite}
+.ov2744 .s3{animation:ov2744-s3 9s infinite}
+@keyframes ov2744-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2744-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2744-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2744-pair{0%,30%{opacity:.4}40%,100%{opacity:1}}
+@keyframes ov2744-cnt{0%,60%{opacity:0}70%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2744 *{animation:none!important}.ov2744 .s2,.ov2744 .s3{display:none}.ov2744 .cnt{opacity:1}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2744" role="img" aria-label="Pairs of reversed two-letter words">
+    <div className="ov2744" role="img" aria-label="Pairing two-letter words where one is the reverse of the other">
       <style>{css}</style>
-      <div className="r"><span className="c ">ab</span><span className="c hot">ba</span><span className="arrow">→</span><span className="c move">pair</span></div>
-      <div className="r"><span className="c ">cd</span><span className="c hot">dc</span><span className="arrow">→</span><span className="c move">pair</span></div>
-      <div className="lbl">count each word whose reverse is also present</div>
+      <div className="stack">
+        <div className="s1">Each word is a two-letter string</div>
+        <div className="s2">Look for a later word equal to this word reversed</div>
+        <div className="s3">Each matched pair is counted once; words are used once</div>
+      </div>
+      <div className="row"><span className="w pair">ab</span><span>with</span><span className="w pair">ba</span></div>
+      <div className="cnt">1 pair found</div>
+      <div className="goal">Goal: the maximum number of such pairs</div>
     </div>
   )
 }

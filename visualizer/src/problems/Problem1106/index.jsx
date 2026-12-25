@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function ParseBooleanExpression() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Expression characters" length={run.input.expression.length} valueAt={i => run.input.expression[i]}
       active={step.at} roleAt={i => (i === step.at ? 'reading' : '')} />
     <output aria-label="Current value">{step.value === null ? 'No value yet' : `Value so far: ${step.value ? 'true' : 'false'}`}</output>

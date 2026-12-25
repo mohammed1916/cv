@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json';
 import AdjacentOrView from "./AdjacentOrView";
 import { code, python, parseInput, buildTrace } from "./algorithm.js";
@@ -46,7 +47,7 @@ const edgeCases = {
 
 export default function BitwiseOrAdjacentVisualizer() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       definition={definition} edgeCases={edgeCases}
       renderVisual={renderVisualStep}
       renderReasoning={({ run }) => (

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import ActivationView from './ActivationView'
@@ -23,7 +24,7 @@ const edgeCases = {
 }
 
 export default function MinimumTimeToActivateString() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases}
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases}
     renderVisual={renderStateVisual}
     renderReasoning={() => <>
       <p>{meta.description}</p>

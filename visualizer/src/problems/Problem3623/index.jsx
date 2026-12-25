@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -59,7 +60,7 @@ const edgeCases = {
 }
 
 export default function CountTrapezoidsI() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Two horizontal segments on different heights form one trapezoid with any other pair of such segments, so each height contributes its pair count times the pair counts of all earlier heights.</p>
     <p>A running total of segments seen so far turns this into one pass over the heights.</p>
   </>} />

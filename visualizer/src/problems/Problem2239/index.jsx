@@ -1,5 +1,6 @@
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual';
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -48,6 +49,7 @@ const edgeCases = {
 
 export default function ClosestToZero() {
   return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+      renderOverview={() => <OverviewVisual />}
     renderVisual={renderVisual} renderReasoning={() => <>
     <p>Distance from zero decides the winner. When two values share the same distance, the problem asks for the larger one, so the comparison breaks ties upward.</p>
   </>} />

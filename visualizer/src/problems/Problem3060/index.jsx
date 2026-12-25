@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { meta } from './meta'
@@ -51,7 +52,7 @@ const edgeCases = {
 }
 
 export default function ViewerStreamerGapSqlVisual() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>For each user and session type, the query lines every session up with the one before it, earliest first. A user qualifies when some session starts at most 12 hours after the previous session of the same type ended.</p>
     <p>Only one qualifying pair is needed, so the final list is de-duplicated and sorted by user.</p>
   </>} />

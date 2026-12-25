@@ -1,11 +1,43 @@
+const CSS = `
+.ov3994{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3994 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3994-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3994-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3994-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3994-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3994-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3994-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3994-s{opacity:0;animation:ov3994-w 16s infinite}
+.ov3994-c0{animation-delay:0s}
+.ov3994-c1{animation-delay:4s}
+.ov3994-c2{animation-delay:8s}
+.ov3994-c3{animation-delay:12s}
+@keyframes ov3994-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3994 *{animation:none!important}.ov3994-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
+  const v = [2, 0, 1, 2, 1, 0]
   return (
-    <figure className="ov-3994" aria-label={"Overview of problem 3994: Fewest adjacent swaps to partition"}>
-      <style>{".ov-3994{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3994 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3994 .ov3994-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3994 .ov3994-hl{fill:var(--primary);opacity:.25}\n.ov-3994 .ov3994-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3994 .ov3994-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3994 .ov3994-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3994 .ov3994-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3994 .ov3994-bar{fill:var(--primary);opacity:.8}\n.ov-3994 .ov3994-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3994 .ov3994-edge,.ov-3994 .ov3994-axis,.ov-3994 .ov3994-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3994 .ov3994-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3994 .ov3994-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3994 .ov3994-n0,.ov-3994 .ov3994-n1,.ov-3994 .ov3994-n2,.ov-3994 .ov3994-n3,.ov-3994 .ov3994-n4,.ov-3994 .ov3994-n5,.ov-3994 .ov3994-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3994 *{animation:none!important}}\n@keyframes ov3994-walk{0%{transform:translateX(0px)}20%{transform:translateX(44px)}40%{transform:translateX(88px)}60%{transform:translateX(132px)}80%{transform:translateX(176px)}100%{transform:translateX(0)}}.ov3994-hl{animation:ov3994-walk 6.6s linear infinite}@keyframes ov3994-fade{0%,35%{opacity:0}60%,100%{opacity:1}}.ov3994-out{animation:ov3994-fade 6.6s ease-in-out infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <g><rect x="52" y="30" width="40" height="30" rx="5" className="ov3994-cell"/><text x="72" y="50" className="ov3994-t">{"2"}</text><rect x="96" y="30" width="40" height="30" rx="5" className="ov3994-cell"/><text x="116" y="50" className="ov3994-t">{"0"}</text><rect x="140" y="30" width="40" height="30" rx="5" className="ov3994-cell"/><text x="160" y="50" className="ov3994-t">{"1"}</text><rect x="184" y="30" width="40" height="30" rx="5" className="ov3994-cell"/><text x="204" y="50" className="ov3994-t">{"2"}</text><rect x="228" y="30" width="40" height="30" rx="5" className="ov3994-cell"/><text x="248" y="50" className="ov3994-t">{"0"}</text></g><rect x="48" y="26" width="48" height="38" rx="7" className="ov3994-hl ov3994-ring"/><g className="ov3994-out"><rect x="52" y="84" width="40" height="30" rx="5" className="ov3994-cell ov3994-done"/><text x="72" y="104" className="ov3994-t">{"0"}</text><rect x="96" y="84" width="40" height="30" rx="5" className="ov3994-cell ov3994-done"/><text x="116" y="104" className="ov3994-t">{"0"}</text><rect x="140" y="84" width="40" height="30" rx="5" className="ov3994-cell ov3994-done"/><text x="160" y="104" className="ov3994-t">{"1"}</text><rect x="184" y="84" width="40" height="30" rx="5" className="ov3994-cell ov3994-done"/><text x="204" y="104" className="ov3994-t">{"2"}</text><rect x="228" y="84" width="40" height="30" rx="5" className="ov3994-cell ov3994-done"/><text x="248" y="104" className="ov3994-t">{"2"}</text></g><text x="160" y="140" className="ov3994-cap">{"sort into three bands"}</text>
+    <figure className="ov3994" aria-label="Values sorted into three bands by adjacent swaps; each value passes only the earlier values of a higher band">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        {v.map((x, i) => (
+          <g key={i}>
+            <rect className={x === 2 ? 'ov3994-hi' : 'ov3994-b'} x={22 + i * 48} y={40} width={40} height={34} rx={6} />
+            <text className="ov3994-t" x={42 + i * 48} y={57}>{x}</text>
+          </g>
+        ))}
+        <path className="ov3994-hi ov3994-s ov3994-c1" d="M42 80 Q 90 104 138 80" fill="none" strokeWidth={2} />
+        <text className="ov3994-d ov3994-s ov3994-c1" x={90} y={106}>a 2 passes the 0 and 1 to its right</text>
+        <text className="ov3994-d ov3994-s ov3994-c2" x={160} y={128}>count each earlier higher-band value passed</text>
+        <text className="ov3994-cap ov3994-s ov3994-c0" x={160} y={160}>Three bands: small, middle, large values</text>
+        <text className="ov3994-cap ov3994-s ov3994-c1" x={160} y={160}>Each value passes earlier higher-band values</text>
+        <text className="ov3994-cap ov3994-s ov3994-c2" x={160} y={160}>Sum the crossings for the minimum swaps</text>
+        <text className="ov3994-cap ov3994-s ov3994-c3 ov3994-e" x={160} y={176}>Goal: minimum adjacent swaps to partition</text>
       </svg>
-      <figcaption>{"Fewest adjacent swaps to partition"}</figcaption>
+      <figcaption>Sort values into three bands with adjacent swaps, keeping the order inside each band free. Each value only has to pass the earlier values that belong to a higher band, and counting those gives the answer.</figcaption>
     </figure>
   )
 }

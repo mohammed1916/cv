@@ -1,49 +1,37 @@
-import React from 'react'
+// Overview visual for Problem 3704: digit DP reads the digits of n one by one, tracking the carry and which addends have already ended.
+const GOAL = 'Count the ways to write n as a sum by filling digits left to right with a carry state'
 
-// Overview visual for Problem 3704: a looping picture of the task, with invented labels only.
-const T = ["n","pairs","no zeros"]
-const INPUT = "integer n"
-const GOAL = "Count no-zero pairs summing to n"
+const DIG = ['1', '3', '7']
 
 export default function OverviewVisual() {
   return (
     <div className="ov3704" role="img" aria-label={GOAL}>
       <style>{`
-.ov3704{display:grid;gap:10px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13px}
-.ov3704 .in{justify-self:start;font-family:monospace;color:var(--text-dim);border:1px dashed var(--border);border-radius:6px;padding:2px 8px}
-.ov3704 .stage{display:flex;justify-content:center;min-height:60px;align-items:center}
+.ov3704{display:grid;gap:8px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13px}
+.ov3704 svg{width:100%;max-width:440px;height:auto;justify-self:center}
+.ov3704 .cell{fill:var(--surface);stroke:var(--border)}
+.ov3704 .now{fill:color-mix(in srgb,var(--primary) 32%,transparent);stroke:var(--primary);animation:ov3704-now 9s steps(1,end) infinite}
+.ov3704 .n1{animation-delay:0s}.ov3704 .n2{animation-delay:3s}.ov3704 .n3{animation-delay:6s}
+@keyframes ov3704-now{0%,30%{opacity:1}33%,100%{opacity:.25}}
+.ov3704 .txt{font:600 14px monospace;fill:var(--text);text-anchor:middle;dominant-baseline:middle}
+.ov3704 .lbl{font:12px sans-serif;fill:var(--text-dim);text-anchor:middle}
+.ov3704 .cap{text-align:center;color:var(--text-dim);min-height:1.4em}
 .ov3704 .goal{color:var(--primary);font-weight:600;text-align:center}
-.ov3704 .chip{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:30px;padding:0 6px;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-family:monospace;font-size:12px;box-sizing:border-box}
-@keyframes ov3704-on{0%,100%{background:var(--surface);border-color:var(--border)}20%,50%{background:color-mix(in srgb,var(--primary) 35%,transparent);border-color:var(--primary)}}
-.ov3704 .row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center;position:relative}
-.ov3704 .on{animation:ov3704-on 3.00s ease-in-out infinite}
-.ov3704 .col{display:flex;flex-direction:column-reverse;gap:6px;align-items:center}
-.ov3704 .col .chip{min-width:80px}
-.ov3704 .grid{display:grid;gap:6px;justify-content:center}
-.ov3704 .tree{display:flex;flex-direction:column;gap:6px;align-items:center}
-.ov3704 .lvl{display:flex;gap:10px;justify-content:center}
-.ov3704 .arr{color:var(--text-dim)}
-.ov3704 .dot{position:absolute;left:0;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--primary);animation:ov3704-dot 3.00s linear infinite}
-.ov3704 .row{position:relative}
-@keyframes ov3704-dot{from{left:0%}to{left:95%}}
-.ov3704 .col2{display:flex;flex-direction:column;gap:8px;align-items:center}
-.ov3704 .mid{color:var(--text-dim);font-size:12px}
-.ov3704 .piece{display:inline-block;padding:4px 8px;border-radius:6px;background:color-mix(in srgb,var(--primary) 18%,transparent);border:1px solid var(--primary);font-family:monospace;font-size:12px;animation:ov3704-split 3.00s ease-in-out infinite}
-@keyframes ov3704-split{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes ov3704-push{0%{opacity:0;transform:translateY(-10px)}12%,70%{opacity:1;transform:none}85%,100%{opacity:.15;transform:none}}
-.ov3704 .bar{display:flex;align-items:center;gap:8px;width:100%}
-.ov3704 .bl{min-width:44px;font-family:monospace;font-size:12px;color:var(--text-dim)}
-.ov3704 .bfill{display:block;height:10px;border-radius:5px;background:var(--primary)}
-@keyframes ov3704-grow{0%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}
-.ov3704 .bfill{transform-origin:left}
-.ov3704 .zig{display:flex;align-items:flex-end;gap:8px;height:90px}
-.ov3704 .zcol{display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%}
-.ov3704 .zbar{display:block;width:18px;background:var(--primary);border-radius:4px;animation:ov3704-zig 3.00s ease-in-out infinite;transform-origin:bottom}
-@keyframes ov3704-zig{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
 @media (prefers-reduced-motion: reduce){.ov3704 *{animation:none!important}}
 `}</style>
-      <div className="in">{INPUT}</div>
-      <div className="stage"><div className="row">{T.map((t, i) => <React.Fragment key={i}>{i > 0 && <span className="arr">→</span>}<span className="chip on" style={{animationDelay:(i * 0.5).toFixed(2)+'s'}}>{t}</span></React.Fragment>)}<span className="dot" /></div></div>
+      <svg viewBox="0 0 440 150" aria-hidden="true">
+        <text className="lbl" x="220" y="14">Digits of n read left to right; carry is 0 or 1 between digits</text>
+        {DIG.map((d, i) => (
+          <g key={i} className={`now n${i + 1}`}>
+            <rect className="cell" x={100 + i * 80} y="34" width="56" height="36" rx="6" />
+            <text className="txt" x={128 + i * 80} y="52">{d}</text>
+          </g>
+        ))}
+        <text className="lbl" x="220" y="100">State = (position, carry, which addends are finished)</text>
+        <text className="lbl" x="220" y="122">Each state adds its count to the next digit's states</text>
+        <text className="lbl" x="220" y="142">Final state with no carry left is the answer</text>
+      </svg>
+      <div className="cap">Each digit fills a state; the carry and finished-addend flags are carried forward.</div>
       <div className="goal">{GOAL}</div>
     </div>
   )

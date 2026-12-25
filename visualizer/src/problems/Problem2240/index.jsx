@@ -1,5 +1,6 @@
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual';
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -52,6 +53,7 @@ const edgeCases = {
 
 export default function PensAndPencils() {
   return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+      renderOverview={() => <OverviewVisual />}
     renderVisual={renderVisual} renderReasoning={() => <>
     <p>Fix how many pens are bought. The money left then decides how many pencils fit, from none up to the maximum, so each pen count adds that many ways.</p>
     <p>The empty purchase is one of the ways, and it is included because the pen count starts at zero.</p>

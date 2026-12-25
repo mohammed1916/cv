@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/longest-uncommon-subsequence-i.js';
@@ -22,7 +23,7 @@ const definition = {
 }
 
 function LongestUncommonSubsequenceIVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderReasoning={() => <p>{"If the strings differ, the longer whole string is an uncommon subsequence; identical strings have no uncommon subsequence."}</p>} renderVisual={({ run, step }) => <LongestUncommonSubsequenceIScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderReasoning={() => <p>{"If the strings differ, the longer whole string is an uncommon subsequence; identical strings have no uncommon subsequence."}</p>} renderVisual={({ run, step }) => <LongestUncommonSubsequenceIScene run={run} step={step} />} />
 }
 
 export default LongestUncommonSubsequenceIVisualizer;

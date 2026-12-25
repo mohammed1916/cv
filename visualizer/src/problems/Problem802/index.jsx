@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
@@ -31,7 +32,7 @@ const definition = {
   ],
 }
 export default function EventualSafeStates() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const prev = run.frames[run.frames.indexOf(step) - 1], p = step.parent
     return <>
     <GraphTraversalView title="Graph with unresolved out-degree (Kahn on reversed edges)" n={run.input.length} directed edges={edgesFromAdjacency(run.input, true)}

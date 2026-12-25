@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RemoveIntervalView from './RemoveIntervalView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm.js'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '1272',
@@ -31,6 +32,7 @@ export default function Problem1272Visualizer() {
   return (
     <GuidedProblemWorkspace
       definition={definition}
+      renderOverview={() => <OverviewVisual />}
       renderVisual={({ run, step }) => <RemoveIntervalView run={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.message}</p>}
     />

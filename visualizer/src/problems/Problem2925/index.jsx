@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RootedTreeDiagram from '../../components/shared/RootedTreeDiagram'
@@ -50,7 +51,7 @@ const edgeCases = {
 }
 
 export default function MaximumScoreAfterOperations() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Every leaf path must keep some positive value. Keeping a node covers every path through it, so the choice is either keep this node, or cover each child subtree separately.</p>
     <p>The score is the total of all values minus the smallest total that must be kept.</p>
   </>} />

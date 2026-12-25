@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -67,7 +68,7 @@ const edgeCases = {
 }
 
 export default function ConstructGridLayout() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={({ step }) => <>
     <p>Distances from the two neighbours of the corner tell every node which way it lies. A node one step further from the second neighbour lies further along the top row.</p>
     <p>Once the top row and first column are known, each remaining cell has exactly one unplaced node adjacent to both its upper and left cells.</p>
     {step.phase === 'check' && <p>Every edge joins two cells that touch, which confirms the layout.</p>}

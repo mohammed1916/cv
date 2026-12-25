@@ -3,6 +3,7 @@ import edgeCaseData from './edgeCaseData.json'
 import SqlStages from './SqlStages'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
+import OverviewVisual from './OverviewVisual';
 
 const inputLabel = 'Object with Candidates and Rounds tables'
 const complexity = 'O(c + r) time for c candidates and r rounds using a map of totals. The visualizer caps each table at 12 rows.'
@@ -46,7 +47,8 @@ const edgeCases = {
 }
 
 export default function AcceptedCandidatesFromInterviews() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The round scores are summed per interview first. Each candidate then joins to exactly one interview total.</p>
     <p>Both conditions must hold: at least two years of experience, and a total strictly greater than 15. A total of exactly 15 fails.</p>
   </>} />

@@ -1,32 +1,43 @@
 export default function OverviewVisual() {
+  const homes = [[0, 0], [0, 4], [2, 2]];
+  const cell = (r, c) => [20 + c * 56, 12 + r * 40];
   return (
-    <div className="ov296" role="img" aria-label={"Best meeting point"}>
+    <div className="ov296" role="img" aria-label="Rows and columns separate: the total distance is minimised at the median row and the median column of the homes">
       <style>{`
-.ov296 { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px; color: var(--text); font-size: 14px; }
-.ov296-title { font-weight: 600; }
-.ov296-board { display: flex; flex-direction: column; gap: 6px; align-items: center; }
-.ov296-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; }
-.ov296-c { min-width: 34px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface2); font-family: ui-monospace, monospace; text-align: center; animation: ov296-lit 7.0s infinite; }
-.ov296-arr { color: var(--text-dim); }
-.ov296-caps { display: grid; justify-items: center; min-height: 1.5em; color: var(--text-dim); }
-.ov296-cap { grid-area: 1 / 1; opacity: 0; animation: ov296-cap 7.0s infinite; }
-.ov296-goal { color: var(--primary); font-weight: 600; }
-@keyframes ov296-lit { 0% { background: color-mix(in srgb, var(--primary) 40%, transparent); border-color: var(--primary); } 5.71% { background: color-mix(in srgb, var(--primary) 40%, transparent); border-color: var(--primary); } 6.71%, 100% { background: var(--surface2); border-color: var(--border); } }
-@keyframes ov296-cap { 0% { opacity: 1; } 30% { opacity: 1; } 34%, 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .ov296 .ov296-c, .ov296 .ov296-cap { animation: none; } .ov296 .ov296-cap { opacity: 0; } .ov296 .ov296-cap:first-child { opacity: 1; } }
+.ov296 { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px; color: var(--text); font-size: 13px; }
+.ov296 svg { width: 100%; max-width: 520px; height: auto; overflow: visible; }
+.ov296 .tx { fill: var(--text); font: 600 13px ui-monospace, monospace; text-anchor: middle; }
+.ov296 .dm { fill: var(--text-dim); font: 11px system-ui, sans-serif; text-anchor: middle; }
+.ov296 .bx { fill: var(--surface2); stroke: var(--border); stroke-width: 1.5; }
+.ov296 .ln { stroke: var(--text-dim); stroke-width: 1.5; fill: none; }
+.ov296 .hl { fill: color-mix(in srgb, var(--primary) 35%, transparent); stroke: var(--primary); stroke-width: 2; opacity: 0.35; animation: ov296-hl 6s infinite; }
+.ov296 .k0 { animation-delay: 0s; } .ov296 .k1 { animation-delay: 2s; } .ov296 .k2 { animation-delay: 4s; }
+.ov296 .mv { fill: var(--primary); animation: ov296-hl 6s infinite; opacity: 0.35; }
+.ov296-caps { display: grid; justify-items: center; min-height: 1.4em; }
+.ov296-cap { grid-area: 1 / 1; opacity: 0; color: var(--text-dim); text-align: center; animation: ov296-cap 6s infinite; }
+.ov296-cap.k1 { animation-delay: 2s; } .ov296-cap.k2 { animation-delay: 4s; }
+.ov296-goal { color: var(--primary); font-weight: 600; text-align: center; }
+@keyframes ov296-hl { 0% { opacity: 0.35; } 5%, 28% { opacity: 1; } 33%, 100% { opacity: 0.35; } }
+@keyframes ov296-cap { 0% { opacity: 0; } 2%, 28% { opacity: 1; } 33%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ov296 .hl, .ov296 .mv, .ov296-cap { animation: none; }
+  .ov296 .hl, .ov296 .mv { opacity: 1; }
+  .ov296-caps { display: flex; flex-direction: column; }
+  .ov296-cap { grid-area: auto; opacity: 1; }
+}
 `}</style>
-      <div className="ov296-title">{"Best meeting point"}</div>
-      <div className="ov296-board">
-          <div className="ov296-row"><span className="ov296-c" style={{ animationDelay: "-6.50s" }}>{"1"}</span><span className="ov296-c" style={{ animationDelay: "-6.00s" }}>{"0"}</span><span className="ov296-c" style={{ animationDelay: "-5.50s" }}>{"0"}</span><span className="ov296-c" style={{ animationDelay: "-5.00s" }}>{"1"}</span></div>
-          <div className="ov296-row"><span className="ov296-c" style={{ animationDelay: "-4.50s" }}>{"0"}</span><span className="ov296-c" style={{ animationDelay: "-4.00s" }}>{"0"}</span><span className="ov296-c" style={{ animationDelay: "-3.50s" }}>{"0"}</span><span className="ov296-c" style={{ animationDelay: "-3.00s" }}>{"0"}</span></div>
-          <div className="ov296-row"><span className="ov296-c" style={{ animationDelay: "-2.50s" }}>{"1"}</span><span className="ov296-c" style={{ animationDelay: "-2.00s" }}>{"0"}</span><span className="ov296-c" style={{ animationDelay: "-1.50s" }}>{"0"}</span><span className="ov296-c" style={{ animationDelay: "-1.00s" }}>{"0"}</span></div>
-      </div>
+      <svg viewBox="0 0 380 150">
+        {[0, 1, 2].map(r => [0, 1, 2, 3, 4].map(c => <rect key={r + "-" + c} className="bx" x={cell(r, c)[0]} y={cell(r, c)[1]} width="48" height="32" rx="4" />))}
+        {homes.map(([r, c], i) => <circle key={"h" + i} className="hl k0" cx={cell(r, c)[0] + 24} cy={cell(r, c)[1] + 16} r="9" />)}
+        <rect className="hl k2" x={cell(0, 2)[0]} y={cell(0, 2)[1]} width="48" height="32" rx="4" />
+        <text className="dm" x="190" y="142">median row 0, median column 2: total 2 + 4 = 6</text>
+      </svg>
       <div className="ov296-caps">
-        <span className="ov296-cap" style={{ animationDelay: "-0.00s" }}>{"Collect row coordinates"}</span>
-        <span className="ov296-cap" style={{ animationDelay: "-4.67s" }}>{"Collect column coordinates"}</span>
-        <span className="ov296-cap" style={{ animationDelay: "-2.33s" }}>{"Sum distances to median"}</span>
+        <span className="ov296-cap">Homes sit at (0,0), (0,4) and (2,2): rows 0, 0, 2 have median 0</span>
+        <span className="ov296-cap k1">Columns 0, 4, 2 have median 2: meet at row 0, column 2</span>
+        <span className="ov296-cap k2">Total walking distance is 6, the least possible</span>
       </div>
-      <div className="ov296-goal">{"Goal: Least total walking distance"}</div>
+      <div className="ov296-goal">Goal: minimum total Manhattan distance to meet, from the median in each axis</div>
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { parseInput, buildTrace, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '1279',
@@ -27,7 +28,7 @@ const definition = {
 }
 
 export default function TrafficLightControlledIntersection() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => {
     const { green, log, car } = step.state
     return <>
       <div aria-label="Light state" style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>

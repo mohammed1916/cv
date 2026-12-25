@@ -1,11 +1,43 @@
+const CSS = `
+.ov3916{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3916 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3916-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3916-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3916-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3916-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3916-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3916-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3916-s{opacity:0;animation:ov3916-w 16s infinite}
+.ov3916-c0{animation-delay:0s}
+.ov3916-c1{animation-delay:4s}
+.ov3916-c2{animation-delay:8s}
+.ov3916-c3{animation-delay:12s}
+@keyframes ov3916-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3916 *{animation:none!important}.ov3916-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
+  const v = [1, 3, 2, 4]
   return (
-    <figure className="ov-3916" aria-label={"Overview of problem 3916: Count zigzag arrays over a value range"}>
-      <style>{".ov-3916{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3916 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3916 .ov3916-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3916 .ov3916-hl{fill:var(--primary);opacity:.25}\n.ov-3916 .ov3916-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3916 .ov3916-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3916 .ov3916-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3916 .ov3916-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3916 .ov3916-bar{fill:var(--primary);opacity:.8}\n.ov-3916 .ov3916-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3916 .ov3916-edge,.ov-3916 .ov3916-axis,.ov-3916 .ov3916-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3916 .ov3916-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3916 .ov3916-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3916 .ov3916-n0,.ov-3916 .ov3916-n1,.ov-3916 .ov3916-n2,.ov-3916 .ov3916-n3,.ov-3916 .ov3916-n4,.ov-3916 .ov3916-n5,.ov-3916 .ov3916-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3916 *{animation:none!important}}\n@keyframes ov3916-fl0{0%{opacity:.3}0%{opacity:.3}6%{opacity:1}100%{opacity:1}}.ov3916-f0{animation:ov3916-fl0 4.1s linear infinite}@keyframes ov3916-fl1{0%{opacity:.3}33.33%{opacity:.3}39.33%{opacity:1}100%{opacity:1}}.ov3916-f1{animation:ov3916-fl1 4.1s linear infinite}@keyframes ov3916-fl2{0%{opacity:.3}66.67%{opacity:.3}72.67%{opacity:1}100%{opacity:1}}.ov3916-f2{animation:ov3916-fl2 4.1s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <rect x="12" y="48" width="88" height="48" rx="6" className="ov3916-cell ov3916-f0"/><text x="56" y="76" className="ov3916-t">{"Choose length"}</text><path d="M101 72 h8" className="ov3916-arrow"/><rect x="110" y="48" width="88" height="48" rx="6" className="ov3916-cell ov3916-f1"/><text x="154" y="76" className="ov3916-t">{"Alternate steps"}</text><path d="M199 72 h8" className="ov3916-arrow"/><rect x="208" y="48" width="88" height="48" rx="6" className="ov3916-cell ov3916-f2"/><text x="252" y="76" className="ov3916-t">{"Count zigzags"}</text><text x="160" y="124" className="ov3916-cap">{"step by step"}</text>
+    <figure className="ov3916" aria-label="An array whose neighbours alternate up and down, with the last step direction tracked for each value">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        {v.map((x, i) => (
+          <g key={i}>
+            <rect className="ov3916-b" x={34 + i * 70} y={60 - x * 8} width={44} height={36} rx={6} />
+            <text className="ov3916-t" x={56 + i * 70} y={78 - x * 8}>{x}</text>
+          </g>
+        ))}
+        <path className="ov3916-hi ov3916-s ov3916-c1" d="M78 40 L 148 56" fill="none" strokeWidth={2.5} />
+        <path className="ov3916-hi ov3916-s ov3916-c2" d="M148 56 L 218 36" fill="none" strokeWidth={2.5} />
+        <text className="ov3916-cap ov3916-s ov3916-c0" x={160} y={140}>Each step must alternate: up, down, up</text>
+        <text className="ov3916-cap ov3916-s ov3916-c1" x={160} y={140}>Up from 1 to 3 is the first step</text>
+        <text className="ov3916-cap ov3916-s ov3916-c2" x={160} y={140}>Down from 3 to 2 flips the direction</text>
+        <text className="ov3916-cap ov3916-s ov3916-c3 ov3916-e" x={160} y={140}>Goal: count arrays with alternating steps</text>
+        <text className="ov3916-d" x={160} y={164}>The last step direction is stored for each value</text>
       </svg>
-      <figcaption>{"Count zigzag arrays over a value range"}</figcaption>
+      <figcaption>Count arrays whose neighbours differ and whose steps alternate up and down, tracking the last step for every value.</figcaption>
     </figure>
   )
 }

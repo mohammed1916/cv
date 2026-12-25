@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import PieceTrieView from './PieceTrieView'
@@ -38,7 +39,7 @@ const edgeCases = {
 }
 
 export default function PartitionString() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>A piece is cut the moment it stops matching what has been kept. Until then, the growing piece is itself a kept piece, so each new piece is an earlier piece plus exactly one character.</p>
     <p>That is why a trie fits: testing "was this seen?" is one edge step from where the walk already stands, with no need to rehash the growing string. A set of strings gives the same answer but rereads each piece.</p>
     <p>If the string runs out while the piece still matches something kept, that tail never became unique and is not part of the answer.</p>

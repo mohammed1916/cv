@@ -1,47 +1,34 @@
-// Overview visual for Problem 3690: a looping picture of the task, with invented labels only.
-const T = ["AB","CD","EF"]
-const INPUT = "array A and B"
-const GOAL = "Fewest split-and-merge moves"
+// Overview visual for Problem 3690: one operation lifts a contiguous block out of nums1 and reinserts it elsewhere; count moves until it matches nums2.
+const GOAL = 'Turn the first array into the second with the fewest block moves'
 
 export default function OverviewVisual() {
   return (
     <div className="ov3690" role="img" aria-label={GOAL}>
       <style>{`
-.ov3690{display:grid;gap:10px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13px}
-.ov3690 .in{justify-self:start;font-family:monospace;color:var(--text-dim);border:1px dashed var(--border);border-radius:6px;padding:2px 8px}
-.ov3690 .stage{display:flex;justify-content:center;min-height:60px;align-items:center}
+.ov3690{display:grid;gap:8px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13px}
+.ov3690 svg{width:100%;max-width:460px;height:auto;justify-self:center}
+.ov3690 .cell{fill:var(--surface);stroke:var(--border)}
+.ov3690 .block{fill:color-mix(in srgb,var(--primary) 32%,transparent);stroke:var(--primary)}
+.ov3690 .lift{animation:ov3690-lift 7s ease-in-out infinite}
+@keyframes ov3690-lift{0%,15%{transform:translateY(0)}35%,65%{transform:translateY(-26px)}85%,100%{transform:translateY(0)}}
+.ov3690 .txt{font:600 13px monospace;fill:var(--text);text-anchor:middle;dominant-baseline:middle}
+.ov3690 .lbl{font:12px sans-serif;fill:var(--text-dim);text-anchor:middle}
+.ov3690 .cap{text-align:center;color:var(--text-dim);min-height:1.4em}
 .ov3690 .goal{color:var(--primary);font-weight:600;text-align:center}
-.ov3690 .chip{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:30px;padding:0 6px;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-family:monospace;font-size:12px;box-sizing:border-box}
-@keyframes ov3690-on{0%,100%{background:var(--surface);border-color:var(--border)}20%,50%{background:color-mix(in srgb,var(--primary) 35%,transparent);border-color:var(--primary)}}
-.ov3690 .row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center;position:relative}
-.ov3690 .on{animation:ov3690-on 3.00s ease-in-out infinite}
-.ov3690 .col{display:flex;flex-direction:column-reverse;gap:6px;align-items:center}
-.ov3690 .col .chip{min-width:80px}
-.ov3690 .grid{display:grid;gap:6px;justify-content:center}
-.ov3690 .tree{display:flex;flex-direction:column;gap:6px;align-items:center}
-.ov3690 .lvl{display:flex;gap:10px;justify-content:center}
-.ov3690 .arr{color:var(--text-dim)}
-.ov3690 .dot{position:absolute;left:0;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--primary);animation:ov3690-dot 3.00s linear infinite}
-.ov3690 .row{position:relative}
-@keyframes ov3690-dot{from{left:0%}to{left:95%}}
-.ov3690 .col2{display:flex;flex-direction:column;gap:8px;align-items:center}
-.ov3690 .mid{color:var(--text-dim);font-size:12px}
-.ov3690 .piece{display:inline-block;padding:4px 8px;border-radius:6px;background:color-mix(in srgb,var(--primary) 18%,transparent);border:1px solid var(--primary);font-family:monospace;font-size:12px;animation:ov3690-split 3.00s ease-in-out infinite}
-@keyframes ov3690-split{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes ov3690-push{0%{opacity:0;transform:translateY(-10px)}12%,70%{opacity:1;transform:none}85%,100%{opacity:.15;transform:none}}
-.ov3690 .bar{display:flex;align-items:center;gap:8px;width:100%}
-.ov3690 .bl{min-width:44px;font-family:monospace;font-size:12px;color:var(--text-dim)}
-.ov3690 .bfill{display:block;height:10px;border-radius:5px;background:var(--primary)}
-@keyframes ov3690-grow{0%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}
-.ov3690 .bfill{transform-origin:left}
-.ov3690 .zig{display:flex;align-items:flex-end;gap:8px;height:90px}
-.ov3690 .zcol{display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%}
-.ov3690 .zbar{display:block;width:18px;background:var(--primary);border-radius:4px;animation:ov3690-zig 3.00s ease-in-out infinite;transform-origin:bottom}
-@keyframes ov3690-zig{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
-@media (prefers-reduced-motion: reduce){.ov3690 *{animation:none!important}}
+@media (prefers-reduced-motion: reduce){.ov3690 *{animation:none!important}.ov3690 .lift{transform:none}}
 `}</style>
-      <div className="in">{INPUT}</div>
-      <div className="stage"><div className="row">{T.map((t, i) => <span key={i} className="piece" style={{animationDelay:(i * 0.25).toFixed(2)+'s'}}>{t}</span>)}</div></div>
+      <svg viewBox="0 0 460 150" aria-hidden="true">
+        <text className="lbl" x="230" y="14">Lift a contiguous block and reinsert it anywhere: one operation</text>
+        {[1, 2, 3, 4].map((v, i) => (
+          <g key={i} className={i === 1 || i === 2 ? 'lift' : undefined}>
+            <rect className={i === 1 || i === 2 ? 'block' : 'cell'} x={60 + i * 70} y="60" width="54" height="34" rx="6" />
+            <text className="txt" x={87 + i * 70} y="77">{v}</text>
+          </g>
+        ))}
+        <text className="lbl" x="230" y="124">Block [2, 3] moves to the end; compare the array with the target after each move</text>
+        <text className="lbl" x="230" y="142">Target and current array must match exactly</text>
+      </svg>
+      <div className="cap">Each move lifts a block and drops it at its new place; count the moves until the arrays match.</div>
       <div className="goal">{GOAL}</div>
     </div>
   )

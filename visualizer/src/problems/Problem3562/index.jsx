@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
@@ -52,7 +53,7 @@ const edgeCases = {
 }
 
 export default function MaximumProfitWithDiscounts() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>An employee's stock is cheaper when the direct boss buys, so every employee needs two answers: one for each choice the boss can make.</p>
     <p>Children are merged into each choice with a budget knapsack, and the two tables for each employee are then built from the merged results.</p>
   </>} />

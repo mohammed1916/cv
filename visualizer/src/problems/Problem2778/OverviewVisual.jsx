@@ -1,29 +1,35 @@
 const css = `
-.ov2778{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2778 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2778 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2778 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2778-pulse 2.4s ease-in-out infinite}
-.ov2778 .arrow{color:var(--text-dim)}
-.ov2778 .lbl{color:var(--text-dim);font-size:12px}
-.ov2778 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2778 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2778 .move{animation:ov2778-move 2.6s ease-in-out infinite}
-.ov2778 .drop{animation:ov2778-drop 2.6s ease-in infinite}
-.ov2778 .blink{animation:ov2778-blink 2s steps(2,start) infinite}
-@keyframes ov2778-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2778-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2778-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2778-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2778 *{animation:none!important}}
+.ov2778{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2778 .goal{color:var(--text-dim);font-size:12px}
+.ov2778 .stack{display:grid;justify-items:center}
+.ov2778 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2778 .row{display:flex;gap:6px;align-items:center;font-size:12px}
+.ov2778 .i{width:40px;padding:4px 0;text-align:center;border:1px solid var(--border);border-radius:5px;background:var(--surface2)}
+.ov2778 .sp{border-color:var(--primary);color:var(--primary);font-weight:600;animation:ov2778-sp 9s infinite}
+.ov2778 .sq{color:var(--primary);font-weight:600;opacity:0;animation:ov2778-sq 9s infinite}
+.ov2778 .s1{animation:ov2778-s1 9s infinite}
+.ov2778 .s2{animation:ov2778-s2 9s infinite}
+.ov2778 .s3{animation:ov2778-s3 9s infinite}
+@keyframes ov2778-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2778-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2778-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2778-sp{0%,30%{opacity:.4}40%,100%{opacity:1}}
+@keyframes ov2778-sq{0%,60%{opacity:0}70%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2778 *{animation:none!important}.ov2778 .s2,.ov2778 .s3{display:none}.ov2778 .sq{opacity:1}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2778" role="img" aria-label="Sum of squares at positions dividing the length">
+    <div className="ov2778" role="img" aria-label="Summing squares of elements at special 1-indexed positions">
       <style>{css}</style>
-      <div className="r"><div className="r"><span className="c hot ">1</span><span className="c hot ">2</span><span className="c ">3</span><span className="c hot ">4</span></div></div>
-      <div className="r"><span className="c hot">len 4: positions 1, 2, 4</span></div>
-      <div className="lbl">square only the 1-based positions that divide n</div>
+      <div className="stack">
+        <div className="s1">Positions are numbered from 1; a position is special when it divides n</div>
+        <div className="s2">Pick out the values at those special positions</div>
+        <div className="s3">Add the square of each picked value</div>
+      </div>
+      <div className="row"><span className="i sp">1 · 3</span><span className="i sp">2 · 5</span><span className="i">3 · 4</span><span className="i sp">4 · 2</span></div>
+      <div className="sq">n = 4: positions 1, 2, 4 divide 4 → 3² + 5² + 2² = 38</div>
+      <div className="goal">Goal: the sum of squares of values at special positions</div>
     </div>
   )
 }

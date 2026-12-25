@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function FrogPosition() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => {
     const tags = {}
     step.prob.slice(1).forEach((p, i) => { if (p > 0) tags[i] = p.toFixed(3) })
     const visited = step.prob.slice(1).map((p, i) => (p > 0 ? i : -1)).filter(i => i >= 0)

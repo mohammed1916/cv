@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import SqlStageBoard from './SqlStageBoard'
 import { meta } from './meta'
@@ -61,7 +62,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function ThirdTransactionVisual() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Number each user’s purchases by date, then pivot the first three numbers into one row per user.</p>
     <p>A user qualifies only when the third purchase is strictly larger than both earlier ones, so a user with fewer than three purchases drops out.</p>
   </>} />

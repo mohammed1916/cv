@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, sql, python, phases, sample } from './algorithm'
 
@@ -41,7 +42,7 @@ function StageStrip({ phases, current }) {
 }
 
 export default function TournamentWinners() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => <>
     <StageStrip phases={phases} current={step.phase} />
     <RowTable rows={step.rows} caption={STAGE[step.phase] ?? 'Working table'} />
   </>} renderReasoning={() => <>

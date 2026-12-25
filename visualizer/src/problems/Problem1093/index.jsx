@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -45,7 +46,7 @@ function expandCounts(counts) {
 }
 
 export default function LargeSample() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Sample counts by value" length={256} valueAt={i => run.input[i]}
       active={step.value ?? -1} roleAt={i => (run.input[i] > 0 ? 'has samples' : '')} />
     <IndexedSequence label="Sorted sample, written out from the counts" length={expandCounts(run.input).length} valueAt={i => expandCounts(run.input)[i]}

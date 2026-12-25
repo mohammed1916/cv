@@ -1,6 +1,7 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases: [
@@ -26,7 +27,7 @@ const definition = {
 }
 
 export default function PickupDelivery() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ step }) => <>
     <DPTable title="ways[k]: valid sequences for k orders" values={[step.dp]} rowLabels={['ways']}
       columnLabels={step.dp.map((_, k) => k)}
       activeCell={step.phase === 'order' ? { row: 0, column: step.k } : null} />

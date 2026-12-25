@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -42,7 +43,7 @@ const edgeCases = {
 }
 
 export default function KReducibleNumbers() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Replacing x with its popcount always shrinks it, so the number of operations for x is one more than for its popcount. Only the popcount of each x matters.</p>
     <p>Binomial coefficients count how many numbers below N have each popcount, which avoids listing them.</p>
   </>} />

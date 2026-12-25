@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import PivotView from './PivotView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -44,7 +45,7 @@ const edgeCases = {
 }
 
 export default function ReshapeDataPivot() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Each input row already states three facts: which month, which city and what temperature. A pivot gives each fact a job. The month chooses the table row, the city chooses the column and the temperature fills the cell.</p>
     <p>Labels come out in text order, not calendar order, so August comes before July. A month and city pair with no input row stays missing rather than becoming zero.</p>
     <p>In pandas the whole reshape is <code>weather.pivot(index='month', columns='city', values='temperature')</code>. The code panel spells out what that call does so each step can be followed.</p>

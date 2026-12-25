@@ -1,29 +1,42 @@
 const css = `
-.ov2737{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2737 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2737 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2737 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2737-pulse 2.4s ease-in-out infinite}
-.ov2737 .arrow{color:var(--text-dim)}
-.ov2737 .lbl{color:var(--text-dim);font-size:12px}
-.ov2737 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2737 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2737 .move{animation:ov2737-move 2.6s ease-in-out infinite}
-.ov2737 .drop{animation:ov2737-drop 2.6s ease-in infinite}
-.ov2737 .blink{animation:ov2737-blink 2s steps(2,start) infinite}
-@keyframes ov2737-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2737-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2737-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2737-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2737 *{animation:none!important}}
+.ov2737{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2737 .goal{color:var(--text-dim);font-size:12px}
+.ov2737 .stack{display:grid;justify-items:center}
+.ov2737 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2737 svg{width:240px;height:120px}
+.ov2737 line{stroke:var(--border);stroke-width:2}
+.ov2737 circle{fill:var(--surface2);stroke:var(--border)}
+.ov2737 .mk{fill:var(--primary);stroke:var(--primary)}
+.ov2737 .wave{fill:var(--primary-glow);stroke:none;transform-box:fill-box;transform-origin:center;animation:ov2737-wave 9s ease-out infinite}
+.ov2737 text{fill:var(--text);font-size:10px;text-anchor:middle;dominant-baseline:middle}
+.ov2737 .s1{animation:ov2737-s1 9s infinite}
+.ov2737 .s2{animation:ov2737-s2 9s infinite}
+.ov2737 .s3{animation:ov2737-s3 9s infinite}
+@keyframes ov2737-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2737-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2737-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2737-wave{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov2737 *{animation:none!important}.ov2737 .s2,.ov2737 .s3{display:none}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2737" role="img" aria-label="Closest marked node by Dijkstra">
+    <div className="ov2737" role="img" aria-label="Dijkstra expanding outward from the start until it settles a marked node">
       <style>{css}</style>
-      <div className="r"><span className="c ">S</span><span className="arrow">→</span><span className="c ">A</span><span className="arrow">→</span><span className="c hot">M</span></div>
-      <div className="r"><span className="c move">stop at first marked node</span></div>
-      <div className="lbl">the first marked node settled is the closest</div>
+      <div className="stack">
+        <div className="s1">Start at the source node with distance 0</div>
+        <div className="s2">Settle the nearest unsettled node, then relax its edges</div>
+        <div className="s3">The first marked node settled gives the answer</div>
+      </div>
+      <svg viewBox="0 0 240 120">
+        <circle className="wave" cx="40" cy="60" r="30" />
+        <line x1="40" y1="60" x2="120" y2="30" /><line x1="40" y1="60" x2="120" y2="90" /><line x1="120" y1="30" x2="200" y2="60" />
+        <circle cx="40" cy="60" r="14" /><text x="40" y="60">s</text>
+        <circle cx="120" cy="30" r="14" /><text x="120" y="30">a</text>
+        <circle cx="120" cy="90" r="14" /><text x="120" y="90">b</text>
+        <circle className="mk" cx="200" cy="60" r="14" /><text x="200" y="60">m</text>
+      </svg>
+      <div className="goal">Goal: the distance from the source to the nearest marked node</div>
     </div>
   )
 }

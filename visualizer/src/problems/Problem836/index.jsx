@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -41,7 +42,7 @@ function Scene({ rec1, rec2 }) {
 }
 
 export default function RectangleOverlap() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <Scene rec1={run.input.rec1} rec2={run.input.rec2} />
     <output aria-label="Step">{step.message}</output>
   </>} renderReasoning={() => <>

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -25,7 +26,7 @@ const definition = {
 const SLOT_NAMES = ['remainder 0', 'remainder 1', 'remainder 2']
 
 export default function GreatestSumDivisibleByThree() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => {
     const { nums, best, index, x } = step.snapshot
     return <>
       <IndexedSequence label="Numbers read left to right" length={nums.length} active={index}

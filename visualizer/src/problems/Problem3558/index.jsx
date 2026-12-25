@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import EdgeWeightPathView from './EdgeWeightPathView'
@@ -40,7 +41,7 @@ const edgeCases = {
 }
 
 export default function NumberOfWaysToAssignEdgeWeightsI() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Only the length of the path matters. Every deepest node gives a path with the same number of edges, so any of them gives the same count, and edges off the path are ignored.</p>
     <p>Weight 2 leaves the parity of the total alone and weight 1 flips it. So each edge sends every even total and every odd total into both columns, and the two counts stay equal from the first edge on.</p>
     <p>Put another way: choose the first d − 1 edges freely, then exactly one weight on the last edge makes the total odd. That gives 2^(d − 1) ways.</p>

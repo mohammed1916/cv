@@ -1,29 +1,34 @@
 const css = `
-.ov2829{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2829 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2829 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2829 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2829-pulse 2.4s ease-in-out infinite}
-.ov2829 .arrow{color:var(--text-dim)}
-.ov2829 .lbl{color:var(--text-dim);font-size:12px}
-.ov2829 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2829 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2829 .move{animation:ov2829-move 2.6s ease-in-out infinite}
-.ov2829 .drop{animation:ov2829-drop 2.6s ease-in infinite}
-.ov2829 .blink{animation:ov2829-blink 2s steps(2,start) infinite}
-@keyframes ov2829-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2829-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2829-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2829-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2829 *{animation:none!important}}
+.ov2829{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2829 .goal{color:var(--text-dim);font-size:12px}
+.ov2829 .stack{display:grid;justify-items:center}
+.ov2829 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2829 .row{display:flex;gap:6px;align-items:center;font-size:12px}
+.ov2829 .c{padding:4px 8px;border:1px solid var(--border);border-radius:5px;background:var(--surface2)}
+.ov2829 .take{border-color:var(--primary);color:var(--primary);font-weight:600;animation:ov2829-take 9s infinite}
+.ov2829 .skip{text-decoration:line-through;color:var(--text-dim);animation:ov2829-skip 9s infinite}
+.ov2829 .s1{animation:ov2829-s1 9s infinite}
+.ov2829 .s2{animation:ov2829-s2 9s infinite}
+.ov2829 .s3{animation:ov2829-s3 9s infinite}
+@keyframes ov2829-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2829-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2829-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2829-take{0%,30%{opacity:.4}40%,100%{opacity:1}}
+@keyframes ov2829-skip{0%,30%{opacity:1}40%,100%{opacity:.4}}
+@media (prefers-reduced-motion: reduce){.ov2829 *{animation:none!important}.ov2829 .s2,.ov2829 .s3{display:none}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2829" role="img" aria-label="Smallest k-avoiding array sum">
+    <div className="ov2829" role="img" aria-label="Taking the smallest positive values in order and skipping any whose partner is already taken">
       <style>{css}</style>
-      <div className="r"><div className="r"><span className="c hot move">1</span><span className="c hot move">2</span><span className="c hot move">4</span></div></div>
-      <div className="r"><span className="c hot">skip values whose partner is taken</span></div>
-      <div className="lbl">take small numbers without a pair that sums to k</div>
+      <div className="stack">
+        <div className="s1">Go through positive numbers from 1 upward</div>
+        <div className="s2">Skip a number if its partner (summing to k) is already chosen</div>
+        <div className="s3">Stop when n numbers are taken; sum them</div>
+      </div>
+      <div className="row"><span className="c take">1</span><span className="c take">2</span><span className="c skip">3</span><span className="c take">4</span></div>
+      <div className="goal">Goal: the minimum sum of an array of n distinct positive numbers with no pair summing to k</div>
     </div>
   )
 }

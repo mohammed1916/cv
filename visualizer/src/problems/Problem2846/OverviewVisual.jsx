@@ -1,29 +1,32 @@
 const css = `
-.ov2846{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2846 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2846 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2846 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2846-pulse 2.4s ease-in-out infinite}
-.ov2846 .arrow{color:var(--text-dim)}
-.ov2846 .lbl{color:var(--text-dim);font-size:12px}
-.ov2846 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2846 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2846 .move{animation:ov2846-move 2.6s ease-in-out infinite}
-.ov2846 .drop{animation:ov2846-drop 2.6s ease-in infinite}
-.ov2846 .blink{animation:ov2846-blink 2s steps(2,start) infinite}
-@keyframes ov2846-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2846-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2846-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2846-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2846 *{animation:none!important}}
+.ov2846{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2846 .goal{color:var(--text-dim);font-size:12px}
+.ov2846 .stack{display:grid;justify-items:center}
+.ov2846 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2846 .row{display:flex;gap:6px;align-items:center;font-size:12px}
+.ov2846 .e{padding:4px 8px;border:1px solid var(--border);border-radius:5px;background:var(--surface2)}
+.ov2846 .best{border-color:var(--primary);color:var(--primary);font-weight:600;animation:ov2846-best 9s infinite}
+.ov2846 .s1{animation:ov2846-s1 9s infinite}
+.ov2846 .s2{animation:ov2846-s2 9s infinite}
+.ov2846 .s3{animation:ov2846-s3 9s infinite}
+@keyframes ov2846-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2846-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2846-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2846-best{0%,30%{opacity:.4}40%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2846 *{animation:none!important}.ov2846 .s2,.ov2846 .s3{display:none}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2846" role="img" aria-label="Equilibrium queries on a tree path">
+    <div className="ov2846" role="img" aria-label="Along a query path, finding the most common edge weight so the other edges are changed once">
       <style>{css}</style>
-      <div className="r"><span className="c ">edge 1</span><span className="c hot">edge 1</span><span className="c ">edge 2</span></div>
-      <div className="r"><span className="c move">change the other edges once</span></div>
-      <div className="lbl">keep the most common weight along the path</div>
+      <div className="stack">
+        <div className="s1">Each query asks about the path between two nodes</div>
+        <div className="s2">Count the edge weights along the path</div>
+        <div className="s3">The most common weight is kept; every other edge costs one change</div>
+      </div>
+      <div className="row"><span className="e best">w=2</span><span className="e">w=2</span><span className="e">w=5</span><span>→ 1 change</span></div>
+      <div className="goal">Goal: the fewest edge changes so every path edge has the same weight</div>
     </div>
   )
 }

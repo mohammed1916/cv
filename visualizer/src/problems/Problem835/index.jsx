@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
@@ -28,7 +29,7 @@ const definition = {
   ],
 }
 export default function ImageOverlap() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const tally = new Map()
     for (let i = 0; i <= step.pair; i++) tally.set(run.pairs[i], (tally.get(run.pairs[i]) || 0) + 1)
     const top = [...tally.entries()].sort((x, y) => y[1] - x[1]).slice(0, 8)

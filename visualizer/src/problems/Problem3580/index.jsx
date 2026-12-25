@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -79,7 +80,7 @@ const edgeCases = {
 }
 
 export default function FindConsistentlyImprovingEmployees() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Only the three most recent reviews matter. The ratings must rise at each step from the oldest to the newest, and a repeated rating disqualifies the employee.</p>
     <p>The reported improvement is the newest of those three ratings minus the oldest of them.</p>
   </>} />

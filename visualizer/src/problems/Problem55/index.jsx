@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/jump-game.js';
@@ -21,7 +22,7 @@ const definition = {
 }
 
 function JumpGameVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <JumpGameScene run={run} step={step} />} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <JumpGameScene run={run} step={step} />} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     {step.why && <p>{step.why}</p>}
   </>} />;

@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { template } from './templates'
 import { meta } from './meta'
@@ -51,7 +52,7 @@ const edgeCases = {
 }
 
 export default function TrendingHashtagsSqlVisual() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} template={template} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} template={template} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each tweet contributes its first hashtag, if it has one. The month filter then keeps February 2024 only.</p>
     <p>Counts are sorted by number of uses (highest first) and then by name, and the query keeps three rows.</p>
   </>} />

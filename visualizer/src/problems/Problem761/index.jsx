@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
@@ -26,7 +27,7 @@ const definition = {
 }
 
 export default function SpecialBinaryString() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => <>
     <IndexedSequence label="Current substring" length={step.cur.length} active={step.i} indexOffset={step.offset} valueAt={i => step.cur[i]} roleAt={i => i >= step.start && i <= step.i ? 'piece' : ''} />
     <StackLane title="Recursion stack (substrings)" items={step.stack.map(x => x || '(empty)')} />
     <StackLane title="Pieces at this level" items={step.pieces} />

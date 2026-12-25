@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -60,7 +61,7 @@ const edgeCases = {
 }
 
 export default function MinimumMovesTarget() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>A move adds the larger coordinate to one of the two coordinates, so the values only grow. Run the walk in reverse from the target.</p>
     <p>Undoing a move has at most four possibilities, and the search keeps only states that are not below the start in either coordinate.</p>
   </>} />

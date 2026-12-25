@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
@@ -57,5 +58,5 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function SqlStageVisual() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <p>The query first finds each user's earliest session, keeps the users who began as viewers, and counts streamer sessions that start after that first session. Users with no later streaming are dropped. The final rows are sorted by count, then user id, both descending.</p>} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <p>The query first finds each user's earliest session, keeps the users who began as viewers, and counts streamer sessions that start after that first session. Users with no later streaming are dropped. The final rows are sorted by count, then user id, both descending.</p>} />
 }

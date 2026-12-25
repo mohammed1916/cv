@@ -3,6 +3,7 @@ import edgeCaseData from './edgeCaseData.json'
 import SqlStages from './SqlStages'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases, sampleText } from './algorithm'
+import OverviewVisual from './OverviewVisual';
 
 const inputLabel = 'Invented sample tables'
 const complexity = 'Each table is capped at 12 rows in this visualizer. The trace does one pass per table plus the final output.'
@@ -43,5 +44,6 @@ const edgeCases = {
 }
 
 export default function KnowledgeDerivedSqlVisual() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <p>Each step shows the rows the query holds at that moment, from the first table read through the final output. The sample tables are invented for this walkthrough.</p>} />
+  return <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <p>Each step shows the rows the query holds at that moment, from the first table read through the final output. The sample tables are invented for this walkthrough.</p>} />
 }

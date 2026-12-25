@@ -2,6 +2,7 @@ import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspa
 import LonelyNodesView from './LonelyNodesView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm.js'
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '1469',
@@ -42,6 +43,7 @@ export default function Problem1469Visualizer() {
   return (
     <GuidedProblemWorkspace edgeCases={edgeCases}
       definition={definition}
+      renderOverview={() => <OverviewVisual />}
       renderVisual={renderVisualStep}
       renderReasoning={({ step }) => <p>{step.message}</p>}
     />

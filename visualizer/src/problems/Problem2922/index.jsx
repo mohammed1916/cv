@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, sql } from './algorithm'
 import { meta } from './meta'
@@ -70,7 +71,7 @@ const edgeCases = {
 }
 
 export default function Problem2922() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Joining each order to its item gives the brand sold on that order. Grouping by seller collects a set of distinct brands per seller.</p>
     <p>A seller is kept when its set has at least two brands. The SQL form is a join, a GROUP BY on the seller and a HAVING test on COUNT(DISTINCT brand).</p>
     <pre>{sql}</pre>

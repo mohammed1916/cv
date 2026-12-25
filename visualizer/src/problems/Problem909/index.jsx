@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
@@ -31,7 +32,7 @@ const definition = {
 }
 
 export default function SnakesAndLadders() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Squares: snake/ladder destination (· = plain)" length={run.cells.length - 1} indexOffset={1} active={step.cur - 1}
       valueAt={i => run.cells[i + 1] === -1 ? '·' : run.cells[i + 1]} roleAt={i => step.discovered.includes(i + 1) ? 'found' : run.cells[i + 1] === -1 ? '' : run.cells[i + 1] > i + 1 ? 'ladder' : 'snake'} />
     <IndexedSequence label="Distance (moves) per square" length={step.dist.length - 1} indexOffset={1} active={step.cur - 1}

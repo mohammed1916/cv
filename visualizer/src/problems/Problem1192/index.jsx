@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -36,7 +37,7 @@ const definition = {
 }
 
 export default function CriticalConnections() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => {
     const n = run.input.n
     const tags = Object.fromEntries(step.disc.map((d, i) => [i, d === -1 ? 'unseen' : `disc ${d}, low ${step.low[i]}`]))
     const visited = step.disc.map((d, i) => (d === -1 ? -1 : i)).filter(i => i >= 0)

@@ -4,6 +4,7 @@ import RecordStateTable from '../../components/shared/RecordStateTable'
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm'
 
 import edgeCaseData from './edgeCaseData.json'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   phases,
@@ -63,6 +64,7 @@ export default function SplitScore() {
     <GuidedProblemWorkspace
       edgeCases={edgeCases}
       definition={definition}
+      renderOverview={() => <OverviewVisual />}
       renderVisual={({ run, step }) => <SplitScene run={run} step={step} />}
       renderReasoning={({ step }) => <>
         <p>{phases.find(p => p.id === step.phase)?.description}</p>

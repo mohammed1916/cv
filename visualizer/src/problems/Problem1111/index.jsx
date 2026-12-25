@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { meta } from './meta'
@@ -14,7 +15,7 @@ const definition = {
 }
 
 export default function MaxNestingDepthTwoGroupsVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Brackets" length={run.input.length}
       valueAt={index => run.input[index]}
       roleAt={index => index === step.snapshot.current ? 'current' : ''}

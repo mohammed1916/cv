@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import OperationLog from '../../components/shared/OperationLog'
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function OnlineElection() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Vote times" length={run.input.times.length} active={step.vote} valueAt={i => run.input.times[i]} />
     <IndexedSequence label="Person voted for" length={run.input.persons.length} active={step.vote} valueAt={i => run.input.persons[i]} />
     <IndexedSequence label="Leader after each vote" length={step.leaders.length} active={step.vote} valueAt={i => step.leaders[i]} />

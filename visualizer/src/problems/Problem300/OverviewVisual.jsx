@@ -1,30 +1,44 @@
 export default function OverviewVisual() {
+  const nums = [10, 9, 2, 5, 3, 7, 101, 18];
+  const dp = [1, 1, 1, 2, 2, 3, 4, 4];
   return (
-    <div className="ov300" role="img" aria-label={"Longest increasing subsequence"}>
+    <div className="ov300" role="img" aria-label="Each dp value is the longest increasing run ending at that index; a new element extends the best smaller earlier value">
       <style>{`
-.ov300 { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px; color: var(--text); font-size: 14px; }
-.ov300-title { font-weight: 600; }
-.ov300-board { display: flex; flex-direction: column; gap: 6px; align-items: center; }
-.ov300-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; }
-.ov300-c { min-width: 34px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface2); font-family: ui-monospace, monospace; text-align: center; animation: ov300-lit 4.5s infinite; }
-.ov300-arr { color: var(--text-dim); }
-.ov300-caps { display: grid; justify-items: center; min-height: 1.5em; color: var(--text-dim); }
-.ov300-cap { grid-area: 1 / 1; opacity: 0; animation: ov300-cap 4.5s infinite; }
-.ov300-goal { color: var(--primary); font-weight: 600; }
-@keyframes ov300-lit { 0% { background: color-mix(in srgb, var(--primary) 40%, transparent); border-color: var(--primary); } 8.89% { background: color-mix(in srgb, var(--primary) 40%, transparent); border-color: var(--primary); } 9.89%, 100% { background: var(--surface2); border-color: var(--border); } }
-@keyframes ov300-cap { 0% { opacity: 1; } 30% { opacity: 1; } 34%, 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .ov300 .ov300-c, .ov300 .ov300-cap { animation: none; } .ov300 .ov300-cap { opacity: 0; } .ov300 .ov300-cap:first-child { opacity: 1; } }
+.ov300 { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px; color: var(--text); font-size: 13px; }
+.ov300 svg { width: 100%; max-width: 520px; height: auto; overflow: visible; }
+.ov300 .tx { fill: var(--text); font: 600 13px ui-monospace, monospace; text-anchor: middle; }
+.ov300 .dm { fill: var(--text-dim); font: 11px system-ui, sans-serif; text-anchor: middle; }
+.ov300 .bx { fill: var(--surface2); stroke: var(--border); stroke-width: 1.5; }
+.ov300 .ln { stroke: var(--text-dim); stroke-width: 1.5; fill: none; }
+.ov300 .hl { fill: color-mix(in srgb, var(--primary) 35%, transparent); stroke: var(--primary); stroke-width: 2; opacity: 0.35; animation: ov300-hl 6s infinite; }
+.ov300 .k0 { animation-delay: 0s; } .ov300 .k1 { animation-delay: 2s; } .ov300 .k2 { animation-delay: 4s; }
+.ov300 .mv { fill: var(--primary); animation: ov300-hl 6s infinite; opacity: 0.35; }
+.ov300-caps { display: grid; justify-items: center; min-height: 1.4em; }
+.ov300-cap { grid-area: 1 / 1; opacity: 0; color: var(--text-dim); text-align: center; animation: ov300-cap 6s infinite; }
+.ov300-cap.k1 { animation-delay: 2s; } .ov300-cap.k2 { animation-delay: 4s; }
+.ov300-goal { color: var(--primary); font-weight: 600; text-align: center; }
+@keyframes ov300-hl { 0% { opacity: 0.35; } 5%, 28% { opacity: 1; } 33%, 100% { opacity: 0.35; } }
+@keyframes ov300-cap { 0% { opacity: 0; } 2%, 28% { opacity: 1; } 33%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ov300 .hl, .ov300 .mv, .ov300-cap { animation: none; }
+  .ov300 .hl, .ov300 .mv { opacity: 1; }
+  .ov300-caps { display: flex; flex-direction: column; }
+  .ov300-cap { grid-area: auto; opacity: 1; }
+}
 `}</style>
-      <div className="ov300-title">{"Longest increasing subsequence"}</div>
-      <div className="ov300-board">
-          <div className="ov300-row"><span className="ov300-c" style={{ animationDelay: "-4.00s" }}>{"10"}</span><span className="ov300-c" style={{ animationDelay: "-3.50s" }}>{"9"}</span><span className="ov300-c" style={{ animationDelay: "-3.00s" }}>{"2"}</span><span className="ov300-c" style={{ animationDelay: "-2.50s" }}>{"5"}</span><span className="ov300-c" style={{ animationDelay: "-2.00s" }}>{"3"}</span><span className="ov300-c" style={{ animationDelay: "-1.50s" }}>{"7"}</span><span className="ov300-c" style={{ animationDelay: "-1.00s" }}>{"101"}</span></div>
-      </div>
+      <svg viewBox="0 0 380 170">
+        {nums.map((v, i) => <g key={i}><rect className="bx" x={8 + i * 46} y="8" width="40" height="30" rx="6" /><text className="tx" x={28 + i * 46} y="29">{v}</text><rect className="bx" x={8 + i * 46} y="60" width="40" height="30" rx="6" /><text className="tx" x={28 + i * 46} y="81">{dp[i]}</text></g>)}
+        <rect className="hl k0" x="108" y="6" width="40" height="34" rx="6" />
+        <rect className="hl k1" x="202" y="6" width="40" height="34" rx="6" />
+        <rect className="hl k2" x="310" y="6" width="40" height="34" rx="6" />
+        <text className="dm" x="190" y="124">dp row below each value; the best is 4 (2, 5, 7, 101 or 2, 3, 7, 18)</text>
+      </svg>
       <div className="ov300-caps">
-        <span className="ov300-cap" style={{ animationDelay: "-0.00s" }}>{"Track best length ending here"}</span>
-        <span className="ov300-cap" style={{ animationDelay: "-3.00s" }}>{"Extend smaller earlier values"}</span>
-        <span className="ov300-cap" style={{ animationDelay: "-1.50s" }}>{"Take the maximum"}</span>
+        <span className="ov300-cap">dp for 5 is 2: it extends the run 2 → 5 (dp of 2 is 1)</span>
+        <span className="ov300-cap k1">dp for 7 is 3: it extends 2 → 5 → 7 from the smaller values seen before</span>
+        <span className="ov300-cap k2">dp for 101 and 18 reach 4; the answer is the largest dp value, 4</span>
       </div>
-      <div className="ov300-goal">{"Goal: Length of longest run"}</div>
+      <div className="ov300-goal">Goal: length of the longest strictly increasing subsequence in O(n²)</div>
     </div>
   );
 }

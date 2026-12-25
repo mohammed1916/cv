@@ -1,30 +1,36 @@
 const css = `
-.ov2700{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2700 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2700 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2700 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2700-pulse 2.4s ease-in-out infinite}
-.ov2700 .arrow{color:var(--text-dim)}
-.ov2700 .lbl{color:var(--text-dim);font-size:12px}
-.ov2700 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2700 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2700 .move{animation:ov2700-move 2.6s ease-in-out infinite}
-.ov2700 .drop{animation:ov2700-drop 2.6s ease-in infinite}
-.ov2700 .blink{animation:ov2700-blink 2s steps(2,start) infinite}
-@keyframes ov2700-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2700-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2700-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2700-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2700 *{animation:none!important}}
+.ov2700{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2700 .goal{color:var(--text-dim);font-size:12px}
+.ov2700 .stack{display:grid;justify-items:center}
+.ov2700 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2700 .grid{display:grid;grid-template-columns:60px 90px 90px;gap:3px 8px;font-size:12px}
+.ov2700 .grid b{color:var(--text-dim);font-weight:500}
+.ov2700 .diff{color:var(--primary);font-weight:600;animation:ov2700-diff 9s infinite;opacity:.25}
+.ov2700 .s1{animation:ov2700-s1 9s infinite}
+.ov2700 .s2{animation:ov2700-s2 9s infinite}
+.ov2700 .s3{animation:ov2700-s3 9s infinite}
+@keyframes ov2700-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2700-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2700-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2700-diff{0%,50%{opacity:.25}60%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2700 *{animation:none!important}.ov2700 .s2,.ov2700 .s3{display:none}.ov2700 .diff{opacity:1}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2700" role="img" aria-label="Keys whose values differ between two objects">
+    <div className="ov2700" role="img" aria-label="Comparing two objects key by key and keeping only the differences">
       <style>{css}</style>
-      <div className="r"><span className="c ">a: 1</span><span className="c hot">a: 2</span></div>
-      <div className="r"><span className="c ">b: 3</span><span className="c ">b: 3</span></div>
-      <div className="r"><span className="c ">c: x</span><span className="c hot">c: y</span></div>
-      <div className="lbl">report only the keys that do not match</div>
+      <div className="stack">
+        <div className="s1">Walk the keys of both objects side by side</div>
+        <div className="s2">Equal values are dropped; nested objects are compared inside</div>
+        <div className="s3">Each changed key maps to [old, new]</div>
+      </div>
+      <div className="grid">
+        <b>key</b><b>obj1</b><b>obj2</b>
+        <span>a</span><span>1</span><span>1</span>
+        <span>b</span><span>2</span><span className="diff">3</span>
+      </div>
+      <div className="goal">Goal: a result holding only the keys whose values differ</div>
     </div>
   )
 }

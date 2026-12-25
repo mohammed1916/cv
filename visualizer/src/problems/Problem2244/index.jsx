@@ -1,5 +1,6 @@
 import edgeCaseData from './edgeCaseData.json'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual';
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -55,6 +56,7 @@ const edgeCases = {
 
 export default function MinimumRounds() {
   return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
+      renderOverview={() => <OverviewVisual />}
     <p>Each round removes two or three tasks that share a difficulty, so a difficulty with count c needs the fewest rounds that cover c with 2s and 3s.</p>
     <p>ceil(c / 3) rounds is that minimum for c of at least 2. A count of one can never be covered, so the answer is -1.</p>
   </>} />

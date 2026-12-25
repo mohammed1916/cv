@@ -1,30 +1,41 @@
 export default function OverviewVisual() {
+  const vals = [3, 2, 1, 2];
   return (
-    <div className="ov414" role="img" aria-label={"Third distinct maximum"}>
+    <div className="ov414" role="img" aria-label="Keep the three largest distinct values in ordered slots; a value already in the slots is skipped, and a larger one shifts the slots down">
       <style>{`
-.ov414 { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px; color: var(--text); font-size: 14px; }
-.ov414-title { font-weight: 600; }
-.ov414-board { display: flex; flex-direction: column; gap: 6px; align-items: center; }
-.ov414-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; }
-.ov414-c { min-width: 34px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface2); font-family: ui-monospace, monospace; text-align: center; animation: ov414-lit 4.0s infinite; }
-.ov414-arr { color: var(--text-dim); }
-.ov414-caps { display: grid; justify-items: center; min-height: 1.5em; color: var(--text-dim); }
-.ov414-cap { grid-area: 1 / 1; opacity: 0; animation: ov414-cap 4.0s infinite; }
-.ov414-goal { color: var(--primary); font-weight: 600; }
-@keyframes ov414-lit { 0% { background: color-mix(in srgb, var(--primary) 40%, transparent); border-color: var(--primary); } 10.0% { background: color-mix(in srgb, var(--primary) 40%, transparent); border-color: var(--primary); } 11.0%, 100% { background: var(--surface2); border-color: var(--border); } }
-@keyframes ov414-cap { 0% { opacity: 1; } 30% { opacity: 1; } 34%, 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .ov414 .ov414-c, .ov414 .ov414-cap { animation: none; } .ov414 .ov414-cap { opacity: 0; } .ov414 .ov414-cap:first-child { opacity: 1; } }
+.ov414 { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px; color: var(--text); font-size: 13px; }
+.ov414 svg { width: 100%; max-width: 520px; height: auto; overflow: visible; }
+.ov414 .tx { fill: var(--text); font: 600 13px ui-monospace, monospace; text-anchor: middle; }
+.ov414 .dm { fill: var(--text-dim); font: 11px system-ui, sans-serif; text-anchor: middle; }
+.ov414 .bx { fill: var(--surface2); stroke: var(--border); stroke-width: 1.5; }
+.ov414 .ln { stroke: var(--text-dim); stroke-width: 1.5; fill: none; }
+.ov414 .hl { fill: color-mix(in srgb, var(--primary) 35%, transparent); stroke: var(--primary); stroke-width: 2; opacity: 0.35; animation: ov414-hl 6s infinite; }
+.ov414 .k0 { animation-delay: 0s; } .ov414 .k1 { animation-delay: 2s; } .ov414 .k2 { animation-delay: 4s; }
+.ov414 .mv { fill: var(--primary); animation: ov414-hl 6s infinite; opacity: 0.35; }
+.ov414-caps { display: grid; justify-items: center; min-height: 1.4em; }
+.ov414-cap { grid-area: 1 / 1; opacity: 0; color: var(--text-dim); text-align: center; animation: ov414-cap 6s infinite; }
+.ov414-cap.k1 { animation-delay: 2s; } .ov414-cap.k2 { animation-delay: 4s; }
+.ov414-goal { color: var(--primary); font-weight: 600; text-align: center; }
+@keyframes ov414-hl { 0% { opacity: 0.35; } 5%, 28% { opacity: 1; } 33%, 100% { opacity: 0.35; } }
+@keyframes ov414-cap { 0% { opacity: 0; } 2%, 28% { opacity: 1; } 33%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ov414 .hl, .ov414 .mv, .ov414-cap { animation: none; }
+  .ov414 .hl, .ov414 .mv { opacity: 1; }
+  .ov414-caps { display: flex; flex-direction: column; }
+  .ov414-cap { grid-area: auto; opacity: 1; }
+}
 `}</style>
-      <div className="ov414-title">{"Third distinct maximum"}</div>
-      <div className="ov414-board">
-          <div className="ov414-row"><span className="ov414-c" style={{ animationDelay: "-3.50s" }}>{"3"}</span><span className="ov414-c" style={{ animationDelay: "-3.00s" }}>{"2"}</span><span className="ov414-c" style={{ animationDelay: "-2.50s" }}>{"1"}</span></div>
-      </div>
+      <svg viewBox="0 0 380 150">
+        {vals.map((v, i) => <g key={i}><rect className={"bx hl k" + Math.min(2, i)} x={10 + i * 88} y="16" width="60" height="34" rx="6" /><text className="tx" x={40 + i * 88} y="39">{v}</text></g>)}
+        <text className="dm" x="190" y="88">slots: [3, 2, 1] after the first three values</text>
+        <text className="dm" x="190" y="108">the second 2 is a repeat, so it is skipped</text>
+      </svg>
       <div className="ov414-caps">
-        <span className="ov414-cap" style={{ animationDelay: "-0.00s" }}>{"Track top three distinct"}</span>
-        <span className="ov414-cap" style={{ animationDelay: "-2.67s" }}>{"Skip repeated values"}</span>
-        <span className="ov414-cap" style={{ animationDelay: "-1.33s" }}>{"Return third if present"}</span>
+        <span className="ov414-cap">Values 3, 2, 1 fill the three slots in order</span>
+        <span className="ov414-cap k1">The next 2 is already in the slots: ignore it as a duplicate</span>
+        <span className="ov414-cap k2">The third largest distinct value is 1: return it</span>
       </div>
-      <div className="ov414-goal">{"Goal: Third distinct maximum"}</div>
+      <div className="ov414-goal">Goal: third distinct maximum in one pass with three slots</div>
     </div>
   );
 }

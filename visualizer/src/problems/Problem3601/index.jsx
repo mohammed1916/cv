@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, SAMPLE_TEXT } from './algorithm'
@@ -62,7 +63,7 @@ const edgeCases = {
 }
 
 export default function FindDriversWithImprovedFuelEfficiency() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Efficiency for a period is total kilometres divided by total litres, so long trips weigh more than short ones.</p>
     <p>A driver is listed only when both periods have trips and the late efficiency is higher.</p>
   </>} />

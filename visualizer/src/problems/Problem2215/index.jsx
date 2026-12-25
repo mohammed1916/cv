@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual';
 import VennView from './VennView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -46,6 +47,7 @@ const edgeCases = {
 export default function Problem2215Visualizer() {
   return (
     <GuidedProblemWorkspace
+      renderOverview={() => <OverviewVisual />}
       definition={definition} edgeCases={edgeCases}
       renderVisual={renderVisual}
       renderReasoning={({ step }) => (

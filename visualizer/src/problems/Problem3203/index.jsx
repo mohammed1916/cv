@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -47,7 +48,7 @@ const edgeCases = {
 }
 
 export default function MinimumMergedDiameter() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Joining two trees with one edge never produces a longer diameter than the larger original diameter, unless the two halves must cross through the new edge.</p>
     <p>The crossing path runs from the far side of the first tree, through its centre, across the new edge, and into the second tree, so it has length ceil(d1 / 2) plus ceil(d2 / 2) plus 1.</p>
   </>} />

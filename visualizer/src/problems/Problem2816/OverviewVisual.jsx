@@ -1,29 +1,32 @@
 const css = `
-.ov2816{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2816 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2816 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2816 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2816-pulse 2.4s ease-in-out infinite}
-.ov2816 .arrow{color:var(--text-dim)}
-.ov2816 .lbl{color:var(--text-dim);font-size:12px}
-.ov2816 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2816 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2816 .move{animation:ov2816-move 2.6s ease-in-out infinite}
-.ov2816 .drop{animation:ov2816-drop 2.6s ease-in infinite}
-.ov2816 .blink{animation:ov2816-blink 2s steps(2,start) infinite}
-@keyframes ov2816-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2816-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2816-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2816-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2816 *{animation:none!important}}
+.ov2816{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2816 .goal{color:var(--text-dim);font-size:12px}
+.ov2816 .stack{display:grid;justify-items:center}
+.ov2816 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2816 .row{display:flex;gap:6px;align-items:center;font-size:13px}
+.ov2816 .n{width:30px;height:28px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:4px;background:var(--surface2)}
+.ov2816 .carry{border-color:var(--primary);color:var(--primary);font-weight:600;animation:ov2816-carry 9s infinite}
+.ov2816 .s1{animation:ov2816-s1 9s infinite}
+.ov2816 .s2{animation:ov2816-s2 9s infinite}
+.ov2816 .s3{animation:ov2816-s3 9s infinite}
+@keyframes ov2816-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2816-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2816-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2816-carry{0%,30%{opacity:.4}40%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2816 *{animation:none!important}.ov2816 .s2,.ov2816 .s3{display:none}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2816" role="img" aria-label="Double a number stored as digits">
+    <div className="ov2816" role="img" aria-label="Doubling a number stored in a linked list from its least significant digit, carrying as it goes">
       <style>{css}</style>
-      <div className="r"><span className="c ">1</span></div>
-      <div className="r"><span className="c hot">× 2 from the end, carry</span></div>
-      <div className="lbl">double from the least significant digit</div>
+      <div className="stack">
+        <div className="s1">Start at the least significant digit</div>
+        <div className="s2">Double each digit and add the carry from the digit before</div>
+        <div className="s3">Keep the tens as the carry and read the digits back in order</div>
+      </div>
+      <div className="row"><span className="n">6</span><span>×2 = 12 →</span><span className="n carry">2</span><span>carry 1</span></div>
+      <div className="goal">Goal: the doubled number as a linked list, most significant first</div>
     </div>
   )
 }

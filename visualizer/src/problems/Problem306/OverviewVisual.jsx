@@ -1,30 +1,43 @@
 export default function OverviewVisual() {
+  const digits = ["1", "1", "2", "3", "5", "8"];
   return (
-    <div className="ov306" role="img" aria-label={"Additive number check"}>
+    <div className="ov306" role="img" aria-label="Fix the first two numbers, then each next number must equal the sum of the two before it; try each split and extend while the sums match">
       <style>{`
-.ov306 { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px; color: var(--text); font-size: 14px; }
-.ov306-title { font-weight: 600; }
-.ov306-board { display: flex; flex-direction: column; gap: 6px; align-items: center; }
-.ov306-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; }
-.ov306-c { min-width: 34px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface2); font-family: ui-monospace, monospace; text-align: center; animation: ov306-lit 4.0s infinite; }
-.ov306-arr { color: var(--text-dim); }
-.ov306-caps { display: grid; justify-items: center; min-height: 1.5em; color: var(--text-dim); }
-.ov306-cap { grid-area: 1 / 1; opacity: 0; animation: ov306-cap 4.0s infinite; }
-.ov306-goal { color: var(--primary); font-weight: 600; }
-@keyframes ov306-lit { 0% { background: color-mix(in srgb, var(--primary) 40%, transparent); border-color: var(--primary); } 10.0% { background: color-mix(in srgb, var(--primary) 40%, transparent); border-color: var(--primary); } 11.0%, 100% { background: var(--surface2); border-color: var(--border); } }
-@keyframes ov306-cap { 0% { opacity: 1; } 30% { opacity: 1; } 34%, 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .ov306 .ov306-c, .ov306 .ov306-cap { animation: none; } .ov306 .ov306-cap { opacity: 0; } .ov306 .ov306-cap:first-child { opacity: 1; } }
+.ov306 { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px; color: var(--text); font-size: 13px; }
+.ov306 svg { width: 100%; max-width: 520px; height: auto; overflow: visible; }
+.ov306 .tx { fill: var(--text); font: 600 13px ui-monospace, monospace; text-anchor: middle; }
+.ov306 .dm { fill: var(--text-dim); font: 11px system-ui, sans-serif; text-anchor: middle; }
+.ov306 .bx { fill: var(--surface2); stroke: var(--border); stroke-width: 1.5; }
+.ov306 .ln { stroke: var(--text-dim); stroke-width: 1.5; fill: none; }
+.ov306 .hl { fill: color-mix(in srgb, var(--primary) 35%, transparent); stroke: var(--primary); stroke-width: 2; opacity: 0.35; animation: ov306-hl 6s infinite; }
+.ov306 .k0 { animation-delay: 0s; } .ov306 .k1 { animation-delay: 2s; } .ov306 .k2 { animation-delay: 4s; }
+.ov306 .mv { fill: var(--primary); animation: ov306-hl 6s infinite; opacity: 0.35; }
+.ov306-caps { display: grid; justify-items: center; min-height: 1.4em; }
+.ov306-cap { grid-area: 1 / 1; opacity: 0; color: var(--text-dim); text-align: center; animation: ov306-cap 6s infinite; }
+.ov306-cap.k1 { animation-delay: 2s; } .ov306-cap.k2 { animation-delay: 4s; }
+.ov306-goal { color: var(--primary); font-weight: 600; text-align: center; }
+@keyframes ov306-hl { 0% { opacity: 0.35; } 5%, 28% { opacity: 1; } 33%, 100% { opacity: 0.35; } }
+@keyframes ov306-cap { 0% { opacity: 0; } 2%, 28% { opacity: 1; } 33%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ov306 .hl, .ov306 .mv, .ov306-cap { animation: none; }
+  .ov306 .hl, .ov306 .mv { opacity: 1; }
+  .ov306-caps { display: flex; flex-direction: column; }
+  .ov306-cap { grid-area: auto; opacity: 1; }
+}
 `}</style>
-      <div className="ov306-title">{"Additive number check"}</div>
-      <div className="ov306-board">
-          <div className="ov306-row"><span className="ov306-c" style={{ animationDelay: "-3.50s" }}>{"1"}</span><span className="ov306-c" style={{ animationDelay: "-3.00s" }}>{"2"}</span><span className="ov306-c" style={{ animationDelay: "-2.50s" }}>{"3"}</span><span className="ov306-c" style={{ animationDelay: "-2.00s" }}>{"5"}</span><span className="ov306-c" style={{ animationDelay: "-1.50s" }}>{"8"}</span></div>
-      </div>
+      <svg viewBox="0 0 380 140">
+        {digits.map((d, i) => <g key={i}><rect className={"bx hl k" + (i < 2 ? 0 : i < 4 ? 1 : 2)} x={10 + i * 58} y="20" width="46" height="36" rx="6" /><text className="tx" x={33 + i * 58} y="44">{d}</text></g>)}
+        <text className="dm" x="60" y="82">1 + 1 = 2 ✓</text>
+        <text className="dm" x="180" y="82">1 + 2 = 3 ✓</text>
+        <text className="dm" x="300" y="82">2 + 3 = 5 ✓</text>
+        <text className="dm" x="190" y="122">each term is the sum of the two before it, to the end</text>
+      </svg>
       <div className="ov306-caps">
-        <span className="ov306-cap" style={{ animationDelay: "-0.00s" }}>{"Pick first two numbers"}</span>
-        <span className="ov306-cap" style={{ animationDelay: "-2.67s" }}>{"Predict the next sum"}</span>
-        <span className="ov306-cap" style={{ animationDelay: "-1.33s" }}>{"Match the remaining digits"}</span>
+        <span className="ov306-cap">First two numbers 1 and 1: the third must be 2, and it is</span>
+        <span className="ov306-cap k1">Next terms follow: 1 + 2 = 3 and then 2 + 3 = 5</span>
+        <span className="ov306-cap k2">The sum chain continues to 8 at the end: the whole string is additive</span>
       </div>
-      <div className="ov306-goal">{"Goal: Valid additive sequence?"}</div>
+      <div className="ov306-goal">Goal: decide if a digit string can be split into a Fibonacci-like sequence</div>
     </div>
   );
 }

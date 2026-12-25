@@ -1,11 +1,44 @@
+const CSS = `
+.ov3960{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov3960 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov3960-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3960-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov3960-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov3960-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov3960-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov3960-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov3960-s{opacity:0;animation:ov3960-w 16s infinite}
+.ov3960-c0{animation-delay:0s}
+.ov3960-c1{animation-delay:4s}
+.ov3960-c2{animation-delay:8s}
+.ov3960-c3{animation-delay:12s}
+@keyframes ov3960-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov3960 *{animation:none!important}.ov3960-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
+  const v = ['1', '2', '1', '2', '2']
   return (
-    <figure className="ov-3960" aria-label={"Overview of problem 3960: Longest subarray with frequency pattern"}>
-      <style>{".ov-3960{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-3960 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-3960 .ov3960-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-3960 .ov3960-hl{fill:var(--primary);opacity:.25}\n.ov-3960 .ov3960-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-3960 .ov3960-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-3960 .ov3960-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-3960 .ov3960-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-3960 .ov3960-bar{fill:var(--primary);opacity:.8}\n.ov-3960 .ov3960-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-3960 .ov3960-edge,.ov-3960 .ov3960-axis,.ov-3960 .ov3960-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-3960 .ov3960-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-3960 .ov3960-cursor{stroke:var(--primary);stroke-width:2}\n.ov-3960 .ov3960-n0,.ov-3960 .ov3960-n1,.ov-3960 .ov3960-n2,.ov-3960 .ov3960-n3,.ov-3960 .ov3960-n4,.ov-3960 .ov3960-n5,.ov-3960 .ov3960-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-3960 *{animation:none!important}}\n@keyframes ov3960-walk{0%{transform:translateX(0px)}16.67%{transform:translateX(44px)}33.33%{transform:translateX(88px)}50%{transform:translateX(132px)}66.67%{transform:translateX(176px)}83.33%{transform:translateX(220px)}100%{transform:translateX(0)}}.ov3960-hl{animation:ov3960-walk 7.8s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <g><rect x="30" y="30" width="40" height="30" rx="5" className="ov3960-cell"/><text x="50" y="50" className="ov3960-t">{"1"}</text><rect x="74" y="30" width="40" height="30" rx="5" className="ov3960-cell"/><text x="94" y="50" className="ov3960-t">{"1"}</text><rect x="118" y="30" width="40" height="30" rx="5" className="ov3960-cell"/><text x="138" y="50" className="ov3960-t">{"2"}</text><rect x="162" y="30" width="40" height="30" rx="5" className="ov3960-cell"/><text x="182" y="50" className="ov3960-t">{"2"}</text><rect x="206" y="30" width="40" height="30" rx="5" className="ov3960-cell"/><text x="226" y="50" className="ov3960-t">{"2"}</text><rect x="250" y="30" width="40" height="30" rx="5" className="ov3960-cell"/><text x="270" y="50" className="ov3960-t">{"3"}</text></g><rect x="26" y="26" width="48" height="38" rx="7" className="ov3960-hl ov3960-ring"/><text x="160" y="140" className="ov3960-cap">{"frequency levels 1 and 2x"}</text>
+    <figure className="ov3960" aria-label="A sliding window whose values share one count level or split into two levels, one double the other">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        {v.map((x, i) => (
+          <g key={i}>
+            <rect className="ov3960-b" x={22 + i * 56} y={44} width={44} height={34} rx={6} />
+            <text className="ov3960-t" x={44 + i * 56} y={61}>{x}</text>
+          </g>
+        ))}
+        <rect className="ov3960-hi ov3960-s ov3960-c1" x={16} y={38} width={172} height={46} rx={9} />
+        <text className="ov3960-d ov3960-s ov3960-c1" x={102} y={100}>value 1 appears twice, value 2 three times: not doubled</text>
+        <rect className="ov3960-hi ov3960-s ov3960-c2" x={128} y={38} width={172} height={46} rx={9} />
+        <text className="ov3960-d ov3960-s ov3960-c2" x={214} y={120}>counts 1 and 2 form two levels: valid</text>
+        <text className="ov3960-cap ov3960-s ov3960-c0" x={160} y={154}>Grow a window across the array</text>
+        <text className="ov3960-cap ov3960-s ov3960-c1" x={160} y={154}>Check the frequency of each value inside it</text>
+        <text className="ov3960-cap ov3960-s ov3960-c2" x={160} y={154}>Keep the longest window that passes</text>
+        <text className="ov3960-cap ov3960-s ov3960-c3 ov3960-e" x={160} y={172}>Goal: the longest balanced frequency window</text>
       </svg>
-      <figcaption>{"Longest subarray with frequency pattern"}</figcaption>
+      <figcaption>Find the longest window that either repeats one value or whose distinct values come in exactly two frequency levels, one double the other.</figcaption>
     </figure>
   )
 }

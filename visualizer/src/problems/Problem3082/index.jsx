@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { template } from './templates'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
@@ -43,7 +44,7 @@ const edgeCases = {
 }
 
 export default function SumOfPowerSubsequences() {
-  return <GuidedProblemWorkspace edgeCases={edgeCases} template={template} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} edgeCases={edgeCases} template={template} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A subsequence has power equal to the number of its own subsequences that sum to k. Counting those pairs from the other side gives each k-sum set T a weight of 2 to the power of the values outside T.</p>
     <p>The table counts the sets by sum and size, so the weight of each size is one multiplication.</p>
   </>} />

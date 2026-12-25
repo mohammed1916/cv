@@ -1,28 +1,32 @@
 const css = `
-.ov2758{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2758 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2758 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2758 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2758-pulse 2.4s ease-in-out infinite}
-.ov2758 .arrow{color:var(--text-dim)}
-.ov2758 .lbl{color:var(--text-dim);font-size:12px}
-.ov2758 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2758 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2758 .move{animation:ov2758-move 2.6s ease-in-out infinite}
-.ov2758 .drop{animation:ov2758-drop 2.6s ease-in infinite}
-.ov2758 .blink{animation:ov2758-blink 2s steps(2,start) infinite}
-@keyframes ov2758-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2758-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2758-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2758-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2758 *{animation:none!important}}
+.ov2758{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2758 .goal{color:var(--text-dim);font-size:12px}
+.ov2758 .stack{display:grid;justify-items:center}
+.ov2758 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2758 .row{display:flex;gap:8px;align-items:center;font-size:13px;font-family:monospace}
+.ov2758 .d{padding:4px 8px;border:1px solid var(--border);border-radius:5px;background:var(--surface2)}
+.ov2758 .next{color:var(--primary);font-weight:600;opacity:0;animation:ov2758-next 9s infinite}
+.ov2758 .s1{animation:ov2758-s1 9s infinite}
+.ov2758 .s2{animation:ov2758-s2 9s infinite}
+.ov2758 .s3{animation:ov2758-s3 9s infinite}
+@keyframes ov2758-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2758-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2758-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2758-next{0%,60%{opacity:0}70%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2758 *{animation:none!important}.ov2758 .s2,.ov2758 .s3{display:none}.ov2758 .next{opacity:1}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2758" role="img" aria-label="Next calendar day from a date">
+    <div className="ov2758" role="img" aria-label="Adding one day to a calendar date and rolling over month and year boundaries">
       <style>{css}</style>
-      <div className="r"><span className="c move">2025-02-28</span><span className="arrow">→</span><span className="c hot">2025-03-01</span></div>
-      <div className="lbl">rollover across months and years</div>
+      <div className="stack">
+        <div className="s1">Start from the date's year, month and day</div>
+        <div className="s2">Add one day; if it passes the last day of the month, roll to the next month</div>
+        <div className="s3">December rolls into January of the next year</div>
+      </div>
+      <div className="row"><span className="d">2024-02-28</span><span>+ 1 day →</span><span className="next">2024-02-29</span></div>
+      <div className="goal">Goal: the next calendar day, returned as YYYY-MM-DD</div>
     </div>
   )
 }

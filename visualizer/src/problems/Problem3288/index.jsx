@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import ScatterView from './ScatterView'
@@ -57,7 +58,7 @@ const edgeCases = {
 }
 
 export default function LongestIncreasingPath() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>A path is strictly increasing in both coordinates, so the path through a fixed point splits into a chain rising from it and a chain falling into it.</p>
     <p>Each direction is memoized per point. Adding the two chains and subtracting one counts the required point once.</p>
   </>} />

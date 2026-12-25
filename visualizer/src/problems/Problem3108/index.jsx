@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import edgeCaseData from './edgeCaseData.json'
 import WeightedGraphView from '../../components/shared/WeightedGraphView'
 import RecordStateTable from '../../components/shared/RecordStateTable'
@@ -63,7 +64,7 @@ const edgeCases = {
 }
 
 export default function MinimumCostWalk() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>A walk may repeat edges, so from any node you can detour through every edge of your component and come back. The cheapest walk therefore uses the AND of all edge weights in the component.</p>
     <p>Adding edges can only clear more bits, so the AND never rises. Nodes in different components have no walk at all, so their answer is -1.</p>

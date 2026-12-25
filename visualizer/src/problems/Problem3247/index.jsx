@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import OverviewVisual from './OverviewVisual'
 import OddSumParityView from "./OddSumParityView";
 import { template } from "./templates";
 import edgeCaseData from "./edgeCaseData.json";
@@ -51,7 +52,7 @@ const edgeCases = usableCases.length ? {
 
 export default function NumberOfSubsequencesWithOddSum() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />}
       template={template}
       edgeCases={edgeCases}
       definition={definition}

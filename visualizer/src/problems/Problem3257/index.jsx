@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import OverviewVisual from './OverviewVisual'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { template } from './templates'
 import edgeCaseData from './edgeCaseData.json'
@@ -50,7 +51,7 @@ const edgeCases = usableCases.length ? {
 } : undefined
 
 export default function ThreeRooksCandidates() {
-  return <GuidedProblemWorkspace template={template} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} template={template} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Two other rooks can block at most two columns, so a row only needs its three largest cells as candidates.</p>
     <p>Any placement that uses a smaller cell in a row can be improved by one of that row's top three cells, so searching the candidates finds the same best sum.</p>
   </>} />

@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { meta } from './meta'
@@ -14,7 +15,7 @@ const definition = {
 }
 
 export default function CorporateFlightBookingsVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Difference slots" length={run.input.n + 2}
       valueAt={index => step.snapshot.diff[index]}
       roleAt={index => step.snapshot.focus.includes(index) ? 'changed' : ''}

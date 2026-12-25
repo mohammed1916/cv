@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import edgeCaseData from './edgeCaseData.json'
 import ShipmentBarsView from './ShipmentBarsView'
@@ -43,7 +44,7 @@ const edgeCases = {
 }
 
 export default function MaximumBalancedShipments() {
-  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>A shipment needs some parcel strictly heavier than its last one. The first moment a parcel is lighter than the running peak, the shipment can end there.</p>
     <p>Ending it right away is never worse. Any longer version uses up more parcels and still counts as one shipment, while the shorter one leaves a longer line for the rest.</p>
     <p>A parcel equal to the peak cannot end a shipment, because the comparison is strict.</p>

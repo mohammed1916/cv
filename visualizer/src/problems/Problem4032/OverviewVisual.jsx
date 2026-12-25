@@ -1,11 +1,44 @@
+const CSS = `
+.ov4032{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}
+.ov4032 svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ov4032-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4032-d{fill:var(--text-dim);font-size:11px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.ov4032-cap{fill:var(--text);font-size:12.5px;font-weight:600;text-anchor:middle;font-family:inherit}
+.ov4032-b{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.ov4032-hi{fill:color-mix(in srgb,var(--primary) 28%,transparent);stroke:var(--primary);stroke-width:2}
+.ov4032-ln{fill:none;stroke:var(--text-dim);stroke-width:1.4}
+.ov4032-s{opacity:0;animation:ov4032-w 16s infinite}
+.ov4032-c0{animation-delay:0s}
+.ov4032-c1{animation-delay:4s}
+.ov4032-c2{animation-delay:8s}
+.ov4032-c3{animation-delay:12s}
+@keyframes ov4032-w{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.ov4032 *{animation:none!important}.ov4032-e{opacity:1}}
+`
+
+const EXTRA = ''
 export default function OverviewVisual() {
+  const v = [6, 10, 3, 14, 5]
   return (
-    <figure className="ov-4032" aria-label={"Overview of problem 4032: Longest window with few prime factors"}>
-      <style>{".ov-4032{display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text)}\n.ov-4032 svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}\n.ov-4032 .ov4032-cell{fill:var(--surface);stroke:var(--border);stroke-width:1.2}\n.ov-4032 .ov4032-hl{fill:var(--primary);opacity:.25}\n.ov-4032 .ov4032-ring{fill:none;stroke:var(--primary);stroke-width:2}\n.ov-4032 .ov4032-done{fill:color-mix(in srgb,var(--primary) 18%,transparent)}\n.ov-4032 .ov4032-t{fill:var(--text);font-size:12px;text-anchor:middle;dominant-baseline:middle;font-family:inherit}\n.ov-4032 .ov4032-cap{fill:var(--text-dim);font-size:11px;text-anchor:middle;font-family:inherit}\n.ov-4032 .ov4032-bar{fill:var(--primary);opacity:.8}\n.ov-4032 .ov4032-wire{fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:1 1}\n.ov-4032 .ov4032-edge,.ov-4032 .ov4032-axis,.ov-4032 .ov4032-arrow{stroke:var(--text-dim);stroke-width:1.4;fill:none}\n.ov-4032 .ov4032-span{fill:color-mix(in srgb,var(--primary) 35%,transparent);stroke:var(--primary)}\n.ov-4032 .ov4032-cursor{stroke:var(--primary);stroke-width:2}\n.ov-4032 .ov4032-n0,.ov-4032 .ov4032-n1,.ov-4032 .ov4032-n2,.ov-4032 .ov4032-n3,.ov-4032 .ov4032-n4,.ov-4032 .ov4032-n5,.ov-4032 .ov4032-n6{fill:var(--surface)}\n@media (prefers-reduced-motion: reduce){.ov-4032 *{animation:none!important}}\n@keyframes ov4032-walk{0%{transform:translateX(0px)}25%{transform:translateX(44px)}50%{transform:translateX(88px)}75%{transform:translateX(132px)}100%{transform:translateX(0)}}.ov4032-hl{animation:ov4032-walk 5.4s linear infinite}"}</style>
-      <svg viewBox="0 0 320 150" role="img" aria-hidden="true">
-        <g><rect x="74" y="30" width="40" height="30" rx="5" className="ov4032-cell"/><text x="94" y="50" className="ov4032-t">{"6"}</text><rect x="118" y="30" width="40" height="30" rx="5" className="ov4032-cell"/><text x="138" y="50" className="ov4032-t">{"10"}</text><rect x="162" y="30" width="40" height="30" rx="5" className="ov4032-cell"/><text x="182" y="50" className="ov4032-t">{"15"}</text><rect x="206" y="30" width="40" height="30" rx="5" className="ov4032-cell"/><text x="226" y="50" className="ov4032-t">{"4"}</text></g><rect x="70" y="26" width="48" height="38" rx="7" className="ov4032-hl ov4032-ring"/><text x="160" y="140" className="ov4032-cap">{"count distinct primes in window"}</text>
+    <figure className="ov4032" aria-label="A window over the array grows while its primes stay within k, shrinking when a new distinct prime exceeds the limit">
+      <style>{CSS + EXTRA}</style>
+      <svg viewBox="0 0 320 180" role="img" aria-hidden="true">
+        {v.map((x, i) => (
+          <g key={i}>
+            <rect className="ov4032-b" x={24 + i * 56} y={46} width={44} height={36} rx={6} />
+            <text className="ov4032-t" x={46 + i * 56} y={64}>{x}</text>
+          </g>
+        ))}
+        <rect className="ov4032-hi ov4032-s ov4032-c1" x={20} y={42} width={112} height={44} rx={8} />
+        <text className="ov4032-d ov4032-s ov4032-c1" x={76} y={104}>window 6, 10 has primes 2, 3, 5 counted</text>
+        <rect className="ov4032-hi ov4032-s ov4032-c2" x={20} y={42} width={168} height={44} rx={8} />
+        <text className="ov4032-d ov4032-s ov4032-c2" x={104} y={124}>adding 14 brings in 7: shrink from the left</text>
+        <text className="ov4032-cap ov4032-s ov4032-c0" x={160} y={158}>Grow the window to the right</text>
+        <text className="ov4032-cap ov4032-s ov4032-c1" x={160} y={158}>Track distinct primes in the window</text>
+        <text className="ov4032-cap ov4032-s ov4032-c2" x={160} y={158}>Shrink whenever more than k appear</text>
+        <text className="ov4032-cap ov4032-s ov4032-c3 ov4032-e" x={160} y={176}>Goal: longest valid window</text>
       </svg>
-      <figcaption>{"Longest window with few prime factors"}</figcaption>
+      <figcaption>Slide a window over the array and track how many windows primes are present, shrinking whenever more than k distinct primes appear.</figcaption>
     </figure>
   )
 }

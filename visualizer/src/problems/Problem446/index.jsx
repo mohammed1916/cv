@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual';
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/arithmetic-slices-ii.js';
@@ -22,7 +23,7 @@ const definition = {
 }
 
 function ArithmeticSlicesIIVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <ArithmeticSlicesIIScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ run, step }) => <ArithmeticSlicesIIScene run={run} step={step} />} />
 }
 
 export default ArithmeticSlicesIIVisualizer;

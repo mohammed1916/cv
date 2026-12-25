@@ -1,29 +1,32 @@
 const css = `
-.ov2793{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:13px;padding:8px}
-.ov2793 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.ov2793 .c{min-width:34px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center}
-.ov2793 .hot{border-color:var(--primary);background:var(--primary-glow);animation:ov2793-pulse 2.4s ease-in-out infinite}
-.ov2793 .arrow{color:var(--text-dim)}
-.ov2793 .lbl{color:var(--text-dim);font-size:12px}
-.ov2793 .bar{width:180px;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-.ov2793 .bar i{display:block;height:100%;background:var(--primary)}
-.ov2793 .move{animation:ov2793-move 2.6s ease-in-out infinite}
-.ov2793 .drop{animation:ov2793-drop 2.6s ease-in infinite}
-.ov2793 .blink{animation:ov2793-blink 2s steps(2,start) infinite}
-@keyframes ov2793-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes ov2793-move{0%{transform:translateX(0)}50%{transform:translateX(16px)}100%{transform:translateX(0)}}
-@keyframes ov2793-drop{0%{transform:translateY(-10px);opacity:0}40%,100%{transform:translateY(0);opacity:1}}
-@keyframes ov2793-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-@media (prefers-reduced-motion: reduce){.ov2793 *{animation:none!important}}
+.ov2793{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:13px;padding:8px}
+.ov2793 .goal{color:var(--text-dim);font-size:12px}
+.ov2793 .stack{display:grid;justify-items:center}
+.ov2793 .stack>div{grid-area:1/1;text-align:center;color:var(--text-dim);font-size:12px}
+.ov2793 .tbl{display:grid;grid-template-columns:60px 90px 110px;gap:3px 8px;font-size:12px}
+.ov2793 .tbl b{color:var(--text-dim);font-weight:500}
+.ov2793 .first{color:var(--primary);font-weight:600;animation:ov2793-first 9s infinite}
+.ov2793 .s1{animation:ov2793-s1 9s infinite}
+.ov2793 .s2{animation:ov2793-s2 9s infinite}
+.ov2793 .s3{animation:ov2793-s3 9s infinite}
+@keyframes ov2793-s1{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes ov2793-s2{0%,30%{opacity:0}34%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes ov2793-s3{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes ov2793-first{0%,30%{opacity:.4}40%,100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ov2793 *{animation:none!important}.ov2793 .s2,.ov2793 .s3{display:none}}
 `
 
 export default function OverviewVisual() {
   return (
-    <div className="ov2793" role="img" aria-label="Confirmed or waitlisted tickets">
+    <div className="ov2793" role="img" aria-label="Numbering each flight's bookings by time and labelling the first seats as confirmed">
       <style>{css}</style>
-      <div className="r"><div className="r"><span className="c hot ">t1</span><span className="c hot ">t2</span><span className="c ">t3</span></div></div>
-      <div className="r"><span className="c hot">first seats confirmed</span></div>
-      <div className="lbl">number each flight in time order</div>
+      <div className="stack">
+        <div className="s1">Order each flight's bookings by time</div>
+        <div className="s2">Number the bookings 1, 2, 3 ... within each flight</div>
+        <div className="s3">Bookings within the seat limit are confirmed; the rest are not</div>
+      </div>
+      <div className="tbl"><b>flight</b><b>booking #</b><b>status</b><span>F1</span><span className="first">1</span><span className="first">confirmed</span><span>F1</span><span>2</span><span>confirmed</span></div>
+      <div className="goal">Goal: the confirmed status for each booking</div>
     </div>
   )
 }

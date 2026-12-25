@@ -1,3 +1,4 @@
+import OverviewVisual from './OverviewVisual'
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -31,7 +32,7 @@ const definition = {
 }
 
 export default function MaxStack() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace renderOverview={() => <OverviewVisual />} definition={definition} renderVisual={({ step }) => <>
     <StackLane title="Stack (bottom to top)" items={step.stack.map(String)} note={step.index === null ? undefined : `removing index ${step.index}`} />
     <output aria-label="Result">{step.result === null ? step.message : `Result: ${step.result}`}</output>
   </>} renderReasoning={() => <>

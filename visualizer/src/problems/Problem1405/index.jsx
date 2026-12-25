@@ -1,5 +1,6 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import OverviewVisual from './OverviewVisual'
 
 const definition = {
   number: '1405',
@@ -43,7 +44,7 @@ function Budgets({ start, remaining, order = [], candidate = null }) {
 }
 
 export default function LongestHappyString() {
-  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderOverview={() => <OverviewVisual />} renderVisual={({ run, step }) => {
     const { result, remaining, order, candidate } = step.snapshot
     const letters = [...result]
     return <>
